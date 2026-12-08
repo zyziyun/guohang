@@ -32,7 +32,8 @@
     "leadWhy": "After DJI landed on the FCC Covered List, the Pocket 4 has no official US sale.",
     "seeRows": "See the evidence",
     "reqProduct": "Ask us to add this product",
-    "shown": "{n} shown"
+    "shown": "{n} shown",
+    "noHitPhone": "Looking for phone bands? Check Kimovil."
   },
   "legend": {
     "title": "How to read the labels. No label is a bare \"works\": each one carries sources and a date.",
@@ -55,7 +56,8 @@
       "works_with_steps": "Works with a workaround",
       "mixed": "Mixed reports",
       "no": "Confirmed not working",
-      "unknown": "No reliable data yet"
+      "unknown": "No reliable data yet",
+      "works_official": "Works per official info"
     },
     "latest": "latest {d}",
     "undated": "source pages are undated, checked {d}"
@@ -82,7 +84,8 @@
     "no": "no",
     "unknown": "no data",
     "newest": "Newest source",
-    "notSoldUs": "No official US sale"
+    "notSoldUs": "No official US sale",
+    "mixed": "mixed"
   },
   "product": {
     "title": "Will a China-market {name} work in the US? Account, firmware, power, warranty",
@@ -107,8 +110,10 @@
     "faqQ": "China-market {name} in the US: {row}?",
     "topicTitle": "{name}: what works, checked row by row",
     "topicH1": "{name}, checked row by row",
-    "faqTopic": "{name}: {row}?",
-    "undatedSrc": "undated page, checked {d}"
+    "faqTopic": "{row}?",
+    "undatedSrc": "undated page, checked {d}",
+    "unknownWhy": "The sources below give context, but none is a test of a China-market unit, so we draw no conclusion.",
+    "recheck": "Needs a recheck: newest source is over 180 days old"
   },
   "report": {
     "title": "Do you own one?",

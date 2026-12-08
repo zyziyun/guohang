@@ -32,7 +32,8 @@
     "leadWhy": "Depuis l'inscription de DJI sur la FCC Covered List, le Pocket 4 n'est pas vendu officiellement aux États-Unis.",
     "seeRows": "Voir les preuves",
     "reqProduct": "Demander l'ajout de ce produit",
-    "shown": "Résultats : {n}"
+    "shown": "Résultats : {n}",
+    "noHitPhone": "Vous cherchez les bandes d’un téléphone ? Consultez Kimovil."
   },
   "legend": {
     "title": "Comment lire les étiquettes. Aucune ne dit simplement « fonctionne » : chacune indique ses sources et une date.",
@@ -54,8 +55,9 @@
       "works": "Fonctionne",
       "works_with_steps": "Fonctionne avec un contournement",
       "mixed": "Avis partagés",
-      "no": "Non-fonctionnement confirmé",
-      "unknown": "Pas encore de donnée fiable"
+      "no": "Confirmé : ne fonctionne pas",
+      "unknown": "Pas encore de donnée fiable",
+      "works_official": "Fonctionne selon les sources officielles"
     },
     "latest": "dernière source du {d}",
     "undated": "sources non datées, consultées le {d}"
@@ -82,10 +84,11 @@
     "no": "non",
     "unknown": "pas de données",
     "newest": "Source la plus récente",
-    "notSoldUs": "Pas de vente officielle aux États-Unis"
+    "notSoldUs": "Pas de vente officielle aux États-Unis",
+    "mixed": "partagé"
   },
   "product": {
-    "title": "{name} version chinoise aux États-Unis : est-ce que ça marche ? Compte, firmware, alimentation, garantie",
+    "title": "{name} version chinoise aux États-Unis : ça marche ?",
     "h1": "{name} version chinoise aux États-Unis",
     "back": "Tous les produits",
     "priceCn": "Prix en Chine",
@@ -107,8 +110,10 @@
     "faqQ": "{name} version chinoise aux États-Unis : {row}",
     "topicTitle": "{name} : ce qui marche, point par point",
     "topicH1": "{name}, point par point",
-    "faqTopic": "{name} : {row}",
-    "undatedSrc": "page non datée, consultée le {d}"
+    "faqTopic": "{row} ?",
+    "undatedSrc": "page non datée, consultée le {d}",
+    "unknownWhy": "Les sources ci-dessous donnent le contexte, mais aucune ne teste un appareil version chinoise. Nous ne concluons donc pas.",
+    "recheck": "À revérifier : la source la plus récente a plus de 180 jours"
   },
   "report": {
     "title": "Vous en avez un ?",

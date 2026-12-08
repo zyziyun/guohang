@@ -14,7 +14,8 @@ const keywords = [...LOCALES.map((l) => pName(p, l)), ...LOCALES.map((l) => (m(l
   {notUs && <span class="flag">{s.card.notSoldUs}</span>}
   <div class="counts">
     <span><i class="dot b-works"></i>{s.card.works} {c.works}</span>
-    <span><i class="dot b-works_with_steps"></i>{s.card.steps} {c.works_with_steps + c.mixed}</span>
+    <span><i class="dot b-works_with_steps"></i>{s.card.steps} {c.works_with_steps}</span>
+    {c.mixed > 0 && <span><i class="dot b-mixed"></i>{s.card.mixed} {c.mixed}</span>}
     <span><i class="dot b-no"></i>{s.card.no} {c.no}</span>
     <span><i class="dot b-unknown"></i>{s.card.unknown} {c.unknown}</span>
   </div>

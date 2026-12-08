@@ -32,7 +32,8 @@
     "leadWhy": "大疆进了 FCC Covered List 之后，Pocket 4 在美国没有官方销售。",
     "seeRows": "逐项看证据",
     "reqProduct": "想让我们收录这款产品",
-    "shown": "显示 {n} 款"
+    "shown": "显示 {n} 款",
+    "noHitPhone": "找手机频段？直接查 Kimovil。"
   },
   "legend": {
     "title": "标签怎么读。没有一个标签是单独的“能用”，每条都带来源和日期。",
@@ -55,7 +56,8 @@
       "works_with_steps": "能用但要折腾",
       "mixed": "有人成功也有人失败",
       "no": "确认不行",
-      "unknown": "没查到"
+      "unknown": "没查到",
+      "works_official": "官方资料显示可用"
     },
     "latest": "最近一次 {d}",
     "undated": "来源页面未标日期，{d} 查看"
@@ -82,10 +84,11 @@
     "no": "不行",
     "unknown": "没查到",
     "newest": "最新来源",
-    "notSoldUs": "美国无官方销售"
+    "notSoldUs": "美国无官方销售",
+    "mixed": "有分歧"
   },
   "product": {
-    "title": "国行{name}带回美国能用吗？账号、固件、电压、保修逐项查证",
+    "title": "国行{name} 带回美国能用吗？账号、固件、电压、保修逐项查证",
     "h1": "国行{name} 在美国能用吗",
     "back": "全部产品",
     "priceCn": "国行价",
@@ -105,10 +108,12 @@
     "related": "同类产品",
     "stepDown": "需要升压变压器？看这款",
     "faqQ": "国行{name}在美国：{row}？",
-    "topicTitle": "{name}：带到美国或回国，哪几项能用，逐项查证",
+    "topicTitle": "{name}：哪几项能用，逐项查证",
     "topicH1": "{name}：逐项查证",
-    "faqTopic": "{name}：{row}？",
-    "undatedSrc": "页面未标日期，{d} 查看"
+    "faqTopic": "{row}？",
+    "undatedSrc": "页面未标日期，{d} 查看",
+    "unknownWhy": "下面的来源说明了背景，但没有一条是国行机的实测记录，所以不下结论。",
+    "recheck": "需复查：最新来源超过 180 天"
   },
   "report": {
     "title": "你手上有这台吗",

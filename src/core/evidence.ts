@@ -40,9 +40,10 @@ export function rowLabel(p: Product, r: Row, l: Locale): string {
 }
 
 /** Verdict plus how recent the newest dated source is. Undated official pages say so. */
-export function statusLabel(r: Pick<Row, 'status' | 'last_date' | 'checked'>, l: Locale): string {
+export function statusLabel(r: Pick<Row, 'status' | 'last_date' | 'checked'> & { evidence?: Evidence }, l: Locale): string {
   const S = m(l).status;
-  const long = S.long[r.status];
+  // A "works" with no owner report is labeled as resting on official information.
+  const long = r.status === 'works' && r.evidence && r.evidence.owner === 0 ? S.long.works_official : S.long[r.status];
   if (r.status === 'unknown') return long;
   const sep = l === 'zh' ? '，' : ', ';
   if (r.last_date) return long + sep + fmt(S.latest, { d: r.last_date });
@@ -87,6 +88,14 @@ export const ALIASES: Record<string, string[]> = {
   'cn-phone-us': ['手机', '小米', 'xiaomi', '一加', 'oneplus', '华为', 'huawei', 'vivo', 'oppo', 'honor', '荣耀', 'phone', 'volte', 't-mobile'],
   'power-bank-3c': ['充电宝', '移动电源', '3c', 'ccc', 'anker', '安克', 'powerbank', '飞机', 'flight'],
 };
+
+/** Rows about policy (accounts, apps, firmware, warranty, flight rules) go stale; spec rows such as voltage do not. */
+const SPEC_ROWS = new Set(['power', 'radio', 'capacity', 'cnca_lookup', 'bands']);
+export const RECHECK_DAYS = 180;
+export function needsRecheck(r: Pick<Row, 'key' | 'status' | 'last_date'>, today: string): boolean {
+  if (r.status === 'unknown' || SPEC_ROWS.has(r.key) || !r.last_date) return false;
+  return (Date.parse(today) - Date.parse(r.last_date)) / 86400000 > RECHECK_DAYS;
+}
 
 export const shortLabel = (s: Status, l: Locale) => m(l).status.short[s];
 

@@ -32,7 +32,8 @@
     "leadWhy": "Desde que DJI quedó en la FCC Covered List, la Pocket 4 no se vende oficialmente en EE. UU.",
     "seeRows": "Ver la evidencia",
     "reqProduct": "Pedir que agreguemos este producto",
-    "shown": "Mostrando {n}"
+    "shown": "Mostrando {n}",
+    "noHitPhone": "¿Buscas las bandas de un teléfono? Consulta Kimovil."
   },
   "legend": {
     "title": "Cómo leer las etiquetas. Ninguna dice solo “funciona”: cada una lleva fuentes y una fecha.",
@@ -55,7 +56,8 @@
       "works_with_steps": "Funciona con un truco",
       "mixed": "Opiniones divididas",
       "no": "Confirmado que no funciona",
-      "unknown": "Todavía sin datos confiables"
+      "unknown": "Todavía sin datos confiables",
+      "works_official": "Funciona según fuentes oficiales"
     },
     "latest": "fuente más reciente del {d}",
     "undated": "fuentes sin fecha, consultadas el {d}"
@@ -82,10 +84,11 @@
     "no": "no",
     "unknown": "sin datos",
     "newest": "Fuente más reciente",
-    "notSoldUs": "Sin venta oficial en EE. UU."
+    "notSoldUs": "Sin venta oficial en EE. UU.",
+    "mixed": "dividido"
   },
   "product": {
-    "title": "{name} versión china en EE. UU.: ¿funciona? Cuenta, firmware, voltaje y garantía",
+    "title": "{name} versión china en EE. UU.: ¿funciona?",
     "h1": "{name} versión china en EE. UU.",
     "back": "Todos los productos",
     "priceCn": "Precio en China",
@@ -107,8 +110,10 @@
     "faqQ": "{name} versión china en EE. UU.: {row}",
     "topicTitle": "{name}: qué funciona, punto por punto",
     "topicH1": "{name}, punto por punto",
-    "faqTopic": "{name}: {row}",
-    "undatedSrc": "página sin fecha, consultada el {d}"
+    "faqTopic": "¿{row}?",
+    "undatedSrc": "página sin fecha, consultada el {d}",
+    "unknownWhy": "Las fuentes de abajo dan contexto, pero ninguna prueba una unidad de versión china, así que no sacamos conclusiones.",
+    "recheck": "Por revisar: la fuente más reciente tiene más de 180 días"
   },
   "report": {
     "title": "¿Tienes uno?",
