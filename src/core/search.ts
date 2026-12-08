@@ -6,16 +6,36 @@ const STOP = ['国行', '国行版', '中国版', '能在美国用吗', '在美�
   'work', 'works', 'working', 'will', 'does', 'do', 'it', 'is', 'china-market', 'china?',
   // French and Spanish filler and country words.
   'chine', 'chinois', 'chinoise', 'version', 'aux', 'aux?', 'états-unis', 'etats-unis', 'états', 'etats', 'unis', 'amérique', 'est-ce', 'que', 'marche', 'fonctionne', 'le', 'la', 'les', 'mon', 'ma', 'en', 'de', 'du',
-  'versión', 'chino', 'china', 'estados', 'unidos', 'eeuu', 'ee.uu.', 'ee.', 'uu.', 'américa', 'funciona', 'el', 'los', 'mi', 'un', 'una'];
+  'versión', 'chino', 'china', 'estados', 'unidos', 'eeuu', 'ee.uu.', 'ee.', 'uu.', 'américa', 'funciona', 'el', 'los', 'mi', 'un', 'una',
+  'es', 'est', 'for', 'of', 'and', 'pour', 'et', 'para', 'y'];
 const CJK = /[一-鿿]/;
 
-export function tokens(query: string): string[] {
+/**
+ * Row topics such as firmware, warranty or 保修. Every product has these rows, so they narrow nothing: "osmo 360 firmware"
+ * is a request for the Osmo 360 page. Longer phrases first, so "mise à jour" goes as a whole.
+ */
+const TOPICS = ['mise à jour', 'mises à jour', 'firmware', 'firmwares', 'update', 'updates', 'updating', 'warranty', 'repair', 'repairs', 'app', 'apps', 'account', 'accounts', 'activation', 'activate', 'login', 'cloud',
+  '固件', '升级', '更新', '保修', '维修', '售后', '账号', '帐号', '激活', '登录', 'app',
+  'micrologiciel', 'garantie', 'réparation', 'compte', 'application', 'applications',
+  'garantía', 'garantia', 'reparación', 'cuenta', 'actualización', 'actualizaciones', 'aplicación', 'activación'];
+const TOPIC_RE = new RegExp(`(?:^|(?<=[\\s,，、/?？!！]))(?:${[...TOPICS].sort((a, b) => b.length - a.length).join('|')})(?=$|[\\s,，、/?？!！])`, 'g');
+const CJK_TOPICS = TOPICS.filter((w) => CJK.test(w));
+
+function split(query: string): { words: string[]; topic: boolean } {
   // "拓竹p1s" is two words: split where Chinese meets Latin letters or digits.
   let q = query.toLowerCase().replace(/([一-鿿])([a-z0-9])/g, '$1 $2').replace(/([a-z0-9])([一-鿿])/g, '$1 $2');
   // Remove Chinese filler that is usually typed without spaces, longest first.
   for (const w of [...STOP].sort((a, b) => b.length - a.length)) if (CJK.test(w)) q = q.split(w).join(' ');
-  return q.split(/[\s,，、/?？!！]+/).map((t) => t.trim()).filter((t) => t && !STOP.includes(t));
+  let topic = false;
+  for (const w of CJK_TOPICS) if (q.includes(w)) { topic = true; q = q.split(w).join(' '); }
+  q = q.replace(TOPIC_RE, () => { topic = true; return ' '; });
+  return { words: q.split(/[\s,，、/?？!！]+/).map((t) => t.trim()).filter((t) => t && !STOP.includes(t)), topic };
 }
+
+/** The words a search matches on: filler and row topics removed. */
+export const tokens = (query: string): string[] => split(query).words;
+/** True when the query is only about a row topic, such as 保修 or "firmware", with no product named. */
+export const isTopicOnly = (query: string) => { const s = split(query); return s.topic && !s.words.length; };
 
 /**
  * True when every query word matches the haystack. Spaces inside words are ignored, so "pocket4" finds "pocket 4".
@@ -32,11 +52,15 @@ export function matches(haystack: string, query: string): boolean {
 }
 
 /** Words that mean the reader is after phone bands, which this site leaves to Kimovil. */
-export const isPhoneQuery = (q: string) =>
-  /iphone|苹果|三星(?!\s*电视)|samsung(?!\s*(?:tv|television|monitor|fridge|frigo|washer))|galaxy|pixel|手机|频段|band|smartphone|t[ée]l[ée]phone|tel[ée]fono|m[óo]vil|celular/i.test(q) || isCnPhoneQuery(q);
+export const isPhoneQuery = (q: string) => !isOtherDevice(q) &&
+  (/iphone|苹果|三星(?!\s*电视)|samsung(?!\s*(?:tv|television|monitor|fridge|frigo|washer))|galaxy|pixel|手机|频段|phone ?bands?|\blte\b|frequenc|fr[ée]quences?|bandes? cellulaires?|bandas? (?:de )?(?:frecuencia|celular)|smartphone|t[ée]l[ée]phone|tel[ée]fono|m[óo]vil|celular/i.test(q) || isCnPhoneQuery(q));
 
 /** China phone brands and lines. These land on the China-phone page even when the exact model is not listed. */
-export const isCnPhoneQuery = (q: string) => /小米\s*\d|xiaomi\s*\d|redmi|红米|华为|huawei|mate\s*\d|荣耀|honor|vivo|oppo|一加|oneplus|realme|iqoo|魅族|meizu|nubia|努比亚/i.test(q);
+export const isCnPhoneQuery = (q: string) => !isOtherDevice(q) && /小米\s*\d|xiaomi\s*\d|redmi|红米|华为|huawei|mate\s*\d|荣耀|honor|vivo|oppo|一加|oneplus|realme|iqoo|魅族|meizu|nubia|努比亚/i.test(q);
+
+/** Devices from phone brands that are not phones: a Xiaomi band, a Huawei watch, a Xiaomi TV or air purifier. */
+const OTHER_DEVICE = /手环|手表|电视|净化器|扫地|吸尘|电饭煲|充电宝|移动电源|耳机|音箱|路由器|平板|笔记本|摄像头|(?<![\p{L}\d])(?:band|bands|watch|watches|tv|television|purifier|vacuum|robot|power ?bank|earbuds|buds|tablet|pad|laptop|router|speaker|camera|scooter|bracelet|montre|téléviseur|télé|purificateur|aspirateur|batterie|reloj|pulsera|televisor|purificador|aspiradora|batería)(?![\p{L}\d])/giu;
+export const isOtherDevice = (q: string) => (q.match(OTHER_DEVICE) ?? []).length > 0;
 
 /** Drone words. Drones are out of scope and get a short reason instead of an empty page. */
 export const isDroneQuery = (q: string) => /无人机|航拍|drone|dron|mavic|avata|\bair\s*3|\bmini\s*[345]\b|\bneo\b|\bflip\b|穿越机|fpv/i.test(q);
@@ -78,20 +102,29 @@ export function searchOutcome(query: string, cards: SearchCard[], phoneIndex = -
   const v = query.trim();
   const none = { near: false, volt: false, phone: false, drone: false, notCovered: false, request: false };
   if (!v) return { show: cards.map((_, i) => i), ...none };
+  // Drones are out of scope, so "大疆无人机" or "dji drone" gets the FAA note before any DJI camera can match on 大疆.
+  if (isDroneQuery(v)) return { show: [], ...none, drone: true, notCovered: true };
+  // A row topic alone, such as 保修 or "firmware", applies to every product, so every card stays and nothing is requested.
+  if (isTopicOnly(v)) return { show: cards.map((_, i) => i), ...none };
   const volt = isVoltageQuery(v);
   const mq = volt ? stripVoltage(v) : v;
   const phone = isPhoneQuery(v);
-  let show = mq ? cards.map((c, i) => (matches(c.search, mq) ? i : -1)).filter((i) => i >= 0) : [];
+  // A Xiaomi or Huawei device that is not a phone, such as "小米空气净化器" or "华为手表", never lands on the China-phone page.
+  const other = isOtherDevice(v);
+  const keep = (i: number) => i !== phoneIndex || !other;
+  // Such a device is a full match only on a page that names it, so "小米手环" shows Xiaomi Home as the closest page, not a match.
+  const devices = (v.toLowerCase().match(OTHER_DEVICE) ?? []).map((w) => w.replace(/\s+/g, ''));
+  const full = (c: SearchCard) => matches(c.search, mq) && devices.every((w) => c.search.toLowerCase().replace(/\s+/g, '').includes(w));
+  let show = mq && tokens(mq).length ? cards.map((c, i) => (full(c) && keep(i) ? i : -1)).filter((i) => i >= 0) : [];
   if (!show.length && phone && phoneIndex >= 0) show = [phoneIndex];
-  const drone = !show.length && isDroneQuery(v);
   let near = false;
-  if (!show.length && !drone && mq) {
+  if (!show.length && mq && tokens(mq).length) {
     const wide = cards.map((c) => `${c.search} ${c.near ?? ''}`);
-    show = wide.map((h, i) => (matches(h, mq) ? i : -1)).filter((i) => i >= 0);
-    if (!show.length) show = nearest(wide, mq);
+    show = wide.map((h, i) => (matches(h, mq) && keep(i) ? i : -1)).filter((i) => i >= 0);
+    if (!show.length) show = nearest(wide, mq).filter(keep);
     near = show.length > 0;
   }
   const empty = !show.length;
   // A voltage or appliance question is answered by the voltage page, so it never turns into a product request.
-  return { show, near, volt, phone, drone, notCovered: empty && !volt, request: empty && !drone && !volt && !!mq };
+  return { show, near, volt, phone, drone: false, notCovered: empty && !volt, request: empty && !volt && !!mq && tokens(mq).length > 0 };
 }
