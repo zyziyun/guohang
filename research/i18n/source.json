@@ -141,7 +141,7 @@
    "app": {
     "summary_en": "A China-region unit only binds to the China version of Bambu Handy. That app is a separate China App Store listing that is not on the US App Store, and the bambulab.cn sign-up page asks only for a phone number and SMS code, while the global app uses email accounts. Bambu's warranty page, updated September 2026, says cross-region units may lose cloud printing and remote control. Bambu Studio in LAN mode needs no account and runs in English.",
     "steps_en": "Use Bambu Studio in LAN mode day to day. If you need the phone app, one owner made it work with a Chinese SIM that receives SMS, a China Apple ID to get the China Handy app, and a hotspot on Chinese mobile data while binding; the link later dropped.",
-    "summary_zh": "国行机只能绑定中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区 App Store 搜不到；bambulab.cn 注册页只要手机号和短信验证码，国际版 App 用邮箱账号，两者不互通。拓竹2026年9月更新的保修政策写明跨区机器可能用不了云打印和远程控制。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。"
+    "summary_zh": "国行机只能绑定中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区 App Store 搜不到；bambulab.cn 注册页只要手机号和短信验证码，国际版 App 用邮箱账号，两者不互通。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和远程控制。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。"
    },
    "firmware": {
     "summary_en": "Bambu's China site publishes A1 offline firmware packages, and the download link answered a request from the US on 2026-12-08; the newest is 01.09.00.00. Owners report updating China A1 units through a China account or via LAN MQTT; no first-hand report of an SD card update on a China A1 was found.",
@@ -210,7 +210,7 @@
    "app": {
     "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code. Bambu's September 2026 warranty page says cross-region units may lose cloud printing and remote control outside the local network. No first-hand report from a China P2S owner was found; one GitHub tool for region-locked P2S units runs over LAN Only mode with Developer Mode.",
     "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹2026年9月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 车主的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。"
+    "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 车主的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。"
    },
    "firmware": {
     "summary_en": "Bambu's China site publishes P2S offline packages, newest 01.03.00.00, and the download link answered a request from the US on 2026-12-08; the wiki has a P2S offline update guide. No first-hand report of a China P2S updated abroad was found.",
@@ -246,17 +246,17 @@
    "app": {
     "summary_en": "The phone app needs the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code, so it is impractical abroad. Owners print and laser engrave fine with Bambu Studio in LAN mode. A Chinese user with a region-locked A1 mini says LAN mode can be flaky across several computers. No 2026 first-hand H2D report was found.",
     "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。车主用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到2026年的 H2D 一手记录。"
+    "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。车主用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到 2026 年的 H2D 一手记录。"
    },
    "firmware": {
-    "summary_en": "Until mid 2025 the H2D had no offline update, so China units were stuck on factory firmware. From late June 2025 USB offline updates worked and China-unit owners confirmed updating. Bambu's China site now lists H2D offline packages, newest 01.04.20.00, reachable from the US.",
+    "summary_en": "As of May 2025 the H2D had no offline update, so China units were stuck on factory firmware. From late June 2025 USB offline updates worked and China-unit owners confirmed updating. Bambu's China site now lists H2D offline packages, newest 01.04.20.00, reachable from the US.",
     "steps_en": "Download the H2D offline package from bambulab.cn and follow Bambu's H2 Series offline update guide with a USB drive; keep the file zipped and unrenamed and do not cut power.",
-    "summary_zh": "2025 年 5 月前 H2D 不支持离线升级，国行机卡在出厂固件。2025 年 6 月底起可以用 U 盘离线升级，国行车主确认能升了。拓竹中国官网现在提供 H2D 离线包，最新 01.04.20.00，美国网络可以下载。"
+    "summary_zh": "截至 2025 年 5 月，H2D 还不支持离线升级，国行机卡在出厂固件。2025 年 6 月底起可以用 U 盘离线升级，国行车主确认能升了。拓竹中国官网现在提供 H2D 离线包，最新 01.04.20.00，美国网络可以下载。"
    },
    "power": {
     "summary_en": "The H2D has separate low and high voltage versions, 2200 W at 220 V or 1320 W at 110 V, and Bambu says to buy the version for your region. The US store sells the 100 to 120 V version; we infer a China unit is the 220 V version and will not run on a normal US outlet. No China unit label was checked directly.",
     "steps_en": "Ask the seller for a photo of the rating label first. A high-voltage unit needs a 240 V supply with enough capacity, which normal US outlets do not provide.",
-    "summary_zh": "H2D 分高低电压版本，最大功率 2200 瓦每 220 伏或 1320 瓦每 110 伏，官方要求按地区电压购买。美国卖的是 100 到 120 伏版，按中国 220 伏电网推断国行是高压版，美国普通插座不能用；这是推断，国行单台铭牌没有亲眼核实。"
+    "summary_zh": "H2D 分高低电压版本，220 伏时最大功率 2200 瓦，110 伏时 1320 瓦，官方要求按地区电压购买。美国卖的是 100 到 120 伏版，按中国 220 伏电网推断国行是高压版，美国普通插座不能用；这是推断，国行单台铭牌没有亲眼核实。"
    },
    "radio": {
     "summary_en": "The H2D has FCC ID 2A6J8-PF003D, granted March 2025, and is on the US store. China H2D units abroad join Wi-Fi in LAN mode; whether China units carry the FCC label was not verified. The FCC Covered List does not name Bambu Lab.",
@@ -346,80 +346,80 @@
     "label_en": "Cellular bands",
     "summary_en": "Check your exact model on the Kimovil frequency checker and pick the China variant; Kimovil itself warns that matching bands does not mean the carrier allows the device. A Dec 2025 forum post says among new China models the Xiaomi 17 Pro Max has B71 and the 17 Ultra dropped it.",
     "steps_en": "Search your model on kimovil.com, choose the China variant, then pick your carrier to see 4G and 5G band coverage.",
-    "summary_zh": "频段按具体型号查 Kimovil 频段检测器，记得选国行版本；Kimovil 自己也提醒频段兼容不等于运营商允许入网。坛友 2025年12月提到国行新机里小米17 Pro Max 有 B71，17 Ultra 去掉了。"
+    "summary_zh": "频段按具体型号查 Kimovil 频段检测器，记得选国行版本；Kimovil 自己也提醒频段兼容不等于运营商允许入网。坛友 2025 年 12 月提到国行新机里小米 17 Pro Max 有 B71，17 Ultra 去掉了。"
    },
    "volte": {
     "label_en": "VoLTE and carrier whitelists",
     "summary_en": "All three carriers ask you to check the IMEI first. Forum users agree AT&T and Verizon use whitelists that block most China-market phones, while T-Mobile and most MVNOs accept them, and 2026 posts say the same, including one user who runs several China phones on T-Mobile. T-Mobile 2G is shut down, so without VoLTE you only get data and texts. A China Xiaomi 15 Ultra failed on Visible in 2025, and in April 2026 one user could not turn on Wi-Fi Calling on a China phone.",
     "steps_en": "Use T-Mobile or a T-Mobile based MVNO, run the carrier's IMEI check first, then confirm VoLTE turns on and test a real call. Try Wi-Fi Calling too, but it does not turn on for every China phone.",
-    "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用，2026年的帖子也这么说，有坛友多台国行安卓都在用 T-Mobile。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信。2025年有国行小米15 Ultra 用 Visible 不能用，2026年4月有坛友的国行手机开不了 Wi-Fi Calling。"
+    "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用，2026 年的帖子也这么说，有坛友多台国行安卓都在用 T-Mobile。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信。2025 年有国行小米 15 Ultra 用 Visible 不能用，2026 年 4 月有坛友的国行手机开不了 Wi-Fi Calling。"
    },
    "gms": {
     "label_en": "Google Play services",
     "summary_en": "Forum reports from 2025 and 2026 say China-market Xiaomi, OnePlus, vivo and OPPO can run Google services without flashing, except Huawei. A 2026 owner of a China Xiaomi 17 Ultra uses Google services, though the Google entry is missing from Settings. Android Auto still does not work on China Xiaomi in a 2026 report, a 2026 post says the same for China OnePlus, and it does work on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
     "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
-    "summary_zh": "坛友2025到2026年的报告都说除华为外，国行小米、一加、vivo、OPPO 都能用谷歌套件不用刷机。2026年有国行小米17 Ultra 车主在用谷歌服务，只是系统设置里找不到 Google 入口。2026年仍有报告说国行小米用不了 Android Auto，也有帖子说国行一加用不了，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。"
+    "summary_zh": "坛友 2025 到 2026 年的报告都说除华为外，国行小米、一加、vivo、OPPO 都能用谷歌套件不用刷机。2026 年有国行小米 17 Ultra 车主在用谷歌服务，只是系统设置里找不到 Google 入口。2026 年仍有报告说国行小米用不了 Android Auto，也有帖子说国行一加用不了，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。"
    },
    "oneplus_lock": {
     "label_en": "OnePlus China ROM region call lock",
     "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
     "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",
-    "summary_zh": "区域锁确实存在，2026年仍在触发。最早是2023年2月国行一加11的报告；2026年有国行一加15车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2024年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到2026年在美国的报告；2025年5月有美国坛友说国行一加13暂时没遇到问题。"
+    "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。"
    },
    "account": {
     "label_en": "+86 number and Chinese accounts",
     "summary_en": "No reliable source says a China Xiaomi needs a +86 number to set up. The friction is elsewhere: OnePlus states China units are activated only in mainland China and users say a Chinese SIM for about 48 hours is needed, and Xiaomi China bootloader unlock cannot use an international Xiaomi account. Since July 2026, IT之家 reports, unlocking a China OnePlus bootloader also needs an account with real-name and face verification and a bound phone number. Google services only need a connection that reaches Google.",
     "steps_en": "Activate a OnePlus in China with a Chinese SIM before bringing it over. If you plan to flash a Xiaomi or OnePlus, unlock the bootloader in China with a China account first.",
-    "summary_zh": "没有找到可靠来源说国行小米开机激活必须 +86 手机号；摩擦主要在别处：一加官方写明只在大陆激活，坛友称需插国内卡约48小时；小米国行解锁 BL 不能用国际版小米账号。据 IT之家报道，2026年7月起一加国行解锁 BL 还要求账号完成实名、人脸认证并绑定手机号。谷歌服务首次激活只需能连上 Google。"
+    "summary_zh": "没有找到可靠来源说国行小米开机激活必须 +86 手机号；摩擦主要在别处：一加官方写明只在大陆激活，坛友称需插国内卡约 48 小时；小米国行解锁 BL 不能用国际版小米账号。据 IT之家报道，2026 年 7 月起一加国行解锁 BL 还要求账号完成实名、人脸认证并绑定手机号。谷歌服务首次激活只需能连上 Google。"
    },
    "warranty": {
     "label_en": "US warranty and repair",
     "summary_en": "Xiaomi does not sell phones in the US, and its international warranty only covers listed models bought and activated in Table 1 markets, which include neither mainland China nor the US. OnePlus states China units are serviced only in mainland China, and in July 2026 OnePlus ended product rollouts in North America, leaving the US site for existing device support only.",
     "steps_en": "Use official service on a trip back to China or a third-party repair shop in the US, and keep the invoice.",
-    "summary_zh": "小米手机不在美国官方销售，小米国际联保只覆盖在 Table 1 市场购买并激活的指定机型，表里没有中国大陆也没有美国。一加官方写明国行只在大陆维保，且一加2026年7月宣布停止在北美推出新品，美国官网只保留现有设备支持。国行机在美国坏了基本只能寄回国或找第三方修。"
+    "summary_zh": "小米手机不在美国官方销售，小米国际联保只覆盖在 Table 1 市场购买并激活的指定机型，表里没有中国大陆也没有美国。一加官方写明国行只在大陆维保，且一加 2026 年 7 月宣布停止在北美推出新品，美国官网只保留现有设备支持。国行机在美国坏了基本只能寄回国或找第三方修。"
    }
   }
  },
  "power-bank-3c": {
   "name_en": "Power banks on flights in or into China, 3C rule",
   "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights. Enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
-  "tldr_zh": "自2025年6月28日起，没有3C标识、标识不清或属于召回批次的充电宝不能带上中国境内航班，2026年仍在严查。美国买的 Anker 等通常没有3C，坐国内航班会被拦；直飞国际航班一般不查3C，但要守 Wh 和每人两块的限制。",
+  "tldr_zh": "自 2025 年 6 月 28 日起，没有 3C 标识、标识不清或属于召回批次的充电宝不能带上中国境内航班，2026 年仍在严查。美国买的 Anker 等通常没有 3C，坐国内航班会被拦；直飞国际航班一般不查 3C，但要守 Wh 和每人两块的限制。",
   "rows": {
    "domestic_rule": {
     "label_en": "China domestic flight 3C rule",
     "summary_en": "Since 2025-06-28 CAAC bans power banks with no 3C mark, an unclear 3C mark, or a recalled model or batch on China domestic flights. An Air China notice dated 2026-08-04 and a July 2026 report show it is still strictly enforced, and power banks can never go in checked bags.",
     "steps_en": "Check the casing for a clear CCC mark and rated Wh. If missing, buy a 3C unit, or use the airport mailing or storage counter instead of discarding it.",
-    "summary_zh": "民航局自2025年6月28日起禁止携带没有3C标识、标识不清晰或属于召回型号批次的充电宝乘坐境内航班，2026年8月国航公告和2026年7月央视报道显示仍在严格执行。没有3C标识的充电宝不能带上中国境内航班，也不能托运。"
+    "summary_zh": "民航局自 2025 年 6 月 28 日起禁止携带没有 3C 标识、标识不清晰或属于召回型号批次的充电宝乘坐境内航班，2026 年 8 月国航公告和 2026 年 7 月央视报道显示仍在严格执行。没有 3C 标识的充电宝不能带上中国境内航班，也不能托运。"
    },
    "recall_models": {
     "label_en": "Recalled models and invalid 3C certificates",
     "summary_en": "Recalled models or batches are banned on domestic flights even if they carry a 3C mark, and airlines point passengers to the SAMR defective product recall center to check. In 2025 regulators suspended about 9000 and revoked 600+ CCC certificates for power bank and battery makers. Security checks the 3C mark and recall model lists, and some airports scan to verify, but there is no official word on whether a unit with a suspended certificate but a printed mark is stopped.",
     "steps_en": "Check the serial number on the brand's recall channel, for Anker the WeChat account Anker售后, and check the certificate status on the CNCA or CQC lookup.",
-    "summary_zh": "召回型号或批次即使有3C标识也禁止带上境内航班，航司公告指向市场监管总局缺陷产品召回技术中心查询召回信息；2025年监管部门已暂停近9000张、撤销600余张充电宝和锂电池企业3C证书。执行上安检主要看3C标识和召回型号清单，有机场把型号拿去另一柜台扫码核验，但证书被暂停而实物有标识的情况能否过安检，没有官方说法。"
+    "summary_zh": "召回型号或批次即使有 3C 标识也禁止带上境内航班，航司公告指向市场监管总局缺陷产品召回技术中心查询召回信息；2025 年监管部门已暂停近 9000 张、撤销 600 余张充电宝和锂电池企业 3C 证书。执行上安检主要看 3C 标识和召回型号清单，有机场把型号拿去另一柜台扫码核验，但证书被暂停而实物有标识的情况能否过安检，没有官方说法。"
    },
    "capacity": {
     "label_en": "Wh limits and number allowed",
     "summary_en": "Up to 100Wh needs no approval, 100 to 160Wh needs airline approval, and over 160Wh is banned. Air China in its 2026-08-04 notice and China Eastern allow at most 2 power banks per passenger, ICAO set a 2 per passenger limit from 2026-03-27, and both airlines ban using power banks in flight or storing them in overhead bins.",
     "steps_en": "Read the Wh rating on the label; a 20000mAh unit is usually about 74Wh. Get airline approval for 100 to 160Wh, carry at most two, and keep them under the seat in front.",
-    "summary_zh": "100Wh及以下无需航司批准，100到160Wh需航司批准，超过160Wh禁止携带；国航2026年8月公告和东航页面规定每人最多2块。国际民航组织2026年3月27日起限每人最多两个充电宝并禁止机上为充电宝充电，国航和东航也禁止机上用充电宝给设备供电、禁止放行李架。"
+    "summary_zh": "100Wh 及以下无需航司批准，100 到 160Wh 需航司批准，超过 160Wh 禁止携带；国航 2026 年 8 月公告和东航页面规定每人最多 2 块。国际民航组织 2026 年 3 月 27 日起限每人最多两个充电宝并禁止机上为充电宝充电，国航和东航也禁止机上用充电宝给设备供电、禁止放行李架。"
    },
    "intl_flights": {
     "label_en": "Does 3C apply to international flights",
     "summary_en": "The CAAC notice and the Air China and China Eastern notices limit the 3C rule to domestic flights, and no official page extends it to international flights. A July 2026 CCTV report says power banks bought abroad that meet the Wh limits pass on international flights, but any domestic leg or domestic connection gets the strict 3C check.",
     "steps_en": "On a direct international flight a non-3C power bank within the Wh and count limits is accepted; if the trip has any domestic leg, carry a 3C unit.",
-    "summary_zh": "民航局通知和国航、东航公告的3C要求只写境内航班，没有官方页面把它扩展到国际航班；2026年7月央视报道称国际或地区航班上境外正规渠道购买、符合能量要求的充电宝可正常通行。但只要行程含国内航段或国内转机，国内安检会严格查3C。"
+    "summary_zh": "民航局通知和国航、东航公告的 3C 要求只写境内航班，没有官方页面把它扩展到国际航班；2026 年 7 月央视报道称国际或地区航班上境外正规渠道购买、符合能量要求的充电宝可正常通行。但只要行程含国内航段或国内转机，国内安检会严格查 3C。"
    },
    "cnca_lookup": {
     "label_en": "How to check a 3C certificate",
     "summary_en": "Look up the certificate number on the CNCA platform cx.cnca.cn, or on the CQC CCC certificate query page by number, factory or product name, and check whether the status is valid, suspended or revoked. From 2026-03-01 newly certified power banks carry a traceability QR code next to the CCC mark that shows certificate number and status. cx.cnca.cn returned an error from a US connection, and the CQC mobile app was not verified.",
     "steps_en": "1. Find the certificate number on the casing or box. 2. Open http://cx.cnca.cn/CertECloud/index/index/page or https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do and enter it. 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
-    "summary_zh": "可在认监委全国认证认可信息公共服务平台 cx.cnca.cn 输入证书编号查询，也可在中国质量认证中心 CQC 信息查询平台的 CCC证书查询页按证书编号、生产厂或产品名称查，看状态是有效、暂停还是撤销。2026年3月1日起新获证充电宝要在3C标志右侧加追溯二维码，扫码可看证书编号和状态。cx.cnca.cn 从美国访问返回错误未能打开，CQC 手机 App 未核实。"
+    "summary_zh": "可在认监委全国认证认可信息公共服务平台 cx.cnca.cn 输入证书编号查询，也可在中国质量认证中心 CQC 信息查询平台的 CCC 证书查询页按证书编号、生产厂或产品名称查，看状态是有效、暂停还是撤销。2026 年 3 月 1 日起新获证充电宝要在 3C 标志右侧加追溯二维码，扫码可看证书编号和状态。cx.cnca.cn 从美国访问返回错误未能打开，CQC 手机 App 未核实。"
    },
    "us_bought": {
     "label_en": "US-bought power banks (Anker etc.)",
     "summary_en": "US-market Anker and similar power banks usually have no 3C mark; a user reported a US-bought Anker stopped at Guilin airport in Sept 2025, and in Aug 2026 users still said domestic security checks. One Dec 2025 report got an Apple MagSafe battery through at SHA, but the poster called it mostly luck. Anker's China flagship store sells models with 3C certificates, and a Xiaomi 3C model is sold in the US.",
     "steps_en": "Before a China domestic flight, switch to a power bank with a CCC mark on the casing, such as a China-market Anker or a Xiaomi 3C model; a non-3C unit can be mailed or stored at the airport.",
-    "summary_zh": "美国市场的 Anker 等充电宝通常没有3C标识，2025年9月有用户报告美国买的 Anker 在桂林机场被拦，2026年8月仍有人说回国飞机安检真的查。2025年12月有人把苹果磁吸电池说成外接电源在上海过了国内线，但本人也说运气成分居多。安克国内旗舰店有带3C证书的型号在售，美国也能买到小米3C款。"
+    "summary_zh": "美国市场的 Anker 等充电宝通常没有 3C 标识，2025 年 9 月有用户报告美国买的 Anker 在桂林机场被拦，2026 年 8 月仍有人说回国飞机安检真的查。2025 年 12 月有人把苹果磁吸电池说成外接电源在上海过了国内线，但本人也说运气成分居多。安克国内旗舰店有带 3C 证书的型号在售，美国也能买到小米 3C 款。"
    }
   }
  }

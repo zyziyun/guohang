@@ -223,7 +223,7 @@
         "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
       },
       "firmware": {
-        "summary": "Hasta mediados de 2025 la H2D no tenía actualización offline, así que las unidades de versión china se quedaban con el firmware de fábrica. Desde finales de junio de 2025 las actualizaciones offline por USB funcionan, y dueños de unidades de versión china confirmaron haber actualizado. El sitio chino de Bambu ahora ofrece paquetes offline para la H2D, el más reciente es 01.04.20.00, accesibles desde EE. UU.",
+        "summary": "En mayo de 2025 la H2D aún no tenía actualización offline, así que las unidades de versión china se quedaban con el firmware de fábrica. Desde finales de junio de 2025 las actualizaciones offline por USB funcionan, y dueños de unidades de versión china confirmaron haber actualizado. El sitio chino de Bambu ahora ofrece paquetes offline para la H2D, el más reciente es 01.04.20.00, accesibles desde EE. UU.",
         "steps": "Descarga el paquete offline de la H2D desde bambulab.cn y sigue la guía de actualización offline de la serie H2 de Bambu con una memoria USB. Deja el archivo comprimido y sin cambiarle el nombre, y no cortes la corriente."
       },
       "power": {

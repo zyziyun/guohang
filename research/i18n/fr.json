@@ -223,7 +223,7 @@
         "steps": "Activez le mode LAN Only sur l'imprimante et connectez-vous depuis Bambu Studio avec le code d'accès, sans ouvrir de session. L'impression cloud, la surveillance à distance et l'application mobile ne fonctionneront pas."
       },
       "firmware": {
-        "summary": "Jusqu'à mi-2025, la H2D n'avait pas de mise à jour hors ligne, et les exemplaires chinois restaient bloqués sur le firmware d'usine. Depuis fin juin 2025, les mises à jour hors ligne par USB fonctionnent et des propriétaires d'exemplaires chinois ont confirmé avoir fait la mise à jour. Le site chinois de Bambu propose désormais des paquets hors ligne pour la H2D, le plus récent étant le 01.04.20.00, accessibles depuis les États-Unis.",
+        "summary": "En mai 2025, la H2D n'avait pas encore de mise à jour hors ligne, et les exemplaires chinois restaient bloqués sur le firmware d'usine. Depuis fin juin 2025, les mises à jour hors ligne par USB fonctionnent et des propriétaires d'exemplaires chinois ont confirmé avoir fait la mise à jour. Le site chinois de Bambu propose désormais des paquets hors ligne pour la H2D, le plus récent étant le 01.04.20.00, accessibles depuis les États-Unis.",
         "steps": "Téléchargez le paquet hors ligne de la H2D sur bambulab.cn et suivez le guide de mise à jour hors ligne H2 Series de Bambu avec une clé USB. Gardez le fichier compressé sans le renommer et ne coupez pas l'alimentation."
       },
       "power": {
