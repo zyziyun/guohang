@@ -1,16 +1,114 @@
 {
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "zh" }], "destination": "/zh/", "permanent": false },
-    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "en" }], "destination": "/en/", "permanent": false },
-    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "fr" }], "destination": "/fr/", "permanent": false },
-    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "es" }], "destination": "/es/", "permanent": false },
-    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*zh.*" }], "destination": "/zh/", "permanent": false },
-    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*fr.*" }], "destination": "/fr/", "permanent": false },
-    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*es.*" }], "destination": "/es/", "permanent": false },
-    { "source": "/", "destination": "/en/", "permanent": false },
-    { "source": "/p/:slug/", "destination": "/zh/p/:slug/", "permanent": true },
-    { "source": "/about/", "destination": "/zh/about/", "permanent": true },
-    { "source": "/privacy/", "destination": "/zh/privacy/", "permanent": true }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "zh"
+        }
+      ],
+      "destination": "/zh/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "es"
+        }
+      ],
+      "destination": "/es/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*zh.*"
+        }
+      ],
+      "destination": "/zh/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*fr.*"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*es.*"
+        }
+      ],
+      "destination": "/es/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/p/:slug/",
+      "destination": "/zh/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/zh/about/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/zh/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    }
   ]
 }

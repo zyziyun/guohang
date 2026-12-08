@@ -1,374 +1,374 @@
 {
-  "dji-pocket-4": {
-    "name": "DJI Osmo Pocket 4",
-    "tldr": "La Pocket 4 no se vende en EE. UU. porque, según DJI, su autorización de la FCC sigue pendiente, y DJI no ofrece soporte en EE. UU. La app es DJI Mimo, una sola versión global con inglés, pero ningún reporte de primera mano confirma que una unidad de versión china se active o se actualice en EE. UU. Da por hecho que cualquier reparación implica enviarla de vuelta a China.",
-    "rows": {
-      "account": {
-        "summary": "No se encontró ningún reporte de primera mano de una Pocket 4 de versión china activada en EE. UU. con una cuenta internacional de DJI. DJI solo dice que la activación vincula el dispositivo a una cuenta de DJI, y su página de activación no menciona ninguna regla por región. Al mismo tiempo, DJI dice que la Pocket 4 no se lanzó en EE. UU. y que allí no tiene soporte.",
-        "steps": ""
-      },
-      "app": {
-        "summary": "Hay una sola app DJI Mimo con el mismo ID en la App Store de EE. UU. y en la de China. Incluye inglés, y las notas de la ficha en EE. UU. dicen que es compatible con la Osmo Pocket 4. DJI aclara que fuera de China continental la serie Pocket 4 todavía no puede transmitir en vivo a Facebook ni a YouTube, solo por RTMP.",
-        "steps": ""
-      },
-      "firmware": {
-        "summary": "Las notas de versión de DJI en chino y en inglés muestran la misma versión de firmware con la misma fecha, así que no hay una numeración aparte para la versión china. Aun así, no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU. Las actualizaciones llegan a través de DJI Mimo.",
-        "steps": ""
-      },
-      "power": {
-        "summary": "La Pocket 4 se carga por USB-C, y el Standard Combo de la versión china trae un cable USB-C a USB-C PD sin cargador de pared. Cualquier cargador USB-C PD de EE. UU. sirve y no hace falta convertidor de voltaje.",
-        "steps": ""
-      },
-      "radio": {
-        "summary": "El “no” aquí se refiere a la autorización de la FCC y a la venta en EE. UU., no a si el Wi-Fi funciona físicamente en EE. UU. El 2025-12-22 la FCC agregó a la Covered List los equipos de comunicaciones y video de DJI nombrados en la Sección 1709 de la NDAA del año fiscal 2025, lo que bloquea nuevas autorizaciones de la FCC. No se encontró una autorización para la Pocket 4 estándar, y DJI dice que su solicitud sigue pendiente y que no se vende por canales de EE. UU. La Pocket 4P sí muestra una autorización con fecha 2025-12-22 en fccid.io, pero DJI tampoco la lanzó en EE. UU.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "DJI no ofrece garantía global y solo da servicio a los productos en la región donde se compraron. La Pocket 4 no se vende en EE. UU., PetaPixel informa que los dueños en EE. UU. no tienen ningún soporte, y la Pocket 4 no aparece en la lista de servicio internacional de DJI Care Refresh. Por eso, las reparaciones implican enviarla de vuelta a China.",
-        "steps": "Guarda la factura china y planea enviar la unidad a un centro de servicio de DJI en China continental para cualquier reparación."
-      }
-    }
-  },
-  "dji-pocket-3": {
-    "name": "DJI Osmo Pocket 3",
-    "tldr": "La Pocket 3 tiene autorización de la FCC, DJI la vende en EE. UU., usa la única app global Mimo y se carga por USB-C. Ningún reporte de primera mano confirma que una unidad de versión china se active en EE. UU., y lo de una Mimo exclusiva para China viene de guías escritas con IA. La garantía solo vale en China, salvo que hayas comprado DJI Care Refresh de China junto con la cámara.",
-    "rows": {
-      "account": {
-        "summary": "No se encontró ningún reporte de primera mano de una Pocket 3 de versión china activada en EE. UU. con una cuenta internacional. Una respuesta de soporte de DJI dice que una Pocket 3 comprada en Japón funciona con normalidad en EE. UU., pero se trata de una unidad japonesa. La página de activación de DJI no menciona ninguna regla por región.",
-        "steps": ""
-      },
-      "app": {
-        "summary": "La Pocket 3 usa la única app global DJI Mimo, idéntica en la App Store de EE. UU. y en la de China, con inglés. Una cuenta de DJI puede usar un número de teléfono o un correo. Ninguna fuente oficial dice que las unidades de versión china necesiten una app aparte exclusiva para China ni iniciar sesión con WeChat.",
-        "steps": ""
-      },
-      "firmware": {
-        "summary": "DJI dice que el firmware llega a través de DJI Mimo y que el firmware más reciente de la Pocket 3 es v01.06.10.04, de agosto de 2025. Aun así, no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
-        "steps": ""
-      },
-      "power": {
-        "summary": "La Pocket 3 se carga por USB-C y DJI vende por separado su cargador PD de 65W. Es decir, en la caja no viene cargador de pared y basta con un cargador USB-C PD de EE. UU.",
-        "steps": ""
-      },
-      "radio": {
-        "summary": "La Pocket 3 recibió su autorización de la FCC el 2023-10-18, antes de la medida de la Covered List, y la tienda de DJI en EE. UU. todavía la ofrece. Las especificaciones de DJI indican bandas Wi-Fi de 2.4 GHz, 5.1 GHz y 5.8 GHz. DJI no dice si las unidades de versión china tienen un hardware de radio distinto.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "DJI solo da garantía en la región de compra, así que un centro de servicio en EE. UU. no reparará gratis una unidad de versión china y la reparación entre regiones tiene costo. La excepción es el Servicio de Garantía Internacional de DJI Care Refresh, que incluye la Pocket 3 y exige que el plan y el producto se compren en la misma región. Eso significa comprar el plan chino junto con la unidad china.",
-        "steps": "Compra DJI Care Refresh de China junto con la unidad. Luego contacta a DJI Support para confirmar que calificas para el servicio internacional antes de enviarla."
-      }
-    }
-  },
-  "dji-osmo-360": {
-    "name": "DJI Osmo 360",
-    "tldr": "La primera Osmo 360 obtuvo su autorización de la FCC antes de la medida de la Covered List y ahora aparece en la tienda de DJI en EE. UU. No hay evidencia de diferencias en la app ni en la carga, pero todavía no hay ningún reporte de primera mano de una unidad de versión china que se haya activado o actualizado en EE. UU. El servicio internacional de DJI Care Refresh cubre la Osmo 360.",
-    "rows": {
-      "account": {
-        "summary": "No se encontró ningún reporte de primera mano de una Osmo 360 de versión china activada en EE. UU. con una cuenta internacional. DJI solo dice que hay que activarla en DJI Mimo la primera vez que se usa, y no menciona ninguna regla por región.",
-        "steps": ""
-      },
-      "app": {
-        "summary": "La Osmo 360 usa la única app global DJI Mimo, idéntica en la App Store de EE. UU. y en la de China, con inglés, y las cuentas pueden usar un correo. El control por voz funciona en inglés y en mandarín.",
-        "steps": ""
-      },
-      "firmware": {
-        "summary": "DJI dice que el firmware llega a través de DJI Mimo, pero no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
-        "steps": ""
-      },
-      "power": {
-        "summary": "La Osmo 360 se carga por USB-C, y DJI dice que cualquier cargador USB-C compatible con PD 3.0 de 30 W o más puede cargarla rápido. Los cargadores comunes de EE. UU. funcionan sin convertidor.",
-        "steps": ""
-      },
-      "radio": {
-        "summary": "La Osmo 360 obtuvo su autorización de la FCC el 2024-10-18, antes de la medida de la Covered List. DJI no hizo un lanzamiento oficial en EE. UU. en 2025, pero para diciembre de 2026 la tienda de DJI en EE. UU. la ofrece a USD 549.99 en el Standard Combo, por ahora agotado. La Osmo 360 II tiene otro FCC ID y no se cubre aquí.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "La garantía estándar solo aplica en la región de compra, así que una unidad de versión china recibe reparación con costo en los centros de EE. UU. La Osmo 360 está en la lista internacional de DJI Care Refresh. Por eso, una unidad de versión china con un plan Care Refresh de China comprado junto con ella puede recibir servicio en centros de DJI de todo el mundo, una vez que DJI Support confirme que califica.",
-        "steps": "Compra DJI Care Refresh de China junto con la unidad y contacta primero a DJI Support para confirmar el servicio internacional."
-      }
-    }
-  },
-  "dji-osmo-action": {
-    "name": "DJI Osmo Action 6",
-    "tldr": "La Action 6 tiene un registro en la FCC y la tienda de DJI en EE. UU. ya la vende. Usa la única app global Mimo y cualquier cargador USB-C PD. Todavía no hay ningún reporte de primera mano de una unidad de versión china que se haya activado o actualizado en EE. UU., y la garantía depende de comprar DJI Care Refresh de China junto con la cámara para tener servicio internacional.",
-    "rows": {
-      "account": {
-        "summary": "No se encontró ningún reporte de primera mano de una Action 6 de versión china activada en EE. UU. En el foro chino de DJI, el dueño de una Action 4 en el extranjero no pudo conectarla en Mimo hasta que apagó los datos móviles. Eso apunta a un problema de red del teléfono y no a un bloqueo por región, pero se trata de una Action 4, no de una Action 6.",
-        "steps": "Si Mimo no logra conectarse a la cámara, apaga los datos móviles del teléfono y deja encendidos solo el Wi-Fi y el Bluetooth."
-      },
-      "app": {
-        "summary": "La Action 6 usa la única app global DJI Mimo, idéntica en la App Store de EE. UU. y en la de China, con inglés, y la ficha en EE. UU. menciona funciones de la Action 6. El control por voz funciona en inglés y en mandarín.",
-        "steps": ""
-      },
-      "firmware": {
-        "summary": "DJI dice que el firmware llega a través de DJI Mimo, pero no se encontró ningún reporte de primera mano de una Action 6 de versión china que se haya actualizado en EE. UU.",
-        "steps": ""
-      },
-      "power": {
-        "summary": "La Action 6 se carga por USB-C, y el Standard Combo de la versión china solo incluye un cable USB-C PD, sin cargador de pared. DJI dice que funciona cualquier cargador USB-C con PD 3.0 de 30 W o más, así que los cargadores de EE. UU. sirven.",
-        "steps": ""
-      },
-      "radio": {
-        "summary": "El registro de la FCC 2ANDR-AC00624 de la Action 6 muestra una autorización con fecha 2024-12-02, antes de la medida de la Covered List. En su lanzamiento de noviembre de 2025, DJI dijo que no la vendería por canales oficiales en EE. UU., pero para diciembre de 2026 la tienda de DJI en EE. UU. ofrece el Standard Combo de la Action 6 a USD 436.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "La garantía estándar solo aplica en la región de compra, así que una unidad de versión china recibe reparación con costo en EE. UU. La Action 6 está en la lista internacional de DJI Care Refresh. Por eso, una unidad de versión china con un plan de China comprado junto con ella puede recibir servicio en centros de DJI de todo el mundo, una vez que DJI Support confirme que califica.",
-        "steps": "Compra DJI Care Refresh de China junto con la unidad, que en el lanzamiento costaba 189 CNY por 1 año o 299 CNY por 2 años, y contacta primero a DJI Support."
-      }
-    }
-  },
-  "bambu-a1": {
-    "name": "Bambu Lab A1",
-    "tldr": "Una A1 de versión china imprime bien en EE. UU. y su fuente de poder acepta de 100 a 240 V, pero no se puede vincular a una cuenta global y la app del teléfono prácticamente no está disponible, así que se usa en modo LAN. El firmware se puede actualizar con paquetes offline del sitio chino de Bambu. No tiene garantía en EE. UU.",
-    "rows": {
-      "account": {
-        "summary": "Una A1 de la región China no se puede vincular a una cuenta global de Bambu, y la página de garantía de Bambu dice que las unidades de otra región podrían no poder vincularse a una cuenta. Un usuario la vinculó a una cuenta china usando una SIM china y datos móviles chinos. Más tarde perdió ese vínculo y siguió usándola en modo LAN.",
-        "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
-      },
-      "app": {
-        "summary": "Una unidad de la región China solo se vincula con la versión china de Bambu Handy, que se registra con un número de teléfono de China continental, mientras que la app global usa cuentas de correo. Bambu Studio en modo LAN no necesita cuenta y funciona en inglés.",
-        "steps": "Usa Bambu Studio en modo LAN para el día a día. Si necesitas la app del teléfono, un usuario lo logró con una SIM china que recibe SMS, un Apple ID de China para bajar la app Handy china y un hotspot con datos móviles chinos durante la vinculación. El vínculo se cayó después."
-      },
-      "firmware": {
-        "summary": "El sitio chino de Bambu publica paquetes de firmware offline para la A1, y el enlace de descarga respondió a una solicitud enviada desde EE. UU. el 2026-12-08. El más reciente es 01.09.00.00. Los usuarios reportan haber actualizado unidades A1 de versión china con una cuenta china o por MQTT en LAN. No se encontró ningún reporte de primera mano de una actualización por tarjeta SD en una A1 de versión china.",
-        "steps": "Descarga el paquete offline de la A1 desde bambulab.cn, déjalo comprimido y sin cambiarle el nombre, cópialo a la raíz de la tarjeta microSD y elige la actualización offline en la pantalla de la impresora. Espera de 10 a 20 minutos sin cortar la corriente. Un firmware muy antiguo que no tenga la opción offline necesita primero una actualización en línea."
-      },
-      "power": {
-        "summary": "El sitio chino de Bambu indica una entrada de 100 a 240 VAC 50/60 Hz para la A1, así que funciona con los 120 V de EE. UU. sin transformador. No se verificó el enchufe del cable de corriente chino. Puede que necesites un cable de corriente de EE. UU.",
-        "steps": ""
-      },
-      "radio": {
-        "summary": "La A1 tiene el FCC ID 2A6J8-PF002A y se vende en la tienda de Bambu en EE. UU. Una A1 de versión china en el extranjero se conecta al Wi-Fi de casa en modo LAN. No se verificó si las unidades de versión china llevan la etiqueta de la FCC. La Covered List de la FCC no menciona a Bambu Lab ni a Shenzhen Tuozhu.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "La declaración de garantía de Bambu dice que no ofrece servicio entre regiones, que el dueño paga la reparación y el envío, y que solo cuentan los recibos de Bambu o de distribuidores autorizados. Una A1 de versión china no tiene cobertura de garantía en EE. UU.",
-        "steps": ""
-      }
-    }
-  },
-  "bambu-p1s": {
-    "name": "Bambu Lab P1S",
-    "tldr": "Una P1S de versión china funciona en EE. UU. en modo LAN, y la hoja de especificaciones indica una fuente de 100 a 240 V. Desde 2024 una verificación de IP hace difícil la vinculación incluso con un número chino. En cuanto al firmware, un usuario encontró una opción de actualización offline que no pide iniciar sesión, y otro actualizó por LAN en 2024. No tiene garantía en EE. UU.",
-    "rows": {
-      "account": {
-        "summary": "Una P1S de versión china muestra IOT Error Region Limited al vincularla a una cuenta global. Desde principios de 2024 se agregó una verificación de IP, y un usuario con número chino y la app china aun así no pudo vincularla. A otro usuario que contactó al soporte de Bambu China le dijeron que ni siquiera con una VPN se puede vincular.",
-        "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
-      },
-      "app": {
-        "summary": "Las funciones en la nube requieren la app china de Bambu Handy con un número de teléfono chino. La app y Bambu Studio se muestran en inglés, pero el contenido de la tienda de modelos está en chino. Sin cuenta, el modo LAN de Bambu Studio imprime bien.",
-        "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
-      },
-      "firmware": {
-        "summary": "Un usuario en Taiwán revisó una P1S de versión china sin cuenta. Encontró la opción Update Offline en la pantalla, comprobó que los paquetes del sitio chino se pueden descargar desde fuera de China y que las compilaciones china y global de la P1 comparten el mismo hash de compilación. Su reporte no dice que haya completado una actualización por tarjeta SD. En 2024, un usuario de un foro sí actualizó una P1S de versión china por MQTT en LAN.",
-        "steps": "Revisa Settings, Firmware en la impresora para ver si aparece Update Offline. Si aparece, descarga el paquete offline de la P1 desde bambulab.cn, déjalo comprimido y sin cambiarle el nombre, y ponlo en la raíz de una microSD en FAT32. Si tienes una versión anterior a 01.09.01.00, primero actualiza a la versión puente 01.09.01.00. Para firmware más antiguo sin esa opción, existe un método de la comunidad por MQTT para lanzar una actualización oficial."
-      },
-      "power": {
-        "summary": "La hoja de especificaciones oficial de la P1S de Bambu indica 100 a 240 VAC 50/60 Hz, así que una P1S de versión china debería funcionar con los 120 V de EE. UU. Esto es una inferencia. Es la hoja global, no se encontró una página de especificaciones aparte para la P1S de versión china, y no se revisaron la etiqueta ni el enchufe de una unidad china.",
-        "steps": "Pídele al vendedor una foto de la etiqueta de especificaciones eléctricas que muestre 100 a 240 V. Si el cable de corriente chino no entra en los tomacorrientes de EE. UU., usa un cable de corriente de EE. UU."
-      },
-      "radio": {
-        "summary": "La P1P y la P1S comparten el FCC ID 2A6J8-PF001S, y la P1S está en la tienda de EE. UU. Las P1S de versión china en el extranjero se conectan al Wi-Fi en modo LAN. No se verificó si las unidades de versión china llevan la etiqueta de la FCC. La Covered List de la FCC no menciona a Bambu Lab.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "La declaración de garantía de Bambu dice que no hay servicio entre regiones y que solo cuentan los recibos de Bambu o de distribuidores autorizados, así que una P1S de versión china no tiene garantía en EE. UU.",
-        "steps": ""
-      }
-    }
-  },
-  "bambu-p2s": {
-    "name": "Bambu Lab P2S",
-    "tldr": "La P2S viene en versiones separadas de 110 V y 220 V, y es muy probable que una unidad de versión china sea la de 220 V, que no funciona en un tomacorriente normal de EE. UU. Ese es el mayor problema. La cuenta también está bloqueada por región, así que solo queda el modo LAN, y el firmware offline está en el sitio chino. Hay pocos reportes de primera mano sobre unidades P2S de versión china.",
-    "rows": {
-      "account": {
-        "summary": "La página de garantía de Bambu dice que todas sus impresoras tienen restricciones regionales estrictas y que las unidades de otra región podrían no poder vincularse a una cuenta. Hay poco material de primera mano sobre una P2S de versión china. Lo único que se encontró es una herramienta LAN en GitHub hecha para unidades P2S chinas bloqueadas por región.",
-        "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
-      },
-      "app": {
-        "summary": "Con el esquema de dos apps de Bambu, una unidad de versión china solo funciona con la Bambu Handy china y una cuenta con número de teléfono chino. Un proyecto de GitHub controla una P2S bloqueada por región por LAN con el Developer Mode. Es la única fuente específica sobre la P2S.",
-        "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
-      },
-      "firmware": {
-        "summary": "El sitio chino de Bambu publica paquetes offline para la P2S, el más reciente es 01.03.00.00, y el enlace de descarga respondió a una solicitud enviada desde EE. UU. el 2026-12-08. La wiki tiene una guía de actualización offline para la P2S. No se encontró ningún reporte de primera mano de una P2S de versión china actualizada en el extranjero.",
-        "steps": "Descarga el paquete offline de la P2S desde bambulab.cn y sigue la guía de actualización offline de la P2S de Bambu con una memoria USB. Deja el archivo comprimido y sin cambiarle el nombre, y no cortes la corriente."
-      },
-      "power": {
-        "summary": "La P2S viene en versiones separadas de 100 a 120 V y de 200 a 240 V, y la tienda de EE. UU. vende la de 100 a 120 V. Como la red eléctrica de China es de 220 V, inferimos que una unidad de versión china es la de alto voltaje y no funcionará en un tomacorriente normal de 120 V en EE. UU. No se revisó directamente la etiqueta de ninguna unidad china.",
-        "steps": "Pídele al vendedor una foto de la etiqueta de especificaciones eléctricas antes de comprar. Una unidad de 200 a 240 V necesita una alimentación de 240 V, que los tomacorrientes normales de EE. UU. no ofrecen."
-      },
-      "radio": {
-        "summary": "El FCC ID 2A6J8-PF004U se otorgó en noviembre de 2025 y fuentes externas lo asocian con la P2S, aunque la página de la FCC no nombra a la P2S. La P2S está en la tienda de EE. UU. Que una P2S de versión china funcione por Wi-Fi en modo LAN en el extranjero se basa en un solo proyecto de GitHub, así que tómalo como una inferencia. La Covered List de la FCC no menciona a Bambu Lab.",
-        "steps": "Activa el modo LAN Only en la pantalla de la impresora y conéctate desde Bambu Studio con el número de serie y el código de acceso."
-      },
-      "warranty": {
-        "summary": "La declaración de garantía de Bambu dice que no hay servicio entre regiones y que solo cuentan los recibos de Bambu o de distribuidores autorizados, así que una P2S de versión china no tiene garantía en EE. UU.",
-        "steps": ""
-      }
-    }
-  },
-  "bambu-h2d": {
-    "name": "Bambu Lab H2D",
-    "tldr": "La H2D viene en versiones de bajo y alto voltaje, y una unidad de versión china debería ser la de 220 V, que no funciona en un tomacorriente normal de EE. UU., así que revisa la etiqueta antes de comprar. Está bloqueada por región como las demás, aunque usuarios en el extranjero reportan que el modo LAN funciona bien, y las actualizaciones de firmware offline por USB funcionan desde mediados de 2025. No tiene garantía en EE. UU.",
-    "rows": {
-      "account": {
-        "summary": "Una H2D de versión china no se puede vincular a una cuenta global. Un usuario solo logró vincular una cuenta china después de comprar un dispositivo VPN de China continental y pedirle prestado al vendedor un número de teléfono chino. La mayoría de las VPN solo ofrecen salidas por Hong Kong, y eso no funcionó.",
-        "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
-      },
-      "app": {
-        "summary": "La app del teléfono requiere la Bambu Handy china y un número chino, algo poco práctico en el extranjero. Bambu Studio en modo LAN imprime y graba con láser sin problema, aunque un usuario chino reporta que el modo LAN es inestable con varias computadoras.",
-        "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
-      },
-      "firmware": {
-        "summary": "Hasta mediados de 2025 la H2D no tenía actualización offline, así que las unidades de versión china se quedaban con el firmware de fábrica. Desde finales de junio de 2025 las actualizaciones offline por USB funcionan, y dueños de unidades de versión china confirmaron haber actualizado. El sitio chino de Bambu ahora ofrece paquetes offline para la H2D, el más reciente es 01.04.20.00, accesibles desde EE. UU.",
-        "steps": "Descarga el paquete offline de la H2D desde bambulab.cn y sigue la guía de actualización offline de la serie H2 de Bambu con una memoria USB. Deja el archivo comprimido y sin cambiarle el nombre, y no cortes la corriente."
-      },
-      "power": {
-        "summary": "La H2D tiene versiones separadas de bajo y alto voltaje, 2200 W a 220 V o 1320 W a 110 V, y Bambu indica comprar la versión de tu región. La tienda de EE. UU. vende la versión de 100 a 120 V. Inferimos que una unidad de versión china es la de 220 V y no funcionará en un tomacorriente normal de EE. UU. No se revisó directamente la etiqueta de ninguna unidad china.",
-        "steps": "Pídele primero al vendedor una foto de la etiqueta de especificaciones eléctricas. Una unidad de alto voltaje necesita una alimentación de 240 V con suficiente capacidad, que los tomacorrientes normales de EE. UU. no ofrecen."
-      },
-      "radio": {
-        "summary": "La H2D tiene el FCC ID 2A6J8-PF003D, otorgado en marzo de 2025, y está en la tienda de EE. UU. Las H2D de versión china en el extranjero se conectan al Wi-Fi en modo LAN. No se verificó si las unidades de versión china llevan la etiqueta de la FCC. La Covered List de la FCC no menciona a Bambu Lab.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "La declaración de garantía de Bambu dice que no hay servicio entre regiones y que solo cuentan los recibos de Bambu o de distribuidores autorizados. Un usuario chino también señala que las unidades bloqueadas por región no reciben garantía.",
-        "steps": ""
-      }
-    }
-  },
-  "insta360-x5": {
-    "name": "Insta360 X5",
-    "tldr": "Una X5 de versión china debería funcionar casi por completo en EE. UU.: la cámara no está vinculada a una cuenta, la app inicia sesión con correo o Google, el firmware coincide con el del sitio global y se carga por USB-C. Configura la región de la cámara en EE. UU. El principal problema es la garantía, porque Insta360 no tiene garantía global y en EE. UU. el servicio sería solo con costo.",
-    "rows": {
-      "account": {
-        "summary": "El manual de Insta360 dice que la cámara no está vinculada a ninguna cuenta ni teléfono, y que fuera de China puedes iniciar sesión con correo, Apple, Google o Facebook. En el extranjero conviene configurar la región de la cámara en tu país actual, o la app podría no conectarse. No se encontró ningún reporte de primera mano de una X5 de versión china en EE. UU.",
-        "steps": "Android: en la app de Insta360, ve a Me, Set current region to camera, elige United States, aplica y reinicia la cámara. iPhone: en Configuración, cambia la región de iOS a Estados Unidos, luego vuelve a abrir la app y reconecta."
-      },
-      "app": {
-        "summary": "El manual oficial de la app dice que la única app de Insta360 ofrece métodos de inicio de sesión según la región: China continental tiene teléfono +86 y WeChat, y las demás regiones tienen correo, Apple ID, Facebook o Google. Por lo tanto, una X5 de versión china en EE. UU. no debería necesitar un número +86, pero esto es una inferencia sin ningún reporte de primera mano de una X5 de versión china.",
-        "steps": "En EE. UU., inicia sesión con correo, Apple ID o Google, y luego configura la región de la cámara en United States como se indica en el punto de cuenta."
-      },
-      "firmware": {
-        "summary": "Las páginas de firmware global y china de la X5 muestran la misma versión v1.14.21. Las actualizaciones se pueden hacer desde la app o copiando el archivo de firmware a la cámara. Que una unidad de versión china se actualice con normalidad se infiere de que las versiones coinciden. No se verificó de primera mano en una unidad china.",
-        "steps": "Actualiza en la app en Me, Device Settings, Firmware Version, o descarga Insta360X5FW.bin desde insta360.com y cópialo a la cámara por USB en modo de transferencia de archivos."
-      },
-      "power": {
-        "summary": "La X5 se carga por USB-C, e Insta360 la prueba con un cargador PD de 9V 3A. Cualquier cargador USB-C PD de EE. UU. funciona, sin necesidad de transformador.",
-        "steps": ""
-      },
-      "radio": {
-        "summary": "La X5, modelo CINSAAHA, tiene el FCC ID 2AWWH-CINSAAHA, otorgado el 2025-04-22, y salió a la venta en EE. UU. ese mismo día. La orden de la ITC de 2026 solo afecta a algunos modelos Ace antiguos, e Insta360 no está en la Covered List de la FCC. No se verificó si una unidad de versión china lleva el mismo código de modelo, y su código de país debe configurarse en EE. UU.",
-        "steps": "Configura la región de la cámara en United States desde la app y reinicia la cámara."
-      },
-      "warranty": {
-        "summary": "La política de Insta360 dice que sus productos no tienen garantía global y que solo reciben servicio en el centro regional designado. Una unidad de versión china en un centro de EE. UU. puede recibir, como mucho, reparación con costo y sujeta a disponibilidad de piezas. Para tener garantía gratis hay que enviarla de vuelta a China.",
-        "steps": ""
-      }
-    }
-  },
-  "xiaomi-home": {
-    "name": "Xiaomi Home / ecosistema Mijia, dispositivos de versión china",
-    "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU., pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
-    "rows": {
-      "account": {
-        "summary": "Los dispositivos Mijia de versión china solo se vinculan al servidor de China continental, y la solución habitual en el extranjero es configurar la región de la app en China continental. Desde el 2026-06-29, la versión 11.6.602.4004 de Google Play advierte que las futuras versiones fuera de China continental dejarán de dar servicio en China continental, sin fecha definida. Se reporta que la app de iOS no está afectada.",
-        "steps": "Configura Region en China continental en los ajustes de la app antes de agregar dispositivos. Quienes usan Android deberían planear el cambio a la edición de la app para China continental, mientras que en iPhone se elige China continental al iniciar sesión."
-      },
-      "app": {
-        "summary": "El idioma de la app no depende de la región del servidor, así que la interfaz puede quedar en inglés con China continental, aunque algunos plugins de dispositivos podrían mostrarse en chino. Landian informa que Xiaomi decide la región principalmente por el número de teléfono de la cuenta, y la app de iOS te deja elegir un país al iniciar sesión.",
-        "steps": "Configura el idioma del teléfono en inglés y la región de la app en China continental."
-      },
-      "firmware": {
-        "summary": "No se encontró ninguna fuente confiable y con fecha sobre si los dispositivos Mijia de versión china con la región en China continental reciben actualizaciones de firmware desde EE. UU. Se buscó en la comunidad de Xiaomi, en la documentación y los foros de Home Assistant, y en xiaomi.eu.",
-        "steps": ""
-      },
-      "power": {
-        "summary": "Depende del dispositivo. mi.com indica 220V para el Air Purifier MAX y la estufa de inducción, y la página de la estufa prohíbe otros voltajes. La base de la aspiradora robot está especificada para 100 a 240V, y la cámara usa 5V 1A.",
-        "steps": "Revisa la etiqueta o las especificaciones en mi.com. Los equipos de 100 a 240V solo necesitan un adaptador de enchufe, mientras que los electrodomésticos solo de 220V no deben conectarse directo a un tomacorriente de 120V en EE. UU."
-      },
-      "radio": {
-        "summary": "El estado ante la FCC hay que revisarlo modelo por modelo, y no hay una respuesta única para toda la línea Mijia. Xiaomi no aparecía en la Covered List de la FCC al revisarla el 2026-12-08. No se encontró ninguna fuente de primera mano sobre cómo se comporta el Wi-Fi de las unidades de versión china en EE. UU.",
-        "steps": ""
-      },
-      "warranty": {
-        "summary": "El sitio de Xiaomi en EE. UU. no publica ninguna política de garantía y solo la ofrece si se pide por correo. No se encontró ninguna declaración oficial sobre si los dispositivos Mijia de versión china reciben servicio de garantía en EE. UU.",
-        "steps": ""
-      }
-    }
-  },
-  "cn-phone-us": {
-    "name": "Teléfono de versión china usado en EE. UU.",
-    "tldr": "Primero revisa las bandas en Kimovil. Los teléfonos de versión china funcionan casi siempre solo en T-Mobile o sus MVNO, las listas blancas de AT&T y Verizon los bloquean, y el VoLTE hay que probarlo teléfono por teléfono. La mayoría de las marcas, salvo Huawei, pueden usar los servicios de Google. OnePlus tiene antecedentes de un bloqueo de llamadas por región, y no hay garantía oficial en EE. UU.",
-    "rows": {
-      "bands": {
-        "summary": "Busca tu modelo exacto en el verificador de frecuencias de Kimovil y elige la variante china. El propio Kimovil advierte que coincidir en bandas no significa que el operador acepte el dispositivo. Una publicación de un foro de diciembre de 2025 dice que, entre los nuevos modelos chinos, el Xiaomi 17 Pro Max tiene B71 y el 17 Ultra la eliminó.",
-        "steps": "Busca tu modelo en kimovil.com, elige la variante china y luego tu operador para ver la cobertura de bandas 4G y 5G.",
-        "label": "Bandas celulares"
-      },
-      "volte": {
-        "summary": "Los tres operadores piden revisar primero el IMEI. Los usuarios de foros coinciden en que AT&T y Verizon usan listas blancas que bloquean la mayoría de los teléfonos de versión china, mientras que T-Mobile y la mayoría de los MVNO los aceptan. La red 2G de T-Mobile ya se apagó, así que sin VoLTE solo tienes datos y mensajes de texto. Entre los reportes de 2025 hay un OnePlus de versión china que funciona en T-Mobile y un Xiaomi 15 Ultra de versión china que falla en Visible.",
-        "steps": "Usa T-Mobile o un MVNO que opere sobre la red de T-Mobile. Haz primero la verificación de IMEI del operador, luego confirma que el VoLTE se active, prueba una llamada real y activa las llamadas por Wi-Fi.",
-        "label": "VoLTE y listas blancas de operadores"
-      },
-      "gms": {
-        "summary": "Reportes de foros de 2025 dicen que los Xiaomi, OnePlus, vivo y OPPO de versión china pueden instalar los servicios de Google sin flashear, salvo Huawei. Android Auto no funciona en los Xiaomi con HyperOS de versión china, pero sí en los vivo de versión china. Los Huawei nuevos usan HarmonyOS NEXT, que no tiene código de Android, no ejecuta apps de Android y no tiene servicios de Google.",
-        "steps": "En Xiaomi, busca en Ajustes 谷歌基础服务, que significa servicios básicos de Google, actívalo y luego instala Google Play. La primera activación necesita una conexión que llegue a Google, lo cual funciona directamente en EE. UU.",
-        "label": "Servicios de Google Play"
-      },
-      "oneplus_lock": {
-        "summary": "El reporte de primera mano vino del foro ruso 4PDA y lo difundieron IT之家 y Android Headlines en febrero de 2023: un OnePlus 11 de versión china funcionó unas dos semanas y luego apareció un aviso que decía que las llamadas están restringidas en tu región. Un blog de 2024 dice que afecta a los OnePlus 11, 12, Ace 2 y Ace 3, incluye a EE. UU. como región que lo activa y dice que el servicio técnico puede desbloquearlo con una factura. No se encontró ningún reporte de primera mano de 2025 o 2026 sobre el OnePlus 13 o el 15 en EE. UU.",
-        "steps": "Activa el teléfono en China con una SIM china antes de salir del país. Marca *#*#3932433284#*#* para ver el estado: 1 significa bloqueado y 2 desbloqueado. Si está bloqueado, contacta al servicio oficial con la factura.",
-        "label": "Bloqueo de llamadas por región en la ROM china de OnePlus"
-      },
-      "account": {
-        "summary": "Ninguna fuente confiable dice que un Xiaomi de versión china necesite un número +86 para configurarse. Las complicaciones están en otro lado. OnePlus indica que las unidades de versión china solo se activan en China continental, y los usuarios dicen que hace falta una SIM china durante unas 48 horas. El desbloqueo del bootloader en un Xiaomi de versión china no acepta una cuenta internacional de Xiaomi y exige requisitos de nivel en la comunidad. Los servicios de Google solo necesitan una conexión que llegue a Google.",
-        "steps": "Activa un OnePlus en China con una SIM china antes de traerlo. Si piensas flashear un Xiaomi, primero desbloquea el bootloader en China con una cuenta china.",
-        "label": "Número +86 y cuentas chinas"
-      },
-      "warranty": {
-        "summary": "Xiaomi no vende teléfonos en EE. UU., y su garantía internacional solo cubre los modelos de la lista comprados y activados en los mercados de la Tabla 1, que no incluyen ni China continental ni EE. UU. OnePlus indica que las unidades de versión china solo reciben servicio en China continental, y en julio de 2026 OnePlus dejó de lanzar productos en Norteamérica. Su sitio de EE. UU. quedó solo para dar soporte a los dispositivos existentes.",
-        "steps": "Usa el servicio oficial en un viaje de regreso a China o un taller de reparación independiente en EE. UU., y guarda la factura.",
-        "label": "Garantía y reparación en EE. UU."
-      }
-    }
-  },
-  "power-bank-3c": {
-    "name": "Baterías portátiles en vuelos dentro de China o hacia China: norma 3C",
-    "tldr": "Desde el 2025-06-28 están prohibidas en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca poco legible o de un lote retirado del mercado, y en 2026 la norma se seguía aplicando con rigor. Las Anker y similares compradas en EE. UU. por lo general no tienen 3C y suelen retenerlas en el control de los vuelos domésticos. En los vuelos internacionales directos por lo general no revisan la 3C, pero sí aplican los límites de Wh y el máximo de dos por pasajero.",
-    "rows": {
-      "domestic_rule": {
-        "summary": "Desde el 2025-06-28, la CAAC prohíbe en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca 3C poco legible, o de un modelo o lote retirado del mercado. Un aviso de Air China con fecha 2026-08-04 y un reporte de julio de 2026 muestran que se sigue aplicando con rigor, y las baterías portátiles nunca pueden ir en el equipaje documentado.",
-        "steps": "Revisa que la carcasa tenga una marca CCC legible y los Wh nominales. Si no los tiene, compra una unidad con 3C, o usa el mostrador de envío o de guardado del aeropuerto en lugar de desecharla.",
-        "label": "Norma 3C en vuelos domésticos de China"
-      },
-      "recall_models": {
-        "summary": "Los modelos o lotes retirados del mercado están prohibidos en vuelos domésticos aunque tengan la marca 3C, y las aerolíneas remiten a los pasajeros al centro de retiro de productos defectuosos de la SAMR para verificarlo. En 2025 los reguladores suspendieron unos 9000 certificados CCC y revocaron más de 600 a fabricantes de baterías portátiles y baterías. Los controles de seguridad revisan la marca 3C y las listas de modelos retirados, y algunos aeropuertos escanean para verificar, pero no hay una postura oficial sobre si retienen una unidad con el certificado suspendido que lleva la marca impresa.",
-        "steps": "Revisa el número de serie en el canal de retiros de la marca, que para Anker es la cuenta de WeChat Anker售后, y revisa el estado del certificado en la consulta de la CNCA o de la CQC.",
-        "label": "Modelos retirados y certificados 3C no válidos"
-      },
-      "capacity": {
-        "summary": "Hasta 100Wh no se necesita aprobación, de 100 a 160Wh se necesita aprobación de la aerolínea, y más de 160Wh está prohibido. Air China, en su aviso del 2026-08-04, y China Eastern permiten como máximo 2 baterías portátiles por pasajero. La OACI fijó un límite de 2 por pasajero desde el 2026-03-27, y ambas aerolíneas prohíben usar baterías portátiles durante el vuelo o guardarlas en los compartimentos superiores.",
-        "steps": "Lee los Wh en la etiqueta. Una unidad de 20000mAh suele tener unos 74Wh. Pide aprobación a la aerolínea para 100 a 160Wh, lleva como máximo dos y guárdalas debajo del asiento de enfrente.",
-        "label": "Límites de Wh y cantidad permitida"
-      },
-      "intl_flights": {
-        "summary": "El aviso de la CAAC y los avisos de Air China y China Eastern limitan la norma 3C a los vuelos domésticos, y ninguna página oficial la extiende a los vuelos internacionales. Un reporte de CCTV de julio de 2026 dice que las baterías portátiles compradas en el extranjero que cumplen los límites de Wh pasan en vuelos internacionales, pero cualquier tramo doméstico o conexión doméstica pasa por la revisión estricta de 3C.",
-        "steps": "En un vuelo internacional directo se acepta una batería portátil sin 3C que cumpla los límites de Wh y de cantidad. Si el viaje tiene algún tramo doméstico, lleva una unidad con 3C.",
-        "label": "¿La norma 3C aplica a vuelos internacionales?"
-      },
-      "cnca_lookup": {
-        "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",
-        "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre http://cx.cnca.cn/CertECloud/index/index/page o https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do e ingrésalo. 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas con código QR se pueden escanear directamente.",
-        "label": "Cómo verificar un certificado 3C"
-      },
-      "us_bought": {
-        "summary": "Las Anker y baterías portátiles similares del mercado de EE. UU. por lo general no tienen marca 3C. Un usuario reportó que le retuvieron una Anker comprada en EE. UU. en el aeropuerto de Guilin en septiembre de 2025, y en agosto de 2026 los usuarios seguían diciendo que los controles de seguridad domésticos sí revisan. Según un reporte de diciembre de 2025, una batería MagSafe de Apple pasó el control en SHA, pero quien lo publicó dijo que fue más que nada suerte. La tienda oficial de Anker en China vende modelos con certificado 3C, y en EE. UU. se vende un modelo de Xiaomi con 3C.",
-        "steps": "Antes de un vuelo doméstico en China, cambia a una batería portátil con la marca CCC en la carcasa, como una Anker de versión china o un modelo de Xiaomi con 3C. Una unidad sin 3C se puede enviar por correo o dejar guardada en el aeropuerto.",
-        "label": "Baterías portátiles compradas en EE. UU., como Anker"
-      }
-    }
+ "dji-pocket-4": {
+  "name": "DJI Osmo Pocket 4",
+  "tldr": "La Pocket 4 no se vende en EE. UU. porque, según DJI, su autorización de la FCC sigue pendiente, y DJI no ofrece soporte en EE. UU. La app es DJI Mimo, una sola versión global con inglés, pero ningún reporte de primera mano confirma que una unidad de versión china se active o se actualice en EE. UU. Da por hecho que cualquier reparación implica enviarla de vuelta a China.",
+  "rows": {
+   "account": {
+    "summary": "No se encontró ningún reporte de primera mano de una Pocket 4 de versión china activada en EE. UU. con una cuenta internacional de DJI. DJI solo dice que la activación vincula el dispositivo a una cuenta de DJI, y su página de activación no menciona ninguna regla por región. Al mismo tiempo, DJI dice que la Pocket 4 no se lanzó en EE. UU. y que allí no tiene soporte.",
+    "steps": ""
+   },
+   "app": {
+    "summary": "Hay una sola app DJI Mimo con el mismo ID en la App Store de EE. UU. y en la de China. Incluye inglés, y las notas de la ficha en EE. UU. dicen que es compatible con la Osmo Pocket 4. DJI aclara que fuera de China continental la serie Pocket 4 todavía no puede transmitir en vivo a Facebook ni a YouTube, solo por RTMP.",
+    "steps": ""
+   },
+   "firmware": {
+    "summary": "Las notas de versión de DJI en chino y en inglés muestran la misma versión de firmware con la misma fecha, así que no hay una numeración aparte para la versión china. Aun así, no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU. Las actualizaciones llegan a través de DJI Mimo.",
+    "steps": ""
+   },
+   "power": {
+    "summary": "La Pocket 4 se carga por USB-C, y el Standard Combo de la versión china trae un cable USB-C a USB-C PD sin cargador de pared. Cualquier cargador USB-C PD de EE. UU. sirve y no hace falta convertidor de voltaje.",
+    "steps": ""
+   },
+   "radio": {
+    "summary": "El “no” aquí se refiere a la autorización de la FCC y a la venta en EE. UU., no a si el Wi-Fi funciona físicamente en EE. UU. El 2025-12-22 la FCC agregó a la Covered List los equipos de comunicaciones y video de DJI nombrados en la Sección 1709 de la NDAA del año fiscal 2025, lo que bloquea nuevas autorizaciones de la FCC. No se encontró una autorización para la Pocket 4 estándar, y DJI dice que su solicitud sigue pendiente y que no se vende por canales de EE. UU. La Pocket 4P sí muestra una autorización con fecha 2025-12-22 en fccid.io, pero DJI tampoco la lanzó en EE. UU.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "DJI no ofrece garantía global y solo da servicio a los productos en la región donde se compraron. La Pocket 4 no se vende en EE. UU., PetaPixel informa que los dueños en EE. UU. no tienen ningún soporte, y la Pocket 4 no aparece en la lista de servicio internacional de DJI Care Refresh. Por eso, las reparaciones implican enviarla de vuelta a China.",
+    "steps": "Guarda la factura china y planea enviar la unidad a un centro de servicio de DJI en China continental para cualquier reparación."
+   }
   }
+ },
+ "dji-pocket-3": {
+  "name": "DJI Osmo Pocket 3",
+  "tldr": "La Pocket 3 tiene autorización de la FCC, DJI la vende en EE. UU., usa la única app global Mimo y se carga por USB-C. Ningún reporte de primera mano confirma que una unidad de versión china se active en EE. UU., y lo de una Mimo exclusiva para China viene de guías escritas con IA. La garantía solo vale en China, salvo que hayas comprado DJI Care Refresh de China junto con la cámara.",
+  "rows": {
+   "account": {
+    "summary": "No se encontró ningún reporte de primera mano de una Pocket 3 de versión china activada en EE. UU. con una cuenta internacional. Una respuesta de soporte de DJI dice que una Pocket 3 comprada en Japón funciona con normalidad en EE. UU., pero se trata de una unidad japonesa. La página de activación de DJI no menciona ninguna regla por región.",
+    "steps": ""
+   },
+   "app": {
+    "summary": "La Pocket 3 usa la única app global DJI Mimo, idéntica en la App Store de EE. UU. y en la de China, con inglés. Una cuenta de DJI puede usar un número de teléfono o un correo. Ninguna fuente oficial dice que las unidades de versión china necesiten una app aparte exclusiva para China ni iniciar sesión con WeChat.",
+    "steps": ""
+   },
+   "firmware": {
+    "summary": "DJI dice que el firmware llega a través de DJI Mimo y que el firmware más reciente de la Pocket 3 es v01.06.10.04, de agosto de 2025. Aun así, no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
+    "steps": ""
+   },
+   "power": {
+    "summary": "La Pocket 3 se carga por USB-C y DJI vende por separado su cargador PD de 65W. Es decir, en la caja no viene cargador de pared y basta con un cargador USB-C PD de EE. UU.",
+    "steps": ""
+   },
+   "radio": {
+    "summary": "La Pocket 3 recibió su autorización de la FCC el 2023-10-18, antes de la medida de la Covered List, y la tienda de DJI en EE. UU. todavía la ofrece. Las especificaciones de DJI indican bandas Wi-Fi de 2.4 GHz, 5.1 GHz y 5.8 GHz. DJI no dice si las unidades de versión china tienen un hardware de radio distinto.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "DJI solo da garantía en la región de compra, así que un centro de servicio en EE. UU. no reparará gratis una unidad de versión china y la reparación entre regiones tiene costo. La excepción es el Servicio de Garantía Internacional de DJI Care Refresh, que incluye la Pocket 3 y exige que el plan y el producto se compren en la misma región. Eso significa comprar el plan chino junto con la unidad china.",
+    "steps": "Compra DJI Care Refresh de China junto con la unidad. Luego contacta a DJI Support para confirmar que calificas para el servicio internacional antes de enviarla."
+   }
+  }
+ },
+ "dji-osmo-360": {
+  "name": "DJI Osmo 360",
+  "tldr": "La primera Osmo 360 obtuvo su autorización de la FCC antes de la medida de la Covered List y ahora aparece en la tienda de DJI en EE. UU. No hay evidencia de diferencias en la app ni en la carga, pero todavía no hay ningún reporte de primera mano de una unidad de versión china que se haya activado o actualizado en EE. UU. El servicio internacional de DJI Care Refresh cubre la Osmo 360.",
+  "rows": {
+   "account": {
+    "summary": "No se encontró ningún reporte de primera mano de una Osmo 360 de versión china activada en EE. UU. con una cuenta internacional. DJI solo dice que hay que activarla en DJI Mimo la primera vez que se usa, y no menciona ninguna regla por región.",
+    "steps": ""
+   },
+   "app": {
+    "summary": "La Osmo 360 usa la única app global DJI Mimo, idéntica en la App Store de EE. UU. y en la de China, con inglés, y las cuentas pueden usar un correo. El control por voz funciona en inglés y en mandarín.",
+    "steps": ""
+   },
+   "firmware": {
+    "summary": "DJI dice que el firmware llega a través de DJI Mimo, pero no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
+    "steps": ""
+   },
+   "power": {
+    "summary": "La Osmo 360 se carga por USB-C, y DJI dice que cualquier cargador USB-C compatible con PD 3.0 de 30 W o más puede cargarla rápido. Los cargadores comunes de EE. UU. funcionan sin convertidor.",
+    "steps": ""
+   },
+   "radio": {
+    "summary": "La Osmo 360 obtuvo su autorización de la FCC el 2024-10-18, antes de la medida de la Covered List. DJI no hizo un lanzamiento oficial en EE. UU. en 2025, pero para diciembre de 2026 la tienda de DJI en EE. UU. la ofrece a USD 549.99 en el Standard Combo, por ahora agotado. La Osmo 360 II tiene otro FCC ID y no se cubre aquí.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "La garantía estándar solo aplica en la región de compra, así que una unidad de versión china recibe reparación con costo en los centros de EE. UU. La Osmo 360 está en la lista internacional de DJI Care Refresh. Por eso, una unidad de versión china con un plan Care Refresh de China comprado junto con ella puede recibir servicio en centros de DJI de todo el mundo, una vez que DJI Support confirme que califica.",
+    "steps": "Compra DJI Care Refresh de China junto con la unidad y contacta primero a DJI Support para confirmar el servicio internacional."
+   }
+  }
+ },
+ "dji-osmo-action": {
+  "name": "DJI Osmo Action 6",
+  "tldr": "La Action 6 tiene un registro en la FCC y la tienda de DJI en EE. UU. ya la vende. Usa la única app global Mimo y cualquier cargador USB-C PD. Todavía no hay ningún reporte de primera mano de una unidad de versión china que se haya activado o actualizado en EE. UU., y la garantía depende de comprar DJI Care Refresh de China junto con la cámara para tener servicio internacional.",
+  "rows": {
+   "account": {
+    "summary": "No se encontró ningún reporte de primera mano de una Action 6 de versión china activada en EE. UU. En el foro chino de DJI, el dueño de una Action 4 en el extranjero no pudo conectarla en Mimo hasta que apagó los datos móviles. Eso apunta a un problema de red del teléfono y no a un bloqueo por región, pero se trata de una Action 4, no de una Action 6.",
+    "steps": "Si Mimo no logra conectarse a la cámara, apaga los datos móviles del teléfono y deja encendidos solo el Wi-Fi y el Bluetooth."
+   },
+   "app": {
+    "summary": "La Action 6 usa la única app global DJI Mimo, idéntica en la App Store de EE. UU. y en la de China, con inglés, y la ficha en EE. UU. menciona funciones de la Action 6. El control por voz funciona en inglés y en mandarín.",
+    "steps": ""
+   },
+   "firmware": {
+    "summary": "DJI dice que el firmware llega a través de DJI Mimo, pero no se encontró ningún reporte de primera mano de una Action 6 de versión china que se haya actualizado en EE. UU.",
+    "steps": ""
+   },
+   "power": {
+    "summary": "La Action 6 se carga por USB-C, y el Standard Combo de la versión china solo incluye un cable USB-C PD, sin cargador de pared. DJI dice que funciona cualquier cargador USB-C con PD 3.0 de 30 W o más, así que los cargadores de EE. UU. sirven.",
+    "steps": ""
+   },
+   "radio": {
+    "summary": "El registro de la FCC 2ANDR-AC00624 de la Action 6 muestra una autorización con fecha 2024-12-02, antes de la medida de la Covered List. En su lanzamiento de noviembre de 2025, DJI dijo que no la vendería por canales oficiales en EE. UU., pero para diciembre de 2026 la tienda de DJI en EE. UU. ofrece el Standard Combo de la Action 6 a USD 436.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "La garantía estándar solo aplica en la región de compra, así que una unidad de versión china recibe reparación con costo en EE. UU. La Action 6 está en la lista internacional de DJI Care Refresh. Por eso, una unidad de versión china con un plan de China comprado junto con ella puede recibir servicio en centros de DJI de todo el mundo, una vez que DJI Support confirme que califica.",
+    "steps": "Compra DJI Care Refresh de China junto con la unidad, que en el lanzamiento costaba 189 CNY por 1 año o 299 CNY por 2 años, y contacta primero a DJI Support."
+   }
+  }
+ },
+ "bambu-a1": {
+  "name": "Bambu Lab A1",
+  "tldr": "Una A1 de versión china imprime bien en EE. UU. y su fuente de poder acepta de 100 a 240 V, pero no se puede vincular a una cuenta global y la app del teléfono prácticamente no está disponible, así que se usa en modo LAN. El firmware se puede actualizar con paquetes offline del sitio chino de Bambu. No tiene garantía en EE. UU.",
+  "rows": {
+   "account": {
+    "summary": "Una A1 de la región China no se puede vincular a una cuenta global de Bambu, y la página de garantía de Bambu dice que las unidades de otra región podrían no poder vincularse a una cuenta. Un usuario la vinculó a una cuenta china usando una SIM china y datos móviles chinos. Más tarde perdió ese vínculo y siguió usándola en modo LAN.",
+    "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
+   },
+   "app": {
+    "summary": "Una unidad de la región China solo se vincula con la versión china de Bambu Handy, que se registra con un número de teléfono de China continental, mientras que la app global usa cuentas de correo. Bambu Studio en modo LAN no necesita cuenta y funciona en inglés.",
+    "steps": "Usa Bambu Studio en modo LAN para el día a día. Si necesitas la app del teléfono, un usuario lo logró con una SIM china que recibe SMS, un Apple ID de China para bajar la app Handy china y un hotspot con datos móviles chinos durante la vinculación. El vínculo se cayó después."
+   },
+   "firmware": {
+    "summary": "El sitio chino de Bambu publica paquetes de firmware offline para la A1, y el enlace de descarga respondió a una solicitud enviada desde EE. UU. el 2026-12-08. El más reciente es 01.09.00.00. Los usuarios reportan haber actualizado unidades A1 de versión china con una cuenta china o por MQTT en LAN. No se encontró ningún reporte de primera mano de una actualización por tarjeta SD en una A1 de versión china.",
+    "steps": "Descarga el paquete offline de la A1 desde bambulab.cn, déjalo comprimido y sin cambiarle el nombre, cópialo a la raíz de la tarjeta microSD y elige la actualización offline en la pantalla de la impresora. Espera de 10 a 20 minutos sin cortar la corriente. Un firmware muy antiguo que no tenga la opción offline necesita primero una actualización en línea."
+   },
+   "power": {
+    "summary": "El sitio chino de Bambu indica una entrada de 100 a 240 VAC 50/60 Hz para la A1, así que funciona con los 120 V de EE. UU. sin transformador. No se verificó el enchufe del cable de corriente chino. Puede que necesites un cable de corriente de EE. UU.",
+    "steps": ""
+   },
+   "radio": {
+    "summary": "La A1 tiene el FCC ID 2A6J8-PF002A y se vende en la tienda de Bambu en EE. UU. Una A1 de versión china en el extranjero se conecta al Wi-Fi de casa en modo LAN. No se verificó si las unidades de versión china llevan la etiqueta de la FCC. La Covered List de la FCC no menciona a Bambu Lab ni a Shenzhen Tuozhu.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "La declaración de garantía de Bambu dice que no ofrece servicio entre regiones, que el dueño paga la reparación y el envío, y que solo cuentan los recibos de Bambu o de distribuidores autorizados. Una A1 de versión china no tiene cobertura de garantía en EE. UU.",
+    "steps": ""
+   }
+  }
+ },
+ "bambu-p1s": {
+  "name": "Bambu Lab P1S",
+  "tldr": "Una P1S de versión china funciona en EE. UU. en modo LAN, y la hoja de especificaciones indica una fuente de 100 a 240 V. Desde 2024 una verificación de IP hace difícil la vinculación incluso con un número chino. En cuanto al firmware, un usuario encontró una opción de actualización offline que no pide iniciar sesión, y otro actualizó por LAN en 2024. No tiene garantía en EE. UU.",
+  "rows": {
+   "account": {
+    "summary": "Una P1S de versión china muestra IOT Error Region Limited al vincularla a una cuenta global. Desde principios de 2024 se agregó una verificación de IP, y un usuario con número chino y la app china aun así no pudo vincularla. A otro usuario que contactó al soporte de Bambu China le dijeron que ni siquiera con una VPN se puede vincular.",
+    "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
+   },
+   "app": {
+    "summary": "Las funciones en la nube requieren la app china de Bambu Handy con un número de teléfono chino. La app y Bambu Studio se muestran en inglés, pero el contenido de la tienda de modelos está en chino. Sin cuenta, el modo LAN de Bambu Studio imprime bien.",
+    "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
+   },
+   "firmware": {
+    "summary": "Un usuario en Taiwán revisó una P1S de versión china sin cuenta. Encontró la opción Update Offline en la pantalla, comprobó que los paquetes del sitio chino se pueden descargar desde fuera de China y que las compilaciones china y global de la P1 comparten el mismo hash de compilación. Su reporte no dice que haya completado una actualización por tarjeta SD. En 2024, un usuario de un foro sí actualizó una P1S de versión china por MQTT en LAN.",
+    "steps": "Revisa Settings, Firmware en la impresora para ver si aparece Update Offline. Si aparece, descarga el paquete offline de la P1 desde bambulab.cn, déjalo comprimido y sin cambiarle el nombre, y ponlo en la raíz de una microSD en FAT32. Si tienes una versión anterior a 01.09.01.00, primero actualiza a la versión puente 01.09.01.00. Para firmware más antiguo sin esa opción, existe un método de la comunidad por MQTT para lanzar una actualización oficial."
+   },
+   "power": {
+    "summary": "La hoja de especificaciones oficial de la P1S de Bambu indica 100 a 240 VAC 50/60 Hz, así que una P1S de versión china debería funcionar con los 120 V de EE. UU. Esto es una inferencia. Es la hoja global, no se encontró una página de especificaciones aparte para la P1S de versión china, y no se revisaron la etiqueta ni el enchufe de una unidad china.",
+    "steps": "Pídele al vendedor una foto de la etiqueta de especificaciones eléctricas que muestre 100 a 240 V. Si el cable de corriente chino no entra en los tomacorrientes de EE. UU., usa un cable de corriente de EE. UU."
+   },
+   "radio": {
+    "summary": "La P1P y la P1S comparten el FCC ID 2A6J8-PF001S, y la P1S está en la tienda de EE. UU. Las P1S de versión china en el extranjero se conectan al Wi-Fi en modo LAN. No se verificó si las unidades de versión china llevan la etiqueta de la FCC. La Covered List de la FCC no menciona a Bambu Lab.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "La declaración de garantía de Bambu dice que no hay servicio entre regiones y que solo cuentan los recibos de Bambu o de distribuidores autorizados, así que una P1S de versión china no tiene garantía en EE. UU.",
+    "steps": ""
+   }
+  }
+ },
+ "bambu-p2s": {
+  "name": "Bambu Lab P2S",
+  "tldr": "La P2S viene en versiones separadas de 110 V y 220 V, y es muy probable que una unidad de versión china sea la de 220 V, que no funciona en un tomacorriente normal de EE. UU. Ese es el mayor problema. La cuenta también está bloqueada por región, así que solo queda el modo LAN, y el firmware offline está en el sitio chino. Hay pocos reportes de primera mano sobre unidades P2S de versión china.",
+  "rows": {
+   "account": {
+    "summary": "La página de garantía de Bambu dice que todas sus impresoras tienen restricciones regionales estrictas y que las unidades de otra región podrían no poder vincularse a una cuenta. Hay poco material de primera mano sobre una P2S de versión china. Lo único que se encontró es una herramienta LAN en GitHub hecha para unidades P2S chinas bloqueadas por región.",
+    "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
+   },
+   "app": {
+    "summary": "Con el esquema de dos apps de Bambu, una unidad de versión china solo funciona con la Bambu Handy china y una cuenta con número de teléfono chino. Un proyecto de GitHub controla una P2S bloqueada por región por LAN con el Developer Mode. Es la única fuente específica sobre la P2S.",
+    "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
+   },
+   "firmware": {
+    "summary": "El sitio chino de Bambu publica paquetes offline para la P2S, el más reciente es 01.03.00.00, y el enlace de descarga respondió a una solicitud enviada desde EE. UU. el 2026-12-08. La wiki tiene una guía de actualización offline para la P2S. No se encontró ningún reporte de primera mano de una P2S de versión china actualizada en el extranjero.",
+    "steps": "Descarga el paquete offline de la P2S desde bambulab.cn y sigue la guía de actualización offline de la P2S de Bambu con una memoria USB. Deja el archivo comprimido y sin cambiarle el nombre, y no cortes la corriente."
+   },
+   "power": {
+    "summary": "La P2S viene en versiones separadas de 100 a 120 V y de 200 a 240 V, y la tienda de EE. UU. vende la de 100 a 120 V. Como la red eléctrica de China es de 220 V, inferimos que una unidad de versión china es la de alto voltaje y no funcionará en un tomacorriente normal de 120 V en EE. UU. No se revisó directamente la etiqueta de ninguna unidad china.",
+    "steps": "Pídele al vendedor una foto de la etiqueta de especificaciones eléctricas antes de comprar. Una unidad de 200 a 240 V necesita una alimentación de 240 V, que los tomacorrientes normales de EE. UU. no ofrecen."
+   },
+   "radio": {
+    "summary": "El FCC ID 2A6J8-PF004U se otorgó en noviembre de 2025 y fuentes externas lo asocian con la P2S, aunque la página de la FCC no nombra a la P2S. La P2S está en la tienda de EE. UU. Que una P2S de versión china funcione por Wi-Fi en modo LAN en el extranjero se basa en un solo proyecto de GitHub, así que tómalo como una inferencia. La Covered List de la FCC no menciona a Bambu Lab.",
+    "steps": "Activa el modo LAN Only en la pantalla de la impresora y conéctate desde Bambu Studio con el número de serie y el código de acceso."
+   },
+   "warranty": {
+    "summary": "La declaración de garantía de Bambu dice que no hay servicio entre regiones y que solo cuentan los recibos de Bambu o de distribuidores autorizados, así que una P2S de versión china no tiene garantía en EE. UU.",
+    "steps": ""
+   }
+  }
+ },
+ "bambu-h2d": {
+  "name": "Bambu Lab H2D",
+  "tldr": "La H2D viene en versiones de bajo y alto voltaje, y una unidad de versión china debería ser la de 220 V, que no funciona en un tomacorriente normal de EE. UU., así que revisa la etiqueta antes de comprar. Está bloqueada por región como las demás, aunque usuarios en el extranjero reportan que el modo LAN funciona bien, y las actualizaciones de firmware offline por USB funcionan desde mediados de 2025. No tiene garantía en EE. UU.",
+  "rows": {
+   "account": {
+    "summary": "Una H2D de versión china no se puede vincular a una cuenta global. Un usuario solo logró vincular una cuenta china después de comprar un dispositivo VPN de China continental y pedirle prestado al vendedor un número de teléfono chino. La mayoría de las VPN solo ofrecen salidas por Hong Kong, y eso no funcionó.",
+    "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
+   },
+   "app": {
+    "summary": "La app del teléfono requiere la Bambu Handy china y un número chino, algo poco práctico en el extranjero. Bambu Studio en modo LAN imprime y graba con láser sin problema, aunque un usuario chino reporta que el modo LAN es inestable con varias computadoras.",
+    "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
+   },
+   "firmware": {
+    "summary": "Hasta mediados de 2025 la H2D no tenía actualización offline, así que las unidades de versión china se quedaban con el firmware de fábrica. Desde finales de junio de 2025 las actualizaciones offline por USB funcionan, y dueños de unidades de versión china confirmaron haber actualizado. El sitio chino de Bambu ahora ofrece paquetes offline para la H2D, el más reciente es 01.04.20.00, accesibles desde EE. UU.",
+    "steps": "Descarga el paquete offline de la H2D desde bambulab.cn y sigue la guía de actualización offline de la serie H2 de Bambu con una memoria USB. Deja el archivo comprimido y sin cambiarle el nombre, y no cortes la corriente."
+   },
+   "power": {
+    "summary": "La H2D tiene versiones separadas de bajo y alto voltaje, 2200 W a 220 V o 1320 W a 110 V, y Bambu indica comprar la versión de tu región. La tienda de EE. UU. vende la versión de 100 a 120 V. Inferimos que una unidad de versión china es la de 220 V y no funcionará en un tomacorriente normal de EE. UU. No se revisó directamente la etiqueta de ninguna unidad china.",
+    "steps": "Pídele primero al vendedor una foto de la etiqueta de especificaciones eléctricas. Una unidad de alto voltaje necesita una alimentación de 240 V con suficiente capacidad, que los tomacorrientes normales de EE. UU. no ofrecen."
+   },
+   "radio": {
+    "summary": "La H2D tiene el FCC ID 2A6J8-PF003D, otorgado en marzo de 2025, y está en la tienda de EE. UU. Las H2D de versión china en el extranjero se conectan al Wi-Fi en modo LAN. No se verificó si las unidades de versión china llevan la etiqueta de la FCC. La Covered List de la FCC no menciona a Bambu Lab.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "La declaración de garantía de Bambu dice que no hay servicio entre regiones y que solo cuentan los recibos de Bambu o de distribuidores autorizados. Un usuario chino también señala que las unidades bloqueadas por región no reciben garantía.",
+    "steps": ""
+   }
+  }
+ },
+ "insta360-x5": {
+  "name": "Insta360 X5",
+  "tldr": "Una X5 de versión china debería funcionar casi por completo en EE. UU.: la cámara no está vinculada a una cuenta, la app inicia sesión con correo o Google, el firmware coincide con el del sitio global y se carga por USB-C. Configura la región de la cámara en EE. UU. El principal problema es la garantía, porque Insta360 no tiene garantía global y en EE. UU. el servicio sería solo con costo.",
+  "rows": {
+   "account": {
+    "summary": "El manual de Insta360 dice que la cámara no está vinculada a ninguna cuenta ni teléfono, y que fuera de China puedes iniciar sesión con correo, Apple, Google o Facebook. En el extranjero conviene configurar la región de la cámara en tu país actual, o la app podría no conectarse. No se encontró ningún reporte de primera mano de una X5 de versión china en EE. UU.",
+    "steps": "Android: en la app de Insta360, ve a Me, Set current region to camera, elige United States, aplica y reinicia la cámara. iPhone: en Configuración, cambia la región de iOS a Estados Unidos, luego vuelve a abrir la app y reconecta."
+   },
+   "app": {
+    "summary": "El manual oficial de la app dice que la única app de Insta360 ofrece métodos de inicio de sesión según la región: China continental tiene teléfono +86 y WeChat, y las demás regiones tienen correo, Apple ID, Facebook o Google. Por lo tanto, una X5 de versión china en EE. UU. no debería necesitar un número +86, pero esto es una inferencia sin ningún reporte de primera mano de una X5 de versión china.",
+    "steps": "En EE. UU., inicia sesión con correo, Apple ID o Google, y luego configura la región de la cámara en United States como se indica en el punto de cuenta."
+   },
+   "firmware": {
+    "summary": "Las páginas de firmware global y china de la X5 muestran la misma versión v1.14.21. Las actualizaciones se pueden hacer desde la app o copiando el archivo de firmware a la cámara. Que una unidad de versión china se actualice con normalidad se infiere de que las versiones coinciden. No se verificó de primera mano en una unidad china.",
+    "steps": "Actualiza en la app en Me, Device Settings, Firmware Version, o descarga Insta360X5FW.bin desde insta360.com y cópialo a la cámara por USB en modo de transferencia de archivos."
+   },
+   "power": {
+    "summary": "La X5 se carga por USB-C, e Insta360 la prueba con un cargador PD de 9V 3A. Cualquier cargador USB-C PD de EE. UU. funciona, sin necesidad de transformador.",
+    "steps": ""
+   },
+   "radio": {
+    "summary": "La X5, modelo CINSAAHA, tiene el FCC ID 2AWWH-CINSAAHA, otorgado el 2025-04-22, y salió a la venta en EE. UU. ese mismo día. La orden de la ITC de 2026 solo afecta a algunos modelos Ace antiguos, e Insta360 no está en la Covered List de la FCC. No se verificó si una unidad de versión china lleva el mismo código de modelo, y su código de país debe configurarse en EE. UU.",
+    "steps": "Configura la región de la cámara en United States desde la app y reinicia la cámara."
+   },
+   "warranty": {
+    "summary": "La política de Insta360 dice que sus productos no tienen garantía global y que solo reciben servicio en el centro regional designado. Una unidad de versión china en un centro de EE. UU. puede recibir, como mucho, reparación con costo y sujeta a disponibilidad de piezas. Para tener garantía gratis hay que enviarla de vuelta a China.",
+    "steps": ""
+   }
+  }
+ },
+ "xiaomi-home": {
+  "name": "Xiaomi Home / ecosistema Mijia, dispositivos de versión china",
+  "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU., pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
+  "rows": {
+   "account": {
+    "summary": "Los dispositivos Mijia de versión china solo se vinculan al servidor de China continental, y la solución habitual en el extranjero es configurar la región de la app en China continental. Desde el 2026-06-29, la versión 11.6.602.4004 de Google Play advierte que las futuras versiones fuera de China continental dejarán de dar servicio en China continental, sin fecha definida. Se reporta que la app de iOS no está afectada.",
+    "steps": "Configura Region en China continental en los ajustes de la app antes de agregar dispositivos. Quienes usan Android deberían planear el cambio a la edición de la app para China continental, mientras que en iPhone se elige China continental al iniciar sesión."
+   },
+   "app": {
+    "summary": "El idioma de la app no depende de la región del servidor, así que la interfaz puede quedar en inglés con China continental, aunque algunos plugins de dispositivos podrían mostrarse en chino. Landian informa que Xiaomi decide la región principalmente por el número de teléfono de la cuenta, y la app de iOS te deja elegir un país al iniciar sesión.",
+    "steps": "Configura el idioma del teléfono en inglés y la región de la app en China continental."
+   },
+   "firmware": {
+    "summary": "No se encontró ninguna fuente confiable y con fecha sobre si los dispositivos Mijia de versión china con la región en China continental reciben actualizaciones de firmware desde EE. UU. Se buscó en la comunidad de Xiaomi, en la documentación y los foros de Home Assistant, y en xiaomi.eu.",
+    "steps": ""
+   },
+   "power": {
+    "summary": "Depende del dispositivo. mi.com indica 220V para el Air Purifier MAX y la estufa de inducción, y la página de la estufa prohíbe otros voltajes. La base de la aspiradora robot está especificada para 100 a 240V, y la cámara usa 5V 1A.",
+    "steps": "Revisa la etiqueta o las especificaciones en mi.com. Los equipos de 100 a 240V solo necesitan un adaptador de enchufe, mientras que los electrodomésticos solo de 220V no deben conectarse directo a un tomacorriente de 120V en EE. UU."
+   },
+   "radio": {
+    "summary": "El estado ante la FCC hay que revisarlo modelo por modelo, y no hay una respuesta única para toda la línea Mijia. Xiaomi no aparecía en la Covered List de la FCC al revisarla el 2026-12-08. No se encontró ninguna fuente de primera mano sobre cómo se comporta el Wi-Fi de las unidades de versión china en EE. UU.",
+    "steps": ""
+   },
+   "warranty": {
+    "summary": "El sitio de Xiaomi en EE. UU. no publica ninguna política de garantía y solo la ofrece si se pide por correo. No se encontró ninguna declaración oficial sobre si los dispositivos Mijia de versión china reciben servicio de garantía en EE. UU.",
+    "steps": ""
+   }
+  }
+ },
+ "cn-phone-us": {
+  "name": "Teléfono de versión china usado en EE. UU.",
+  "tldr": "Primero revisa las bandas en Kimovil. Los teléfonos de versión china funcionan casi siempre solo en T-Mobile o sus MVNO, las listas blancas de AT&T y Verizon los bloquean, y el VoLTE hay que probarlo teléfono por teléfono. La mayoría de las marcas, salvo Huawei, pueden usar los servicios de Google. OnePlus tiene antecedentes de un bloqueo de llamadas por región, y no hay garantía oficial en EE. UU.",
+  "rows": {
+   "bands": {
+    "summary": "Busca tu modelo exacto en el verificador de frecuencias de Kimovil y elige la variante china. El propio Kimovil advierte que coincidir en bandas no significa que el operador acepte el dispositivo. Una publicación de un foro de diciembre de 2025 dice que, entre los nuevos modelos chinos, el Xiaomi 17 Pro Max tiene B71 y el 17 Ultra la eliminó.",
+    "steps": "Busca tu modelo en kimovil.com, elige la variante china y luego tu operador para ver la cobertura de bandas 4G y 5G.",
+    "label": "Bandas celulares"
+   },
+   "volte": {
+    "summary": "Los tres operadores piden revisar primero el IMEI. Los usuarios de foros coinciden en que AT&T y Verizon usan listas blancas que bloquean la mayoría de los teléfonos de versión china, mientras que T-Mobile y la mayoría de los MVNO los aceptan. La red 2G de T-Mobile ya se apagó, así que sin VoLTE solo tienes datos y mensajes de texto. Entre los reportes de 2025 hay un OnePlus de versión china que funciona en T-Mobile y un Xiaomi 15 Ultra de versión china que falla en Visible.",
+    "steps": "Usa T-Mobile o un MVNO que opere sobre la red de T-Mobile. Haz primero la verificación de IMEI del operador, luego confirma que el VoLTE se active, prueba una llamada real y activa las llamadas por Wi-Fi.",
+    "label": "VoLTE y listas blancas de operadores"
+   },
+   "gms": {
+    "summary": "Reportes de foros de 2025 dicen que los Xiaomi, OnePlus, vivo y OPPO de versión china pueden instalar los servicios de Google sin flashear, salvo Huawei. Android Auto no funciona en los Xiaomi con HyperOS de versión china, pero sí en los vivo de versión china. Los Huawei nuevos usan HarmonyOS NEXT, que no tiene código de Android, no ejecuta apps de Android y no tiene servicios de Google.",
+    "steps": "En Xiaomi, busca en Ajustes 谷歌基础服务, que significa servicios básicos de Google, actívalo y luego instala Google Play. La primera activación necesita una conexión que llegue a Google, lo cual funciona directamente en EE. UU.",
+    "label": "Servicios de Google Play"
+   },
+   "oneplus_lock": {
+    "summary": "El reporte de primera mano vino del foro ruso 4PDA y lo difundieron IT之家 y Android Headlines en febrero de 2023: un OnePlus 11 de versión china funcionó unas dos semanas y luego apareció un aviso que decía que las llamadas están restringidas en tu región. Un blog de 2024 dice que afecta a los OnePlus 11, 12, Ace 2 y Ace 3, incluye a EE. UU. como región que lo activa y dice que el servicio técnico puede desbloquearlo con una factura. No se encontró ningún reporte de primera mano de 2025 o 2026 sobre el OnePlus 13 o el 15 en EE. UU.",
+    "steps": "Activa el teléfono en China con una SIM china antes de salir del país. Marca *#*#3932433284#*#* para ver el estado: 1 significa bloqueado y 2 desbloqueado. Si está bloqueado, contacta al servicio oficial con la factura.",
+    "label": "Bloqueo de llamadas por región en la ROM china de OnePlus"
+   },
+   "account": {
+    "summary": "Ninguna fuente confiable dice que un Xiaomi de versión china necesite un número +86 para configurarse. Las complicaciones están en otro lado. OnePlus indica que las unidades de versión china solo se activan en China continental, y los usuarios dicen que hace falta una SIM china durante unas 48 horas. El desbloqueo del bootloader en un Xiaomi de versión china no acepta una cuenta internacional de Xiaomi y exige requisitos de nivel en la comunidad. Los servicios de Google solo necesitan una conexión que llegue a Google.",
+    "steps": "Activa un OnePlus en China con una SIM china antes de traerlo. Si piensas flashear un Xiaomi, primero desbloquea el bootloader en China con una cuenta china.",
+    "label": "Número +86 y cuentas chinas"
+   },
+   "warranty": {
+    "summary": "Xiaomi no vende teléfonos en EE. UU., y su garantía internacional solo cubre los modelos de la lista comprados y activados en los mercados de la Tabla 1, que no incluyen ni China continental ni EE. UU. OnePlus indica que las unidades de versión china solo reciben servicio en China continental, y en julio de 2026 OnePlus dejó de lanzar productos en Norteamérica. Su sitio de EE. UU. quedó solo para dar soporte a los dispositivos existentes.",
+    "steps": "Usa el servicio oficial en un viaje de regreso a China o un taller de reparación independiente en EE. UU., y guarda la factura.",
+    "label": "Garantía y reparación en EE. UU."
+   }
+  }
+ },
+ "power-bank-3c": {
+  "name": "Baterías portátiles en vuelos dentro de China o hacia China, norma 3C",
+  "tldr": "Desde el 2025-06-28 están prohibidas en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca poco legible o de un lote retirado del mercado, y en 2026 la norma se seguía aplicando con rigor. Las Anker y similares compradas en EE. UU. por lo general no tienen 3C y suelen retenerlas en el control de los vuelos domésticos. En los vuelos internacionales directos por lo general no revisan la 3C, pero sí aplican los límites de Wh y el máximo de dos por pasajero.",
+  "rows": {
+   "domestic_rule": {
+    "summary": "Desde el 2025-06-28, la CAAC prohíbe en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca 3C poco legible, o de un modelo o lote retirado del mercado. Un aviso de Air China con fecha 2026-08-04 y un reporte de julio de 2026 muestran que se sigue aplicando con rigor, y las baterías portátiles nunca pueden ir en el equipaje documentado.",
+    "steps": "Revisa que la carcasa tenga una marca CCC legible y los Wh nominales. Si no los tiene, compra una unidad con 3C, o usa el mostrador de envío o de guardado del aeropuerto en lugar de desecharla.",
+    "label": "Norma 3C en vuelos domésticos de China"
+   },
+   "recall_models": {
+    "summary": "Los modelos o lotes retirados del mercado están prohibidos en vuelos domésticos aunque tengan la marca 3C, y las aerolíneas remiten a los pasajeros al centro de retiro de productos defectuosos de la SAMR para verificarlo. En 2025 los reguladores suspendieron unos 9000 certificados CCC y revocaron más de 600 a fabricantes de baterías portátiles y baterías. Los controles de seguridad revisan la marca 3C y las listas de modelos retirados, y algunos aeropuertos escanean para verificar, pero no hay una postura oficial sobre si retienen una unidad con el certificado suspendido que lleva la marca impresa.",
+    "steps": "Revisa el número de serie en el canal de retiros de la marca, que para Anker es la cuenta de WeChat Anker售后, y revisa el estado del certificado en la consulta de la CNCA o de la CQC.",
+    "label": "Modelos retirados y certificados 3C no válidos"
+   },
+   "capacity": {
+    "summary": "Hasta 100Wh no se necesita aprobación, de 100 a 160Wh se necesita aprobación de la aerolínea, y más de 160Wh está prohibido. Air China, en su aviso del 2026-08-04, y China Eastern permiten como máximo 2 baterías portátiles por pasajero. La OACI fijó un límite de 2 por pasajero desde el 2026-03-27, y ambas aerolíneas prohíben usar baterías portátiles durante el vuelo o guardarlas en los compartimentos superiores.",
+    "steps": "Lee los Wh en la etiqueta. Una unidad de 20000mAh suele tener unos 74Wh. Pide aprobación a la aerolínea para 100 a 160Wh, lleva como máximo dos y guárdalas debajo del asiento de enfrente.",
+    "label": "Límites de Wh y cantidad permitida"
+   },
+   "intl_flights": {
+    "summary": "El aviso de la CAAC y los avisos de Air China y China Eastern limitan la norma 3C a los vuelos domésticos, y ninguna página oficial la extiende a los vuelos internacionales. Un reporte de CCTV de julio de 2026 dice que las baterías portátiles compradas en el extranjero que cumplen los límites de Wh pasan en vuelos internacionales, pero cualquier tramo doméstico o conexión doméstica pasa por la revisión estricta de 3C.",
+    "steps": "En un vuelo internacional directo se acepta una batería portátil sin 3C que cumpla los límites de Wh y de cantidad. Si el viaje tiene algún tramo doméstico, lleva una unidad con 3C.",
+    "label": "¿La norma 3C aplica a vuelos internacionales?"
+   },
+   "cnca_lookup": {
+    "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",
+    "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre http://cx.cnca.cn/CertECloud/index/index/page o https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do e ingrésalo. 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas con código QR se pueden escanear directamente.",
+    "label": "Cómo verificar un certificado 3C"
+   },
+   "us_bought": {
+    "summary": "Las Anker y baterías portátiles similares del mercado de EE. UU. por lo general no tienen marca 3C. Un usuario reportó que le retuvieron una Anker comprada en EE. UU. en el aeropuerto de Guilin en septiembre de 2025, y en agosto de 2026 los usuarios seguían diciendo que los controles de seguridad domésticos sí revisan. Según un reporte de diciembre de 2025, una batería MagSafe de Apple pasó el control en SHA, pero quien lo publicó dijo que fue más que nada suerte. La tienda oficial de Anker en China vende modelos con certificado 3C, y en EE. UU. se vende un modelo de Xiaomi con 3C.",
+    "steps": "Antes de un vuelo doméstico en China, cambia a una batería portátil con la marca CCC en la carcasa, como una Anker de versión china o un modelo de Xiaomi con 3C. Una unidad sin 3C se puede enviar por correo o dejar guardada en el aeropuerto.",
+    "label": "Baterías portátiles compradas en EE. UU., como Anker"
+   }
+  }
+ }
 }

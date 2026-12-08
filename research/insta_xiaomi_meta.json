@@ -1,34 +1,34 @@
 [
-  {
-    "slug": "insta360-x5",
-    "name_zh": "影石 Insta360 X5",
-    "name_en": "Insta360 X5",
-    "brand": "Insta360",
-    "cn_price_cny": {
-      "value": 3798,
-      "note": "首发起售价",
-      "url": "https://news.insta360.com/insta360x5/",
-      "date": "2025-04-22"
-    },
-    "us_price_usd": {
-      "value": 549.99,
-      "note": "launch starting price",
-      "url": "https://www.prnewswire.com/news-releases/insta360-unveils-x5-the-smartest-toughest-360-camera-ever-made-302434726.html",
-      "date": "2025-04-22"
-    },
-    "launch_date": "2025-04-22",
-    "tldr_zh": "国行 X5 在美国基本能用：账号不绑定相机，海外 App 用邮箱或谷歌登录，固件版本与国际站一致，USB-C 充电。要把相机地区改成美国。最大的问题是保修，官方不支持全球联保，在美国只能付费维修。",
-    "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound, the app signs in with email or Google, firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only."
+ {
+  "slug": "insta360-x5",
+  "name_zh": "影石 Insta360 X5",
+  "name_en": "Insta360 X5",
+  "brand": "Insta360",
+  "cn_price_cny": {
+   "value": 3798,
+   "note": "首发起售价",
+   "url": "https://news.insta360.com/insta360x5/",
+   "date": "2025-04-22"
   },
-  {
-    "slug": "xiaomi-home",
-    "name_zh": "米家智能家居生态 国行设备",
-    "name_en": "Xiaomi Home / Mijia ecosystem (China-market devices)",
-    "brand": "Xiaomi",
-    "cn_price_cny": null,
-    "us_price_usd": null,
-    "launch_date": null,
-    "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
-    "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US, but the Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates."
-  }
+  "us_price_usd": {
+   "value": 549.99,
+   "note": "launch starting price",
+   "url": "https://www.prnewswire.com/news-releases/insta360-unveils-x5-the-smartest-toughest-360-camera-ever-made-302434726.html",
+   "date": "2025-04-22"
+  },
+  "launch_date": "2025-04-22",
+  "tldr_zh": "国行 X5 在美国基本能用：账号不绑定相机，海外 App 用邮箱或谷歌登录，固件版本与国际站一致，USB-C 充电。要把相机地区改成美国。最大的问题是保修，官方不支持全球联保，在美国只能付费维修。",
+  "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound, the app signs in with email or Google, firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only."
+ },
+ {
+  "slug": "xiaomi-home",
+  "name_zh": "米家智能家居生态 国行设备",
+  "name_en": "Xiaomi Home and Mijia, China-market devices",
+  "brand": "Xiaomi",
+  "cn_price_cny": null,
+  "us_price_usd": null,
+  "launch_date": null,
+  "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
+  "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US, but the Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates."
+ }
 ]

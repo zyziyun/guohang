@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import { products, rowText, shortLabel, productPath, pName } from '../core/evidence';
 import { m, localePath, type Locale } from '../core/i18n';
+import { SITE } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
 const V = s.voltage;
@@ -10,7 +11,9 @@ const powerRows = products.flatMap((p) => p.rows.filter((r) => r.key === 'power'
 const SOURCES = [{ label: V.srcVde, url: 'https://www.vde.com/topics-en/consumer-protection/power-supply-and-security-when-traveling', note: 'VDE, 2026-12-08' }];
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: V.title, inLanguage: s.meta.htmlLang,
-  dateModified: '2026-12-08', author: { '@type': 'Organization', name: s.siteName },
+  datePublished: '2026-12-08', dateModified: '2026-12-08', image: new URL('/og.png', SITE.url).toString(),
+  author: { '@type': 'Organization', name: s.siteName }, publisher: { '@type': 'Organization', name: s.siteName, logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', SITE.url).toString() } },
+  mainEntityOfPage: new URL(localePath(lang, '/voltage/'), SITE.url).toString(),
 }];
 ---
 <Base lang={lang} title={`${V.title} | ${s.siteName}`} description={V.desc} path="/voltage/" jsonLd={ld} current="voltage">

@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { m } from '../core/i18n';
-const zh = m('zh').notFound, en = m('en').notFound;
+const zh = m('zh').notFound, en = m('en').notFound, fr = m('fr').notFound, es = m('es').notFound;
 ---
 <Base lang="zh" title={`${zh.title} · ${en.title}`} description={en.body} path="/404/" noindex>
-  <article class="prose"><h1>{zh.title}</h1><p>{zh.body}</p><p lang="en">{en.title}. {en.body}</p>
-  <p><a class="cta" href="/zh/">{zh.home}</a>　<a class="cta ghost" href="/en/" lang="en">{en.home}</a></p></article>
+  <article class="prose"><h1>{zh.title}</h1><p>{zh.body}</p><p lang="en">{en.title}. {en.body}</p><p lang="fr">{fr.title}. {fr.body}</p><p lang="es">{es.title}. {es.body}</p>
+  <p><a class="cta" href="/zh/">{zh.home}</a>　<a class="cta ghost" href="/en/" lang="en">{en.home}</a>　<a class="cta ghost" href="/fr/" lang="fr">Français</a>　<a class="cta ghost" href="/es/" lang="es">Español</a></p></article>
 </Base>

@@ -10,7 +10,7 @@ const A = s.about;
 const rows = products.flatMap((p) => p.rows);
 const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: rows.filter((r) => r.status === 'unknown').length };
 ---
-<Base lang={lang} title={`${A.title} | ${s.siteName}`} description={A.desc} path="/about/" current="about">
+<Base lang={lang} title={`${A.title} | ${s.siteName}`} description={fmt(A.desc, { d: SITE.lastReviewed })} path="/about/" current="about">
   <article class="prose">
     <h1>{A.title}</h1>
     <p>{fmt(A.intro, vars)}</p>

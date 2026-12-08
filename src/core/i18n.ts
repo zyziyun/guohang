@@ -35,3 +35,11 @@ export function pickLocale(acceptLanguage: string | null | undefined): Locale {
   }
   return DEFAULT_LOCALE;
 }
+
+/** Meta descriptions over ~155 characters get cut by search engines; cut at a word or clause boundary instead. */
+export function clip(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const i = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('，'), cut.lastIndexOf('。'), cut.lastIndexOf(','), cut.lastIndexOf('、'));
+  return cut.slice(0, i > max * 0.6 ? i : max).replace(/[\s,，、。.;；:：]+$/, '') + '…';
+}

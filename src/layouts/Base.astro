@@ -2,11 +2,13 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { SITE, ANALYTICS, TOOLBOX, SOCIAL } from '../config/site';
-import { m, LOCALES, localePath, type Locale } from '../core/i18n';
+import { m, LOCALES, localePath, clip, type Locale } from '../core/i18n';
+import tokens from '../core/tokens.json';
 
 interface Props { lang: Locale; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string; ogImage?: string }
-const { lang, title, description, path, jsonLd = [], noindex = false, current, ogImage = '/og.png' } = Astro.props;
+const { lang, title, description: rawDesc, path, jsonLd = [], noindex = false, current, ogImage = '/og.png' } = Astro.props;
 const s = m(lang);
+const description = clip(rawDesc);
 const abs = (l: Locale) => new URL(localePath(l, path), SITE.url).toString();
 const og = new URL(ogImage, SITE.url).toString();
 ---
@@ -24,7 +26,7 @@ const og = new URL(ogImage, SITE.url).toString();
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <meta name="theme-color" content="#008573" />
+  <meta name="theme-color" content={tokens.color.acc.hex} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={s.siteName} />
   <meta property="og:title" content={title} />
@@ -43,7 +45,7 @@ const og = new URL(ogImage, SITE.url).toString();
 <body>
   <a class="skip" href="#main">{s.skip}</a>
   <header class="site-header"><div class="wrap row">
-    <a class="brand" href={localePath(lang, '/')}><img src="/favicon.svg" alt="" width="34" height="34" /><span class="bname">{s.siteName}</span></a>
+    <a class="brand" aria-label={s.siteName} href={localePath(lang, '/')}><img src="/favicon.svg" alt="" width="34" height="34" /><span class="bname">{s.siteName}</span></a>
     <nav aria-label={s.nav.main}>
       <a class="pill-link" href={localePath(lang, '/about/')} aria-current={current === 'about' ? 'page' : undefined}>{s.nav.method}</a>
       <details class="langs">
