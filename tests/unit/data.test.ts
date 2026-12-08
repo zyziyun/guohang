@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { build, validateCell } from '../../scripts/build-data.mjs';
 import { gate, isAnswered, isSourced } from '../../scripts/gate.mjs';
-import { products, statusLabel, faqJsonLd, reportUrl, tally, rowLabel } from '../../src/lib/evidence';
+import { products, statusLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle } from '../../src/core/evidence';
+import { LOCALES, m, pickLocale, plural } from '../../src/core/i18n';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const { products: built, errors } = build();
 
@@ -18,7 +20,7 @@ describe('research data', () => {
   it('every non-unknown row has at least one fetched source with a date', () => {
     for (const p of built) for (const r of p.rows) {
       if (r.status === 'unknown') continue;
-      expect(r.sources.some((s) => s.fetched && /^\d{4}-\d{2}-\d{2}$/.test(s.date)), `${p.slug}/${r.key}`).toBe(true);
+      expect(r.sources.some((s) => s.fetched && /^\d{4}-\d{2}-\d{2}$/.test(s.date ?? s.accessed ?? '')), `${p.slug}/${r.key}`).toBe(true);
     }
   });
   it('never cites a banned AI buying-guide domain', () => {
@@ -30,8 +32,20 @@ describe('research data', () => {
       for (const r of p.rows) expect(r.summary_zh + r.summary_en).not.toContain('—');
     }
   });
-  it('never dates a source in the future', () => {
-    for (const p of built) for (const r of p.rows) for (const s of r.sources) expect(s.date <= '2026-12-08', s.url).toBe(true);
+  it('never dates a source in the future, and access dates are not publish dates', () => {
+    for (const p of built) for (const r of p.rows) for (const s of r.sources) {
+      if (s.date) expect(s.date < '2026-12-08', `${s.url} ${s.date}`).toBe(true);
+      else expect(s.accessed).toBe('2026-12-08');
+    }
+  });
+  it('strips research notes from source titles', () => {
+    for (const p of built) for (const r of p.rows) for (const s of r.sources) expect(s.title).not.toMatch(/accessed|undated|updateTime/i);
+  });
+  it('row recency comes from dated sources only', () => {
+    for (const p of built) for (const r of p.rows) {
+      const max = r.sources.map((s) => s.date).filter(Boolean).sort().at(-1) ?? null;
+      expect(r.last_date).toBe(max);
+    }
   });
   it('src/data/products.json is in sync with research/', () => {
     expect(products.map((p) => p.rows.map((r) => r.status + r.summary_en))).toEqual(built.map((p) => p.rows.map((r) => r.status + r.summary_en)));
@@ -65,24 +79,30 @@ describe('day-1 gate', () => {
 });
 
 describe('labels', () => {
-  it('never renders a bare works label', () => {
-    for (const p of products) for (const r of p.rows) {
-      const zh = statusLabel(r, 'zh');
-      if (r.status === 'works') expect(zh).toMatch(/\d+ 个来源确认可用，最近一次 \d{4}-\d{2}-\d{2}/);
-      expect(zh).not.toBe('能用');
+  it('never renders a bare works label: every verdict carries a date or says the page is undated', () => {
+    for (const l of LOCALES) for (const p of products) for (const r of p.rows) {
+      if (r.status === 'unknown') continue;
+      expect(statusLabel(r, l), `${l} ${p.slug}/${r.key}`).toMatch(/\d{4}-\d{2}-\d{2}/);
     }
   });
-  it('labels unknown honestly in both languages', () => {
-    expect(statusLabel({ status: 'unknown', count: 0, last_date: null }, 'zh')).toBe('没查到可靠记录');
-    expect(statusLabel({ status: 'unknown', count: 0, last_date: null }, 'en')).toBe('No reliable data yet');
+  it('separates owner reports from official pages', () => {
+    const r = { status: 'works' as const, evidence: { owner: 2, official: 1, media: 0 } };
+    expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2 owner reports · 1 official page');
+    expect(evidenceLine(r, 'zh', '2026-12-08')).toBe('车主实测 2 份 · 官方页面 1 个');
+    expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched 2026-12-08');
   });
-  it('pluralizes English source counts', () => {
-    expect(statusLabel({ status: 'works', count: 1, last_date: '2026-01-01' }, 'en')).toContain('1 source,');
-    expect(statusLabel({ status: 'works', count: 3, last_date: '2026-01-01' }, 'en')).toContain('3 sources');
+  it('says when a verdict rests on undated pages', () => {
+    expect(statusLabel({ status: 'works', last_date: null, checked: '2026-12-08' }, 'en')).toBe('Works, source pages are undated, checked 2026-12-08');
   });
-  it('uses custom row labels for the power bank page', () => {
+  it('uses custom row labels for the power bank page in every locale', () => {
     const pb = products.find((p) => p.slug === 'power-bank-3c')!;
-    for (const r of pb.rows) expect(rowLabel(r, 'zh')).not.toBe(r.key);
+    for (const l of LOCALES) for (const r of pb.rows) expect(rowLabel(pb, r, l)).not.toBe(r.key);
+  });
+  it('topic pages do not run through the device title template', () => {
+    for (const slug of ['cn-phone-us', 'power-bank-3c', 'xiaomi-home']) {
+      const p = products.find((x) => x.slug === slug)!;
+      for (const l of LOCALES) expect(productTitle(p, l)).not.toMatch(/China-market China|国行国行|国行.*国行/);
+    }
   });
   it('tally sums to 6', () => {
     for (const p of products) expect(Object.values(tally(p)).reduce((a, b) => a + b, 0)).toBe(6);
@@ -97,8 +117,58 @@ describe('structured data and report links', () => {
   });
   it('prefills a GitHub issue with product and row', () => {
     const u = new URL(reportUrl('https://github.com/zyziyun/guohang/issues/new', products[0], 'en', 'firmware'));
+    expect(u.searchParams.get('body')).toContain('State or city');
     expect(u.searchParams.get('title')).toBe('[data point] dji-pocket-4 / firmware');
     expect(u.searchParams.get('labels')).toBe('data-point');
     expect(u.searchParams.get('body')).toContain('DJI Osmo Pocket 4');
+  });
+});
+
+describe('i18n core', () => {
+  const keys = (o: any, pre = ''): string[] => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? keys(v, pre + k + '.') : [pre + k]));
+  it('every locale has exactly the English key set', () => {
+    const en = keys(m('en')).sort();
+    for (const l of LOCALES) expect(keys(m(l)).sort(), l).toEqual(en);
+  });
+  it('no message is left untranslated or has an em-dash', () => {
+    const flat = (o: any): string[] => Object.values(o).flatMap((v: any) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : flat(v)));
+    for (const l of LOCALES) for (const v of flat(m(l))) expect(v, l).not.toContain('—');
+    for (const l of ['fr', 'es'] as const) {
+      const same = keys(m(l)).filter((k) => { const g = (o: any) => k.split('.').reduce((a, b) => a?.[b], o); return typeof g(m(l)) === 'string' && g(m(l)) === g(m('en')) && g(m('en')).length > 25; });
+      expect(same, l).toEqual([]);
+    }
+  });
+  it('every product row has fr and es text', () => {
+    for (const p of products) for (const l of ['fr', 'es'] as const) for (const r of p.rows) expect(p.i18n[l]?.rows[r.key]?.summary, `${l} ${p.slug}/${r.key}`).toBeTruthy();
+  });
+  it('picks a locale from Accept-Language with en fallback', () => {
+    expect(pickLocale('zh-CN,zh;q=0.9,en;q=0.8')).toBe('zh');
+    expect(pickLocale('fr-CA,fr;q=0.9')).toBe('fr');
+    expect(pickLocale('es-MX')).toBe('es');
+    expect(pickLocale('de-DE,ja;q=0.8')).toBe('en');
+    expect(pickLocale('')).toBe('en');
+  });
+  it('plural picks one and other', () => {
+    const g = { x_one: 'one', x_other: 'other' };
+    expect(plural(g, 'x', 1, 'en')).toBe('one');
+    expect(plural(g, 'x', 2, 'en')).toBe('other');
+    expect(plural(g, 'x', 1, 'fr')).toBe('one');
+  });
+  it('core stays platform-free: no DOM, Astro or framework imports', () => {
+    const dir = new URL('../../src/core/', import.meta.url);
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.ts'))) {
+      const src = readFileSync(new URL(f, dir), 'utf8');
+      expect(src, f).not.toMatch(/from ['"](astro|react|vue)|document\.|window\./);
+    }
+  });
+});
+
+describe('design tokens', () => {
+  it('global.css only references tokens that tokens.css defines', () => {
+    const css = readFileSync(new URL('../../src/styles/global.css', import.meta.url), 'utf8');
+    const tok = readFileSync(new URL('../../src/styles/tokens.css', import.meta.url), 'utf8');
+    const defined = new Set([...tok.matchAll(/--([\w-]+):/g)].map((x) => x[1]));
+    const used = [...new Set([...css.matchAll(/var\(--([\w-]+)\)/g)].map((x) => x[1]))];
+    expect(used.filter((u) => !defined.has(u))).toEqual([]);
   });
 });
