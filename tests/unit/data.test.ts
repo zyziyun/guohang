@@ -172,3 +172,36 @@ describe('design tokens', () => {
     expect(used.filter((u) => !defined.has(u))).toEqual([]);
   });
 });
+
+import { tokens, matches, isPhoneQuery } from '../../src/core/search';
+import { needsRecheck } from '../../src/core/evidence';
+
+describe('search', () => {
+  it('drops filler words, including Chinese typed without spaces', () => {
+    expect(tokens('pocket 4 国行')).toEqual(['pocket', '4']);
+    expect(tokens('P1S国行能用吗')).toEqual(['p1s']);
+    expect(tokens('Will my China version X5 work')).toEqual(['my', 'x5']);
+  });
+  it('needs every word to match, ignoring spaces inside names', () => {
+    expect(matches('DJI Osmo Pocket 4 大疆', 'pocket4 国行')).toBe(true);
+    expect(matches('米家 Xiaomi Home 扫地机 空气净化器', '米家 扫地机')).toBe(true);
+    expect(matches('Bambu Lab P1S', 'P1S H2D')).toBe(false);
+  });
+  it('spots phone band questions', () => {
+    expect(isPhoneQuery('iPhone 17 国行')).toBe(true);
+    expect(isPhoneQuery('Pocket 4')).toBe(false);
+  });
+});
+
+describe('labels and freshness', () => {
+  it('says "official pages say it works" when no owner has confirmed', () => {
+    expect(statusLabel({ status: 'works', last_date: '2026-10-01', checked: null, evidence: { owner: 0, official: 1, media: 0 } } as any, 'zh')).toContain(m('zh').status.long.works_official);
+    expect(statusLabel({ status: 'works', last_date: '2026-10-01', checked: null, evidence: { owner: 2, official: 0, media: 0 } } as any, 'zh')).toContain(m('zh').status.long.works);
+  });
+  it('flags policy rows older than 180 days but never spec rows or unknowns', () => {
+    expect(needsRecheck({ key: 'app', status: 'works', last_date: '2026-01-01' }, '2026-12-08')).toBe(true);
+    expect(needsRecheck({ key: 'app', status: 'works', last_date: '2026-10-01' }, '2026-12-08')).toBe(false);
+    expect(needsRecheck({ key: 'power', status: 'works', last_date: '2020-01-01' }, '2026-12-08')).toBe(false);
+    expect(needsRecheck({ key: 'app', status: 'unknown', last_date: '2020-01-01' }, '2026-12-08')).toBe(false);
+  });
+});

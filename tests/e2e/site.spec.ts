@@ -69,7 +69,14 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await page.fill('#q', 'zzzz');
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(0);
   await expect(page.locator('#nohit')).toBeVisible();
-  await expect(page.locator('#nohit a')).toHaveAttribute('href', /issues\/new/);
+  await expect(page.locator('#nohit a[href*="issues/new"]')).toBeVisible();
+  await expect(page.locator('#nohit a[href*="kimovil"]')).toBeHidden();
+  await page.fill('#q', 'pocket 4 国行');
+  await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
+  await page.fill('#q', 'P1S国行能用吗');
+  await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
+  await page.fill('#q', 'iPhone 17 国行');
+  await expect(page.locator('#nohit')).toContainText('Kimovil');
   await page.fill('#q', '');
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(12);
 });
