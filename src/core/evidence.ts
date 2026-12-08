@@ -26,7 +26,7 @@ export const GROUP_ORDER = ['dji', 'bambu', 'insta360', 'xiaomi', 'phone', 'powe
 const tr = (p: Product, l: Locale) => p.i18n?.[l];
 
 export const pName = (p: Product, l: Locale) => (l === 'zh' ? p.name_zh : l === 'en' ? p.name_en : tr(p, l)?.name ?? p.name_en);
-export const pTldr = (p: Product, l: Locale) => (l === 'zh' ? p.tldr_zh : l === 'en' ? p.tldr_en : tr(p, l)?.tldr ?? p.tldr_en);
+export const pTldr = (p: Product, l: Locale) => localizeDates(l === 'zh' ? p.tldr_zh : l === 'en' ? p.tldr_en : tr(p, l)?.tldr ?? p.tldr_en, l);
 
 export function rowText(p: Product, r: Row, l: Locale) {
   if (l === 'zh') return { summary: r.summary_zh, steps: r.steps_zh };
@@ -67,9 +67,19 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, che
 
 /** Pages that are a topic rather than one device read badly in the device title template. */
 export const isTopic = (p: Product) => ['phone', 'powerbank', 'xiaomi'].includes(p.group);
+/** Name without the brand prefix, for compact chips: "Osmo Pocket 4", "P1S". */
+export function shortName(p: Product, l: Locale) {
+  const brands = [p.brand, '大疆', '拓竹', '影石', 'DJI', 'Bambu Lab', 'Insta360'].filter(Boolean);
+  const n = pName(p, l);
+  const b = brands.find((x) => n.startsWith(x + ' ') && n.length > x.length + 3);
+  return b ? n.slice(b.length + 1) : n;
+}
+
 export function productTitle(p: Product, l: Locale) {
   const P = m(l).product;
-  return fmt(isTopic(p) ? P.topicTitle : P.title, { name: pName(p, l) });
+  const t = fmt(isTopic(p) ? P.topicTitle : P.title, { name: pName(p, l) });
+  // Search results cut titles near 65 characters; a long topic name stands on its own.
+  return t.length <= 68 ? t : pName(p, l);
 }
 export function productH1(p: Product, l: Locale) {
   const P = m(l).product;

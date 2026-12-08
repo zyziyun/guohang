@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import { products, rowText, shortLabel, productPath, pName } from '../core/evidence';
-import { m, localePath, type Locale } from '../core/i18n';
+import { m, localePath, fmtDate, type Locale } from '../core/i18n';
 import { SITE } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
 const V = s.voltage;
 const powerRows = products.flatMap((p) => p.rows.filter((r) => r.key === 'power').map((r) => ({ p, r })));
-const SOURCES = [{ label: V.srcVde, url: 'https://www.vde.com/topics-en/consumer-protection/power-supply-and-security-when-traveling', note: 'VDE, 2026-12-08' }];
+const SOURCES = [{ label: V.srcVde, url: 'https://www.vde.com/topics-en/consumer-protection/power-supply-and-security-when-traveling', note: `VDE, ${fmtDate('2026-12-08', lang)}` }];
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: V.title, inLanguage: s.meta.htmlLang,
   datePublished: '2026-12-08', dateModified: '2026-12-08', image: new URL(`/og/${lang}.png`, SITE.url).toString(),

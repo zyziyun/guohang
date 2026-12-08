@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProduct, products, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, fmtDate, fmtMoney, type Locale } from '../core/i18n';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, localizeDates, localToday, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
 const hasEmail = !isPlaceholder(REPORT.email);
@@ -41,7 +41,7 @@ const R = s.report;
       {p.cn_price && <div><dt>{P.priceCn}</dt><dd><a href={p.cn_price.url} rel="nofollow noopener">{fmtMoney(p.cn_price.amount, 'CNY', lang)}</a></dd></div>}
       {p.us_price && <div><dt>{P.priceUs}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{fmtMoney(p.us_price.amount, 'USD', lang)}{p.us_price.sale ? ', ' + fmt(P.sale, { p: fmtMoney(p.us_price.sale, 'USD', lang) }) : ''}</a></dd></div>}
       {p.launch_date && <div><dt>{P.launched}</dt><dd>{fmtDate(p.launch_date, lang)}</dd></div>}
-      <div><dt>{P.newest}</dt><dd>{p.newest_source}</dd></div>
+      <div><dt>{P.newest}</dt><dd>{fmtDate(p.newest_source, lang)}</dd></div>
       <div><dt>{P.checked}</dt><dd>{fmtDate(SITE.lastReviewed, lang)}</dd></div>
     </dl>
   </div>
@@ -49,7 +49,7 @@ const R = s.report;
   {note && (
     <section class="note">
       <h2>{note.title}</h2>
-      {note.body.map((para) => <p>{para}</p>)}
+      {note.body.map((para) => <p>{localizeDates(para, lang)}</p>)}
       <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · {fmtDate(l.date, lang)}</li>)}</ul>
     </section>
   )}
@@ -114,9 +114,10 @@ const R = s.report;
   </script>
   <script>
     import { reportText, issueUrl, mailUrl } from '../core/evidence';
+    import { localToday } from '../core/i18n';
     const f = document.getElementById('dp') as HTMLFormElement | null;
     const dateIn = f?.querySelector<HTMLInputElement>('input[name=date]');
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localToday();
     if (dateIn) {
       dateIn.max = today;
       dateIn.addEventListener('input', () => dateIn.setCustomValidity(dateIn.value > today ? f!.dataset.future || '' : ''));

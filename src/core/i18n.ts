@@ -48,11 +48,23 @@ export function clip(input: string, max = 155): string {
 
 const DATE_LOCALE: Record<Locale, string> = { zh: 'zh-CN', en: 'en-US', fr: 'fr-FR', es: 'es-ES' };
 
-/** 2025-12-22 as each reader writes it: 2025年12月22日, Dec 22, 2025, 22 déc. 2025, 22 dic 2025. */
+/**
+ * Dates as each reader writes them: 2025-12-22 in Chinese, which is what Chinese sources print,
+ * Dec 22, 2025 in English, 22 déc. 2025 in French, 22 dic 2025 in Spanish. Month-only dates work too.
+ */
 export function fmtDate(iso: string | null | undefined, l: Locale): string {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso ?? '';
-  const d = new Date(iso + 'T12:00:00Z');
-  return new Intl.DateTimeFormat(DATE_LOCALE[l], { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(d);
+  if (!iso) return '';
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(iso), month = /^\d{4}-\d{2}$/.test(iso);
+  if (l === 'zh' || (!day && !month)) return iso;
+  const d = new Date((month ? iso + '-15' : iso) + 'T12:00:00Z');
+  const opts: Intl.DateTimeFormatOptions = month ? { year: 'numeric', month: 'long', timeZone: 'UTC' } : { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' };
+  return new Intl.DateTimeFormat(DATE_LOCALE[l], opts).format(d);
+}
+
+/** Today's date in the reader's own time zone, as YYYY-MM-DD. */
+export function localToday(now = new Date()): string {
+  const z = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${z(now.getMonth() + 1)}-${z(now.getDate())}`;
 }
 
 /** ISO dates inside running text, rewritten for en, fr and es. Chinese keeps ISO, which reads naturally there. */
