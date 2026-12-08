@@ -24,7 +24,7 @@
         "title": "Bambu Lab Region Lock (China), post 77",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
-        "owner_report": false,
+        "owner_report": true,
         "date": "2024-08-13",
         "fetched": true,
         "quote": "Hello, how about a1 combo? I cannot log in as well."
@@ -317,7 +317,7 @@
         "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
         "publisher": "github.com",
         "type": "github",
-        "owner_report": false,
+        "owner_report": true,
         "date": "2026-09-02",
         "fetched": true,
         "quote": "a global bambulab.com account cannot bind the printer"
@@ -327,7 +327,7 @@
         "title": "Bambu Lab Region Lock (China), post 35",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
-        "owner_report": false,
+        "owner_report": true,
         "date": "2024-01-04",
         "fetched": true,
         "quote": "contacting their Chinese support they indicated to me that even a VPN wouldn’t allow"
@@ -360,7 +360,7 @@
         "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
         "publisher": "github.com",
         "type": "github",
-        "owner_report": false,
+        "owner_report": true,
         "date": "2026-09-02",
         "fetched": true,
         "quote": "a global bambulab.com account cannot bind the printer"

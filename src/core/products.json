@@ -18,7 +18,7 @@
    "us_price": null,
    "tldr_zh": "大疆说 Pocket 4 的 FCC 授权还在等待中，所以美国没有发售，也没有官方售后。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
    "tldr_en": "The Pocket 4 is not sold in the US because DJI says its FCC authorization is still pending, and DJI offers no US support. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
-   "newest_source": "2026-12-01",
+   "newest_source": "2026-12-07",
    "rows": [
     {
      "key": "account",
@@ -86,6 +86,18 @@
        "accessed": null,
        "fetched": true,
        "quote": "I was planning to buy a Pocket 4P and bring it back."
+      },
+      {
+       "url": "https://dronexl.co/2026/07/29/dji-osmo-pocket-4-4p-amazon-us-prices/",
+       "title": "DJI Osmo Pocket 4 And 4P Are Both On Amazon In The US. The pre-activation note is on a Pocket 4P listing, not a Pocket 4",
+       "publisher": "dronexl.co",
+       "type": "news",
+       "owner_report": false,
+       "context": true,
+       "date": "2026-07-29",
+       "accessed": null,
+       "fetched": true,
+       "quote": "the device has been activated prior to export"
       }
      ]
     },
@@ -232,9 +244,9 @@
      "evidence": {
       "owner": 0,
       "official": 2,
-      "media": 4
+      "media": 5
      },
-     "last_date": "2026-08-21",
+     "last_date": "2026-12-07",
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
@@ -314,6 +326,18 @@
        "accessed": null,
        "fetched": true,
        "quote": "Best Buy is only stocking the Osmo Pocket 3"
+      },
+      {
+       "url": "https://dronexl.co/2026/12/07/dji-flip-389-amazon-pocket-4-590-action-4-199/",
+       "title": "DJI Flip Is $389 on Amazon, $120 Above Its Black Friday Price",
+       "publisher": "dronexl.co",
+       "type": "news",
+       "owner_report": false,
+       "context": false,
+       "date": "2026-12-07",
+       "accessed": null,
+       "fetched": true,
+       "quote": "never set a US price, so third-party sellers set it on Amazon"
       }
      ]
     },
@@ -325,7 +349,7 @@
      "evidence": {
       "owner": 0,
       "official": 2,
-      "media": 3
+      "media": 4
      },
      "last_date": "2026-10-21",
      "checked": "2026-12-08",
@@ -395,6 +419,18 @@
        "accessed": null,
        "fetched": true,
        "quote": "it's easier for waranty work if needed"
+      },
+      {
+       "url": "https://dronexl.co/2026/07/29/dji-osmo-pocket-4-4p-amazon-us-prices/",
+       "title": "DJI Osmo Pocket 4 And 4P Are Both On Amazon In The US, At Prices DJI Never Set",
+       "publisher": "dronexl.co",
+       "type": "news",
+       "owner_report": false,
+       "context": false,
+       "date": "2026-07-29",
+       "accessed": null,
+       "fetched": true,
+       "quote": "Buying either of these means buying without manufacturer support."
       }
      ]
     }
@@ -1756,9 +1792,9 @@
      "label_en": null,
      "status": "no",
      "evidence": {
-      "owner": 2,
+      "owner": 3,
       "official": 1,
-      "media": 1
+      "media": 0
      },
      "last_date": "2026-09-22",
      "checked": null,
@@ -1786,7 +1822,7 @@
        "title": "Bambu Lab Region Lock (China), post 77",
        "publisher": "forum.bambulab.com",
        "type": "forum_dp",
-       "owner_report": false,
+       "owner_report": true,
        "context": false,
        "date": "2024-08-13",
        "accessed": null,
@@ -2205,9 +2241,9 @@
      "label_en": null,
      "status": "no",
      "evidence": {
-      "owner": 2,
+      "owner": 4,
       "official": 1,
-      "media": 2
+      "media": 0
      },
      "last_date": "2026-09-22",
      "checked": null,
@@ -2259,7 +2295,7 @@
        "title": "bambu-p1-offline-update-outside-china README",
        "publisher": "github.com",
        "type": "github",
-       "owner_report": false,
+       "owner_report": true,
        "context": false,
        "date": "2026-09-02",
        "accessed": null,
@@ -2271,7 +2307,7 @@
        "title": "Bambu Lab Region Lock (China), post 35",
        "publisher": "forum.bambulab.com",
        "type": "forum_dp",
-       "owner_report": false,
+       "owner_report": true,
        "context": false,
        "date": "2024-01-04",
        "accessed": null,
@@ -2286,9 +2322,9 @@
      "label_en": null,
      "status": "works_with_steps",
      "evidence": {
-      "owner": 1,
+      "owner": 2,
       "official": 0,
-      "media": 2
+      "media": 1
      },
      "last_date": "2026-09-02",
      "checked": null,
@@ -2316,7 +2352,7 @@
        "title": "bambu-p1-offline-update-outside-china README",
        "publisher": "github.com",
        "type": "github",
-       "owner_report": false,
+       "owner_report": true,
        "context": false,
        "date": "2026-09-02",
        "accessed": null,
@@ -5417,7 +5453,7 @@
    ],
    "i18n": {
     "fr": {
-     "name": "Batteries externes sur les vols en Chine ou vers la Chine, règle 3C",
+     "name": "Batteries externes en vol vers ou en Chine, règle 3C",
      "tldr": "Depuis le 2025-06-28, les batteries externes sans marquage 3C, avec un marquage peu lisible ou issues d'un lot rappelé sont interdites sur les vols intérieurs chinois, et le contrôle restait strict en 2026. Les Anker et modèles similaires achetés aux États-Unis n'ont généralement pas le 3C et sont retenues au contrôle avant les vols intérieurs. Les vols internationaux directs ne contrôlent en général pas le 3C, mais les limites en Wh et le plafond de deux par passager s'appliquent.",
      "rows": {
       "domestic_rule": {
@@ -5453,7 +5489,7 @@
      }
     },
     "es": {
-     "name": "Baterías portátiles en vuelos dentro de China o hacia China, norma 3C",
+     "name": "Baterías portátiles en vuelos a o dentro de China, norma 3C",
      "tldr": "Desde el 2025-06-28 están prohibidas en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca poco legible o de un lote retirado del mercado, y en 2026 la norma se seguía aplicando con rigor. Las Anker y similares compradas en EE. UU. por lo general no tienen 3C y suelen retenerlas en el control de los vuelos domésticos. En los vuelos internacionales directos por lo general no revisan la 3C, pero sí aplican los límites de Wh y el máximo de dos por pasajero.",
      "rows": {
       "domestic_rule": {

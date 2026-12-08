@@ -336,7 +336,7 @@
     }
   },
   "power-bank-3c": {
-    "name": "Baterías portátiles en vuelos dentro de China o hacia China, norma 3C",
+    "name": "Baterías portátiles en vuelos a o dentro de China, norma 3C",
     "tldr": "Desde el 2025-06-28 están prohibidas en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca poco legible o de un lote retirado del mercado, y en 2026 la norma se seguía aplicando con rigor. Las Anker y similares compradas en EE. UU. por lo general no tienen 3C y suelen retenerlas en el control de los vuelos domésticos. En los vuelos internacionales directos por lo general no revisan la 3C, pero sí aplican los límites de Wh y el máximo de dos por pasajero.",
     "rows": {
       "domestic_rule": {

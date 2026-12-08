@@ -336,7 +336,7 @@
     }
   },
   "power-bank-3c": {
-    "name": "Batteries externes sur les vols en Chine ou vers la Chine, règle 3C",
+    "name": "Batteries externes en vol vers ou en Chine, règle 3C",
     "tldr": "Depuis le 2025-06-28, les batteries externes sans marquage 3C, avec un marquage peu lisible ou issues d'un lot rappelé sont interdites sur les vols intérieurs chinois, et le contrôle restait strict en 2026. Les Anker et modèles similaires achetés aux États-Unis n'ont généralement pas le 3C et sont retenues au contrôle avant les vols intérieurs. Les vols internationaux directs ne contrôlent en général pas le 3C, mais les limites en Wh et le plafond de deux par passager s'appliquent.",
     "rows": {
       "domestic_rule": {

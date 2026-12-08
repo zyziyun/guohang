@@ -44,6 +44,16 @@
         "date": "2026-05-20",
         "fetched": true,
         "quote": "I was planning to buy a Pocket 4P and bring it back."
+      },
+      {
+        "url": "https://dronexl.co/2026/07/29/dji-osmo-pocket-4-4p-amazon-us-prices/",
+        "title": "DJI Osmo Pocket 4 And 4P Are Both On Amazon In The US. The pre-activation note is on a Pocket 4P listing, not a Pocket 4",
+        "publisher": "dronexl.co",
+        "type": "news",
+        "date": "2026-07-29",
+        "fetched": true,
+        "context": true,
+        "quote": "the device has been activated prior to export"
       }
     ]
   },
@@ -141,7 +151,7 @@
     "row": "radio",
     "status": "no",
     "confirm_count": 4,
-    "last_date": "2026-08-21",
+    "last_date": "2026-12-07",
     "summary_zh": "这里的“不行”指 FCC 授权和美国渠道，不是说 Wi-Fi 在美国物理上用不了。FCC 在 2025 年 12 月 22 日把 FY2025 NDAA 第 1709 条所列的 DJI 通信和视频设备加入 Covered List，之后新设备不能再拿 FCC 授权。没有找到标准版 Pocket 4 的 FCC 授权，大疆说授权申请仍在等待中，美国官方渠道不卖；Pocket 4P 在 fccid.io 上显示 2025 年 12 月 22 日有授权记录，但大疆同样没在美国发售。",
     "summary_en": "The \"no\" here is about FCC authorization and US retail, not whether the Wi-Fi physically works in the US. On 2025-12-22 the FCC added the DJI communications and video equipment named in FY2025 NDAA Section 1709 to the Covered List, which blocks new FCC authorizations. No grant was found for the standard Pocket 4 and DJI says its application is still pending and it is not sold through US channels; the Pocket 4P shows a grant dated 2025-12-22 on fccid.io, yet DJI did not release it in the US either.",
     "sources": [
@@ -198,6 +208,15 @@
         "date": "2026-08-21",
         "fetched": true,
         "quote": "Best Buy is only stocking the Osmo Pocket 3"
+      },
+      {
+        "url": "https://dronexl.co/2026/12/07/dji-flip-389-amazon-pocket-4-590-action-4-199/",
+        "title": "DJI Flip Is $389 on Amazon, $120 Above Its Black Friday Price",
+        "publisher": "dronexl.co",
+        "type": "news",
+        "date": "2026-12-07",
+        "fetched": true,
+        "quote": "never set a US price, so third-party sellers set it on Amazon"
       }
     ]
   },
@@ -257,6 +276,15 @@
         "date": "2026-06-11",
         "fetched": true,
         "quote": "it's easier for waranty work if needed"
+      },
+      {
+        "url": "https://dronexl.co/2026/07/29/dji-osmo-pocket-4-4p-amazon-us-prices/",
+        "title": "DJI Osmo Pocket 4 And 4P Are Both On Amazon In The US, At Prices DJI Never Set",
+        "publisher": "dronexl.co",
+        "type": "news",
+        "date": "2026-07-29",
+        "fetched": true,
+        "quote": "Buying either of these means buying without manufacturer support."
       }
     ]
   },
