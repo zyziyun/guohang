@@ -4,17 +4,19 @@ const tokens = JSON.parse(readFileSync(new URL('../src/core/tokens.json', import
 const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 export const PAIRS = [
   ['ink', 'card', 4.5], ['ink', 'bg', 4.5], ['mute', 'card', 4.5], ['mute', 'bg', 4.5], ['acc', 'card', 4.5], ['acc-ink', 'acc', 4.5],
-  ['acc-strong', 'bg', 4.5], ['ink', 'acc-soft', 4.5], ['acc-ink', 'ink', 4.5], ['ok', 'card', 4.5], ['warn', 'card', 4.5], ['no', 'card', 4.5],
+  ['acc-strong', 'bg', 4.5, 'eyebrow, crumb and links on the grey page'], ['ink', 'acc-soft', 4.5], ['acc-ink', 'ink', 4.5], ['ok', 'card', 4.5], ['warn', 'card', 4.5], ['no', 'card', 4.5],
   ['no', 'no-bg', 4.5], ['warn-strong', 'card', 4.5], ['warn-strong', 'warn-bg', 4.5], ['ink', 'soft', 3],
+  // Source links sit on the grey list items, so they use teal-12; teal-11 there is 4.01:1.
+  ['acc-strong', 'bg', 4.5, 'source links in .srclist'],
   ['acc-ink', 'ok', 3], ['acc-ink', 'warn', 3], ['acc-ink', 'no', 3], ['acc-ink', 'unk', 3],
 ];
 let bad = 0;
 for (const [mode, set] of [['light', tokens.color], ['dark', tokens.colorDark]]) {
   const ratio = (a, b) => { const [x, y] = [lum(set[a].hex), lum(set[b].hex)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-  for (const [fg, bg, min] of PAIRS) {
+  for (const [fg, bg, min, where] of PAIRS) {
     const r = ratio(fg, bg);
     if (r < min) bad++;
-    console.log(`${mode} ${fg} on ${bg}: ${r.toFixed(2)} ${r >= min ? 'ok' : 'FAIL'} (min ${min})`);
+    console.log(`${mode} ${fg} on ${bg}: ${r.toFixed(2)} ${r >= min ? 'ok' : 'FAIL'} (min ${min})${where ? ` ${where}` : ''}`);
   }
 }
 console.log(`${PAIRS.length * 2} pairs, ${bad} failing`);

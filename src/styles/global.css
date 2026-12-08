@@ -124,7 +124,8 @@ details.src summary::before{content:"＋";margin-right:6px}
 details.src[open] summary::before{content:"－"}
 .srclist{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;font-size:calc(var(--fs) - 1px);line-height:1.6}
 .srclist li{background:var(--bg);border-radius:12px;padding:12px 14px}
-.srclist a{font-weight:700;word-break:break-word}
+/* teal-11 is 4.01:1 on the slate-3 list item, so source links use teal-12 there */
+.srclist a{font-weight:700;color:var(--acc-strong)}
 .srclist .m{color:var(--mute);display:block}
 .srclist q{display:block;color:var(--ink);font-style:normal;margin-top:4px}
 .rowreport{display:inline-flex;min-height:48px;align-items:center;font-size:calc(var(--fs) - 1px);font-weight:700;color:var(--mute)}
@@ -206,10 +207,10 @@ details.src[open] summary::before{content:"－"}
 .vlist a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:48px;color:var(--ink);text-decoration:none}
 .vlist a b{flex:1 1 auto;min-width:0}.vlist a span{font-weight:800}
 .vlist p{margin:4px 0 0}
-
 .vlist .vmeta{display:flex;flex-direction:column;font-size:calc(var(--fs) - 1px);font-weight:600}
 .vlist .vmeta .ev{color:var(--mute)}
 .vlist .tag-inf{margin-top:0}
+
 .evidence,.rowcard h3,.verdict,.rowcard h3 .lbl{min-width:0}
 .prose ul li a{display:inline-flex;min-height:48px;align-items:center}
 @media(max-width:480px){.lead-card{padding:18px}.lead-card h2{font-size:24px}}
