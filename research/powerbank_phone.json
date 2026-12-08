@@ -119,7 +119,7 @@
     "confirm_count": 4,
     "last_date": "2026-08-04",
     "summary_zh": "100Wh及以下无需航司批准，100到160Wh需航司批准，超过160Wh禁止携带；国航2026年8月公告和东航页面规定每人最多2块。国际民航组织2026年3月27日起限每人最多两个充电宝并禁止机上为充电宝充电，国航和东航也禁止机上用充电宝给设备供电、禁止放行李架。",
-    "summary_en": "Up to 100Wh needs no approval, 100 to 160Wh needs airline approval, and over 160Wh is banned. Air China (2026-08-04) and China Eastern allow at most 2 power banks per passenger, ICAO set a 2 per passenger limit from 2026-03-27, and both airlines ban using power banks in flight or storing them in overhead bins.",
+    "summary_en": "Up to 100Wh needs no approval, 100 to 160Wh needs airline approval, and over 160Wh is banned. Air China in its 2026-08-04 notice and China Eastern allow at most 2 power banks per passenger, ICAO set a 2 per passenger limit from 2026-03-27, and both airlines ban using power banks in flight or storing them in overhead bins.",
     "steps_zh": "看铭牌 Wh 值；20000mAh 一般约74Wh。100到160Wh 先联系航司批准，最多带两块，全程放座椅下方。",
     "steps_en": "Read the Wh rating on the label; a 20000mAh unit is usually about 74Wh. Get airline approval for 100 to 160Wh, carry at most two, and keep them under the seat in front.",
     "sources": [
@@ -148,7 +148,7 @@
         "type": "news",
         "date": "2026-03-28",
         "fetched": true,
-        "quote": "限定每名乘客最多携带两个充电宝"
+        "quote": "规定每名民航乘客最多只能携带两个充电宝"
       },
       {
         "url": "https://www.caac.gov.cn/XXGK/XXGK/TZTG/201511/t20151105_11173.html",
@@ -463,7 +463,7 @@
     "summary_zh": "坛友2025年报告除华为外，国行小米、一加、vivo、OPPO 都能直接装谷歌套件不用刷机，但小米国行 HyperOS 用不了 Android Auto，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。",
     "summary_en": "2025 forum reports say China-market Xiaomi, OnePlus, vivo and OPPO can install Google services without flashing, except Huawei; Android Auto does not work on China HyperOS Xiaomi but does on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
     "steps_zh": "小米在设置里搜索 谷歌基础服务 并打开，再从应用商店装 Google Play；首次激活谷歌服务要能访问 Google 的网络，在美国直接可以。",
-    "steps_en": "On Xiaomi, search Settings for 谷歌基础服务 (Google basic services), turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
+    "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services,, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
     "sources": [
       {
         "url": "https://www.uscardforum.com/t/topic/406156/2",

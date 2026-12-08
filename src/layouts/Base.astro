@@ -1,0 +1,76 @@
+---
+import '@radix-ui/colors/slate.css';
+import '@radix-ui/colors/teal.css';
+import '@radix-ui/colors/green.css';
+import '@radix-ui/colors/amber.css';
+import '@radix-ui/colors/red.css';
+import '../styles/global.css';
+import { SITE, ANALYTICS, TOOLBOX, SOCIAL } from '../config/site';
+import { t, href, altPath } from '../i18n/ui';
+import type { Lang } from '../lib/evidence';
+
+interface Props { lang: Lang; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string }
+const { lang, title, description, path, jsonLd = [], noindex = false, current } = Astro.props;
+const s = t(lang);
+const canonical = new URL(href(lang, path), SITE.url).toString();
+const zhUrl = new URL(href('zh', path), SITE.url).toString();
+const enUrl = new URL(href('en', path), SITE.url).toString();
+const og = new URL('/og.png', SITE.url).toString();
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={zhUrl} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#008573" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={s.siteName} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og} />
+  {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  {ANALYTICS.plausibleDomain && <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>}
+</head>
+<body>
+  <a class="skip" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+  <header class="site-header"><div class="wrap row">
+    <a class="brand" href={href(lang, '/')}><img src="/favicon.svg" alt="" width="34" height="34" /><span>{s.siteName}</span></a>
+    <nav aria-label={lang === 'zh' ? '主导航' : 'Main'}>
+      <a class="pill-link hide-sm" href={href(lang, '/about/')} aria-current={current === 'about' ? 'page' : undefined}>{s.nav.method}</a>
+      <a class="pill-link" href={altPath(lang, href(lang, path))} hreflang={lang === 'zh' ? 'en' : 'zh-CN'} lang={lang === 'zh' ? 'en' : 'zh-CN'}>{s.langSwitch}</a>
+    </nav>
+  </div></header>
+  <main id="main" class="wrap"><slot /></main>
+  <footer class="site-footer"><div class="wrap cols">
+    <div>
+      <h2>{s.siteName}</h2>
+      <p style="margin:0">{s.disclaimer}</p>
+      <p style="margin:6px 0 0">{s.checked} {SITE.lastReviewed}</p>
+      <a href={href(lang, '/about/')}>{s.about}</a><a href={href(lang, '/privacy/')}>{s.privacy}</a><a href={SITE.repo} rel="noopener">{s.footerData}</a>
+    </div>
+    <div>
+      <h2>{s.toolbox}</h2>
+      <ul>{TOOLBOX.map((x) => <li><a href={x.url}>{lang === 'zh' ? x.zh : x.en}</a></li>)}</ul>
+    </div>
+    <div>
+      {(SOCIAL.xiaohongshu || SOCIAL.x) && <h2>{lang === 'zh' ? '关注更新' : 'Follow'}</h2>}
+      {SOCIAL.xiaohongshu && <a href={SOCIAL.xiaohongshu} rel="noopener">小红书</a>}
+      {SOCIAL.x && <a href={SOCIAL.x} rel="noopener">X</a>}
+    </div>
+  </div></footer>
+</body>
+</html>

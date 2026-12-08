@@ -239,8 +239,8 @@
     "status": "no",
     "confirm_count": 4,
     "last_date": "2026-09-02",
-    "summary_zh": "国行 P1S 绑定国际账号会报 IOT Error Region Limited。2024 年起还加了 IP 检查，有车主用中国手机号和中国版 App 也绑不上。拓竹客服表示无法解除。",
-    "summary_en": "A China P1S shows IOT Error Region Limited when bound to a global account. Since early 2024 an IP check was added, and an owner with a Chinese number and the China app still could not bind. Support says it cannot remove the lock.",
+    "summary_zh": "国行 P1S 绑定国际账号会报 IOT Error Region Limited。2024 年起还加了 IP 检查，有车主用中国手机号和中国版 App 也绑不上。有车主联系拓竹中国客服，得到的答复是用 VPN 也绑不上。",
+    "summary_en": "A China P1S shows IOT Error Region Limited when bound to a global account. Since early 2024 an IP check was added, and an owner with a Chinese number and the China app still could not bind. An owner who contacted Bambu China support was told even a VPN would not allow binding.",
     "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
     "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
     "sources": [
@@ -279,6 +279,15 @@
         "date": "2026-09-02",
         "fetched": true,
         "quote": "a global bambulab.com account cannot bind the printer"
+      },
+      {
+        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/35",
+        "title": "Bambu Lab Region Lock (China), post 35",
+        "publisher": "forum.bambulab.com",
+        "type": "forum_dp",
+        "date": "2024-01-04",
+        "fetched": true,
+        "quote": "contacting their Chinese support they indicated to me that even a VPN wouldn’t allow"
       }
     ]
   },
@@ -328,8 +337,8 @@
     "status": "works_with_steps",
     "confirm_count": 2,
     "last_date": "2026-09-02",
-    "summary_zh": "有人在台湾用国行 P1S 实测，不需要任何账号就能用 SD 卡离线升级，中国站和全球站 P1 固件是同一个版本。中国站离线包在美国网络也能下载。",
-    "summary_en": "An owner in Taiwan tested a China P1S and updated it by SD card with no account; the China and global P1 builds share the same build hash. The China site offline packages downloaded from a US connection on 2026-12-08.",
+    "summary_zh": "台湾一位车主在一台国行 P1S 上实测，不登录任何账号，打印机屏幕上就有离线升级选项，中国站离线包在境外也能直接下载，中国站和全球站 P1 固件是同一份构建；他的文档没有写出完整刷完离线包的结果。2024 年另有车主用局域网 MQTT 方式给国行 P1S 升级成功。",
+    "summary_en": "An owner in Taiwan checked a China P1S with no account and found the Update Offline option on screen, the China site packages downloadable from outside China, and the China and global P1 builds sharing the same build hash; the write-up does not report a completed SD card update. A 2024 forum owner did update a China P1S through LAN MQTT.",
     "steps_zh": "先看打印机屏幕 设置 固件 里有没有离线升级。有的话，从 bambulab.cn 下载 P1 离线包，不解压不改名，放进 FAT32 的 microSD 卡根目录。低于 01.09.01.00 要先升到跳板版本 01.09.01.00 再升最新版。没有离线选项的老固件，社区做法是用局域网 MQTT 触发一次官方升级。",
     "steps_en": "Check Settings, Firmware on the printer for Update Offline. If present, download the P1 offline package from bambulab.cn, keep it zipped and unrenamed, put it on a FAT32 microSD root. Below 01.09.01.00, update to the bridge build 01.09.01.00 first. Older firmware without the option has a community MQTT route to trigger one official update.",
     "sources": [
@@ -374,11 +383,11 @@
   {
     "product": "bambu-p1s",
     "row": "power",
-    "status": "works",
+    "status": "works_with_steps",
     "confirm_count": 1,
     "last_date": "2023-07-13",
-    "summary_zh": "拓竹官方 P1S 规格书标注输入电压 100 到 240 伏 50/60 赫兹，美国 120 伏直接可用。这是全球规格书，中国站的 P1S 单独规格页没找到；插头类型没有核实。",
-    "summary_en": "Bambu's official P1S spec sheet lists 100 to 240 VAC 50/60 Hz, so US 120 V works. This is the global sheet; a separate China P1S spec page was not found, and the plug type was not verified.",
+    "summary_zh": "拓竹官方 P1S 规格书标注输入电压 100 到 240 伏 50/60 赫兹，所以推断国行 P1S 在美国 120 伏也能用。这是全球规格书，没找到中国站单独的 P1S 规格页，国行单台铭牌和插头也没有核实。",
+    "summary_en": "Bambu's official P1S spec sheet lists 100 to 240 VAC 50/60 Hz, so a China P1S should run on US 120 V; this is an inference. It is the global sheet, no separate China P1S spec page was found, and a China unit's label and plug were not checked.",
     "sources": [
       {
         "url": "https://store.bblcdn.com/s7/default/9e9c1948dd61491199a52c3f1497b9c7/bambu-lab-P1S-tech-specs.pdf",
@@ -389,7 +398,10 @@
         "fetched": true,
         "quote": "Input Voltage 100-240 VAC, 50/60 Hz"
       }
-    ]
+    ],
+    "inferred": true,
+    "steps_zh": "买之前让卖家拍铭牌，确认写的是 100 到 240 伏；国行电源线插头如果不是美标，换一根美标电源线。",
+    "steps_en": "Ask the seller for a photo of the rating label showing 100 to 240 V; if the China power cord does not fit US outlets, use a US power cord."
   },
   {
     "product": "bambu-p1s",
@@ -566,8 +578,8 @@
     "status": "no",
     "confirm_count": 2,
     "last_date": "2026-12-08",
-    "summary_zh": "P2S 分 100 到 120 伏和 200 到 240 伏两个电压版本，美国卖的是 100 到 120 伏版。中国电网是 220 伏，国行机按官方说法应是高压版，插美国普通 120 伏插座不能用；国行单台铭牌没有亲眼核实。",
-    "summary_en": "The P2S comes in separate 100 to 120 V and 200 to 240 V versions, and the US store sells the 100 to 120 V one. Since China mains is 220 V, a China unit should be the high-voltage version and will not run on a normal US 120 V outlet; a China unit's label was not checked directly.",
+    "summary_zh": "P2S 分 100 到 120 伏和 200 到 240 伏两个电压版本，美国卖的是 100 到 120 伏版。中国电网是 220 伏，所以推断国行机是高压版，插美国普通 120 伏插座不能用；这是推断，国行单台铭牌没有亲眼核实。",
+    "summary_en": "The P2S comes in separate 100 to 120 V and 200 to 240 V versions, and the US store sells the 100 to 120 V one. Since China mains is 220 V, we infer a China unit is the high-voltage version and will not run on a normal US 120 V outlet; no China unit label was checked directly.",
     "steps_zh": "买之前让卖家拍铭牌确认电压。若是 200 到 240 伏版，需要 240 伏电源，普通美国插座不行。",
     "steps_en": "Ask the seller for a photo of the rating label before buying. A 200 to 240 V unit needs a 240 V supply, which normal US outlets do not provide.",
     "sources": [
@@ -589,16 +601,17 @@
         "fetched": true,
         "quote": "Voltage: 100-120 VAC, 50/60 Hz"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "bambu-p2s",
     "row": "radio",
-    "status": "works",
+    "status": "works_with_steps",
     "confirm_count": 1,
     "last_date": "2025-11-18",
-    "summary_zh": "FCC ID 2A6J8-PF004U 在 2025 年 11 月获批，第三方资料把它对应为 P2S，但 FCC 页面本身没写 P2S 名字。P2S 在美国官网有售。国行 P2S 能在海外连 Wi-Fi 用局域网的证据只有一个。FCC Covered List 没有列出拓竹。",
-    "summary_en": "FCC ID 2A6J8-PF004U was granted in November 2025 and third parties map it to the P2S, though the FCC page does not name the P2S. The P2S is on the US store. Only one source shows a China P2S running on Wi-Fi in LAN mode abroad. The FCC Covered List does not name Bambu Lab.",
+    "summary_zh": "FCC ID 2A6J8-PF004U 在 2025 年 11 月获批，第三方资料把它对应为 P2S，但 FCC 页面本身没写 P2S 名字。P2S 在美国官网有售。国行 P2S 能在海外连 Wi-Fi 用局域网模式，只有一个 GitHub 项目可以佐证，属于推断。FCC Covered List 没有列出拓竹。",
+    "summary_en": "FCC ID 2A6J8-PF004U was granted in November 2025 and third parties map it to the P2S, though the FCC page does not name the P2S. The P2S is on the US store. That a China P2S runs on Wi-Fi in LAN mode abroad rests on a single GitHub project, so treat it as an inference. The FCC Covered List does not name Bambu Lab.",
     "sources": [
       {
         "url": "https://fccid.io/2A6J8-PF004U",
@@ -627,7 +640,10 @@
         "fetched": true,
         "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act"
       }
-    ]
+    ],
+    "inferred": true,
+    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 输入序列号和访问码直连。",
+    "steps_en": "Turn on LAN Only mode on the printer screen and connect from Bambu Studio with the serial number and access code."
   },
   {
     "product": "bambu-p2s",
@@ -802,8 +818,8 @@
     "status": "no",
     "confirm_count": 3,
     "last_date": "2026-12-08",
-    "summary_zh": "H2D 分高低电压版本，最大功率 2200 瓦每 220 伏或 1320 瓦每 110 伏，官方要求按地区电压购买。美国卖的是 100 到 120 伏版，国行按 220 伏电网应是高压版，美国普通插座不能用；国行单台铭牌没有亲眼核实。",
-    "summary_en": "The H2D has separate low and high voltage versions, 2200 W at 220 V or 1320 W at 110 V, and Bambu says to buy the version for your region. The US store sells the 100 to 120 V version; a China unit should be the 220 V version and will not run on a normal US outlet. A China unit's label was not checked directly.",
+    "summary_zh": "H2D 分高低电压版本，最大功率 2200 瓦每 220 伏或 1320 瓦每 110 伏，官方要求按地区电压购买。美国卖的是 100 到 120 伏版，按中国 220 伏电网推断国行是高压版，美国普通插座不能用；这是推断，国行单台铭牌没有亲眼核实。",
+    "summary_en": "The H2D has separate low and high voltage versions, 2200 W at 220 V or 1320 W at 110 V, and Bambu says to buy the version for your region. The US store sells the 100 to 120 V version; we infer a China unit is the 220 V version and will not run on a normal US outlet. No China unit label was checked directly.",
     "steps_zh": "买之前让卖家拍铭牌确认电压。高压版需要 240 伏电源和足够的功率，普通美国插座不行。",
     "steps_en": "Ask the seller for a photo of the rating label first. A high-voltage unit needs a 240 V supply with enough capacity, which normal US outlets do not provide.",
     "sources": [
@@ -834,7 +850,8 @@
         "fetched": true,
         "quote": "Voltage Range: 100-120 V"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "bambu-h2d",

@@ -1,0 +1,6 @@
+---
+import Product from '../../../../views/Product.astro';
+import { products } from '../../../../lib/evidence';
+export function getStaticPaths() { return products.map((p) => ({ params: { slug: p.slug } })); }
+---
+<Product lang="en" slug={Astro.params.slug} />

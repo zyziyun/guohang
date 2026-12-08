@@ -1,0 +1,10 @@
+---
+import StatusIcon from './StatusIcon.astro';
+import type { Lang } from '../lib/evidence';
+const { lang } = Astro.props as { lang: Lang };
+const items = lang === 'zh'
+  ? [['works', '可用：写明几个来源、最近一次日期'], ['works_with_steps', '要折腾：能用，但要按步骤绕过去'], ['mixed', '有分歧：有人成功也有人失败'], ['no', '不行：有证据说明用不了'], ['unknown', '没查到：没有可靠记录，不猜']]
+  : [['works', 'Works: with source count and latest date'], ['works_with_steps', 'Workaround: works if you follow steps'], ['mixed', 'Mixed: reports go both ways'], ['no', 'No: evidence says it does not work'], ['unknown', 'No data: nothing reliable, we do not guess']];
+---
+<div class="legend"><b>{lang === 'zh' ? '标签怎么读。没有一个标签是单独的“能用”，每条都带来源和日期。' : 'How to read the labels. No label is a bare "works": each one carries sources and a date.'}</b>
+{items.map(([st, txt]) => <span><StatusIcon status={st as any} size="sm" />{txt}</span>)}</div>

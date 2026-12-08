@@ -10,19 +10,19 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-        "title": "Activating Your Handheld Products, US region page (undated, accessed 2026-12-08)",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-09-03",
         "fetched": true,
         "quote": "Osmo Pocket 4P/Osmo Pocket 4/Osmo Pocket 3 requires activation through the DJI Mimo App."
       },
       {
         "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (undated, accessed 2026-12-08)",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-08-27",
         "fetched": true,
         "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
       },
@@ -75,10 +75,10 @@
       },
       {
         "url": "https://support.dji.com/help/content?customId=zh-cn03400006728&spaceId=34&re=CN&lang=zh-CN",
-        "title": "DJI Mimo App 直播操作指南 (undated, accessed 2026-12-08)",
+        "title": "DJI Mimo App 直播操作指南 (page updateTime 2026-10-16, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-16",
         "fetched": true,
         "quote": "海外地区：Facebook、YouTube、RTMP（Osmo Pocket 4 系列暂不支持 Facebook、YouTube）"
       }
@@ -139,8 +139,8 @@
     "status": "no",
     "confirm_count": 4,
     "last_date": "2026-08-21",
-    "summary_zh": "FCC 在 2025 年 12 月 22 日把 FY2025 NDAA 第 1709 条所列的 DJI 通信和视频设备加入 Covered List，之后新设备不能再拿 FCC 授权。没有找到标准版 Pocket 4 的 FCC 授权，大疆说授权申请仍在等待中，美国官方渠道不卖；Pocket 4P 在 fccid.io 上显示 2025 年 12 月 22 日有授权记录，但大疆同样没在美国发售。",
-    "summary_en": "On 2025-12-22 the FCC added the DJI communications and video equipment named in FY2025 NDAA Section 1709 to the Covered List, which blocks new FCC authorizations. No grant was found for the standard Pocket 4 and DJI says its application is still pending and it is not sold through US channels; the Pocket 4P shows a grant dated 2025-12-22 on fccid.io, yet DJI did not release it in the US either.",
+    "summary_zh": "这里的“不行”指 FCC 授权和美国渠道，不是说 Wi-Fi 在美国物理上用不了。FCC 在 2025 年 12 月 22 日把 FY2025 NDAA 第 1709 条所列的 DJI 通信和视频设备加入 Covered List，之后新设备不能再拿 FCC 授权。没有找到标准版 Pocket 4 的 FCC 授权，大疆说授权申请仍在等待中，美国官方渠道不卖；Pocket 4P 在 fccid.io 上显示 2025 年 12 月 22 日有授权记录，但大疆同样没在美国发售。",
+    "summary_en": "The \"no\" here is about FCC authorization and US retail, not whether the Wi-Fi physically works in the US. On 2025-12-22 the FCC added the DJI communications and video equipment named in FY2025 NDAA Section 1709 to the Covered List, which blocks new FCC authorizations. No grant was found for the standard Pocket 4 and DJI says its application is still pending and it is not sold through US channels; the Pocket 4P shows a grant dated 2025-12-22 on fccid.io, yet DJI did not release it in the US either.",
     "sources": [
       {
         "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf",
@@ -211,10 +211,10 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-        "title": "保修政策介绍 (undated, accessed 2026-12-08)",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-05-13",
         "fetched": true,
         "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
       },
@@ -229,10 +229,10 @@
       },
       {
         "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-        "title": "About DJI Care Refresh International Warranty Service (undated, accessed 2026-12-08)",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
         "publisher": "repair.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-21",
         "fetched": true,
         "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2."
       },
@@ -267,19 +267,19 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-        "title": "Activating Your Handheld Products, US region page (undated, accessed 2026-12-08)",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-09-03",
         "fetched": true,
         "quote": "Osmo Pocket 4P/Osmo Pocket 4/Osmo Pocket 3 requires activation through the DJI Mimo App."
       },
       {
         "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (undated, accessed 2026-12-08)",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-08-27",
         "fetched": true,
         "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
       },
@@ -300,8 +300,8 @@
     "status": "works",
     "confirm_count": 2,
     "last_date": "2026-12-01",
-    "summary_zh": "Pocket 3 用的就是全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面。账号可以用手机号或邮箱，不必是加86号码。Google 上那些说国行要用 Mimo 中国版并强制微信登录的说法来自 AI 写的 alibaba 指南，互相矛盾，不可信。",
-    "summary_en": "The Pocket 3 uses the single global DJI Mimo app, identical in the US and China App Stores, with English. A DJI account can be a phone number or an email. Claims that China units need a China-only Mimo and WeChat login come from AI-written alibaba guides that contradict each other and were not used.",
+    "summary_zh": "Pocket 3 用的就是全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面。账号可以用手机号或邮箱，不必是 +86 号码。没有找到官方说法要求国行机用单独的中国版 App 或微信登录。",
+    "summary_en": "The Pocket 3 uses the single global DJI Mimo app, identical in the US and China App Stores, with English. A DJI account can be a phone number or an email. No official source says China units need a separate China-only app or a WeChat login.",
     "sources": [
       {
         "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
@@ -323,10 +323,10 @@
       },
       {
         "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (undated, accessed 2026-12-08)",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-08-27",
         "fetched": true,
         "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
       }
@@ -356,7 +356,7 @@
         "publisher": "dl.djicdn.com",
         "type": "official",
         "date": "2025-08-26",
-        "fetched": false,
+        "fetched": true,
         "quote": "Firmware Version: v01.06.10.04"
       }
     ]
@@ -441,19 +441,19 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-        "title": "保修政策介绍 (undated, accessed 2026-12-08)",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-05-13",
         "fetched": true,
         "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
       },
       {
         "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-        "title": "保修政策介绍 (undated, accessed 2026-12-08)",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-05-13",
         "fetched": true,
         "quote": "DJI 大疆会根据当地的库存情况酌情处理，且只提供付费服务"
       },
@@ -468,19 +468,19 @@
       },
       {
         "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-        "title": "About DJI Care Refresh International Warranty Service (undated, accessed 2026-12-08)",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
         "publisher": "repair.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-21",
         "fetched": true,
         "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2."
       },
       {
         "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-        "title": "About DJI Care Refresh International Warranty Service (undated, accessed 2026-12-08)",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
         "publisher": "repair.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-21",
         "fetched": true,
         "quote": "must be purchased in the same country or region."
       },
@@ -506,19 +506,19 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-        "title": "Activating Your Handheld Products, US region page (undated, accessed 2026-12-08)",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-09-03",
         "fetched": true,
         "quote": "needs to be activated via DJI Mimo when it is used for the first time"
       },
       {
         "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (undated, accessed 2026-12-08)",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-08-27",
         "fetched": true,
         "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
       }
@@ -662,10 +662,10 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-        "title": "保修政策介绍 (undated, accessed 2026-12-08)",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-05-13",
         "fetched": true,
         "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
       },
@@ -680,19 +680,19 @@
       },
       {
         "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-        "title": "About DJI Care Refresh International Warranty Service (undated, accessed 2026-12-08)",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
         "publisher": "repair.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-21",
         "fetched": true,
         "quote": "Osmo 360 Series: Osmo 360."
       },
       {
         "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-        "title": "About DJI Care Refresh International Warranty Service (undated, accessed 2026-12-08)",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
         "publisher": "repair.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-21",
         "fetched": true,
         "quote": "must be purchased in the same country or region."
       }
@@ -711,19 +711,19 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-        "title": "Activating Your Handheld Products, US region page (undated, accessed 2026-12-08)",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-09-03",
         "fetched": true,
         "quote": "you need to connect to the DJI Mimo app for activation before use"
       },
       {
         "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (undated, accessed 2026-12-08)",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-08-27",
         "fetched": true,
         "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
       },
@@ -885,10 +885,10 @@
     "sources": [
       {
         "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-        "title": "保修政策介绍 (undated, accessed 2026-12-08)",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
         "publisher": "support.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-05-13",
         "fetched": true,
         "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
       },
@@ -903,19 +903,19 @@
       },
       {
         "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-        "title": "About DJI Care Refresh International Warranty Service (undated, accessed 2026-12-08)",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
         "publisher": "repair.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-21",
         "fetched": true,
         "quote": "Osmo Action Series: Osmo Action 6, Osmo Action 5 Pro"
       },
       {
         "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-        "title": "About DJI Care Refresh International Warranty Service (undated, accessed 2026-12-08)",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
         "publisher": "repair.dji.com",
         "type": "official",
-        "date": "2026-12-08",
+        "date": "2026-10-21",
         "fetched": true,
         "quote": "must be purchased in the same country or region."
       }

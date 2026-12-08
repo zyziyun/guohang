@@ -37,16 +37,17 @@
         "fetched": true,
         "quote": "you need to update the camera's location to your current country or region"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "insta360-x5",
     "row": "app",
-    "status": "works",
+    "status": "works_with_steps",
     "confirm_count": 1,
     "last_date": "2026-12-08",
-    "summary_zh": "同一个 Insta360 App 按地区提供不同登录方式。中国大陆可用 +86 手机号或微信，其他地区用邮箱、Apple ID、Facebook 或谷歌账号，不需要 +86 手机号。",
-    "summary_en": "The Insta360 app offers different sign-in methods by region. Mainland China supports +86 phone and WeChat, while other regions use email, Apple ID, Facebook or Google, so no +86 number is needed.",
+    "summary_zh": "官方 App 手册写明，同一个 Insta360 App 按地区提供不同登录方式。中国大陆可用 +86 手机号或微信，其他地区用邮箱、Apple ID、Facebook 或谷歌账号，所以推断国行机在美国不需要 +86 手机号。没有找到国行 X5 在美国登录的一手报告。",
+    "summary_en": "The official app manual says the one Insta360 app offers sign-in methods by region: mainland China gets +86 phone and WeChat, other regions get email, Apple ID, Facebook or Google. So a China X5 in the US should not need a +86 number, but this is an inference with no first-hand China X5 report.",
     "sources": [
       {
         "url": "https://onlinemanual.insta360.com/app/zh-cn/operation_tutorial/page_introduction/account-setting",
@@ -58,17 +59,18 @@
         "quote": "其他国家及地区：支持使用邮箱、Apple ID、Facebook、谷歌账号登录"
       }
     ],
-    "steps_zh": "",
-    "steps_en": ""
+    "steps_zh": "在美国登录时选邮箱、Apple ID 或谷歌账号；再按账号一栏的步骤把相机所在区域设为美国。",
+    "steps_en": "Sign in with email, Apple ID or Google in the US, then set the camera region to the United States as in the account row.",
+    "inferred": true
   },
   {
     "product": "insta360-x5",
     "row": "firmware",
-    "status": "works",
+    "status": "works_with_steps",
     "confirm_count": 2,
     "last_date": "2026-11-12",
-    "summary_zh": "国际站和中国站 X5 固件下载页列出同一个版本 v1.14.21，日期都是 2026-11-12。手册说明可以通过 App 升级，或者把固件文件拷到相机里离线升级。没有在国行机上一手验证过。",
-    "summary_en": "The global and China X5 firmware pages list the same version v1.14.21 dated 2026-11-12. Updates can go through the app or by copying the firmware file to the camera. This was not verified first-hand on a China unit.",
+    "summary_zh": "国际站和中国站 X5 固件下载页列出同一个版本 v1.14.21。手册说明可以通过 App 升级，或者把固件文件拷到相机里离线升级。国行机能否正常升级是根据版本一致推断的，没有在国行机上一手验证过。",
+    "summary_en": "The global and China X5 firmware pages list the same version v1.14.21. Updates can go through the app or by copying the firmware file to the camera. That a China unit updates normally is inferred from the matching versions; it was not verified first-hand on a China unit.",
     "steps_zh": "App 连接后在我的，设备设置，固件版本里升级；或从官网下载 Insta360X5FW.bin，用数据线文件传输模式拷到相机根目录。",
     "steps_en": "Update in the app under Me, Device Settings, Firmware Version, or download Insta360X5FW.bin from insta360.com and copy it to the camera over USB in file transfer mode.",
     "sources": [
@@ -90,7 +92,8 @@
         "fetched": true,
         "quote": "部分固件可能采用灰度发布策略，逐步随机推送给用户"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "insta360-x5",
@@ -198,15 +201,6 @@
         "date": "2026-12-08",
         "fetched": true,
         "quote": "如果需要在非购买区域指定维修中心维修，影石Insta360会根据当地的库存情况酌情处理，且仅能提供付费服务"
-      },
-      {
-        "url": "https://insta360eu.zendesk.com/hc/en-us/articles/28263116826130-Activation-Time-Extended-Warranty",
-        "title": "Activation Time & (Extended) Warranty, Insta360EU Zendesk (behind sign-in when opened; seen only as search snippet, date approx. mid 2025)",
-        "publisher": "insta360eu.zendesk.com",
-        "type": "official",
-        "date": "2025-07-01",
-        "fetched": false,
-        "quote": "you can still claim the warranty"
       }
     ],
     "steps_zh": "",
@@ -227,9 +221,9 @@
         "url": "https://new.c.mi.com/global/post/2291166",
         "title": "Google Play Version of Xiaomi Home App Will No Longer Support Mainland China Services",
         "publisher": "new.c.mi.com (Xiaomi Community, Xiaomi News)",
-        "type": "official",
+        "type": "forum_dp",
         "date": "2026-06-29",
-        "fetched": true,
+        "fetched": false,
         "quote": "The notice appears in Xiaomi Home version 11.6.602.4004"
       },
       {
@@ -275,7 +269,7 @@
         "type": "forum_dp",
         "date": "2024-07-30",
         "fetched": true,
-        "quote": "the app said it only works on Chinese Mainland"
+        "quote": "got a message that this Hub works only on Chinese Mainland"
       },
       {
         "url": "https://community.home-assistant.io/t/these-are-the-mijia-hub-gateway-devices-compatible-with-all-servers/491449",
@@ -301,10 +295,10 @@
     "sources": [
       {
         "url": "https://www.renick.io/en/blog/post/xiaomi-home-using-chinese-and-european-gadgets-simultaneously",
-        "title": "Smart Home: Using Chinese and European Gadgets Simultaneously, Renick Büttner (page shows only '2 years ago'; accessed 2026-12-08)",
+        "title": "Smart Home: Using Chinese and European Gadgets Simultaneously, Renick Büttner (last modified 2024-04-19; page shows a render-time publish date)",
         "publisher": "renick.io",
         "type": "review",
-        "date": "2026-12-08",
+        "date": "2024-04-19",
         "fetched": true,
         "quote": "The language settings are independent of this."
       },

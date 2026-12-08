@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../lib/evidence';
+import { t } from '../i18n/ui';
+import { ANALYTICS, ADS } from '../config/site';
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+---
+<Base lang={lang} title={`${s.privacy} | ${s.siteName}`} description={lang === 'zh' ? '国行能用吗的隐私说明。' : 'Privacy notice.'} path="/privacy/">
+  <article class="prose">
+    {lang === 'zh' ? (<>
+      <h1>隐私</h1>
+      <p>本站是静态网页，没有账号，没有 cookie，不收集个人信息。</p>
+      <p>提交数据时，表单只在你的浏览器里拼出一个 GitHub issue 链接。是否发出、用哪个 GitHub 账号发，由你在 GitHub 上决定，内容会公开。</p>
+      <p>{ANALYTICS.plausibleDomain ? '本站用 Plausible 统计访问量，它不用 cookie，不记录个人身份。' : '本站目前没有开启访问统计。'}</p>
+      <p>{ADS.enabled ? '本站展示 Google AdSense 广告，Google 可能使用 cookie。' : '本站目前没有广告。'}</p>
+    </>) : (<>
+      <h1>Privacy</h1>
+      <p>This is a static site with no accounts and no cookies. It collects no personal data.</p>
+      <p>The data-point form only builds a GitHub issue link in your browser. You decide on GitHub whether to send it and from which account, and the content is public.</p>
+      <p>{ANALYTICS.plausibleDomain ? 'Visits are counted with Plausible, which uses no cookies and records no identity.' : 'Analytics are not turned on.'}</p>
+      <p>{ADS.enabled ? 'This site shows Google AdSense ads, and Google may use cookies.' : 'This site shows no ads.'}</p>
+    </>)}
+  </article>
+</Base>

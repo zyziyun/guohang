@@ -1,0 +1,6 @@
+---
+import type { Status } from '../lib/evidence';
+const { status, size } = Astro.props as { status: Status; size?: 'sm' };
+const glyph: Record<Status, string> = { works: '✓', works_with_steps: '!', mixed: '±', no: '✕', unknown: '?' };
+---
+<span class={`ic b-${status}${size === 'sm' ? ' sm' : ''}`} aria-hidden="true">{glyph[status]}</span>
