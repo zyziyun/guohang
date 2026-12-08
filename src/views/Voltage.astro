@@ -16,7 +16,7 @@ const ld = [{
   mainEntityOfPage: new URL(localePath(lang, '/voltage/'), SITE.url).toString(),
 }];
 ---
-<Base lang={lang} title={`${V.title} | ${s.siteName}`} description={V.desc} path="/voltage/" jsonLd={ld} current="voltage">
+<Base lang={lang} title={V.title} description={V.desc} path="/voltage/" jsonLd={ld} current="voltage">
   <article class="prose">
     <h1>{V.h1}</h1>
     <p class="sub">{V.intro}</p>

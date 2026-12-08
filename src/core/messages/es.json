@@ -17,7 +17,7 @@
   "disclaimer": "Solo como referencia. Lo que digan el fabricante y las fuentes oficiales tiene prioridad. No es asesoría de compra ni legal.",
   "home": {
     "title": "¿Funcionará mi gadget chino en EE. UU.? Revisado punto por punto",
-    "desc": "¿Una DJI Pocket 4, una Bambu Lab P1S o una Insta360 X5 versión china se activa, se actualiza, funciona con 120 V y tiene servicio técnico en EE. UU.? 12 productos, 72 puntos, cada uno con fecha y fuente.",
+    "desc": "¿Una DJI Pocket 4, una Bambu Lab P1S o una Insta360 X5 versión china se activa, se actualiza, funciona con 120 V y tiene servicio técnico en EE. UU.? 12 productos, 72 puntos, cada uno con fecha y fuente, o marcado como no encontrado.",
     "heroTitle": "¿Vas a traer un gadget versión china a EE. UU.? Mira qué funciona de verdad",
     "heroSub": "12 productos, 6 revisiones cada uno. Cada punto indica cuántas fuentes lo respaldan y qué tan reciente es la última. Si no hay nada confiable, lo decimos.",
     "searchLabel": "Buscar productos",
@@ -109,7 +109,7 @@
     "reportRow": "Aportar a este punto",
     "related": "Relacionados",
     "stepDown": "¿Necesitas un convertidor elevador de voltaje?",
-    "faqQ": "{name} versión china en EE. UU.: {row}",
+    "faqQ": "{name} versión china en EE. UU.: ¿{row}?",
     "topicTitle": "{name}: qué funciona, revisado punto por punto",
     "topicH1": "{name}, punto por punto",
     "faqTopic": "¿{row}?",

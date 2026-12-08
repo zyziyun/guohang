@@ -34,12 +34,15 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
   <meta property="og:description" content={description} />
   <meta property="og:url" content={abs(lang)} />
   <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={title} />
   <meta property="og:locale" content={s.meta.ogLocale} />
   {LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={m(l).meta.ogLocale} />)}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={og} />
+  <meta name="twitter:image:alt" content={title} />
   {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   {ANALYTICS.plausibleDomain && <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>}
   {ADS.enabled && !isPlaceholder(ADS.client) && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>}

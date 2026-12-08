@@ -69,6 +69,8 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, che
 export const isTopic = (p: Product) => ['phone', 'powerbank', 'xiaomi'].includes(p.group);
 /** Name without the brand prefix, for compact chips: "Osmo Pocket 4", "P1S". */
 export function shortName(p: Product, l: Locale) {
+  // Topic pages have no model number to keep, so their chip is the category name.
+  if (isTopic(p)) return (m(l).groups as Record<string, string>)[p.group];
   const brands = [p.brand, '大疆', '拓竹', '影石', 'DJI', 'Bambu Lab', 'Insta360'].filter(Boolean);
   const n = pName(p, l);
   const b = brands.find((x) => n.startsWith(x + ' ') && n.length > x.length + 3);
@@ -124,7 +126,9 @@ export const productPath = (slug: string, l: Locale) => localePath(l, `/p/${slug
 function faqName(p: Product, r: Row, l: Locale): string {
   const row = rowLabel(p, r, l);
   if (isTopic(p) && /[?？]$/.test(row)) return row;
-  return fmt(isTopic(p) ? m(l).product.faqTopic : m(l).product.faqQ, { name: pName(p, l), row });
+  // After a colon, French and Spanish continue in lower case: "… : compte et cloud ?". Acronyms such as FCC stay.
+  const r2 = (l === 'fr' || l === 'es') && !isTopic(p) && /^[A-ZÀ-Ý][a-zà-ÿ]/.test(row) ? row[0].toLowerCase() + row.slice(1) : row;
+  return fmt(isTopic(p) ? m(l).product.faqTopic : m(l).product.faqQ, { name: pName(p, l), row: r2 });
 }
 
 export function faqJsonLd(p: Product, l: Locale) {

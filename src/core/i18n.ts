@@ -42,6 +42,9 @@ export function clip(input: string, max = 155): string {
   const text = input.replace(/EE\. UU\./g, 'EE.\u00a0UU.');
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
+  // Prefer ending on a full sentence when one ends in the last 45% of the budget.
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('? '), cut.lastIndexOf('？'), cut.lastIndexOf('! '));
+  if (sentence > max * 0.55) return cut.slice(0, sentence + 1).trim();
   const i = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('，'), cut.lastIndexOf('。'), cut.lastIndexOf(','), cut.lastIndexOf('、'));
   return cut.slice(0, i > max * 0.6 ? i : max).replace(/[\s,，、。.;；:：]+$/, '') + '…';
 }
@@ -70,7 +73,10 @@ export function localToday(now = new Date()): string {
 /** ISO dates inside running text, rewritten for en, fr and es. Chinese keeps ISO, which reads naturally there. */
 export function localizeDates(text: string, l: Locale): string {
   if (l === 'zh' || !text) return text;
-  return text.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (x) => fmtDate(x, l));
+  let out = text.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (x) => fmtDate(x, l));
+  // Translated prose sometimes writes "USD 549.99"; show it as each locale writes money.
+  if (l !== 'en') out = out.replace(/\bUSD\s?(\d+(?:\.\d+)?)\b/g, (_, n) => fmtMoney(Number(n), 'USD', l));
+  return out;
 }
 
 export function fmtMoney(n: number, currency: 'CNY' | 'USD', l: Locale): string {

@@ -17,7 +17,7 @@
   "disclaimer": "À titre indicatif. Le fabricant et les sources officielles font foi. Ceci n'est ni un conseil d'achat ni un avis juridique.",
   "home": {
     "title": "Mon gadget chinois marchera-t-il aux États-Unis ? Point par point",
-    "desc": "DJI Pocket 4, Bambu Lab P1S ou Insta360 X5 version chinoise : peut-on l'activer, le mettre à jour, le brancher en 120 V et le faire réparer aux États-Unis ? 12 produits, 72 points, chacun avec une date et une source.",
+    "desc": "DJI Pocket 4, Bambu Lab P1S ou Insta360 X5 version chinoise : peut-on l'activer, le mettre à jour, le brancher en 120 V et le faire réparer aux États-Unis ? 12 produits, 72 points, chacun daté et sourcé, ou signalé comme introuvable.",
     "heroTitle": "Vous rapportez un gadget version chinoise aux États-Unis ? Voyez ce qui marche vraiment",
     "heroSub": "12 produits, 6 vérifications chacun. Chaque point indique combien de sources le confirment et la date de la plus récente. Faute de source fiable, nous le disons.",
     "searchLabel": "Rechercher un produit",
@@ -109,7 +109,7 @@
     "reportRow": "Compléter ce point",
     "related": "À voir aussi",
     "stepDown": "Besoin d'un convertisseur élévateur de tension ?",
-    "faqQ": "{name} version chinoise aux États-Unis : {row}",
+    "faqQ": "{name} version chinoise aux États-Unis : {row} ?",
     "topicTitle": "{name} : ce qui marche, vérifié point par point",
     "topicH1": "{name}, point par point",
     "faqTopic": "{row} ?",
