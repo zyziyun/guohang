@@ -147,11 +147,7 @@ export function fmtDate(iso: string | null | undefined, l: Locale): string {
   return l === 'fr' && day && iso.endsWith('-01') ? out.replace(/^1(?=\u00a0)/, '1er') : out;
 }
 
-/** Today's date in the reader's own time zone, as YYYY-MM-DD. */
-export function localToday(now = new Date()): string {
-  const z = (n: number) => String(n).padStart(2, '0');
-  return `${now.getFullYear()}-${z(now.getMonth() + 1)}-${z(now.getDate())}`;
-}
+export { localToday } from './report';
 
 /** ISO dates inside running text, rewritten for en, fr and es. Chinese uses ISO everywhere, so 2025 年 12 月 22 日 becomes 2025-12-22. */
 export function localizeDates(text: string, l: Locale): string {

@@ -115,8 +115,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
     <div class="pgrid">{others.map((x) => <ProductCard p={x} lang={lang} />)}</div></section>
 
   <script>
-    import { reportText, issueUrl, mailUrl } from '../core/evidence';
-    import { localToday } from '../core/i18n';
+    import { reportText, issueUrl, mailUrl, localToday } from '../core/report';
     const f = document.getElementById('dp') as HTMLFormElement | null;
     const dateIn = f?.querySelector<HTMLInputElement>('input[name=date]');
     const today = localToday();
