@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import { products, rowText, shortLabel, productPath, nbName } from '../core/evidence';
-import { m, localePath, fmtDate, type Locale } from '../core/i18n';
+import { m, localePath, fmtDate, noOrphan, type Locale } from '../core/i18n';
 import { SITE } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
@@ -18,7 +18,7 @@ const ld = [{
 ---
 <Base lang={lang} title={V.title} description={V.desc} path="/voltage/" jsonLd={ld} current="voltage">
   <article class="prose">
-    <h1>{V.h1}</h1>
+    <h1>{noOrphan(V.h1)}</h1>
     <p class="sub">{V.intro}</p>
     <div class="cols">
       <div><h2>{V.s1t}</h2><p>{V.s1}</p><h2>{V.s2t}</h2><p>{V.s2}</p></div>
