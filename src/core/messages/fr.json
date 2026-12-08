@@ -113,7 +113,7 @@
     "faqQ": "{name} version chinoise aux États-Unis : {row} ?",
     "topicTitle": "{name} : ce qui marche, vérifié point par point",
     "topicH1": "{name}, point par point",
-    "faqTopic": "{row} ?",
+    "faqTopic": "{name} : {row} ?",
     "undatedSrc": "page non datée, consultée le {d}",
     "unknownWhy": "Les sources ci-dessous donnent du contexte, mais aucune ne teste un appareil version chinoise, nous ne tirons donc aucune conclusion.",
     "recheck": "À revérifier : la source la plus récente date de plus de 180 jours",
@@ -167,7 +167,7 @@
   },
   "about": {
     "title": "Méthode",
-    "desc": "Dernière revue complète le {d}. Notre méthode : des sources primaires datées, des étiquettes avec le nombre de sources et la date, des retours de lecteurs.",
+    "desc": "Dernière revue complète le {d}. Notre méthode : sources primaires datées, étiquettes avec nombre de sources et date, retours de lecteurs.",
     "intro": "{p} produits, {n} points, {s} sources citées. {u} points n'ont pas encore de trace fiable, et la page le signale.",
     "h1": "Uniquement des sources vérifiables",
     "p1": "Chaque point renvoie à au moins un lien que nous avons ouvert, avec sa date de publication et une courte citation. Les sources sont les sites et pages d'assistance des fabricants, la FCC et d'autres pages officielles, les messages de propriétaires sur le forum Bambu Lab et sur uscardforum, des guides GitHub rédigés par des propriétaires et des articles signés, comme ceux d'IT之家 et de PetaPixel.",
@@ -210,6 +210,13 @@
         "Le Pocket 4 est sorti le 2026-04-16. DJI indique que son autorisation américaine est toujours en attente, donc ni DJI US ni Best Buy ne le vendent. Les modèles autorisés auparavant, comme le Pocket 3, ne sont pas concernés par cette mesure.",
         "Ce site se limite aux faits et aux liens vers les sources primaires. Il ne juge pas si l'on a le droit d'en apporter ou d'en importer un."
       ]
+    },
+    "cn-phone-us": {
+      "title": "Et l'iPhone chinois ?",
+      "body": [
+        "L'iPhone ne fait pas partie des six lignes de cette page. Pour la garantie, la garantie Apple américaine indique qu'Apple peut limiter le service de garantie de l'iPhone au pays où l'appareil a été vendu à l'origine. Un iPhone chinois n'est donc pas forcément réparé sous garantie dans un Apple Store aux États-Unis.",
+        "Pour les bandes, vérifiez le numéro de modèle exact sur Kimovil."
+      ]
     }
   },
   "evidence": {
@@ -223,7 +230,7 @@
   },
   "voltage": {
     "title": "Appareils chinois aux États-Unis : 120 V, prises et convertisseurs",
-    "desc": "Prises américaines en 120 V 60 Hz, Chine continentale en 220 V 50 Hz. Lire l'étiquette, et savoir quand un adaptateur suffit ou quand il faut un convertisseur.",
+    "desc": "Prises américaines en 120 V 60 Hz, Chine continentale en 220 V 50 Hz. Lire l'étiquette et savoir si un adaptateur suffit ou s'il faut un convertisseur.",
     "h1": "Tension et prises : lisez d'abord l'étiquette",
     "intro": "Aux États-Unis, les prises domestiques fournissent du 120 V à 60 Hz, avec des fiches de type A et B. La Chine continentale est en 220 V à 50 Hz, avec des fiches de type A, C et I. Qu'un appareil fonctionne aux États-Unis dépend de la plage de tension acceptée par son alimentation.",
     "s1t": "Étape 1 : lisez l'étiquette signalétique",

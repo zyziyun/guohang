@@ -113,7 +113,7 @@
     "faqQ": "{name} versión china en EE. UU.: ¿{row}?",
     "topicTitle": "{name}: qué funciona, revisado punto por punto",
     "topicH1": "{name}, punto por punto",
-    "faqTopic": "¿{row}?",
+    "faqTopic": "{name}: ¿{row}?",
     "undatedSrc": "página sin fecha, consultada el {d}",
     "unknownWhy": "Las fuentes de abajo dan contexto, pero ninguna prueba una unidad de versión china, así que no sacamos conclusiones.",
     "recheck": "Hay que volver a revisar: la fuente más reciente tiene más de 180 días",
@@ -209,6 +209,13 @@
         "El 2025-12-22 la FCC publicó el aviso público DA 25-1086. Este agregó a la Covered List los equipos de comunicaciones y video señalados en la sección 1709 de la NDAA del año fiscal 2025, donde se nombra a DJI. Los equipos de esa lista no pueden recibir nuevas autorizaciones de equipos de la FCC.",
         "La Pocket 4 salió el 2026-04-16. DJI dice que su autorización en EE. UU. sigue pendiente, así que ni DJI US ni Best Buy la venden. Los modelos autorizados antes, como la Pocket 3, no se ven afectados por esta medida.",
         "Este sitio solo muestra hechos y enlaces a fuentes primarias. No juzga si está permitido traer o importar una."
+      ]
+    },
+    "cn-phone-us": {
+      "title": "¿Y el iPhone chino?",
+      "body": [
+        "El iPhone no está entre las seis filas de esta página. En cuanto a la garantía, la garantía de Apple en EE. UU. dice que Apple puede limitar el servicio de garantía del iPhone al país donde se vendió originalmente, así que un iPhone chino puede no recibir reparación en garantía en una Apple Store de EE. UU.",
+        "Para las bandas, consulta el número de modelo exacto en Kimovil."
       ]
     }
   },

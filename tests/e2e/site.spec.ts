@@ -89,10 +89,14 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await page.fill('#q', 'action 5 pro');
   await expect(page.locator('#near')).toBeVisible();
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
+  await page.fill('#q', 'H2D 电压');
+  await expect(page.locator('#grid .pcard:visible[href*="bambu-h2d"]')).toHaveCount(1);
+  await expect(page.locator('#nohit a[href$="/voltage/"]')).toBeVisible();
   await page.fill('#q', '220v 电饭煲');
   await expect(page.locator('#nohit a[href$="/voltage/"]')).toBeVisible();
   await page.fill('#q', 'mavic 4');
   await expect(page.locator('#nohit a[href*="faa.gov"]')).toBeVisible();
+  await expect(page.locator('#nohit a.req')).toBeHidden();
   await expect(page.locator('#hits')).toContainText('FAA');
   await expect(page.locator('#hits')).not.toContainText('Kimovil');
   await page.fill('#q', '');
@@ -219,4 +223,31 @@ test('dark mode swaps to the Radix dark tokens', async ({ browser }) => {
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(bg).not.toBe('rgb(240, 240, 243)');
   await ctx.close();
+});
+
+test('meta descriptions are whole sentences that fit a search snippet', async ({ page }) => {
+  for (const path of ['/es/p/bambu-h2d/', '/es/p/dji-pocket-3/', '/fr/about/', '/fr/voltage/', '/en/', '/zh/p/dji-pocket-4/']) {
+    await page.goto(path);
+    const d = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
+    expect(d.length, path).toBeLessThanOrEqual(155);
+    expect(d.length, path).toBeGreaterThanOrEqual(path.startsWith('/zh') ? 40 : 70);
+    expect(d, path).toMatch(/[.。?？!]$/);
+    expect(d, path).not.toMatch(/EE\.$|UU\. ,/);
+  }
+});
+
+test('Chinese headings keep words whole and dates never split', async ({ page }) => {
+  await page.goto('/zh/p/dji-pocket-4/');
+  expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).wordBreak)).toBe('keep-all');
+  const span = page.locator('.verdict .long .nw').first();
+  await expect(span).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
+  expect(await span.evaluate((e) => getComputedStyle(e).whiteSpace)).toBe('nowrap');
+});
+
+test('the language menu closes on an outside click', async ({ page }) => {
+  await page.goto('/en/');
+  await page.locator('details.langs summary').click();
+  await expect(page.locator('details.langs')).toHaveAttribute('open', '');
+  await page.locator('main h1').click();
+  await expect(page.locator('details.langs')).not.toHaveAttribute('open', '');
 });

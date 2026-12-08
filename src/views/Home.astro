@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import Legend from '../components/Legend.astro';
 import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, nbName, shortName } from '../core/evidence';
@@ -33,7 +34,7 @@ const ld = [
       <p class="visually-hidden" id="hits" role="status" aria-live="polite"></p>
       <button class="pill-link jump" id="jump" type="button" hidden data-tpl={s.home.shown}></button>
       <p class="near-note" id="near" hidden>{s.home.nearest}</p>
-      <p class="no-hit" id="nohit"><span class="nh-msg">{s.home.noHit} <a href={localePath(lang, '/about/')}>{s.nav.method} →</a></span> <span class="vo-hint" hidden><a href={localePath(lang, '/voltage/')}>{s.home.noHitVoltage} →</a></span> <span class="dr-hint" hidden>{s.home.noHitDrone} <a href="https://www.faa.gov/uas" rel="noopener">FAA →</a></span> <span class="ph-hint" hidden>{s.home.noHitPhone} <a href="https://www.kimovil.com/en/frequency-checker" rel="noopener">Kimovil →</a></span> <a href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
+      <p class="no-hit" id="nohit"><span class="nh-msg">{s.home.noHit} <a href={localePath(lang, '/about/')}>{s.nav.method} →</a></span> <span class="vo-hint" hidden><a href={localePath(lang, '/voltage/')}>{s.home.noHitVoltage} →</a></span> <span class="dr-hint" hidden>{s.home.noHitDrone} <a href="https://www.faa.gov/uas" rel="noopener">FAA →</a></span> <span class="ph-hint" hidden>{s.home.noHitPhone} <a href="https://www.kimovil.com/en/frequency-checker" rel="noopener">Kimovil →</a></span> <a class="req" href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
       <div class="quick"><span class="lbl">{s.home.popular}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{shortName(q, lang)}</a>)}</div>
       <div class="stats">
         <div><b>{allRows.length}</b><span>{s.home.statRows}</span></div>
@@ -46,7 +47,7 @@ const ld = [
       <h2>{fmt(s.home.leadTitle, { name: nbName(lead, lang) })}</h2>
       <p class="why">{s.home.leadWhy}</p>
       <ul class="rowlist">{lead.rows.map((r) => (
-        <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}<small class="evs">{r.status !== 'unknown' && evidenceLine(r, lang, '')}</small></span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.status !== 'unknown' && r.last_date && <small class="d">{fmtDate(r.last_date, lang)}</small>}</span></li>
+        <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}<small class="evs">{r.status !== 'unknown' && <Nw text={evidenceLine(r, lang, '')} />}</small></span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.status !== 'unknown' && r.last_date && <small class="d">{fmtDate(r.last_date, lang)}</small>}</span></li>
       ))}</ul>
       <a class="cta" href={productPath(lead.slug, lang)}>{s.home.seeRows}</a>
     </div>
@@ -69,6 +70,8 @@ const ld = [
     const hits = document.getElementById('hits')!;
     const phone = nohit.querySelector<HTMLElement>('.ph-hint')!;
     const drone = nohit.querySelector<HTMLElement>('.dr-hint')!;
+    const req = nohit.querySelector<HTMLElement>('.req')!;
+    const joiner = document.documentElement.lang.startsWith('zh') ? '。' : '. ';
     const volt = nohit.querySelector<HTMLElement>('.vo-hint')!;
     const near = document.getElementById('near')!;
     const phoneCard = cards.find((c) => c.getAttribute('href')?.includes('/cn-phone-us/'));
@@ -90,8 +93,9 @@ const ld = [
       const isDrone = !n && isDroneQuery(v);
       const isVolt = isVoltageQuery(v);
       // Nothing matches every word: show the pages that match any word, marked as the closest.
+      // A voltage query such as "H2D 电压" gets both the closest page and the voltage link.
       let isNear = false;
-      if (!n && v && !isDrone && !isVolt) {
+      if (!n && v && !isDrone) {
         const idx = nearest(cards.map((c) => c.dataset.search || ''), v);
         for (const i of idx) cards[i].style.display = '';
         n = idx.length; isNear = n > 0;
@@ -103,11 +107,12 @@ const ld = [
       nohit.classList.toggle('show-volt', isVolt);
       phone.hidden = !isPhoneQuery(v);
       drone.hidden = !isDrone;
+      req.hidden = isDrone;
       // One live region announces the outcome, reading only what is visible.
       const visible = n ? [isNear ? near.textContent : '', phone.hidden ? '' : phone.textContent, volt.hidden ? '' : volt.textContent] : [...nohit.childNodes].filter((x) => !(x instanceof HTMLElement && x.hidden)).map((x) => x.textContent);
       const extra = visible.join(' ').replace(/→/g, '').replace(/\s+/g, ' ').trim();
       const shown = (jump.dataset.tpl || '').replace('{n}', String(n));
-      hits.textContent = !v ? '' : n ? [shown, extra].filter(Boolean).join('. ') : extra;
+      hits.textContent = !v ? '' : n ? [shown, extra].filter(Boolean).join(joiner) : extra;
       jump.hidden = !(v && n);
       jump.textContent = shown + ' ↓';
       // Keep the query in the URL so a search can be shared, e.g. /zh/?q=pocket.

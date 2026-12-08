@@ -7,4 +7,10 @@ export const NOTES: Record<string, NoteLinks> = {
       { label: 'FCC Covered List', url: 'https://www.fcc.gov/supplychain/coveredlist', date: '2026-07-21' },
     ],
   },
+  'cn-phone-us': {
+    links: [
+      { label: 'Apple One Year Limited Warranty, US', url: 'https://www.apple.com/legal/warranty/products/ios-warranty-document-us.html', date: '2026-12-08' },
+      { label: 'Kimovil frequency checker', url: 'https://www.kimovil.com/en/frequency-checker', date: '2026-12-08' },
+    ],
+  },
 };

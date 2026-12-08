@@ -1,8 +1,8 @@
 node_modules
 dist
-.vercel
 .astro
 test-results
 playwright-report
 .DS_Store
 .wrangler/
+.dev.vars

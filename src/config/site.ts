@@ -44,8 +44,8 @@ export const SOCIAL = { xiaohongshu: '', x: '' };
 // Shared footer with sibling products, 海外华人工具箱.
 export const TOOLBOX: { names: Record<string, string>; urls: Record<string, string> }[] = [
   {
-    names: { zh: '美签出行自查', en: 'Visa Travel Check' },
-    urls: { zh: 'https://visa-travel-check.pages.dev/zh/', en: 'https://visa-travel-check.pages.dev/' },
+    names: { zh: '美签出行自查', en: 'Visa Travel Check', fr: 'Revalidation automatique du visa', es: 'Revalidación automática de visa' },
+    urls: { zh: 'https://visa-travel-check.pages.dev/zh/', en: 'https://visa-travel-check.pages.dev/', fr: 'https://visa-travel-check.pages.dev/fr/', es: 'https://visa-travel-check.pages.dev/es/' },
   },
 ];
 

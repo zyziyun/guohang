@@ -113,7 +113,7 @@
     "faqQ": "China-market {name} in the US: {row}?",
     "topicTitle": "{name}: what works, checked row by row",
     "topicH1": "{name}, checked row by row",
-    "faqTopic": "{row}?",
+    "faqTopic": "{name}: {row}?",
     "undatedSrc": "undated page, checked {d}",
     "unknownWhy": "The sources below give context, but none is a test of a China-market unit, so we draw no conclusion.",
     "recheck": "Needs a recheck: newest source is over 180 days old",
@@ -209,6 +209,13 @@
         "On 2025-12-22 the FCC released Public Notice DA 25-1086. It added the communications and video equipment named in Section 1709 of the FY2025 NDAA to the Covered List, and DJI is named there. Equipment on the list cannot receive new FCC equipment authorizations.",
         "The Pocket 4 launched on 2026-04-16. DJI says its US authorization is still pending, so neither DJI US nor Best Buy sells it. Models authorized earlier, such as the Pocket 3, are not affected by this action.",
         "This site lists facts and primary links only. It does not judge whether bringing one in or importing one is allowed."
+      ]
+    },
+    "cn-phone-us": {
+      "title": "What about a China iPhone",
+      "body": [
+        "The iPhone is not one of the six rows on this page. On warranty, Apple's US warranty says Apple may restrict iPhone warranty service to the country where the device was originally sold, so a China-market iPhone may not get warranty repair at a US Apple Store.",
+        "For bands, check the exact model number in Kimovil."
       ]
     }
   },
