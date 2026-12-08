@@ -1,8 +1,8 @@
 {
  "dji-pocket-4": {
   "name_en": "DJI Osmo Pocket 4",
-  "tldr_en": "The Pocket 4 is not sold in the US because DJI says its FCC authorization is still pending, and DJI offers no US support. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
-  "tldr_zh": "Pocket 4 是第一款因为没拿到 FCC 授权而不在美国发售的大疆相机，美国没有官方售后。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
+  "tldr_en": "DJI does not sell the Pocket 4 through its US channels, because DJI says its FCC authorization is still pending, and it offers no US support. Third-party sellers list it on Amazon US at their own prices. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
+  "tldr_zh": "大疆说 Pocket 4 的 FCC 授权还在等待中，所以大疆美国官方渠道不卖，也没有官方售后，亚马逊美国站上只有第三方卖家自己定价在卖。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
   "rows": {
    "account": {
     "summary_en": "No first-hand report was found of a China-market Pocket 4 being activated in the US with an international DJI account. DJI only says activation binds the device to a DJI account and its activation page mentions no region rule, while DJI also says the Pocket 4 was not released in the US and is unsupported there.",
@@ -25,9 +25,9 @@
     "summary_zh": "这里的“不行”指 FCC 授权和美国渠道，不是说 Wi-Fi 在美国物理上用不了。FCC 在 2025 年 12 月 22 日把 FY2025 NDAA 第 1709 条所列的 DJI 通信和视频设备加入 Covered List，之后新设备不能再拿 FCC 授权。没有找到标准版 Pocket 4 的 FCC 授权，大疆说授权申请仍在等待中，美国官方渠道不卖；Pocket 4P 在 fccid.io 上显示 2025 年 12 月 22 日有授权记录，但大疆同样没在美国发售。"
    },
    "warranty": {
-    "summary_en": "DJI offers no global warranty and only services products in the region of purchase. The Pocket 4 is not sold in the US, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
+    "summary_en": "DJI offers no global warranty and only services products in the region of purchase. DJI does not sell the Pocket 4 through its US channels, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
     "steps_en": "Keep the China invoice and plan to ship the unit to a DJI service center in mainland China for repairs.",
-    "summary_zh": "大疆没有全球联保，只在购买地区保修。Pocket 4 不在美国发售，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。"
+    "summary_zh": "大疆没有全球联保，只在购买地区保修。大疆美国官方渠道不卖 Pocket 4，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。"
    }
   }
  },
@@ -130,7 +130,7 @@
  },
  "bambu-a1": {
   "name_en": "Bambu Lab A1",
-  "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account and the phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty.",
+  "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account. The phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty.",
   "tldr_zh": "国行 A1 在美国能打印，电源 100 到 240 伏通用，但绑不了国际账号，手机 App 基本用不了，只能走局域网模式。固件可以从拓竹中国官网下离线包升级。美国不保修。",
   "rows": {
    "account": {
@@ -199,7 +199,7 @@
  },
  "bambu-p2s": {
   "name_en": "Bambu Lab P2S",
-  "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one that will not run on a normal US outlet, which is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce.",
+  "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one, which will not run on a normal US outlet. That is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce.",
   "tldr_zh": "P2S 分 110 伏和 220 伏两个版本，国行机大概率是 220 伏版，美国普通插座带不动，这是最大的坑。账号同样锁区，只能局域网用，固件有中国站离线包。国行 P2S 的一手资料很少。",
   "rows": {
    "account": {
@@ -235,7 +235,7 @@
  },
  "bambu-h2d": {
   "name_en": "Bambu Lab H2D",
-  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one that will not run on a normal US outlet, so check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
+  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
   "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外车主局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
   "rows": {
    "account": {
@@ -270,7 +270,7 @@
  },
  "insta360-x5": {
   "name_en": "Insta360 X5",
-  "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound, the app signs in with email or Google, firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only.",
+  "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound and the app signs in with email or Google. Firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only.",
   "tldr_zh": "国行 X5 在美国基本能用：账号不绑定相机，海外 App 用邮箱或谷歌登录，固件版本与国际站一致，USB-C 充电。要把相机地区改成美国。最大的问题是保修，官方不支持全球联保，在美国只能付费维修。",
   "rows": {
    "account": {
@@ -305,7 +305,7 @@
  },
  "xiaomi-home": {
   "name_en": "Xiaomi Home and Mijia, China-market devices",
-  "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US, but the Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
+  "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
   "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
   "rows": {
    "account": {
@@ -339,7 +339,7 @@
  },
  "cn-phone-us": {
   "name_en": "China-market phone used in the US",
-  "tldr_en": "Check bands on Kimovil first. China-market phones mostly work only on T-Mobile or its MVNOs, AT&T and Verizon whitelists block them, and VoLTE must be tested per phone. Most brands except Huawei can run Google services; OnePlus has a history of a region call lock, and there is no official US warranty.",
+  "tldr_en": "China-market phones mostly work only on T-Mobile or its MVNOs, AT&T and Verizon whitelists block them, and VoLTE must be tested per phone. Most brands except Huawei can run Google services; OnePlus has a history of a region call lock, and there is no official US warranty. Check bands on Kimovil first.",
   "tldr_zh": "频段先查 Kimovil；国行机基本只能用 T-Mobile 或其 MVNO，AT&T 和 Verizon 白名单会挡，VoLTE 要逐台实测。除华为外大多能装谷歌服务；一加有区域通话锁的历史，美国没有官方保修。",
   "rows": {
    "bands": {
@@ -382,7 +382,7 @@
  },
  "power-bank-3c": {
   "name_en": "Power banks on flights in or into China, 3C rule",
-  "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights, and enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
+  "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights. Enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
   "tldr_zh": "自2025年6月28日起，没有3C标识、标识不清或属于召回批次的充电宝不能带上中国境内航班，2026年仍在严查。美国买的 Anker 等通常没有3C，坐国内航班会被拦；直飞国际航班一般不查3C，但要守 Wh 和每人两块的限制。",
   "rows": {
    "domestic_rule": {

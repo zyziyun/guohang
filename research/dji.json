@@ -218,7 +218,9 @@
         "fetched": true,
         "quote": "never set a US price, so third-party sellers set it on Amazon"
       }
-    ]
+    ],
+    "status_label_en": "Not FCC-authorized and not sold by DJI in the US",
+    "status_label_zh": "未获 FCC 授权，大疆美国渠道不卖"
   },
   {
     "product": "dji-pocket-4",
@@ -226,8 +228,8 @@
     "status": "no",
     "confirm_count": 4,
     "last_date": "2026-08-21",
-    "summary_zh": "大疆没有全球联保，只在购买地区保修。Pocket 4 不在美国发售，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。",
-    "summary_en": "DJI offers no global warranty and only services products in the region of purchase. The Pocket 4 is not sold in the US, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
+    "summary_zh": "大疆没有全球联保，只在购买地区保修。大疆美国官方渠道不卖 Pocket 4，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。",
+    "summary_en": "DJI offers no global warranty and only services products in the region of purchase. DJI does not sell the Pocket 4 through its US channels, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
     "steps_zh": "买回国内时尽量保留发票，故障时寄回中国大陆的大疆维修中心。",
     "steps_en": "Keep the China invoice and plan to ship the unit to a DJI service center in mainland China for repairs.",
     "sources": [

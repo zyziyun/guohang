@@ -48,7 +48,9 @@
         "fetched": true,
         "quote": "国内航班严格执行 3C 认证查验标准。"
       }
-    ]
+    ],
+    "status_label_en": "Banned on domestic flights without a valid 3C mark",
+    "status_label_zh": "没有有效 3C 标志不能带上境内航班"
   },
   {
     "product": "power-bank-3c",
@@ -110,7 +112,9 @@
         "fetched": true,
         "quote": "还要拿去另一个柜台扫码核验"
       }
-    ]
+    ],
+    "status_label_en": "Banned even with a 3C mark",
+    "status_label_zh": "有 3C 标志也不能带"
   },
   {
     "product": "power-bank-3c",
@@ -329,7 +333,9 @@
         "fetched": true,
         "quote": "证书编号为2026100914004173"
       }
-    ]
+    ],
+    "status_label_en": "Usually no 3C mark, so not allowed on domestic flights",
+    "status_label_zh": "通常没有 3C 标志，境内航班不能带"
   },
   {
     "product": "cn-phone-us",

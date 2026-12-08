@@ -89,6 +89,7 @@ export function validateCell(c) {
     if (OWNER_TYPES.has(s.type) && typeof s.owner_report !== 'boolean') errs.push(`${id}: ${s.url} needs owner_report true or false`);
   }
   if (!c.summary_zh || !c.summary_en) errs.push(`${id}: missing summary`);
+  if (!c.status_label_en !== !c.status_label_zh) errs.push(`${id}: status_label needs both zh and en`);
   for (const s of c.sources || []) {
     if (!/^https?:\/\//.test(s.url || '')) errs.push(`${id}: bad url ${s.url}`);
     if (!DATE.test(s.date || '')) errs.push(`${id}: bad date ${s.date} on ${s.url}`);
@@ -121,6 +122,9 @@ export function build() {
       key: c.row,
       label_zh: c.row_label_zh ?? null,
       label_en: c.row_label_en ?? null,
+      // A row-specific verdict line, for rows where the generic "Confirmed not working" would misread the row.
+      status_label_zh: c.status_label_zh ?? null,
+      status_label_en: c.status_label_en ?? null,
       status: c.status,
       evidence: evidence(sources),
       last_date: dated.at(-1) ?? null,
@@ -144,6 +148,7 @@ export function build() {
         else if (/—/.test(x.summary + (x.steps || ''))) errors.push(`${slug}/${r.key}: em-dash in ${l}`);
         if (r.steps_en && !x?.steps) errors.push(`${slug}/${r.key}: no ${l} steps`);
         if (r.label_en && !x?.label) errors.push(`${slug}/${r.key}: no ${l} label`);
+        if (r.status_label_en && !x?.status_label) errors.push(`${slug}/${r.key}: no ${l} status_label`);
       }
       i18n[l] = { name: t.name || m.name_en, tldr: t.tldr, rows: t.rows };
     }

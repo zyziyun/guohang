@@ -15,7 +15,7 @@
   },
   "launch_date": "2023-12",
   "tldr_zh": "国行 A1 在美国能打印，电源 100 到 240 伏通用，但绑不了国际账号，手机 App 基本用不了，只能走局域网模式。固件可以从拓竹中国官网下离线包升级。美国不保修。",
-  "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account and the phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty."
+  "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account. The phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty."
  },
  {
   "slug": "bambu-p1s",
@@ -55,7 +55,7 @@
   },
   "launch_date": "2025-10-14",
   "tldr_zh": "P2S 分 110 伏和 220 伏两个版本，国行机大概率是 220 伏版，美国普通插座带不动，这是最大的坑。账号同样锁区，只能局域网用，固件有中国站离线包。国行 P2S 的一手资料很少。",
-  "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one that will not run on a normal US outlet, which is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce."
+  "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one, which will not run on a normal US outlet. That is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce."
  },
  {
   "slug": "bambu-h2d",
@@ -77,6 +77,6 @@
   },
   "launch_date": "2025-03-25",
   "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外车主局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
-  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one that will not run on a normal US outlet, so check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty."
+  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty."
  }
 ]

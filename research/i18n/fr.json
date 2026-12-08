@@ -1,7 +1,7 @@
 {
   "dji-pocket-4": {
     "name": "DJI Osmo Pocket 4",
-    "tldr": "Le Pocket 4 n'est pas vendu aux États-Unis : selon DJI, son autorisation FCC est toujours en attente, et DJI n'y assure aucun support. L'application est DJI Mimo, unique et mondiale, disponible en anglais. Mais aucun témoignage direct ne confirme qu'un exemplaire en version chinoise s'active ou se met à jour aux États-Unis. Partez du principe qu'une réparation implique un renvoi en Chine.",
+    "tldr": "DJI ne vend pas le Pocket 4 par ses canaux américains : selon DJI, son autorisation FCC est toujours en attente, et DJI n'y assure aucun support. Des vendeurs tiers le proposent sur Amazon aux États-Unis, à leurs propres prix. L'application est DJI Mimo, unique et mondiale, disponible en anglais. Mais aucun témoignage direct ne confirme qu'un exemplaire en version chinoise s'active ou se met à jour aux États-Unis. Partez du principe qu'une réparation implique un renvoi en Chine.",
     "rows": {
       "account": {
         "summary": "Aucun témoignage direct n'a été trouvé d'un Pocket 4 version chinoise activé aux États-Unis avec un compte DJI international. DJI indique seulement que l'activation associe l'appareil à un compte DJI, et sa page d'activation ne mentionne aucune règle régionale. DJI précise aussi que le Pocket 4 n'est pas sorti aux États-Unis et n'y est pas pris en charge.",
@@ -21,10 +21,11 @@
       },
       "radio": {
         "summary": "Le « non » porte ici sur l'autorisation FCC et la vente au détail aux États-Unis, pas sur le fonctionnement physique du Wi-Fi sur place. Le 2025-12-22, la FCC a ajouté à sa Covered List les équipements de communication et vidéo DJI visés par la section 1709 de la NDAA de l'exercice 2025, ce qui bloque toute nouvelle autorisation FCC. Aucune autorisation n'a été trouvée pour le Pocket 4 standard. DJI dit que sa demande est toujours en attente et qu'il n'est pas vendu par les circuits américains. Le Pocket 4P affiche une autorisation datée du 2025-12-22 sur fccid.io, mais DJI ne l'a pas non plus lancé aux États-Unis.",
-        "steps": ""
+        "steps": "",
+        "status_label": "Ni autorisé par la FCC, ni vendu par DJI aux États-Unis"
       },
       "warranty": {
-        "summary": "DJI ne propose pas de garantie mondiale et n'assure le service que dans la région d'achat. Le Pocket 4 n'est pas vendu aux États-Unis, PetaPixel rapporte que les propriétaires américains n'ont aucun support, et le Pocket 4 ne figure pas sur la liste du service international DJI Care Refresh. Une réparation implique donc un renvoi en Chine.",
+        "summary": "DJI ne propose pas de garantie mondiale et n'assure le service que dans la région d'achat. DJI ne vend pas le Pocket 4 par ses canaux américains, PetaPixel rapporte que les propriétaires américains n'ont aucun support, et le Pocket 4 ne figure pas sur la liste du service international DJI Care Refresh. Une réparation implique donc un renvoi en Chine.",
         "steps": "Conservez la facture chinoise et prévoyez d'expédier l'appareil à un centre de service DJI en Chine continentale pour toute réparation."
       }
     }
@@ -181,7 +182,7 @@
   },
   "bambu-p2s": {
     "name": "Bambu Lab P2S",
-    "tldr": "La P2S existe en deux versions distinctes, 110 V et 220 V. Un exemplaire chinois est très probablement la version 220 V, qui ne fonctionnera pas sur une prise américaine normale : c'est le principal piège. Le compte est lui aussi verrouillé par région, donc mode LAN uniquement, et le firmware hors ligne se trouve sur le site chinois. Les témoignages directs sur des P2S chinoises sont rares.",
+    "tldr": "La P2S existe en deux versions, 110 V et 220 V, et un exemplaire chinois est très probablement la version 220 V. Elle ne fonctionnera pas sur une prise américaine normale, et c'est le principal piège. Le compte est lui aussi verrouillé par région, donc mode LAN uniquement, et le firmware hors ligne se trouve sur le site chinois. Les témoignages directs sur des P2S chinoises sont rares.",
     "rows": {
       "account": {
         "summary": "La page garantie de Bambu indique que toutes ses imprimantes sont soumises à des restrictions régionales strictes et que les machines hors région peuvent ne pas réussir à se lier à un compte. Les sources directes sur une P2S chinoise sont maigres : la seule trouvée est un outil LAN sur GitHub conçu pour des P2S chinoises verrouillées par région.",
@@ -211,7 +212,7 @@
   },
   "bambu-h2d": {
     "name": "Bambu Lab H2D",
-    "tldr": "La H2D existe en versions basse et haute tension. Un exemplaire chinois devrait être la version 220 V, qui ne fonctionnera pas sur une prise américaine normale : vérifiez donc l'étiquette avant d'acheter. Elle est verrouillée par région comme les autres, mais des propriétaires à l'étranger disent que le mode LAN fonctionne bien, et les mises à jour hors ligne par USB marchent depuis mi-2025. Pas de garantie aux États-Unis.",
+    "tldr": "La H2D existe en versions basse et haute tension, et un exemplaire chinois devrait être la version 220 V. Elle ne fonctionnera pas sur une prise américaine normale, alors vérifiez l'étiquette avant d'acheter. Elle est verrouillée par région comme les autres, mais des propriétaires à l'étranger disent que le mode LAN fonctionne bien, et les mises à jour hors ligne par USB marchent depuis mi-2025. Pas de garantie aux États-Unis.",
     "rows": {
       "account": {
         "summary": "Une H2D chinoise ne peut pas être liée à un compte global. Un propriétaire n'a réussi à lier un compte chinois qu'en achetant un boîtier VPN avec sortie en Chine continentale et en empruntant le numéro de téléphone chinois d'un vendeur. La plupart des VPN ne proposent que des sorties à Hong Kong, ce qui n'a pas fonctionné.",
@@ -241,7 +242,7 @@
   },
   "insta360-x5": {
     "name": "Insta360 X5",
-    "tldr": "Une X5 version chinoise devrait fonctionner pour l'essentiel aux États-Unis : la caméra n'est liée à aucun compte, l'application accepte une connexion par e-mail ou Google, le firmware est identique à celui du site mondial, et elle se recharge en USB-C. Réglez la région de la caméra sur les États-Unis. Le principal écueil reste la garantie : Insta360 n'a pas de garantie mondiale, et le service aux États-Unis serait uniquement payant.",
+    "tldr": "Une X5 version chinoise devrait fonctionner pour l'essentiel aux États-Unis. La caméra n'est liée à aucun compte, l'application accepte une connexion par e-mail ou Google, le firmware est identique à celui du site mondial, et elle se recharge en USB-C. Réglez la région de la caméra sur les États-Unis. Le principal écueil reste la garantie : Insta360 n'a pas de garantie mondiale, et le service aux États-Unis serait uniquement payant.",
     "rows": {
       "account": {
         "summary": "Le manuel d'Insta360 indique que la caméra n'est liée à aucun compte ni téléphone, et qu'en dehors de la Chine on peut se connecter par e-mail, Apple, Google ou Facebook. À l'étranger, il faut régler la région de la caméra sur le pays où l'on se trouve, sinon l'application risque de ne pas se connecter. Aucun témoignage direct d'une X5 version chinoise aux États-Unis n'a été trouvé.",
@@ -301,7 +302,7 @@
   },
   "cn-phone-us": {
     "name": "Smartphone version chinoise utilisé aux États-Unis",
-    "tldr": "Vérifiez d'abord les bandes sur Kimovil. Les smartphones version chinoise ne fonctionnent pour l'essentiel que sur T-Mobile ou ses MVNO. Les listes blanches d'AT&T et de Verizon les bloquent, et la VoLTE doit être testée téléphone par téléphone. La plupart des marques, sauf Huawei, peuvent faire tourner les services Google. OnePlus a déjà appliqué un verrouillage régional des appels, et il n'existe aucune garantie officielle aux États-Unis.",
+    "tldr": "Les smartphones version chinoise ne fonctionnent pour l'essentiel que sur T-Mobile ou ses MVNO. Les listes blanches d'AT&T et de Verizon les bloquent, et la VoLTE doit être testée téléphone par téléphone. La plupart des marques, sauf Huawei, peuvent faire tourner les services Google. OnePlus a déjà appliqué un verrouillage régional des appels, et il n'existe aucune garantie officielle aux États-Unis. Vérifiez d'abord les bandes sur Kimovil.",
     "rows": {
       "bands": {
         "summary": "Vérifiez votre modèle exact sur l'outil de vérification des fréquences de Kimovil en choisissant la variante chinoise. Kimovil prévient lui-même que des bandes compatibles ne signifient pas que l'opérateur accepte l'appareil. Selon un message de forum de décembre 2025, parmi les nouveaux modèles chinois, le Xiaomi 17 Pro Max dispose de la B71 alors que le 17 Ultra l'a abandonnée.",
@@ -337,17 +338,19 @@
   },
   "power-bank-3c": {
     "name": "Batteries externes en vol vers ou en Chine, règle 3C",
-    "tldr": "Depuis le 2025-06-28, les batteries externes sans marquage 3C, avec un marquage peu lisible ou issues d'un lot rappelé sont interdites sur les vols intérieurs chinois, et le contrôle restait strict en 2026. Les Anker et modèles similaires achetés aux États-Unis n'ont généralement pas le 3C et sont retenues au contrôle avant les vols intérieurs. Les vols internationaux directs ne contrôlent en général pas le 3C, mais les limites en Wh et le plafond de deux par passager s'appliquent.",
+    "tldr": "Depuis le 2025-06-28, les vols intérieurs chinois interdisent les batteries externes sans marquage 3C lisible ou issues d'un lot rappelé. Le contrôle restait strict en 2026. Les Anker et modèles similaires achetés aux États-Unis n'ont généralement pas le 3C et sont retenues au contrôle avant les vols intérieurs. Les vols internationaux directs ne contrôlent en général pas le 3C, mais les limites en Wh et le plafond de deux par passager s'appliquent.",
     "rows": {
       "domestic_rule": {
         "summary": "Depuis le 2025-06-28, la CAAC interdit sur les vols intérieurs chinois les batteries externes sans marquage 3C, avec un marquage 3C peu lisible, ou appartenant à un modèle ou un lot rappelé. Une note d'Air China datée du 2026-08-04 et un reportage de juillet 2026 montrent que la règle est toujours appliquée strictement. Les batteries externes ne peuvent jamais aller en soute.",
         "steps": "Vérifiez sur le boîtier la présence d'un marquage CCC net et de la capacité en Wh. S'il manque, achetez un modèle 3C ou utilisez le comptoir d'envoi postal ou de consigne de l'aéroport plutôt que de le jeter.",
-        "label": "Règle 3C sur les vols intérieurs chinois"
+        "label": "Règle 3C sur les vols intérieurs chinois",
+        "status_label": "Interdite sur les vols intérieurs sans marquage 3C valide"
       },
       "recall_models": {
         "summary": "Les modèles ou lots rappelés sont interdits sur les vols intérieurs même s'ils portent le marquage 3C, et les compagnies renvoient les passagers vers le centre de rappel des produits défectueux de la SAMR pour vérifier. En 2025, les autorités ont suspendu environ 9000 certificats CCC et en ont révoqué plus de 600 chez des fabricants de batteries externes et de batteries. Le contrôle de sûreté vérifie le marquage 3C et les listes de modèles rappelés, et certains aéroports scannent les appareils pour vérifier. Mais aucune information officielle n'indique si un appareil au certificat suspendu qui porte un marquage imprimé est retenu.",
         "steps": "Vérifiez le numéro de série sur le canal de rappel de la marque, pour Anker le compte WeChat Anker售后, et vérifiez le statut du certificat sur le service de recherche CNCA ou CQC.",
-        "label": "Modèles rappelés et certificats 3C invalides"
+        "label": "Modèles rappelés et certificats 3C invalides",
+        "status_label": "Interdite même avec le marquage 3C"
       },
       "capacity": {
         "summary": "Jusqu'à 100Wh, aucune autorisation n'est nécessaire. Entre 100 et 160Wh, il faut l'accord de la compagnie, et au-delà de 160Wh c'est interdit. Air China, dans sa note du 2026-08-04, et China Eastern autorisent au maximum 2 batteries externes par passager. L'OACI a fixé une limite de 2 par passager à partir du 2026-03-27, et les deux compagnies interdisent d'utiliser une batterie externe en vol ou de la ranger dans les coffres à bagages.",
@@ -367,7 +370,8 @@
       "us_bought": {
         "summary": "Les batteries externes Anker et similaires du marché américain n'ont généralement pas de marquage 3C. Un utilisateur a signalé une Anker achetée aux États-Unis retenue au contrôle de l'aéroport de Guilin en septembre 2025, et en août 2026 des utilisateurs disaient encore que les contrôles intérieurs vérifient ce point. Un témoignage de décembre 2025 fait état d'une batterie Apple MagSafe passée au contrôle à SHA, mais son auteur parle surtout de chance. La boutique officielle d'Anker en Chine vend des modèles certifiés 3C, et un modèle Xiaomi 3C est vendu aux États-Unis.",
         "steps": "Avant un vol intérieur en Chine, passez à une batterie externe portant un marquage CCC sur le boîtier, comme une Anker version chinoise ou un modèle Xiaomi 3C. Un appareil sans 3C peut être envoyé par la poste ou mis en consigne à l'aéroport.",
-        "label": "Batteries externes achetées aux États-Unis, Anker et autres"
+        "label": "Batteries externes achetées aux États-Unis, Anker et autres",
+        "status_label": "Souvent sans marquage 3C, donc refusée sur les vols intérieurs"
       }
     }
   }

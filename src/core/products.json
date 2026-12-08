@@ -16,14 +16,16 @@
     "date": "2026-04-16"
    },
    "us_price": null,
-   "tldr_zh": "大疆说 Pocket 4 的 FCC 授权还在等待中，所以美国没有发售，也没有官方售后。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
-   "tldr_en": "The Pocket 4 is not sold in the US because DJI says its FCC authorization is still pending, and DJI offers no US support. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
+   "tldr_zh": "大疆说 Pocket 4 的 FCC 授权还在等待中，所以大疆美国官方渠道不卖，也没有官方售后，亚马逊美国站上只有第三方卖家自己定价在卖。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
+   "tldr_en": "DJI does not sell the Pocket 4 through its US channels, because DJI says its FCC authorization is still pending, and it offers no US support. Third-party sellers list it on Amazon US at their own prices. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
    "newest_source": "2026-12-07",
    "rows": [
     {
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -105,6 +107,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -162,6 +166,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -207,6 +213,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -240,6 +248,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": "未获 FCC 授权，大疆美国渠道不卖",
+     "status_label_en": "Not FCC-authorized and not sold by DJI in the US",
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -345,6 +355,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -355,8 +367,8 @@
      "checked": "2026-12-08",
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "大疆没有全球联保，只在购买地区保修。Pocket 4 不在美国发售，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。",
-     "summary_en": "DJI offers no global warranty and only services products in the region of purchase. The Pocket 4 is not sold in the US, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
+     "summary_zh": "大疆没有全球联保，只在购买地区保修。大疆美国官方渠道不卖 Pocket 4，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。",
+     "summary_en": "DJI offers no global warranty and only services products in the region of purchase. DJI does not sell the Pocket 4 through its US channels, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
      "steps_zh": "买回国内时尽量保留发票，故障时寄回中国大陆的大疆维修中心。",
      "steps_en": "Keep the China invoice and plan to ship the unit to a DJI service center in mainland China for repairs.",
      "sources": [
@@ -438,7 +450,7 @@
    "i18n": {
     "fr": {
      "name": "DJI Osmo Pocket 4",
-     "tldr": "Le Pocket 4 n'est pas vendu aux États-Unis : selon DJI, son autorisation FCC est toujours en attente, et DJI n'y assure aucun support. L'application est DJI Mimo, unique et mondiale, disponible en anglais. Mais aucun témoignage direct ne confirme qu'un exemplaire en version chinoise s'active ou se met à jour aux États-Unis. Partez du principe qu'une réparation implique un renvoi en Chine.",
+     "tldr": "DJI ne vend pas le Pocket 4 par ses canaux américains : selon DJI, son autorisation FCC est toujours en attente, et DJI n'y assure aucun support. Des vendeurs tiers le proposent sur Amazon aux États-Unis, à leurs propres prix. L'application est DJI Mimo, unique et mondiale, disponible en anglais. Mais aucun témoignage direct ne confirme qu'un exemplaire en version chinoise s'active ou se met à jour aux États-Unis. Partez du principe qu'une réparation implique un renvoi en Chine.",
      "rows": {
       "account": {
        "summary": "Aucun témoignage direct n'a été trouvé d'un Pocket 4 version chinoise activé aux États-Unis avec un compte DJI international. DJI indique seulement que l'activation associe l'appareil à un compte DJI, et sa page d'activation ne mentionne aucune règle régionale. DJI précise aussi que le Pocket 4 n'est pas sorti aux États-Unis et n'y est pas pris en charge.",
@@ -458,17 +470,18 @@
       },
       "radio": {
        "summary": "Le « non » porte ici sur l'autorisation FCC et la vente au détail aux États-Unis, pas sur le fonctionnement physique du Wi-Fi sur place. Le 2025-12-22, la FCC a ajouté à sa Covered List les équipements de communication et vidéo DJI visés par la section 1709 de la NDAA de l'exercice 2025, ce qui bloque toute nouvelle autorisation FCC. Aucune autorisation n'a été trouvée pour le Pocket 4 standard. DJI dit que sa demande est toujours en attente et qu'il n'est pas vendu par les circuits américains. Le Pocket 4P affiche une autorisation datée du 2025-12-22 sur fccid.io, mais DJI ne l'a pas non plus lancé aux États-Unis.",
-       "steps": ""
+       "steps": "",
+       "status_label": "Ni autorisé par la FCC, ni vendu par DJI aux États-Unis"
       },
       "warranty": {
-       "summary": "DJI ne propose pas de garantie mondiale et n'assure le service que dans la région d'achat. Le Pocket 4 n'est pas vendu aux États-Unis, PetaPixel rapporte que les propriétaires américains n'ont aucun support, et le Pocket 4 ne figure pas sur la liste du service international DJI Care Refresh. Une réparation implique donc un renvoi en Chine.",
+       "summary": "DJI ne propose pas de garantie mondiale et n'assure le service que dans la région d'achat. DJI ne vend pas le Pocket 4 par ses canaux américains, PetaPixel rapporte que les propriétaires américains n'ont aucun support, et le Pocket 4 ne figure pas sur la liste du service international DJI Care Refresh. Une réparation implique donc un renvoi en Chine.",
        "steps": "Conservez la facture chinoise et prévoyez d'expédier l'appareil à un centre de service DJI en Chine continentale pour toute réparation."
       }
      }
     },
     "es": {
      "name": "DJI Osmo Pocket 4",
-     "tldr": "La Pocket 4 no se vende en EE. UU. porque, según DJI, su autorización de la FCC sigue pendiente, y DJI no ofrece soporte en EE. UU. La app es DJI Mimo, una sola versión global con inglés, pero ningún reporte de primera mano confirma que una unidad de versión china se active o se actualice en EE. UU. Da por hecho que cualquier reparación implica enviarla de vuelta a China.",
+     "tldr": "DJI no vende la Pocket 4 por sus canales en EE. UU. porque, según DJI, su autorización de la FCC sigue pendiente, y no ofrece soporte allí. Vendedores externos la ofrecen en Amazon de EE. UU. a sus propios precios. La app es DJI Mimo, una sola versión global con inglés, pero ningún reporte de primera mano confirma que una unidad de versión china se active o se actualice en EE. UU. Da por hecho que cualquier reparación implica enviarla de vuelta a China.",
      "rows": {
       "account": {
        "summary": "No se encontró ningún reporte de primera mano de una Pocket 4 de versión china activada en EE. UU. con una cuenta internacional de DJI. DJI solo dice que la activación vincula el dispositivo a una cuenta de DJI, y su página de activación no menciona ninguna regla por región. Al mismo tiempo, DJI dice que la Pocket 4 no se lanzó en EE. UU. y que allí no tiene soporte.",
@@ -488,10 +501,11 @@
       },
       "radio": {
        "summary": "El “no” aquí se refiere a la autorización de la FCC y a la venta en EE. UU., no a si el Wi-Fi funciona físicamente en EE. UU. El 2025-12-22 la FCC agregó a la Covered List los equipos de comunicaciones y video de DJI nombrados en la Sección 1709 de la NDAA del año fiscal 2025, lo que bloquea nuevas autorizaciones de la FCC. No se encontró una autorización para la Pocket 4 estándar, y DJI dice que su solicitud sigue pendiente y que no se vende por canales de EE. UU. La Pocket 4P sí muestra una autorización con fecha 2025-12-22 en fccid.io, pero DJI tampoco la lanzó en EE. UU.",
-       "steps": ""
+       "steps": "",
+       "status_label": "Sin autorización de la FCC y sin venta de DJI en EE. UU."
       },
       "warranty": {
-       "summary": "DJI no ofrece garantía global y solo da servicio a los productos en la región donde se compraron. La Pocket 4 no se vende en EE. UU., PetaPixel informa que los dueños en EE. UU. no tienen ningún soporte, y la Pocket 4 no aparece en la lista de servicio internacional de DJI Care Refresh. Por eso, las reparaciones implican enviarla de vuelta a China.",
+       "summary": "DJI no ofrece garantía global y solo da servicio a los productos en la región donde se compraron. DJI no vende la Pocket 4 por sus canales en EE. UU., PetaPixel informa que los dueños en EE. UU. no tienen ningún soporte, y la Pocket 4 no aparece en la lista de servicio internacional de DJI Care Refresh. Por eso, las reparaciones implican enviarla de vuelta a China.",
        "steps": "Guarda la factura china y planea enviar la unidad a un centro de servicio de DJI en China continental para cualquier reparación."
       }
      }
@@ -527,6 +541,8 @@
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -584,6 +600,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -641,6 +659,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -698,6 +718,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -731,6 +753,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -800,6 +824,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 0,
@@ -958,6 +984,8 @@
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -1003,6 +1031,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -1060,6 +1090,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -1117,6 +1149,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -1150,6 +1184,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -1219,6 +1255,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 0,
@@ -1365,6 +1403,8 @@
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -1422,6 +1462,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -1479,6 +1521,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -1536,6 +1580,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -1581,6 +1627,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -1650,6 +1698,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 0,
@@ -1783,13 +1833,15 @@
     "date": "2026-12-08"
    },
    "tldr_zh": "国行 A1 在美国能打印，电源 100 到 240 伏通用，但绑不了国际账号，手机 App 基本用不了，只能走局域网模式。固件可以从拓竹中国官网下离线包升级。美国不保修。",
-   "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account and the phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty.",
+   "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account. The phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty.",
    "newest_source": "2026-12-02",
    "rows": [
     {
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 3,
@@ -1859,6 +1911,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 2,
@@ -1952,6 +2006,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 2,
@@ -2021,6 +2077,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -2066,6 +2124,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 1,
@@ -2123,6 +2183,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -2186,7 +2248,7 @@
     },
     "es": {
      "name": "Bambu Lab A1",
-     "tldr": "Una A1 de versión china imprime bien en EE. UU. y su fuente de poder acepta de 100 a 240 V, pero no se puede vincular a una cuenta global y la app del teléfono prácticamente no está disponible, así que se usa en modo LAN. El firmware se puede actualizar con paquetes offline del sitio chino de Bambu. No tiene garantía en EE. UU.",
+     "tldr": "Una A1 de versión china imprime bien en EE. UU. y su fuente de poder acepta de 100 a 240 V, pero no se puede vincular a una cuenta global. La app del teléfono prácticamente no está disponible, así que se usa en modo LAN. El firmware se puede actualizar con paquetes offline del sitio chino de Bambu. No tiene garantía en EE. UU.",
      "rows": {
       "account": {
        "summary": "Una A1 de la región China no se puede vincular a una cuenta global de Bambu, y la página de garantía de Bambu dice que las unidades de otra región podrían no poder vincularse a una cuenta. Un usuario la vinculó a una cuenta china usando una SIM china y datos móviles chinos. Más tarde perdió ese vínculo y siguió usándola en modo LAN.",
@@ -2239,6 +2301,8 @@
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 4,
@@ -2320,6 +2384,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 2,
@@ -2377,6 +2443,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 2,
@@ -2458,6 +2526,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -2491,6 +2561,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 2,
@@ -2560,6 +2632,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -2675,13 +2749,15 @@
     "date": "2026-12-08"
    },
    "tldr_zh": "P2S 分 110 伏和 220 伏两个版本，国行机大概率是 220 伏版，美国普通插座带不动，这是最大的坑。账号同样锁区，只能局域网用，固件有中国站离线包。国行 P2S 的一手资料很少。",
-   "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one that will not run on a normal US outlet, which is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce.",
+   "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one, which will not run on a normal US outlet. That is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce.",
    "newest_source": "2026-12-02",
    "rows": [
     {
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -2727,6 +2803,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -2808,6 +2886,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -2853,6 +2933,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -2898,6 +2980,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -2955,6 +3039,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -2988,7 +3074,7 @@
    "i18n": {
     "fr": {
      "name": "Bambu Lab P2S",
-     "tldr": "La P2S existe en deux versions distinctes, 110 V et 220 V. Un exemplaire chinois est très probablement la version 220 V, qui ne fonctionnera pas sur une prise américaine normale : c'est le principal piège. Le compte est lui aussi verrouillé par région, donc mode LAN uniquement, et le firmware hors ligne se trouve sur le site chinois. Les témoignages directs sur des P2S chinoises sont rares.",
+     "tldr": "La P2S existe en deux versions, 110 V et 220 V, et un exemplaire chinois est très probablement la version 220 V. Elle ne fonctionnera pas sur une prise américaine normale, et c'est le principal piège. Le compte est lui aussi verrouillé par région, donc mode LAN uniquement, et le firmware hors ligne se trouve sur le site chinois. Les témoignages directs sur des P2S chinoises sont rares.",
      "rows": {
       "account": {
        "summary": "La page garantie de Bambu indique que toutes ses imprimantes sont soumises à des restrictions régionales strictes et que les machines hors région peuvent ne pas réussir à se lier à un compte. Les sources directes sur une P2S chinoise sont maigres : la seule trouvée est un outil LAN sur GitHub conçu pour des P2S chinoises verrouillées par région.",
@@ -3018,7 +3104,7 @@
     },
     "es": {
      "name": "Bambu Lab P2S",
-     "tldr": "La P2S viene en versiones separadas de 110 V y 220 V, y es muy probable que una unidad de versión china sea la de 220 V, que no funciona en un tomacorriente normal de EE. UU. Ese es el mayor problema. La cuenta también está bloqueada por región, así que solo queda el modo LAN, y el firmware offline está en el sitio chino. Hay pocos reportes de primera mano sobre unidades P2S de versión china.",
+     "tldr": "La P2S viene en versiones separadas de 110 V y 220 V, y es muy probable que una unidad de versión china sea la de 220 V. Esa versión no funciona en un tomacorriente normal de EE. UU., y es el mayor problema. La cuenta también está bloqueada por región, así que solo queda el modo LAN, y el firmware offline está en el sitio chino. Hay pocos reportes de primera mano sobre unidades P2S de versión china.",
      "rows": {
       "account": {
        "summary": "La página de garantía de Bambu dice que todas sus impresoras tienen restricciones regionales estrictas y que las unidades de otra región podrían no poder vincularse a una cuenta. Hay poco material de primera mano sobre una P2S de versión china. Lo único que se encontró es una herramienta LAN en GitHub hecha para unidades P2S chinas bloqueadas por región.",
@@ -3070,13 +3156,15 @@
     "date": "2026-12-08"
    },
    "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外车主局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
-   "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one that will not run on a normal US outlet, so check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
+   "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
    "newest_source": "2026-12-02",
    "rows": [
     {
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 3,
@@ -3146,6 +3234,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 2,
@@ -3239,6 +3329,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 3,
@@ -3308,6 +3400,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -3365,6 +3459,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 2,
@@ -3434,6 +3530,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -3479,7 +3577,7 @@
    "i18n": {
     "fr": {
      "name": "Bambu Lab H2D",
-     "tldr": "La H2D existe en versions basse et haute tension. Un exemplaire chinois devrait être la version 220 V, qui ne fonctionnera pas sur une prise américaine normale : vérifiez donc l'étiquette avant d'acheter. Elle est verrouillée par région comme les autres, mais des propriétaires à l'étranger disent que le mode LAN fonctionne bien, et les mises à jour hors ligne par USB marchent depuis mi-2025. Pas de garantie aux États-Unis.",
+     "tldr": "La H2D existe en versions basse et haute tension, et un exemplaire chinois devrait être la version 220 V. Elle ne fonctionnera pas sur une prise américaine normale, alors vérifiez l'étiquette avant d'acheter. Elle est verrouillée par région comme les autres, mais des propriétaires à l'étranger disent que le mode LAN fonctionne bien, et les mises à jour hors ligne par USB marchent depuis mi-2025. Pas de garantie aux États-Unis.",
      "rows": {
       "account": {
        "summary": "Une H2D chinoise ne peut pas être liée à un compte global. Un propriétaire n'a réussi à lier un compte chinois qu'en achetant un boîtier VPN avec sortie en Chine continentale et en empruntant le numéro de téléphone chinois d'un vendeur. La plupart des VPN ne proposent que des sorties à Hong Kong, ce qui n'a pas fonctionné.",
@@ -3509,7 +3607,7 @@
     },
     "es": {
      "name": "Bambu Lab H2D",
-     "tldr": "La H2D viene en versiones de bajo y alto voltaje, y una unidad de versión china debería ser la de 220 V, que no funciona en un tomacorriente normal de EE. UU., así que revisa la etiqueta antes de comprar. Está bloqueada por región como las demás, aunque usuarios en el extranjero reportan que el modo LAN funciona bien, y las actualizaciones de firmware offline por USB funcionan desde mediados de 2025. No tiene garantía en EE. UU.",
+     "tldr": "La H2D viene en versiones de bajo y alto voltaje, y una unidad de versión china debería ser la de 220 V. Esa versión no funciona en un tomacorriente normal de EE. UU., así que revisa la etiqueta antes de comprar. Está bloqueada por región como las demás, aunque usuarios en el extranjero reportan que el modo LAN funciona bien, y las actualizaciones de firmware offline por USB funcionan desde mediados de 2025. No tiene garantía en EE. UU.",
      "rows": {
       "account": {
        "summary": "Una H2D de versión china no se puede vincular a una cuenta global. Un usuario solo logró vincular una cuenta china después de comprar un dispositivo VPN de China continental y pedirle prestado al vendedor un número de teléfono chino. La mayoría de las VPN solo ofrecen salidas por Hong Kong, y eso no funcionó.",
@@ -3561,13 +3659,15 @@
     "date": "2025-04-22"
    },
    "tldr_zh": "国行 X5 在美国基本能用：账号不绑定相机，海外 App 用邮箱或谷歌登录，固件版本与国际站一致，USB-C 充电。要把相机地区改成美国。最大的问题是保修，官方不支持全球联保，在美国只能付费维修。",
-   "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound, the app signs in with email or Google, firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only.",
+   "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound and the app signs in with email or Google. Firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only.",
    "newest_source": "2026-11-12",
    "rows": [
     {
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -3625,6 +3725,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -3658,6 +3760,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -3703,6 +3807,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works",
      "evidence": {
       "owner": 0,
@@ -3736,6 +3842,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -3817,6 +3925,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -3862,7 +3972,7 @@
    "i18n": {
     "fr": {
      "name": "Insta360 X5",
-     "tldr": "Une X5 version chinoise devrait fonctionner pour l'essentiel aux États-Unis : la caméra n'est liée à aucun compte, l'application accepte une connexion par e-mail ou Google, le firmware est identique à celui du site mondial, et elle se recharge en USB-C. Réglez la région de la caméra sur les États-Unis. Le principal écueil reste la garantie : Insta360 n'a pas de garantie mondiale, et le service aux États-Unis serait uniquement payant.",
+     "tldr": "Une X5 version chinoise devrait fonctionner pour l'essentiel aux États-Unis. La caméra n'est liée à aucun compte, l'application accepte une connexion par e-mail ou Google, le firmware est identique à celui du site mondial, et elle se recharge en USB-C. Réglez la région de la caméra sur les États-Unis. Le principal écueil reste la garantie : Insta360 n'a pas de garantie mondiale, et le service aux États-Unis serait uniquement payant.",
      "rows": {
       "account": {
        "summary": "Le manuel d'Insta360 indique que la caméra n'est liée à aucun compte ni téléphone, et qu'en dehors de la Chine on peut se connecter par e-mail, Apple, Google ou Facebook. À l'étranger, il faut régler la région de la caméra sur le pays où l'on se trouve, sinon l'application risque de ne pas se connecter. Aucun témoignage direct d'une X5 version chinoise aux États-Unis n'a été trouvé.",
@@ -3892,7 +4002,7 @@
     },
     "es": {
      "name": "Insta360 X5",
-     "tldr": "Una X5 de versión china debería funcionar casi por completo en EE. UU.: la cámara no está vinculada a una cuenta, la app inicia sesión con correo o Google, el firmware coincide con el del sitio global y se carga por USB-C. Configura la región de la cámara en EE. UU. El principal problema es la garantía, porque Insta360 no tiene garantía global y en EE. UU. el servicio sería solo con costo.",
+     "tldr": "Una X5 de versión china debería funcionar casi por completo en EE. UU. La cámara no está vinculada a una cuenta, la app inicia sesión con correo o Google, el firmware coincide con el del sitio global y se carga por USB-C. Configura la región de la cámara en EE. UU. El principal problema es la garantía, porque Insta360 no tiene garantía global y en EE. UU. el servicio sería solo con costo.",
      "rows": {
       "account": {
        "summary": "El manual de Insta360 dice que la cámara no está vinculada a ninguna cuenta ni teléfono, y que fuera de China puedes iniciar sesión con correo, Apple, Google o Facebook. En el extranjero conviene configurar la región de la cámara en tu país actual, o la app podría no conectarse. No se encontró ningún reporte de primera mano de una X5 de versión china en EE. UU.",
@@ -3932,13 +4042,15 @@
    "cn_price": null,
    "us_price": null,
    "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
-   "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US, but the Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
+   "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
    "newest_source": "2026-09-28",
    "rows": [
     {
      "key": "account",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 1,
@@ -4044,6 +4156,8 @@
      "key": "app",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -4101,6 +4215,8 @@
      "key": "firmware",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -4121,6 +4237,8 @@
      "key": "power",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 0,
@@ -4190,6 +4308,8 @@
      "key": "radio",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -4223,6 +4343,8 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "unknown",
      "evidence": {
       "owner": 0,
@@ -4285,8 +4407,8 @@
      }
     },
     "es": {
-     "name": "Xiaomi Home / ecosistema Mijia, dispositivos de versión china",
-     "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU., pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
+     "name": "Xiaomi Home y Mijia, dispositivos de versión china",
+     "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU. Pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
      "rows": {
       "account": {
        "summary": "Los dispositivos Mijia de versión china solo se vinculan al servidor de China continental, y la solución habitual en el extranjero es configurar la región de la app en China continental. Desde el 2026-06-29, la versión 11.6.602.4004 de Google Play advierte que las futuras versiones fuera de China continental dejarán de dar servicio en China continental, sin fecha definida. Se reporta que la app de iOS no está afectada.",
@@ -4326,13 +4448,15 @@
    "cn_price": null,
    "us_price": null,
    "tldr_zh": "频段先查 Kimovil；国行机基本只能用 T-Mobile 或其 MVNO，AT&T 和 Verizon 白名单会挡，VoLTE 要逐台实测。除华为外大多能装谷歌服务；一加有区域通话锁的历史，美国没有官方保修。",
-   "tldr_en": "Check bands on Kimovil first. China-market phones mostly work only on T-Mobile or its MVNOs, AT&T and Verizon whitelists block them, and VoLTE must be tested per phone. Most brands except Huawei can run Google services; OnePlus has a history of a region call lock, and there is no official US warranty.",
+   "tldr_en": "China-market phones mostly work only on T-Mobile or its MVNOs, AT&T and Verizon whitelists block them, and VoLTE must be tested per phone. Most brands except Huawei can run Google services; OnePlus has a history of a region call lock, and there is no official US warranty. Check bands on Kimovil first.",
    "newest_source": "2026-11-23",
    "rows": [
     {
      "key": "bands",
      "label_zh": "频段",
      "label_en": "Cellular bands",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -4390,6 +4514,8 @@
      "key": "volte",
      "label_zh": "VoLTE 与运营商白名单",
      "label_en": "VoLTE and carrier whitelists",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 4,
@@ -4543,6 +4669,8 @@
      "key": "gms",
      "label_zh": "谷歌服务",
      "label_en": "Google Play services",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 3,
@@ -4660,6 +4788,8 @@
      "key": "oneplus_lock",
      "label_zh": "一加国行区域锁",
      "label_en": "OnePlus China ROM region call lock",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "mixed",
      "evidence": {
       "owner": 4,
@@ -4789,6 +4919,8 @@
      "key": "account",
      "label_zh": "+86 与中国账号",
      "label_en": "+86 number and Chinese accounts",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 1,
@@ -4870,6 +5002,8 @@
      "key": "warranty",
      "label_zh": "美国保修",
      "label_en": "US warranty and repair",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -4927,7 +5061,7 @@
    "i18n": {
     "fr": {
      "name": "Smartphone version chinoise utilisé aux États-Unis",
-     "tldr": "Vérifiez d'abord les bandes sur Kimovil. Les smartphones version chinoise ne fonctionnent pour l'essentiel que sur T-Mobile ou ses MVNO. Les listes blanches d'AT&T et de Verizon les bloquent, et la VoLTE doit être testée téléphone par téléphone. La plupart des marques, sauf Huawei, peuvent faire tourner les services Google. OnePlus a déjà appliqué un verrouillage régional des appels, et il n'existe aucune garantie officielle aux États-Unis.",
+     "tldr": "Les smartphones version chinoise ne fonctionnent pour l'essentiel que sur T-Mobile ou ses MVNO. Les listes blanches d'AT&T et de Verizon les bloquent, et la VoLTE doit être testée téléphone par téléphone. La plupart des marques, sauf Huawei, peuvent faire tourner les services Google. OnePlus a déjà appliqué un verrouillage régional des appels, et il n'existe aucune garantie officielle aux États-Unis. Vérifiez d'abord les bandes sur Kimovil.",
      "rows": {
       "bands": {
        "summary": "Vérifiez votre modèle exact sur l'outil de vérification des fréquences de Kimovil en choisissant la variante chinoise. Kimovil prévient lui-même que des bandes compatibles ne signifient pas que l'opérateur accepte l'appareil. Selon un message de forum de décembre 2025, parmi les nouveaux modèles chinois, le Xiaomi 17 Pro Max dispose de la B71 alors que le 17 Ultra l'a abandonnée.",
@@ -4963,7 +5097,7 @@
     },
     "es": {
      "name": "Teléfono de versión china usado en EE. UU.",
-     "tldr": "Primero revisa las bandas en Kimovil. Los teléfonos de versión china funcionan casi siempre solo en T-Mobile o sus MVNO, las listas blancas de AT&T y Verizon los bloquean, y el VoLTE hay que probarlo teléfono por teléfono. La mayoría de las marcas, salvo Huawei, pueden usar los servicios de Google. OnePlus tiene antecedentes de un bloqueo de llamadas por región, y no hay garantía oficial en EE. UU.",
+     "tldr": "Los teléfonos de versión china funcionan casi siempre solo en T-Mobile o sus MVNO, y las listas blancas de AT&T y Verizon los bloquean. El VoLTE hay que probarlo teléfono por teléfono. La mayoría de las marcas, salvo Huawei, pueden usar los servicios de Google. OnePlus tiene antecedentes de un bloqueo de llamadas por región, y no hay garantía oficial en EE. UU. Primero revisa las bandas en Kimovil.",
      "rows": {
       "bands": {
        "summary": "Busca tu modelo exacto en el verificador de frecuencias de Kimovil y elige la variante china. El propio Kimovil advierte que coincidir en bandas no significa que el operador acepte el dispositivo. Una publicación de un foro de diciembre de 2025 dice que, entre los nuevos modelos chinos, el Xiaomi 17 Pro Max tiene B71 y el 17 Ultra la eliminó.",
@@ -5009,13 +5143,15 @@
    "cn_price": null,
    "us_price": null,
    "tldr_zh": "自2025年6月28日起，没有3C标识、标识不清或属于召回批次的充电宝不能带上中国境内航班，2026年仍在严查。美国买的 Anker 等通常没有3C，坐国内航班会被拦；直飞国际航班一般不查3C，但要守 Wh 和每人两块的限制。",
-   "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights, and enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
+   "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights. Enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
    "newest_source": "2026-12-03",
    "rows": [
     {
      "key": "domestic_rule",
      "label_zh": "境内航班 3C 规定",
      "label_en": "China domestic flight 3C rule",
+     "status_label_zh": "没有有效 3C 标志不能带上境内航班",
+     "status_label_en": "Banned on domestic flights without a valid 3C mark",
      "status": "no",
      "evidence": {
       "owner": 0,
@@ -5085,6 +5221,8 @@
      "key": "recall_models",
      "label_zh": "召回型号与证书失效",
      "label_en": "Recalled models and invalid 3C certificates",
+     "status_label_zh": "有 3C 标志也不能带",
+     "status_label_en": "Banned even with a 3C mark",
      "status": "no",
      "evidence": {
       "owner": 1,
@@ -5166,6 +5304,8 @@
      "key": "capacity",
      "label_zh": "容量与数量",
      "label_en": "Wh limits and number allowed",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -5235,6 +5375,8 @@
      "key": "intl_flights",
      "label_zh": "国际航班是否查3C",
      "label_en": "Does 3C apply to international flights",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 2,
@@ -5316,6 +5458,8 @@
      "key": "cnca_lookup",
      "label_zh": "3C证书查询",
      "label_en": "How to check a 3C certificate",
+     "status_label_zh": null,
+     "status_label_en": null,
      "status": "works_with_steps",
      "evidence": {
       "owner": 0,
@@ -5373,6 +5517,8 @@
      "key": "us_bought",
      "label_zh": "美国买的充电宝",
      "label_en": "US-bought power banks (Anker etc.)",
+     "status_label_zh": "通常没有 3C 标志，境内航班不能带",
+     "status_label_en": "Usually no 3C mark, so not allowed on domestic flights",
      "status": "no",
      "evidence": {
       "owner": 1,
@@ -5454,17 +5600,19 @@
    "i18n": {
     "fr": {
      "name": "Batteries externes en vol vers ou en Chine, règle 3C",
-     "tldr": "Depuis le 2025-06-28, les batteries externes sans marquage 3C, avec un marquage peu lisible ou issues d'un lot rappelé sont interdites sur les vols intérieurs chinois, et le contrôle restait strict en 2026. Les Anker et modèles similaires achetés aux États-Unis n'ont généralement pas le 3C et sont retenues au contrôle avant les vols intérieurs. Les vols internationaux directs ne contrôlent en général pas le 3C, mais les limites en Wh et le plafond de deux par passager s'appliquent.",
+     "tldr": "Depuis le 2025-06-28, les vols intérieurs chinois interdisent les batteries externes sans marquage 3C lisible ou issues d'un lot rappelé. Le contrôle restait strict en 2026. Les Anker et modèles similaires achetés aux États-Unis n'ont généralement pas le 3C et sont retenues au contrôle avant les vols intérieurs. Les vols internationaux directs ne contrôlent en général pas le 3C, mais les limites en Wh et le plafond de deux par passager s'appliquent.",
      "rows": {
       "domestic_rule": {
        "summary": "Depuis le 2025-06-28, la CAAC interdit sur les vols intérieurs chinois les batteries externes sans marquage 3C, avec un marquage 3C peu lisible, ou appartenant à un modèle ou un lot rappelé. Une note d'Air China datée du 2026-08-04 et un reportage de juillet 2026 montrent que la règle est toujours appliquée strictement. Les batteries externes ne peuvent jamais aller en soute.",
        "steps": "Vérifiez sur le boîtier la présence d'un marquage CCC net et de la capacité en Wh. S'il manque, achetez un modèle 3C ou utilisez le comptoir d'envoi postal ou de consigne de l'aéroport plutôt que de le jeter.",
-       "label": "Règle 3C sur les vols intérieurs chinois"
+       "label": "Règle 3C sur les vols intérieurs chinois",
+       "status_label": "Interdite sur les vols intérieurs sans marquage 3C valide"
       },
       "recall_models": {
        "summary": "Les modèles ou lots rappelés sont interdits sur les vols intérieurs même s'ils portent le marquage 3C, et les compagnies renvoient les passagers vers le centre de rappel des produits défectueux de la SAMR pour vérifier. En 2025, les autorités ont suspendu environ 9000 certificats CCC et en ont révoqué plus de 600 chez des fabricants de batteries externes et de batteries. Le contrôle de sûreté vérifie le marquage 3C et les listes de modèles rappelés, et certains aéroports scannent les appareils pour vérifier. Mais aucune information officielle n'indique si un appareil au certificat suspendu qui porte un marquage imprimé est retenu.",
        "steps": "Vérifiez le numéro de série sur le canal de rappel de la marque, pour Anker le compte WeChat Anker售后, et vérifiez le statut du certificat sur le service de recherche CNCA ou CQC.",
-       "label": "Modèles rappelés et certificats 3C invalides"
+       "label": "Modèles rappelés et certificats 3C invalides",
+       "status_label": "Interdite même avec le marquage 3C"
       },
       "capacity": {
        "summary": "Jusqu'à 100Wh, aucune autorisation n'est nécessaire. Entre 100 et 160Wh, il faut l'accord de la compagnie, et au-delà de 160Wh c'est interdit. Air China, dans sa note du 2026-08-04, et China Eastern autorisent au maximum 2 batteries externes par passager. L'OACI a fixé une limite de 2 par passager à partir du 2026-03-27, et les deux compagnies interdisent d'utiliser une batterie externe en vol ou de la ranger dans les coffres à bagages.",
@@ -5484,23 +5632,26 @@
       "us_bought": {
        "summary": "Les batteries externes Anker et similaires du marché américain n'ont généralement pas de marquage 3C. Un utilisateur a signalé une Anker achetée aux États-Unis retenue au contrôle de l'aéroport de Guilin en septembre 2025, et en août 2026 des utilisateurs disaient encore que les contrôles intérieurs vérifient ce point. Un témoignage de décembre 2025 fait état d'une batterie Apple MagSafe passée au contrôle à SHA, mais son auteur parle surtout de chance. La boutique officielle d'Anker en Chine vend des modèles certifiés 3C, et un modèle Xiaomi 3C est vendu aux États-Unis.",
        "steps": "Avant un vol intérieur en Chine, passez à une batterie externe portant un marquage CCC sur le boîtier, comme une Anker version chinoise ou un modèle Xiaomi 3C. Un appareil sans 3C peut être envoyé par la poste ou mis en consigne à l'aéroport.",
-       "label": "Batteries externes achetées aux États-Unis, Anker et autres"
+       "label": "Batteries externes achetées aux États-Unis, Anker et autres",
+       "status_label": "Souvent sans marquage 3C, donc refusée sur les vols intérieurs"
       }
      }
     },
     "es": {
      "name": "Baterías portátiles en vuelos a o dentro de China, norma 3C",
-     "tldr": "Desde el 2025-06-28 están prohibidas en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca poco legible o de un lote retirado del mercado, y en 2026 la norma se seguía aplicando con rigor. Las Anker y similares compradas en EE. UU. por lo general no tienen 3C y suelen retenerlas en el control de los vuelos domésticos. En los vuelos internacionales directos por lo general no revisan la 3C, pero sí aplican los límites de Wh y el máximo de dos por pasajero.",
+     "tldr": "Desde el 2025-06-28, los vuelos domésticos de China prohíben las baterías portátiles sin marca 3C legible o de un lote retirado del mercado. En 2026 la norma se seguía aplicando con rigor. Las Anker y similares compradas en EE. UU. por lo general no tienen 3C y suelen retenerlas en el control de los vuelos domésticos. En los vuelos internacionales directos por lo general no revisan la 3C, pero sí aplican los límites de Wh y el máximo de dos por pasajero.",
      "rows": {
       "domestic_rule": {
        "summary": "Desde el 2025-06-28, la CAAC prohíbe en vuelos domésticos de China las baterías portátiles sin marca 3C, con la marca 3C poco legible, o de un modelo o lote retirado del mercado. Un aviso de Air China con fecha 2026-08-04 y un reporte de julio de 2026 muestran que se sigue aplicando con rigor, y las baterías portátiles nunca pueden ir en el equipaje documentado.",
        "steps": "Revisa que la carcasa tenga una marca CCC legible y los Wh nominales. Si no los tiene, compra una unidad con 3C, o usa el mostrador de envío o de guardado del aeropuerto en lugar de desecharla.",
-       "label": "Norma 3C en vuelos domésticos de China"
+       "label": "Norma 3C en vuelos domésticos de China",
+       "status_label": "Prohibida en vuelos domésticos sin un sello 3C válido"
       },
       "recall_models": {
        "summary": "Los modelos o lotes retirados del mercado están prohibidos en vuelos domésticos aunque tengan la marca 3C, y las aerolíneas remiten a los pasajeros al centro de retiro de productos defectuosos de la SAMR para verificarlo. En 2025 los reguladores suspendieron unos 9000 certificados CCC y revocaron más de 600 a fabricantes de baterías portátiles y baterías. Los controles de seguridad revisan la marca 3C y las listas de modelos retirados, y algunos aeropuertos escanean para verificar, pero no hay una postura oficial sobre si retienen una unidad con el certificado suspendido que lleva la marca impresa.",
        "steps": "Revisa el número de serie en el canal de retiros de la marca, que para Anker es la cuenta de WeChat Anker售后, y revisa el estado del certificado en la consulta de la CNCA o de la CQC.",
-       "label": "Modelos retirados y certificados 3C no válidos"
+       "label": "Modelos retirados y certificados 3C no válidos",
+       "status_label": "Prohibida aunque tenga sello 3C"
       },
       "capacity": {
        "summary": "Hasta 100Wh no se necesita aprobación, de 100 a 160Wh se necesita aprobación de la aerolínea, y más de 160Wh está prohibido. Air China, en su aviso del 2026-08-04, y China Eastern permiten como máximo 2 baterías portátiles por pasajero. La OACI fijó un límite de 2 por pasajero desde el 2026-03-27, y ambas aerolíneas prohíben usar baterías portátiles durante el vuelo o guardarlas en los compartimentos superiores.",
@@ -5520,7 +5671,8 @@
       "us_bought": {
        "summary": "Las Anker y baterías portátiles similares del mercado de EE. UU. por lo general no tienen marca 3C. Un usuario reportó que le retuvieron una Anker comprada en EE. UU. en el aeropuerto de Guilin en septiembre de 2025, y en agosto de 2026 los usuarios seguían diciendo que los controles de seguridad domésticos sí revisan. Según un reporte de diciembre de 2025, una batería MagSafe de Apple pasó el control en SHA, pero quien lo publicó dijo que fue más que nada suerte. La tienda oficial de Anker en China vende modelos con certificado 3C, y en EE. UU. se vende un modelo de Xiaomi con 3C.",
        "steps": "Antes de un vuelo doméstico en China, cambia a una batería portátil con la marca CCC en la carcasa, como una Anker de versión china o un modelo de Xiaomi con 3C. Una unidad sin 3C se puede enviar por correo o dejar guardada en el aeropuerto.",
-       "label": "Baterías portátiles compradas en EE. UU., como Anker"
+       "label": "Baterías portátiles compradas en EE. UU., como Anker",
+       "status_label": "Casi nunca tiene sello 3C, así que no pasa en vuelos domésticos"
       }
      }
     }

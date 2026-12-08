@@ -18,7 +18,7 @@
   },
   "launch_date": "2025-04-22",
   "tldr_zh": "国行 X5 在美国基本能用：账号不绑定相机，海外 App 用邮箱或谷歌登录，固件版本与国际站一致，USB-C 充电。要把相机地区改成美国。最大的问题是保修，官方不支持全球联保，在美国只能付费维修。",
-  "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound, the app signs in with email or Google, firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only."
+  "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound and the app signs in with email or Google. Firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only."
  },
  {
   "slug": "xiaomi-home",
@@ -29,6 +29,6 @@
   "us_price_usd": null,
   "launch_date": null,
   "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
-  "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US, but the Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates."
+  "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates."
  }
 ]
