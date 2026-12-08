@@ -37,9 +37,30 @@ export function pickLocale(acceptLanguage: string | null | undefined): Locale {
 }
 
 /** Meta descriptions over ~155 characters get cut by search engines; cut at a word or clause boundary instead. */
-export function clip(text: string, max = 155): string {
+export function clip(input: string, max = 155): string {
+  // Keep "EE. UU." together so a cut never strands "EE." at the end.
+  const text = input.replace(/EE\. UU\./g, 'EE.\u00a0UU.');
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
   const i = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('，'), cut.lastIndexOf('。'), cut.lastIndexOf(','), cut.lastIndexOf('、'));
   return cut.slice(0, i > max * 0.6 ? i : max).replace(/[\s,，、。.;；:：]+$/, '') + '…';
+}
+
+const DATE_LOCALE: Record<Locale, string> = { zh: 'zh-CN', en: 'en-US', fr: 'fr-FR', es: 'es-ES' };
+
+/** 2025-12-22 as each reader writes it: 2025年12月22日, Dec 22, 2025, 22 déc. 2025, 22 dic 2025. */
+export function fmtDate(iso: string | null | undefined, l: Locale): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso ?? '';
+  const d = new Date(iso + 'T12:00:00Z');
+  return new Intl.DateTimeFormat(DATE_LOCALE[l], { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(d);
+}
+
+/** ISO dates inside running text, rewritten for en, fr and es. Chinese keeps ISO, which reads naturally there. */
+export function localizeDates(text: string, l: Locale): string {
+  if (l === 'zh' || !text) return text;
+  return text.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (x) => fmtDate(x, l));
+}
+
+export function fmtMoney(n: number, currency: 'CNY' | 'USD', l: Locale): string {
+  return new Intl.NumberFormat(DATE_LOCALE[l], { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 }

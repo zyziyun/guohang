@@ -1,6 +1,6 @@
 ---
 import { tally, productPath, pName, ALIASES, type Product } from '../core/evidence';
-import { m, LOCALES, type Locale } from '../core/i18n';
+import { m, LOCALES, fmtDate, type Locale } from '../core/i18n';
 const { p, lang, anchor } = Astro.props as { p: Product; lang: Locale; anchor?: string };
 const s = m(lang);
 const c = tally(p);
@@ -20,5 +20,5 @@ const keywords = [...LOCALES.map((l) => pName(p, l)), ...LOCALES.map((l) => (m(l
     <span><i class="dot b-unknown"></i>{s.card.unknown} {c.unknown}</span>
   </div>
   <div class="strip" aria-hidden="true">{p.rows.map((r) => <span class={`b-${r.status}`}></span>)}</div>
-  <span class="date">{s.card.newest} {p.newest_source}</span>
+  <span class="date">{s.card.newest} {fmtDate(p.newest_source, lang)}</span>
 </a>

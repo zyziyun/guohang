@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProduct, products, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, type Locale } from '../core/i18n';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
+const hasEmail = !isPlaceholder(REPORT.email);
 const { lang, slug } = Astro.props as { lang: Locale; slug: string };
 const s = m(lang);
 const P = s.product;
@@ -23,13 +24,13 @@ const ld = [faqJsonLd(p, lang), {
     { '@type': 'ListItem', position: 2, name, item: new URL(productPath(slug, lang), SITE.url).toString() },
   ],
 }];
-const money = (n: number, cur: string) => `${cur}${n.toLocaleString('en-US')}`;
 const showConverter = AFFILIATE.voltageConverter.enabled && !isPlaceholder(AFFILIATE.voltageConverter.url) && p.rows.some((r) => r.key === 'power' && r.status !== 'works');
-const showAd = ADS.enabled && !isPlaceholder(ADS.client);
+const showAd = ADS.enabled && !isPlaceholder(ADS.client) && !isPlaceholder(ADS.slots.product);
+const show3c = slug === 'power-bank-3c' && AFFILIATE.powerBank3c.enabled && !isPlaceholder(AFFILIATE.powerBank3c.url);
 const groups = s.groups as Record<string, string>;
 const R = s.report;
 ---
-<Base lang={lang} title={productTitle(p, lang)} description={desc} path={`/p/${slug}/`} jsonLd={ld} ogImage={`/og/${slug}.png`}>
+<Base lang={lang} title={productTitle(p, lang)} description={desc} path={`/p/${slug}/`} jsonLd={ld} ogImage={`/og/${lang}/${slug}.png`}>
   <p class="crumb"><a href={localePath(lang, '/')}>← {P.back}</a> · {groups[p.group]}</p>
   <div class="phead">
     <div>
@@ -37,11 +38,11 @@ const R = s.report;
       <p class="sub">{tldr}</p>
     </div>
     <dl class="facts">
-      {p.cn_price && <div><dt>{P.priceCn}</dt><dd><a href={p.cn_price.url} rel="nofollow noopener">{money(p.cn_price.amount, '¥')}</a></dd></div>}
-      {p.us_price && <div><dt>{P.priceUs}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{money(p.us_price.amount, '$')}{p.us_price.sale ? ', ' + fmt(P.sale, { p: money(p.us_price.sale, '$') }) : ''}</a></dd></div>}
-      {p.launch_date && <div><dt>{P.launched}</dt><dd>{p.launch_date}</dd></div>}
+      {p.cn_price && <div><dt>{P.priceCn}</dt><dd><a href={p.cn_price.url} rel="nofollow noopener">{fmtMoney(p.cn_price.amount, 'CNY', lang)}</a></dd></div>}
+      {p.us_price && <div><dt>{P.priceUs}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{fmtMoney(p.us_price.amount, 'USD', lang)}{p.us_price.sale ? ', ' + fmt(P.sale, { p: fmtMoney(p.us_price.sale, 'USD', lang) }) : ''}</a></dd></div>}
+      {p.launch_date && <div><dt>{P.launched}</dt><dd>{fmtDate(p.launch_date, lang)}</dd></div>}
       <div><dt>{P.newest}</dt><dd>{p.newest_source}</dd></div>
-      <div><dt>{P.checked}</dt><dd>{SITE.lastReviewed}</dd></div>
+      <div><dt>{P.checked}</dt><dd>{fmtDate(SITE.lastReviewed, lang)}</dd></div>
     </dl>
   </div>
 
@@ -49,7 +50,7 @@ const R = s.report;
     <section class="note">
       <h2>{note.title}</h2>
       {note.body.map((para) => <p>{para}</p>)}
-      <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · {l.date}</li>)}</ul>
+      <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · {fmtDate(l.date, lang)}</li>)}</ul>
     </section>
   )}
 
@@ -69,12 +70,12 @@ const R = s.report;
           <p>{tx.summary}</p>
           {r.status === 'unknown' && r.sources.length > 0 && <p class="why-unk">{P.unknownWhy}</p>}
           {r.inferred && <p class="inf-note">{P.inferredNote}</p>}
-          {tx.steps && <div class="steps"><b>{P.steps}</b>{tx.steps}</div>}
+          {tx.steps && <details class="steps-d" open><summary>{P.steps}</summary><div class="steps">{tx.steps}</div></details>}
           {r.sources.length > 0 && (
             <details class="src"><summary>{fmt(plural(P as Record<string, string>, 'sources', r.sources.length, lang), { n: r.sources.length })}</summary>
               <ol class="srclist">{r.sources.map((x) => (
                 <li><a href={x.url} rel="nofollow noopener">{x.title}</a>
-                  <span class="m">{x.publisher} · {x.date ?? fmt(P.undatedSrc, { d: x.accessed ?? '' })}{!x.fetched && ` · ${P.notFetched}`}</span>
+                  <span class="m">{x.publisher} · {x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })}{!x.fetched && ` · ${P.notFetched}`}</span>
                   {x.quote && <q lang={/[一-鿿]/.test(x.quote) ? 'zh-CN' : 'en'}>{x.quote}</q>}</li>
               ))}</ol>
             </details>
@@ -86,11 +87,12 @@ const R = s.report;
   </div>
 
   {showConverter && <p class="ad-slot"><a href={AFFILIATE.voltageConverter.url} rel="sponsored noopener">{P.stepDown}</a></p>}
-  {showAd && <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client={ADS.client} data-ad-slot={ADS.slots.product}></ins></div>}
+  {show3c && <p class="ad-slot"><a href={AFFILIATE.powerBank3c.url} rel="sponsored noopener">{P.buy3c}</a></p>}
+  {showAd && <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client={ADS.client} data-ad-slot={ADS.slots.product} data-ad-format="auto" data-full-width-responsive="true"></ins><script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></div>}
 
   <section class="report" id="report" aria-labelledby="rep-h">
     <div><h2 id="rep-h">{R.title}</h2><p>{R.body}</p><p class="rp"><small>{R.privacy}</small></p></div>
-    <form id="dp" data-base={REPORT.issueUrl} data-slug={p.slug} data-name={name} data-labels={JSON.stringify(R.issue)}>
+    <form id="dp" data-base={REPORT.issueUrl} data-email={hasEmail ? REPORT.email : ''} data-slug={p.slug} data-name={name} data-labels={JSON.stringify(R.issue)} data-future={R.dateFuture}>
       <label>{R.row}<select name="row">{p.rows.map((r) => <option value={r.key}>{rowLabel(p, r, lang)}</option>)}</select></label>
       <label>{R.result}<select name="result"><option value="works">{R.rWorks}</option><option value="workaround">{R.rWorkaround}</option><option value="no">{R.rNo}</option></select></label>
       <label>{R.date}<input name="date" type="date" required /></label>
@@ -98,7 +100,7 @@ const R = s.report;
       <label class="full">{R.city}<input name="city" autocomplete="address-level1" /></label>
       <label class="full">{R.notes}<textarea name="notes" required></textarea></label>
       <label class="full">{R.link}<input name="link" type="url" placeholder="https://" /></label>
-      <div class="full"><button class="cta" type="submit">{R.cta}</button></div>
+      <div class="full"><button class="cta" type="submit" value="gh">{R.cta}</button>{hasEmail && <button class="cta ghost" type="submit" value="mail">{R.email}</button>}</div>
     </form>
     <noscript><a class="cta ghost" href={reportUrl(REPORT.issueUrl, p, lang)}>{R.cta}</a></noscript>
   </section>
@@ -106,15 +108,31 @@ const R = s.report;
   <section class="related"><h2>{P.related}</h2>
     <div class="pgrid">{others.map((x) => <ProductCard p={x} lang={lang} />)}</div></section>
 
+  <script is:inline>
+    // Fold workaround steps on phones. They stay open on wider screens and without JS.
+    if (matchMedia('(max-width:700px)').matches) document.querySelectorAll('details.steps-d').forEach((d) => d.removeAttribute('open'));
+  </script>
   <script>
+    import { reportText, issueUrl, mailUrl } from '../core/evidence';
     const f = document.getElementById('dp') as HTMLFormElement | null;
+    const dateIn = f?.querySelector<HTMLInputElement>('input[name=date]');
+    const today = new Date().toISOString().slice(0, 10);
+    if (dateIn) {
+      dateIn.max = today;
+      dateIn.addEventListener('input', () => dateIn.setCustomValidity(dateIn.value > today ? f!.dataset.future || '' : ''));
+    }
     f?.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(f);
-      const L = JSON.parse(f.dataset.labels || '{}');
-      const lines = [`${L.product}: ${f.dataset.name}`, `${L.row}: ${d.get('row')}`, `${L.result}: ${d.get('result')}`, `${L.date}: ${d.get('date')}`, `${L.version}: ${d.get('version') || ''}`, `${L.city}: ${d.get('city') || ''}`, `${L.notes}: ${d.get('notes')}`, `${L.evidence}: ${d.get('link') || ''}`];
-      const url = `${f.dataset.base}?title=${encodeURIComponent(`[data point] ${f.dataset.slug} / ${d.get('row')} / ${d.get('result')}`)}&body=${encodeURIComponent(lines.join('\n'))}&labels=data-point`;
-      window.open(url, '_blank', 'noopener');
+      const sel = (n: string) => f.querySelector<HTMLSelectElement>(`select[name=${n}]`)!.selectedOptions[0]?.textContent ?? '';
+      const t = reportText({ slug: f.dataset.slug! }, f.dataset.name!, JSON.parse(f.dataset.labels || '{}'), {
+        row: String(d.get('row')), rowLabel: sel('row'), result: String(d.get('result')), resultLabel: sel('result'),
+        date: String(d.get('date')), version: String(d.get('version') || ''), city: String(d.get('city') || ''),
+        notes: String(d.get('notes')), link: String(d.get('link') || ''),
+      });
+      const viaMail = (e as SubmitEvent).submitter?.getAttribute('value') === 'mail' && f.dataset.email;
+      if (viaMail) location.href = mailUrl(f.dataset.email!, t);
+      else window.open(issueUrl(f.dataset.base!, t), '_blank', 'noopener');
     });
   </script>
 </Base>

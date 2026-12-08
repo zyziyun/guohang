@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Legend from '../components/Legend.astro';
 import { products } from '../core/evidence';
-import { m, fmt, type Locale } from '../core/i18n';
+import { m, fmt, fmtDate, type Locale } from '../core/i18n';
 import { SITE, REPORT } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
@@ -10,7 +10,7 @@ const A = s.about;
 const rows = products.flatMap((p) => p.rows);
 const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: rows.filter((r) => r.status === 'unknown').length };
 ---
-<Base lang={lang} title={`${A.title} | ${s.siteName}`} description={fmt(A.desc, { d: SITE.lastReviewed })} path="/about/" current="about">
+<Base lang={lang} title={`${A.title} | ${s.siteName}`} description={fmt(A.desc, { d: fmtDate(SITE.lastReviewed, lang) })} path="/about/" current="about">
   <article class="prose">
     <h1>{A.title}</h1>
     <p>{fmt(A.intro, vars)}</p>
@@ -19,7 +19,7 @@ const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) =
       <h2>{A.h2}</h2><p>{A.p3}</p>
     </div><div>
       <h2>{A.h3}</h2><p>{A.p4}</p>
-      <h2>{A.h4}</h2><p>{fmt(A.p5, { d: SITE.lastReviewed })}</p>
+      <h2>{A.h4}</h2><p>{fmt(A.p5, { d: fmtDate(SITE.lastReviewed, lang) })}</p>
       <p><a href={REPORT.issueUrl.replace('/new', '')}>{A.allReports}</a> · <a href={SITE.repo}>{A.dataCode}</a></p>
       <h2>{A.h5}</h2><p>{s.disclaimer}</p>
     </div></div>

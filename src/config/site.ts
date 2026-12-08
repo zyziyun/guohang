@@ -13,6 +13,8 @@ export const SITE = {
 // Reader data points open a prefilled GitHub issue. Nothing is stored by this site.
 export const REPORT = {
   issueUrl: 'https://github.com/zyziyun/guohang/issues/new',
+  // Optional inbox for readers without a GitHub account. Empty hides the email button.
+  email: '',
 };
 
 export const ADS = {
