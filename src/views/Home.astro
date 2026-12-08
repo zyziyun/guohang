@@ -14,12 +14,10 @@ const lead = getProduct('dji-pocket-4')!;
 const allRows = products.flatMap((p) => p.rows);
 const nSrc = new Set(allRows.flatMap((r) => r.sources.map((x) => x.url))).size;
 const quick = ['dji-pocket-4', 'bambu-p1s', 'insta360-x5', 'xiaomi-home', 'power-bank-3c'].map((x) => getProduct(x)!);
-// products.json is already in group order, so the grid and the tabs follow it directly.
-const ordered = products;
 const counts = { p: products.length, n: allRows.length };
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: new URL(`/${lang}/`, SITE.url).toString(), inLanguage: s.meta.htmlLang },
-  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordered.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: pName(p, lang), url: new URL(productPath(p.slug, lang), SITE.url).toString() })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: pName(p, lang), url: new URL(productPath(p.slug, lang), SITE.url).toString() })) },
 ];
 ---
 <Base lang={lang} title={s.home.title} description={fmt(s.home.desc, counts)} path="/" jsonLd={ld}>
@@ -61,7 +59,7 @@ const ld = [
     {GROUP_ORDER.map((g) => <a class="pill-link" href={`#g-${g}`}>{groups[g]}</a>)}
   </nav></div>
   <div class="pgrid" id="grid">
-    {ordered.map((p, i, arr) => <ProductCard p={p} lang={lang} anchor={arr.findIndex((x) => x.group === p.group) === i ? `g-${p.group}` : undefined} />)}
+    {products.map((p, i, arr) => <ProductCard p={p} lang={lang} anchor={arr.findIndex((x) => x.group === p.group) === i ? `g-${p.group}` : undefined} />)}
   </div>
   <script>
     import { searchOutcome } from '../core/search';

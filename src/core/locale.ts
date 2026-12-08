@@ -41,11 +41,22 @@ export function localizedPath(pathname: string, acceptLanguage: string | null | 
   return m[1] ? `/${l}/p/${m[2]}/` : `/${l}/${m[3]}/`;
 }
 
+const redirect = (to: string) =>
+  new Response(null, { status: 307, headers: { Location: to, Vary: 'Cookie, Accept-Language', 'Cache-Control': 'private, no-store' } });
+
+/** The redirect the Cloudflare root function sends for "/": the reader's language, with the query kept. */
+export function rootRedirect(request: Request): Response {
+  const url = new URL(request.url);
+  return redirect(`/${pickLocale(request.headers.get('accept-language'), request.headers.get('cookie') ?? '')}/${url.search}`);
+}
+
 /** The redirect a Cloudflare function sends for a path with no language prefix, or null to fall through to the static 404. */
 export function localeRedirect(request: Request): Response | null {
   const url = new URL(request.url);
   const to = localizedPath(url.pathname, request.headers.get('accept-language'), request.headers.get('cookie') ?? '');
-  const headers = { Vary: 'Cookie, Accept-Language', 'Cache-Control': 'private, no-store' };
-  if (!to) return null;
-  return new Response(null, { status: 307, headers: { ...headers, Location: to + url.search } });
+  return to ? redirect(to + url.search) : null;
 }
+
+type PagesContext = { request: Request; next: () => Promise<Response> };
+/** The one handler behind functions/p, about, privacy and voltage: redirect to the reader's language, else serve the static file. */
+export const onUnprefixed = ({ request, next }: PagesContext) => localeRedirect(request) ?? next();
