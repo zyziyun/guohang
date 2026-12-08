@@ -13,11 +13,13 @@ const glyph = { works: '✓', works_with_steps: '!', mixed: '±', no: '✕', unk
 const shell = (inner) => `<!doctype html><html><head><meta charset="utf-8"><style>
 body{margin:0;width:1200px;height:630px;background:${c('bg')};font-family:'PingFang SC','Noto Sans SC',sans-serif;display:flex;align-items:center;justify-content:center;color:${c('ink')}}
 .c{width:1100px;height:540px;background:#fff;border-radius:40px;padding:52px 60px;box-sizing:border-box;display:flex;flex-direction:column}
-.k{color:${c('acc')};font-weight:800;font-size:28px}
-h1{font-size:60px;line-height:1.12;margin:16px 0 6px}
+.k{color:${c("acc")};font-weight:800;font-size:24px}
+h1{font-size:60px;line-height:1.12;margin:16px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+h1.long{font-size:46px}
 .en{font-size:30px;color:${c('mute')};font-weight:600}
 .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-top:auto}
-.r{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;background:${c('bg')};border-radius:16px;padding:10px 14px}
+.r{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;background:${c('bg')};border-radius:16px;padding:10px 14px;min-width:0}
+.r span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .i{width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
 .p{border-radius:999px;padding:10px 22px;background:${c('bg')};color:${c('mute')};font-size:26px;font-weight:700}
 .row{display:flex;gap:14px;margin-top:auto}
@@ -40,9 +42,12 @@ for (const l of LOCALES) {
     const t = p.i18n?.[l];
     const label = (r) => (l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : t?.rows?.[r.key]?.label) ?? M.rows[r.key] ?? r.key;
     const name = l === 'zh' ? p.name_zh : t?.name ?? p.name_en;
-    const rows = p.rows.map((r) => `<div class="r"><span class="i" style="background:${dot[r.status]}">${glyph[r.status]}</span>${esc(label(r))}</div>`).join('');
+    const rows = p.rows.map((r) => `<div class="r"><span class="i" style="background:${dot[r.status]}">${glyph[r.status]}</span><span class="t">${esc(label(r))}</span></div>`).join('');
     const S = M.status.short;
-    await pg.setContent(shell(`<div class="k">${esc(M.siteName)} · ${esc(S.works)} / ${esc(S.no)} / ${esc(S.unknown)}, ${esc(M.og.sources)}</div><h1>${esc(name)}</h1><div class="en">${esc(M.og.sub)}</div><div class="rows">${rows}</div>`));
+    const sep = l === 'zh' ? '，' : ', ';
+    // Topic pages such as power banks on flights are not "a China-market unit", so they show their category instead.
+    const sub = ['phone', 'powerbank', 'xiaomi'].includes(p.group) ? M.groups[p.group] : M.og.sub;
+    await pg.setContent(shell(`<div class="k">${esc(M.siteName)} · ${esc(S.works)} / ${esc(S.no)} / ${esc(S.unknown)}${sep}${esc(M.og.sources)}</div><h1 class="${name.length > 28 ? 'long' : ''}">${esc(name)}</h1><div class="en">${esc(sub)}</div><div class="rows" style="${p.rows.some((r) => label(r).length > 16) ? 'grid-template-columns:repeat(2,1fr)' : ''}">${rows}</div>`));
     await pg.screenshot({ path: `${root}public/og/${l}/${p.slug}.png` });
   }
 }
