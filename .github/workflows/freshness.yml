@@ -1,0 +1,25 @@
+name: freshness
+on:
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node scripts/build-tokens.mjs && node scripts/build-data.mjs
+      - id: report
+        run: node scripts/check-freshness.mjs > report.md
+        continue-on-error: true
+      - if: steps.report.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Freshness check $(date +%F)" --body-file report.md --label freshness || gh issue create --title "Freshness check $(date +%F)" --body-file report.md
