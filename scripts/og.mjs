@@ -10,31 +10,36 @@ const msg = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(ro
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const dot = { works: c('ok'), works_with_steps: c('warn'), mixed: c('warn'), no: c('no'), unknown: c('mute') };
 const glyph = { works: '✓', works_with_steps: '!', mixed: '±', no: '✕', unknown: '?' };
-const shell = (inner) => `<!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;width:1200px;height:630px;background:${c('bg')};font-family:'PingFang SC','Noto Sans SC',sans-serif;display:flex;align-items:center;justify-content:center;color:${c('ink')}}
+const FONTS = { zh: "'PingFang SC','Noto Sans SC',sans-serif", other: "system-ui,-apple-system,'Helvetica Neue',sans-serif" };
+let ff = FONTS.zh;
+const shell = (inner) => `<!doctype html><html><head><meta charset="utf-8"><style>:root{--ff:${ff}}
+body{margin:0;width:1200px;height:630px;background:${c('bg')};font-family:var(--ff);display:flex;align-items:center;justify-content:center;color:${c('ink')}}
 .c{width:1100px;height:540px;background:#fff;border-radius:40px;padding:52px 60px;box-sizing:border-box;display:flex;flex-direction:column}
 .k{color:${c("acc")};font-weight:800;font-size:24px}
 h1{font-size:60px;line-height:1.12;margin:16px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 h1.long{font-size:46px}
+h1.site{display:block;font-size:56px}
 .en{font-size:30px;color:${c('mute')};font-weight:600}
 .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-top:auto}
 .r{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;background:${c('bg')};border-radius:16px;padding:10px 14px;min-width:0}
 .r span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .i{width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
-.p{border-radius:999px;padding:10px 22px;background:${c('bg')};color:${c('mute')};font-size:26px;font-weight:700}
-.row{display:flex;gap:14px;margin-top:auto}
+.p{white-space:nowrap;border-radius:999px;padding:10px 22px;background:${c('bg')};color:${c('mute')};font-size:26px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto}
 </style></head><body><div class="c">${inner}</div></body></html>`;
 const b = await chromium.launch();
 const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 const siteCard = (l) => {
   const M = msg[l];
-  return shell(`<div class="k">${esc(M.siteName)}</div><h1>${M.og.tagline}</h1><div class="row"><span class="p" style="background:${c('no-bg')};color:${c('no')}">DJI Pocket 4: ${esc(M.card.notSoldUs)}</span><span class="p">Bambu Lab</span><span class="p">Insta360</span><span class="p">${esc(M.og.chip)}</span></div>`);
+  return shell(`<div class="k">${esc(M.siteName)}</div><h1 class="site">${M.og.tagline.replace(/ ([?!:;])/g, '\u00a0$1')}</h1><div class="row"><span class="p" style="background:${c('no-bg')};color:${c('no')}">DJI Pocket 4 · ${esc(M.card.notSoldUs)}</span><span class="p">Bambu Lab</span><span class="p">Insta360</span><span class="p">${esc(M.og.chip)}</span></div>`);
 };
 mkdirSync(root + 'public/og', { recursive: true });
+ff = FONTS.zh;
 await pg.setContent(siteCard('zh'));
 await pg.screenshot({ path: root + 'public/og.png' });
 for (const l of LOCALES) {
   const M = msg[l];
+  ff = l === 'zh' ? FONTS.zh : FONTS.other;
   await pg.setContent(siteCard(l));
   await pg.screenshot({ path: `${root}public/og/${l}.png` });
   mkdirSync(`${root}public/og/${l}`, { recursive: true });
