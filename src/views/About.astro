@@ -18,8 +18,9 @@ const ld = [{
 const dated = rows.filter((r) => r.last_date).length;
 const undated = rows.filter((r) => !r.last_date && r.checked).length;
 const none = rows.length - dated - undated;
-const p1 = nb(fmt(A.p1, { n: rows.length, dated, undated, noneLine: fmt(plural(A as unknown as Record<string, string>, 'none', none, lang), { none }) }), lang);
-const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: rows.filter((r) => r.status === 'unknown').length };
+const unknown = rows.filter((r) => r.status === 'unknown').length;
+const p1 = nb(fmt(A.p1, { n: rows.length, dated, undated, noneLine: fmt(plural(A as unknown as Record<string, string>, 'none', none, lang), { none, u: unknown }) }), lang);
+const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: unknown };
 ---
 <Base lang={lang} title={`${A.title} | ${s.siteName}`} description={desc} path="/about/" current="about" jsonLd={ld}>
   <article class="prose">

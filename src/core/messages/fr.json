@@ -21,7 +21,7 @@
     "heroTitle": "Vous rapportez un gadget version chinoise aux États-Unis ? Voyez ce qui marche vraiment",
     "heroSub": "{p} produits, 6 vérifications chacun. Chaque point indique combien de sources le confirment et la date de la plus récente. Faute de source fiable, nous le disons.",
     "searchLabel": "Rechercher un produit",
-    "searchPlaceholder": "Ex. : Pocket 4, P1S, Xiaomi",
+    "searchPlaceholder": "Pocket 4, P1S, Xiaomi…",
     "noHit": "Ce produit n'est pas encore couvert. La page Méthode explique ce que nous incluons.",
     "popular": "Populaires",
     "statRows": "points vérifiés",
@@ -39,7 +39,7 @@
     "nearest": "Aucune correspondance exacte. Voici les pages les plus proches"
   },
   "legend": {
-    "title": "Comment lire les étiquettes. Aucune ne dit simplement « fonctionne » : chacune indique ses sources et une date.",
+    "title": "Comment lire les étiquettes. Aucune ne dit simplement « fonctionne » : chaque point indique son nombre de sources et une date.",
     "works": "Fonctionne : avec le nombre de sources et la date la plus récente",
     "works_with_steps": "Contournement : fonctionne en suivant des étapes",
     "mixed": "Partagé : les retours se contredisent",
@@ -83,7 +83,7 @@
     "insta360": "Caméras Insta360",
     "xiaomi": "Appareils Xiaomi Home",
     "phone": "Téléphones version chinoise",
-    "powerbank": "Batteries externes achetées en Chine"
+    "powerbank": "Batteries externes en Chine"
   },
   "card": {
     "works": "fonctionne",
@@ -173,7 +173,7 @@
     "desc": "Dernière revue complète le {d}. Notre méthode : sources liées et citées, étiquettes avec nombre de sources et date, retours de lecteurs.",
     "intro": "{p} produits, {n} points, {s} sources citées. {u} points n'ont pas encore de trace fiable, et la page le signale.",
     "h1": "Uniquement des sources vérifiables",
-    "p1": "Chaque point affiche une date : celle de la source la plus récente, ou le jour où nous avons consulté une page non datée. Sur {n} points, {dated} citent au moins une source datée et {undated} ne reposent que sur des pages sans date, ce que leur étiquette indique. {noneLine} Chaque source est un lien que nous avons ouvert, avec une courte citation. Les sources sont les sites et pages d'assistance des fabricants, la FCC et d'autres pages officielles, les messages de propriétaires sur le forum Bambu Lab et sur uscardforum, des guides GitHub rédigés par des propriétaires et des articles signés, comme ceux d'IT之家 et de PetaPixel.",
+    "p1": "Chaque point affiche une date : celle de la source la plus récente, ou le jour où nous avons consulté une page non datée. Un point sans aucune source affiche le jour de notre recherche. Sur {n} points, {dated} citent au moins une source datée et {undated} ne reposent que sur des pages sans date, ce que leur étiquette indique. {noneLine} Chaque source est un lien que nous avons ouvert, avec une courte citation. Les sources sont les sites et pages d'assistance des fabricants, la FCC et d'autres pages officielles, les messages de propriétaires sur le forum Bambu Lab et sur uscardforum, des guides GitHub rédigés par des propriétaires et des articles signés, comme ceux d'IT之家 et de PetaPixel.",
     "p2": "Aucun guide d'achat rédigé par une IA. Les premiers résultats pour « Pocket 3 version chinoise aux États-Unis » se contredisent et ne citent rien, donc aucun n'est utilisé.",
     "h2": "Jamais un simple « fonctionne »",
     "p3": "Un « fonctionne » erroné peut coûter des centaines de dollars. Chaque verdict indique un nombre de sources et la date la plus récente. Les verdicts déduits des caractéristiques officielles, sans test par un propriétaire, sont marqués « Déduit ».",
@@ -184,8 +184,8 @@
     "allReports": "Tous les retours de lecteurs",
     "dataCode": "Données et code",
     "h5": "Avertissement",
-    "none_one": "{none} point n'a encore aucune source fiable et est marqué sans données.",
-    "none_other": "{none} points n'ont encore aucune source fiable et sont marqués sans données."
+    "none_one": "{u} points sont marqués sans données faute de source fiable, et {none} d'entre eux n'a aucune source.",
+    "none_other": "{u} points sont marqués sans données faute de source fiable, et {none} d'entre eux n'ont aucune source."
   },
   "privacy": {
     "title": "Confidentialité",

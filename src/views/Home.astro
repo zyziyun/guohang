@@ -48,7 +48,7 @@ const ld = [
       <h2>{fmt(s.home.leadTitle, { name: nbName(lead, lang) })}</h2>
       <p class="why">{s.home.leadWhy}</p>
       <ul class="rowlist">{lead.rows.map((r) => (
-        <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}</span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.status !== 'unknown' && r.last_date && <small class="d">{fmtDate(r.last_date, lang)}</small>}</span>{r.status !== 'unknown' && <small class="evs"><Nw text={evidenceLine(r, lang, '')} /></small>}</li>
+        <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}</span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.inferred && <small class="inf">{s.product.inferred}</small>}{r.status !== 'unknown' && r.last_date && <small class="d">{fmtDate(r.last_date, lang)}</small>}</span><small class="evs"><Nw text={evidenceLine(r, lang, SITE.lastReviewed)} /></small></li>
       ))}</ul>
       <a class="cta" href={productPath(lead.slug, lang)}>{s.home.seeRows}</a>
     </div>

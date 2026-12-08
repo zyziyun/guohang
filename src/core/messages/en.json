@@ -39,7 +39,7 @@
     "nearest": "No exact match. These are the closest pages"
   },
   "legend": {
-    "title": "How to read the labels. No label is a bare \"works\": each one carries sources and a date.",
+    "title": "How to read the labels. No label is a bare \"works\": every row shows its source count and a date.",
     "works": "Works: with source count and latest date",
     "works_with_steps": "Workaround: works if you follow steps",
     "mixed": "Mixed: reports go both ways",
@@ -173,7 +173,7 @@
     "desc": "Last full review {d}. How we check China-market gadgets: linked sources with quotes, labels with source counts and dates, and reader reports.",
     "intro": "{p} products, {n} rows, {s} cited sources. {u} rows have no reliable record yet and say so on the page.",
     "h1": "Only traceable sources",
-    "p1": "Each row shows a date: the newest publish date among its sources, or the day we checked a page that has no date. Of {n} rows, {dated} cite at least one dated source and {undated} rest only on undated pages, which their label says. {noneLine} Each source is a link we opened, with a short quote. Sources are maker sites and support pages, FCC and other official pages, owner posts on the Bambu Lab forum and uscardforum, owner-written GitHub guides, and bylined news such as IT之家 and PetaPixel.",
+    "p1": "Each row shows a date: the newest publish date among its sources, or the day we checked a page that has no date. A row with no source at all shows the day we searched. Of {n} rows, {dated} cite at least one dated source and {undated} rest only on undated pages, which their label says. {noneLine} Each source is a link we opened, with a short quote. Sources are maker sites and support pages, FCC and other official pages, owner posts on the Bambu Lab forum and uscardforum, owner-written GitHub guides, and bylined news such as IT之家 and PetaPixel.",
     "p2": "No AI-written buying guides. The top results for \"China version Pocket 3 in the US\" contradict each other and cite nothing, so none of them is used.",
     "h2": "No bare \"works\"",
     "p3": "A wrong \"works\" can cost someone hundreds of dollars. Every verdict carries a source count and the latest date. Verdicts inferred from official specs, with no owner test, are marked \"Inferred\".",
@@ -184,8 +184,8 @@
     "allReports": "All reader reports",
     "dataCode": "Data and code",
     "h5": "Disclaimer",
-    "none_one": "{none} row has no reliable source yet and is marked no data.",
-    "none_other": "{none} rows have no reliable source yet and are marked no data."
+    "none_one": "{u} rows are marked no data because nothing reliable confirms them, and {none} of those has no source at all.",
+    "none_other": "{u} rows are marked no data because nothing reliable confirms them, and {none} of those have no source at all."
   },
   "privacy": {
     "title": "Privacy",

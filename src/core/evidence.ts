@@ -1,8 +1,6 @@
 // Platform-free product data and verdict logic. Reads the generated products.json.
 import data from './products.json';
-import { m, fmt, plural, localePath, fmtDate, prose, nb, plain, type Locale } from './i18n';
-import { ALIASES } from './search';
-export { ALIASES };
+import { m, fmt, plural, localePath, fmtDate, prose, nb, noOrphan, plain, LOCALES, type Locale } from './i18n';
 import RULES from './rules.json';
 
 export type Status = 'works' | 'works_with_steps' | 'mixed' | 'no' | 'unknown';
@@ -19,6 +17,7 @@ type Tr = { name: string; tldr: string; rows: Record<string, { summary: string; 
 export type Product = {
   slug: string; group: string; brand: string; name_zh: string; name_en: string; launch_date: string | null;
   cn_price: Price; us_price: Price; tldr_zh: string; tldr_en: string; newest_source: string | null; rows: Row[];
+  aliases: string[]; near_aliases: string[];
   i18n: Partial<Record<Locale, Tr>>;
 };
 
@@ -28,6 +27,10 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 export const GROUP_ORDER = [...new Set(products.map((p) => p.group))];
 
 const tr = (p: Product, l: Locale) => p.i18n?.[l];
+
+/** Everything a search can match for a product: its name and category in every language, slug, brand and aliases. */
+export const searchKeywords = (p: Product) =>
+  plain([...LOCALES.map((l) => pName(p, l)), ...LOCALES.map((l) => (m(l).groups as Record<string, string>)[p.group]), p.slug, p.brand, ...p.aliases].join(' ').toLowerCase());
 
 export const pName = (p: Product, l: Locale) => (l === 'zh' ? p.name_zh : l === 'en' ? p.name_en : tr(p, l)?.name ?? p.name_en);
 export const pTldr = (p: Product, l: Locale) => prose(l === 'zh' ? p.tldr_zh : l === 'en' ? p.tldr_en : tr(p, l)?.tldr ?? p.tldr_en, l);
@@ -42,7 +45,7 @@ export function rowText(p: Product, r: Row, l: Locale) {
 
 export function rowLabel(p: Product, r: Row, l: Locale): string {
   const custom = l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : tr(p, l)?.rows[r.key]?.label;
-  return custom ? nb(custom, l) : (m(l).rows as Record<string, string>)[r.key] ?? r.key;
+  return noOrphan(custom ? nb(custom, l) : (m(l).rows as Record<string, string>)[r.key] ?? r.key);
 }
 
 type LabelRow = Pick<Row, 'status' | 'last_date' | 'checked'> & Partial<Pick<Row, 'key' | 'evidence' | 'inferred' | 'status_label_zh' | 'status_label_en'>>;
@@ -63,18 +66,27 @@ export function verdictLabel(r: LabelRow, l: Locale, p?: Product): string {
   return S.long[r.status];
 }
 
+/** How recent the newest dated source is, or the day an undated page was checked. '' when a row has no source. */
+export function dateNote(r: Pick<Row, 'last_date' | 'checked'>, l: Locale): string {
+  const S = m(l).status;
+  if (r.last_date) return fmt(S.latest, { d: fmtDate(r.last_date, l) });
+  if (r.checked) return fmt(S.undated, { d: fmtDate(r.checked, l) });
+  return '';
+}
+
 /** Verdict plus how recent the newest dated source is. Undated official pages say so. */
 export function statusLabel(r: LabelRow, l: Locale, p?: Product): string {
-  const S = m(l).status;
   const long = verdictLabel(r, l, p);
   if (r.status === 'unknown') return long;
   const sep = l === 'zh' ? '，' : ', ';
-  if (r.last_date) return long + sep + fmt(S.latest, { d: fmtDate(r.last_date, l) });
-  return long + sep + fmt(S.undated, { d: fmtDate(r.checked, l) });
+  return long + sep + (dateNote(r, l) || fmt(m(l).status.undated, { d: fmtDate(r.checked, l) }));
 }
 
-/** "2 owner reports · 1 official page". Never collapses owners and officials into one count. */
-export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, checkedOn: string): string {
+/**
+ * "2 owner reports · 1 official page". Never collapses owners and officials into one count.
+ * A no-data row has no verdict line, so its date goes here: every row on the site shows a date.
+ */
+export function evidenceLine(r: Pick<Row, 'evidence' | 'status'> & Partial<Pick<Row, 'last_date' | 'checked'>>, l: Locale, checkedOn: string): string {
   const E = m(l).evidence as Record<string, string>;
   const parts: string[] = [];
   for (const k of ['owner', 'official', 'media'] as const) {
@@ -83,6 +95,10 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, che
     if (n) parts.push(nb(fmt(plural(E, k, n, l), { n }), l).replace(/ (\d)/, '\u00a0$1'));
   }
   if (!parts.length) return nb(fmt(E.none, { d: fmtDate(checkedOn, l) }), l);
+  if (r.status === 'unknown') {
+    const d = dateNote({ last_date: r.last_date ?? null, checked: r.checked ?? null }, l);
+    if (d) parts.push(d);
+  }
   return parts.join(' · ');
 }
 
