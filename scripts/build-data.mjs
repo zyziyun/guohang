@@ -41,7 +41,7 @@ export function normalizeSource(s) {
   // "undated" pages are real event dates, such as a firmware release, so they stay.
   const undated = s.date === ACCESS_DATE;
   return {
-    url: s.url, title, publisher: s.publisher, type: s.type, owner_report: s.owner_report === true,
+    url: s.url, title, publisher: s.publisher, type: s.type, owner_report: s.owner_report === true, context: s.context === true,
     date: undated ? null : s.date, accessed: undated ? s.date : null,
     fetched: s.fetched !== false, quote: s.quote ?? '',
   };
@@ -67,6 +67,8 @@ export function dedupeSources(list) {
 export function evidence(sources) {
   const e = { owner: 0, official: 0, media: 0 };
   for (const s of sources) {
+    // Context sources, such as the FCC Covered List behind a "works" row, are shown but do not count as support.
+    if (s.context) continue;
     if (isOwner(s)) e.owner++;
     else if (s.type === 'official') e.official++;
     else e.media++;
@@ -78,6 +80,7 @@ export function validateCell(c) {
   const errs = [];
   const id = `${c.product}/${c.row}`;
   if (!STATUSES.includes(c.status)) errs.push(`${id}: bad status ${c.status}`);
+  if (c.inferred && !['spec', 'media', 'global_unit'].includes(c.inferred_basis)) errs.push(`${id}: inferred needs inferred_basis spec, media or global_unit`);
   for (const s of c.sources || []) {
     if (!SOURCE_TYPES.includes(s.type)) errs.push(`${id}: bad source type ${s.type}`);
     if (OWNER_TYPES.has(s.type) && typeof s.owner_report !== 'boolean') errs.push(`${id}: ${s.url} needs owner_report true or false`);
@@ -119,7 +122,7 @@ export function build() {
       evidence: evidence(sources),
       last_date: dated.at(-1) ?? null,
       checked: sources.some((x) => x.accessed) ? ACCESS_DATE : null,
-      inferred: !!c.inferred,
+      inferred: !!c.inferred, inferred_basis: c.inferred ? c.inferred_basis : null,
       summary_zh: c.summary_zh, summary_en: c.summary_en,
       steps_zh: c.steps_zh ?? '', steps_en: c.steps_en ?? '',
       sources,

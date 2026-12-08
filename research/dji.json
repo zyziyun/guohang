@@ -133,7 +133,8 @@
         "quote": "USB-C 至 USB-C PD 快充线"
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "media"
   },
   {
     "product": "dji-pocket-4",
@@ -437,10 +438,12 @@
         "type": "official",
         "date": "2026-07-21",
         "fetched": true,
-        "quote": "All communications and video surveillance equipment and services listed in Section 1709(a)(1)"
+        "quote": "All communications and video surveillance equipment and services listed in Section 1709(a)(1)",
+        "context": true
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "global_unit"
   },
   {
     "product": "dji-pocket-3",
@@ -680,7 +683,8 @@
         "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "global_unit"
   },
   {
     "product": "dji-osmo-360",
@@ -873,7 +877,7 @@
         "type": "news",
         "date": "2025-11-13",
         "fetched": true,
-        "quote": "2998 元"
+        "quote": "1 条 USB-C 转 USB-C PD 充电线"
       }
     ]
   },
@@ -923,7 +927,8 @@
         "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "global_unit"
   },
   {
     "product": "dji-osmo-action",

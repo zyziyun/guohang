@@ -38,7 +38,8 @@
         "quote": "you need to update the camera's location to your current country or region"
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "spec"
   },
   {
     "product": "insta360-x5",
@@ -61,7 +62,8 @@
     ],
     "steps_zh": "在美国登录时选邮箱、Apple ID 或谷歌账号；再按账号一栏的步骤把相机所在区域设为美国。",
     "steps_en": "Sign in with email, Apple ID or Google in the US, then set the camera region to the United States as in the account row.",
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "spec"
   },
   {
     "product": "insta360-x5",
@@ -93,7 +95,8 @@
         "quote": "部分固件可能采用灰度发布策略，逐步随机推送给用户"
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "spec"
   },
   {
     "product": "insta360-x5",
@@ -162,7 +165,8 @@
         "type": "official",
         "date": "2026-12-08",
         "fetched": true,
-        "quote": "Telecommunications equipment produced by Huawei Technologies Company"
+        "quote": "Telecommunications equipment produced by Huawei Technologies Company",
+        "context": true
       },
       {
         "url": "https://onlinemanual.insta360.com/x5/zh-cn/troubleshooting/connection/app-connection",
@@ -403,7 +407,8 @@
         "type": "official",
         "date": "2026-12-08",
         "fetched": true,
-        "quote": "Telecommunications equipment produced by Huawei Technologies Company"
+        "quote": "Telecommunications equipment produced by Huawei Technologies Company",
+        "context": true
       }
     ],
     "steps_zh": "",

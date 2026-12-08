@@ -236,10 +236,12 @@
         "type": "official",
         "date": "2026-12-08",
         "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act"
+        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+        "context": true
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "global_unit"
   },
   {
     "product": "bambu-a1",
@@ -457,7 +459,8 @@
     ],
     "inferred": true,
     "steps_zh": "买之前让卖家拍铭牌，确认写的是 100 到 240 伏；国行电源线插头如果不是美标，换一根美标电源线。",
-    "steps_en": "Ask the seller for a photo of the rating label showing 100 to 240 V; if the China power cord does not fit US outlets, use a US power cord."
+    "steps_en": "Ask the seller for a photo of the rating label showing 100 to 240 V; if the China power cord does not fit US outlets, use a US power cord.",
+    "inferred_basis": "spec"
   },
   {
     "product": "bambu-p1s",
@@ -504,9 +507,12 @@
         "type": "official",
         "date": "2026-12-08",
         "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act"
+        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+        "context": true
       }
-    ]
+    ],
+    "inferred": true,
+    "inferred_basis": "global_unit"
   },
   {
     "product": "bambu-p1s",
@@ -690,7 +696,8 @@
         "quote": "Voltage: 100-120 VAC, 50/60 Hz"
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "spec"
   },
   {
     "product": "bambu-p2s",
@@ -727,12 +734,14 @@
         "type": "official",
         "date": "2026-12-08",
         "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act"
+        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+        "context": true
       }
     ],
     "inferred": true,
     "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 输入序列号和访问码直连。",
-    "steps_en": "Turn on LAN Only mode on the printer screen and connect from Bambu Studio with the serial number and access code."
+    "steps_en": "Turn on LAN Only mode on the printer screen and connect from Bambu Studio with the serial number and access code.",
+    "inferred_basis": "global_unit"
   },
   {
     "product": "bambu-p2s",
@@ -976,7 +985,8 @@
         "quote": "Voltage Range: 100-120 V"
       }
     ],
-    "inferred": true
+    "inferred": true,
+    "inferred_basis": "spec"
   },
   {
     "product": "bambu-h2d",
@@ -1023,9 +1033,12 @@
         "type": "official",
         "date": "2026-12-08",
         "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act"
+        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+        "context": true
       }
-    ]
+    ],
+    "inferred": true,
+    "inferred_basis": "global_unit"
   },
   {
     "product": "bambu-h2d",
