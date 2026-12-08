@@ -439,7 +439,8 @@
         "fetched": true,
         "quote": "All communications and video surveillance equipment and services listed in Section 1709(a)(1)"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "dji-pocket-3",
@@ -678,7 +679,8 @@
         "fetched": true,
         "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "dji-osmo-360",
@@ -920,7 +922,8 @@
         "fetched": true,
         "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "dji-osmo-action",

@@ -238,7 +238,8 @@
         "fetched": true,
         "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act"
       }
-    ]
+    ],
+    "inferred": true
   },
   {
     "product": "bambu-a1",
