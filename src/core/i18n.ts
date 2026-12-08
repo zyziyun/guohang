@@ -37,9 +37,13 @@ const MONTHS = [
 ].sort((a, b) => b.length - a.length).join('|');
 const S = '[ \\u00a0]';
 const MON = `(?:${MONTHS})\\.?`;
-const RE_DAY_MONTH = new RegExp(`(?<![\\p{L}\\d])\\d{1,2}${S}+(?:de${S}+)?${MON}(?:${S}+(?:de${S}+)?\\d{4})?(?![\\p{L}])`, 'gu');
+const RE_DAY_MONTH = new RegExp(`(?<![\\p{L}\\d])\\d{1,2}(?:er)?${S}+(?:de${S}+)?${MON}(?:${S}+(?:de${S}+)?\\d{4})?(?![\\p{L}])`, 'gu');
 const RE_MONTH_YEAR = new RegExp(`(?<![\\p{L}])${MON}${S}+(?:\\d{1,2},?${S}+)?(?:de${S}+)?\\d{4}(?!\\d)`, 'gu');
-const ZH_UNIT = '年|月|日|号|个|份|条|项|款|天|小时|分钟|周|伏|瓦|元|美元|次|位|万|亿|毫安时';
+// Longer units first, so 美元 and 毫安时 are tied as a whole.
+const ZH_UNIT = '毫安时|美元|小时|分钟|年|月|日|号|个|份|条|项|款|天|周|伏|瓦|元|次|位|万|亿';
+const UNIT = '(?:VAC|VDC|V|Hz|Wh|W|mAh)';
+/** Names that read wrong when their last word sits alone. */
+const PHRASES = ['Google Play services', 'Google Play'];
 
 /**
  * Line-break rules for any text a reader sees, in one place. It only swaps spaces and hyphens for their
@@ -51,24 +55,34 @@ const ZH_UNIT = '年|月|日|号|个|份|条|项|款|天|小时|分钟|周|伏|�
 export function nb(text: string, l: Locale): string {
   if (!text) return text;
   let t = text;
+  // Rules for Latin numbers and model names, which also appear inside Chinese text.
+  // Ranges such as 100-240V~ or 100–240 VAC keep their dash on one line.
+  t = t.replace(new RegExp(`(\\d{2,4})([-–])(?=\\d{2,4} ?${UNIT}(?![A-Za-z]))`, 'g'), (_, a, d) => a + (d === '-' ? '\u2011' : '\u2060–\u2060'));
+  t = t.replace(new RegExp(`(\\d) (?=${UNIT}(?![A-Za-z]))`, 'g'), '$1\u00a0');
+  // A model name keeps its number: "Pocket 4", "Action 6", "Mate 70", also before "." or "," and inside Chinese text.
+  t = t.replace(/(\b[A-Z][A-Za-z]*) (?=\d{1,3}(?!\d|[.,:]\d|[-\u2011]\d))/g, '$1\u00a0');
+  for (const ph of PHRASES) t = t.split(ph).join(ph.replace(/ /g, '\u00a0'));
   if (l === 'zh') {
     // A space next to a number becomes a no-break space; with no space, a word joiner stops the break.
     t = t.replace(new RegExp(`(\\d|\\{[a-z]\\})( ?)(?=${ZH_UNIT})`, 'g'), (_, d, sp) => d + (sp ? '\u00a0' : '\u2060'));
+    // A unit of two or more characters, such as 美元 or 小时, never breaks inside.
+    t = t.replace(new RegExp(`(\\d[\\u00a0\\u2060])(${ZH_UNIT})`, 'g'), (_, d, u) => d + [...u].join('\u2060'));
     t = t.replace(/(年|月)( ?)(?=\d)/g, (_, w, sp) => w + (sp ? '\u00a0' : '\u2060'));
-    t = t.replace(/(\d) (?=V\b|Hz|W\b|Wh|mAh)/g, '$1\u00a0');
     return t;
   }
   t = t.replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
   const tie = (x: string) => x.replace(/ /g, '\u00a0');
   t = t.replace(RE_DAY_MONTH, tie).replace(RE_MONTH_YEAR, tie);
-  // Voltage and wattage ranges such as 100-240V keep their hyphen on one line.
-  t = t.replace(/(\d{2,4})-(?=\d{2,4} ?(?:V|W|Hz)\b)/g, '$1\u2011');
   // A number, or a count placeholder such as {n}, stays with the word or unit after it.
   t = t.replace(/(\d|\{[a-z]\})[ ](?=[\p{L}%°])/gu, '$1\u00a0');
-  // A model name keeps its number: "Pocket 4", "Action 6", "Mate 70".
-  t = t.replace(/(\b[A-Z][A-Za-z]*) (?=\d{1,3}(?![\d,.:\-]))/g, '$1\u00a0');
   if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f');
   return t;
+}
+
+/** Last word of a heading moves down with the one before it, so a short word never sits alone on the last line. */
+export function noOrphan(text: string): string {
+  if (/[一-鿿]/.test(text)) return text;
+  return text.replace(/ (\S{1,11})$/, '\u00a0$1');
 }
 
 /** Undoes nb: the text as typed, for meta tags, JSON-LD, search keywords and issue text. */
@@ -128,7 +142,9 @@ export function fmtDate(iso: string | null | undefined, l: Locale): string {
   const d = new Date((month ? iso + '-15' : iso) + 'T12:00:00Z');
   const opts: Intl.DateTimeFormatOptions = month ? { year: 'numeric', month: 'long', timeZone: 'UTC' } : { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' };
   // No-break spaces keep "Sep 22, 2026" on one line.
-  return new Intl.DateTimeFormat(DATE_LOCALE[l], opts).format(d).replace(/\s/g, '\u00a0');
+  const out = new Intl.DateTimeFormat(DATE_LOCALE[l], opts).format(d).replace(/\s/g, '\u00a0');
+  // French writes the first day of a month as "1er déc.".
+  return l === 'fr' && day && iso.endsWith('-01') ? out.replace(/^1(?=\u00a0)/, '1er') : out;
 }
 
 /** Today's date in the reader's own time zone, as YYYY-MM-DD. */
@@ -141,12 +157,13 @@ export function localToday(now = new Date()): string {
 export function localizeDates(text: string, l: Locale): string {
   if (!text) return text;
   if (l === 'zh') return text
-    .replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日/g, (_, y, mo, d) => `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`)
+    .replace(/(\d{4})[ \u00a0\u2060]?年[ \u00a0\u2060]?(\d{1,2})[ \u00a0\u2060]?月[ \u00a0\u2060]?(\d{1,2})[ \u00a0\u2060]?日/g, (_, y, mo, d) => `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`)
     // A space between an ISO date and Chinese text, as everywhere else on the site.
     .replace(/(?<=[一-鿿])(\d{4}-\d{2}-\d{2})/g, ' $1').replace(/(\d{4}-\d{2}-\d{2})(?=[一-鿿])/g, '$1 ');
   let out = text.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (x) => fmtDate(x, l));
-  // Translated prose sometimes writes "USD 549.99"; show it as each locale writes money.
-  if (l !== 'en') out = out.replace(/\bUSD\s?(\d+(?:\.\d+)?)\b/g, (_, n) => fmtMoney(Number(n), 'USD', l));
+  // Translated prose sometimes writes "USD 549.99" or "689 USD"; show it as each locale writes money, as the facts box does.
+  if (l !== 'en') out = out.replace(/\bUSD\s?(\d+(?:\.\d+)?)\b/g, (_, n) => fmtMoney(Number(n), 'USD', l))
+    .replace(/\b(\d+(?:[.,]\d+)?)[\s\u00a0\u202f]USD\b/g, (_, n) => fmtMoney(Number(n.replace(',', '.')), 'USD', l));
   return out;
 }
 
