@@ -1,0 +1,677 @@
+[
+  {
+    "product": "power-bank-3c",
+    "row": "domestic_rule",
+    "row_label_zh": "境内航班 3C 规定",
+    "row_label_en": "China domestic flight 3C rule",
+    "status": "no",
+    "confirm_count": 4,
+    "last_date": "2026-08-04",
+    "summary_zh": "民航局自2025年6月28日起禁止携带没有3C标识、标识不清晰或属于召回型号批次的充电宝乘坐境内航班，2026年8月国航公告和2026年7月央视报道显示仍在严格执行。没有3C标识的充电宝不能带上中国境内航班，也不能托运。",
+    "summary_en": "Since 2025-06-28 CAAC bans power banks with no 3C mark, an unclear 3C mark, or a recalled model or batch on China domestic flights. An Air China notice dated 2026-08-04 and a July 2026 report show it is still strictly enforced, and power banks can never go in checked bags.",
+    "steps_zh": "看机身有没有清晰的 CCC 标志和额定能量；没有的话在国内买一个带3C的，或在机场选择邮寄或暂存。",
+    "steps_en": "Check the casing for a clear CCC mark and rated Wh. If missing, buy a 3C unit, or use the airport mailing or storage counter instead of discarding it.",
+    "sources": [
+      {
+        "url": "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班",
+        "publisher": "caac.gov.cn",
+        "type": "official",
+        "date": "2025-06-26",
+        "fetched": true,
+        "quote": "没有3C标识、3C标识不清晰、被召回型号或批次的充电宝乘坐境内航班"
+      },
+      {
+        "url": "https://webresource.airchina.com.cn/zh-CN/content/c/2026-08-04/30035.shtml",
+        "title": "国航服务公告：关于加强充电宝、锂电池机上安全风险管控的提示",
+        "publisher": "airchina.com.cn",
+        "type": "official",
+        "date": "2026-08-04",
+        "fetched": true,
+        "quote": "乘坐中国境内航班须有清晰3C标识"
+      },
+      {
+        "url": "https://www.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202506/t20250626_28498.html",
+        "title": "东航：关于旅客携带充电宝乘机要求的紧急通知",
+        "publisher": "ceair.com",
+        "type": "official",
+        "date": "2025-06-26",
+        "fetched": true,
+        "quote": "禁止旅客携带没有3C标识、3C标识不清晰、已被召回型号或者批次的充电宝"
+      },
+      {
+        "url": "https://www.ithome.com/0/975/500.htm",
+        "title": "充电宝乘机新规实施一年：境内航班严查 3C 认证，不合规可现场邮寄或暂存",
+        "publisher": "ithome.com",
+        "type": "news",
+        "date": "2026-07-11",
+        "fetched": true,
+        "quote": "国内航班严格执行 3C 认证查验标准。"
+      }
+    ]
+  },
+  {
+    "product": "power-bank-3c",
+    "row": "recall_models",
+    "row_label_zh": "召回型号与证书失效",
+    "row_label_en": "Recalled models and invalid 3C certificates",
+    "status": "no",
+    "confirm_count": 4,
+    "last_date": "2026-12-03",
+    "summary_zh": "召回型号或批次即使有3C标识也禁止带上境内航班，航司公告指向市场监管总局缺陷产品召回技术中心查询召回信息；2025年监管部门已暂停近9000张、撤销600余张充电宝和锂电池企业3C证书。执行上安检主要看3C标识和召回型号清单，有机场把型号拿去另一柜台扫码核验，但证书被暂停而实物有标识的情况能否过安检，没有官方说法。",
+    "summary_en": "Recalled models or batches are banned on domestic flights even if they carry a 3C mark, and airlines point passengers to the SAMR defective product recall center to check. In 2025 regulators suspended about 9000 and revoked 600+ CCC certificates for power bank and battery makers. Security checks the 3C mark and recall model lists, and some airports scan to verify, but there is no official word on whether a unit with a suspended certificate but a printed mark is stopped.",
+    "steps_zh": "用 SN 到品牌召回页或微信 Anker售后 查是否在召回批次；在认监委或 CQC 平台查证书状态是否有效。",
+    "steps_en": "Check the serial number on the brand's recall channel, for Anker the WeChat account Anker售后, and check the certificate status on the CNCA or CQC lookup.",
+    "sources": [
+      {
+        "url": "https://webresource.airchina.com.cn/zh-CN/content/c/2026-08-04/30035.shtml",
+        "title": "国航服务公告：关于加强充电宝、锂电池机上安全风险管控的提示",
+        "publisher": "airchina.com.cn",
+        "type": "official",
+        "date": "2026-08-04",
+        "fetched": true,
+        "quote": "召回信息在“国家市场监督管理总局缺陷产品召回技术中心”官方网站"
+      },
+      {
+        "url": "https://www.samr.gov.cn/xw/mtjj/art/2025/art_74499e2a831d4bf19d3e9c43b5c890bc.html",
+        "title": "充电宝产品召回以及3C认证监管 有哪些新进展？市场监管总局回应",
+        "publisher": "samr.gov.cn",
+        "type": "official",
+        "date": "2025-09-26",
+        "fetched": true,
+        "quote": "已暂停充电宝、锂电池企业CCC认证证书近9000张，撤销证书600余张"
+      },
+      {
+        "url": "https://www.sina.cn/weibo/detail/5372033542132336.html",
+        "title": "安克充电宝证书暂停，客服回应：外观调整，不影响带上飞机 (南方都市报)",
+        "publisher": "sina.cn",
+        "type": "news",
+        "date": "2026-12-03",
+        "fetched": true,
+        "quote": "不是质量问题，也不影响带上飞机和其他方面的使用"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406724/280",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #280",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-28",
+        "fetched": true,
+        "quote": "继前两天A1681被没收后 今天3c规定全面落地"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406724/465",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #465",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-12-23",
+        "fetched": true,
+        "quote": "还要拿去另一个柜台扫码核验"
+      }
+    ]
+  },
+  {
+    "product": "power-bank-3c",
+    "row": "capacity",
+    "row_label_zh": "容量与数量",
+    "row_label_en": "Wh limits and number allowed",
+    "status": "works_with_steps",
+    "confirm_count": 4,
+    "last_date": "2026-08-04",
+    "summary_zh": "100Wh及以下无需航司批准，100到160Wh需航司批准，超过160Wh禁止携带；国航2026年8月公告和东航页面规定每人最多2块。国际民航组织2026年3月27日起限每人最多两个充电宝并禁止机上为充电宝充电，国航和东航也禁止机上用充电宝给设备供电、禁止放行李架。",
+    "summary_en": "Up to 100Wh needs no approval, 100 to 160Wh needs airline approval, and over 160Wh is banned. Air China (2026-08-04) and China Eastern allow at most 2 power banks per passenger, ICAO set a 2 per passenger limit from 2026-03-27, and both airlines ban using power banks in flight or storing them in overhead bins.",
+    "steps_zh": "看铭牌 Wh 值；20000mAh 一般约74Wh。100到160Wh 先联系航司批准，最多带两块，全程放座椅下方。",
+    "steps_en": "Read the Wh rating on the label; a 20000mAh unit is usually about 74Wh. Get airline approval for 100 to 160Wh, carry at most two, and keep them under the seat in front.",
+    "sources": [
+      {
+        "url": "https://webresource.airchina.com.cn/zh-CN/content/c/2026-08-04/30035.shtml",
+        "title": "国航服务公告：关于加强充电宝、锂电池机上安全风险管控的提示",
+        "publisher": "airchina.com.cn",
+        "type": "official",
+        "date": "2026-08-04",
+        "fetched": true,
+        "quote": "每位旅客最多携带2块充电宝。"
+      },
+      {
+        "url": "https://www.ceair.com/global/static/Announcement/ScheduledGuidelines/boardingCheckin/safetyRules/",
+        "title": "东航 安全须知 锂电池与充电宝运输要求 (undated, accessed 2026-12-08)",
+        "publisher": "ceair.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "每位旅客和机组成员最多可携带两个充电宝。"
+      },
+      {
+        "url": "https://www.news.cn/world/20260328/822abdb86f8340d9aa74901b7cf07d52/c.html",
+        "title": "国际民航组织新规：乘客最多携带两个充电宝",
+        "publisher": "news.cn",
+        "type": "news",
+        "date": "2026-03-28",
+        "fetched": true,
+        "quote": "限定每名乘客最多携带两个充电宝"
+      },
+      {
+        "url": "https://www.caac.gov.cn/XXGK/XXGK/TZTG/201511/t20151105_11173.html",
+        "title": "关于民航旅客携带“充电宝”乘机规定的公告 (2014年8月7日发布，较旧，仍为基础规定)",
+        "publisher": "caac.gov.cn",
+        "type": "official",
+        "date": "2014-08-07",
+        "fetched": true,
+        "quote": "严禁携带额定能量超过160Wh的充电宝"
+      }
+    ]
+  },
+  {
+    "product": "power-bank-3c",
+    "row": "intl_flights",
+    "row_label_zh": "国际航班是否查3C",
+    "row_label_en": "Does 3C apply to international flights",
+    "status": "works_with_steps",
+    "confirm_count": 5,
+    "last_date": "2026-08-04",
+    "summary_zh": "民航局通知和国航、东航公告的3C要求只写境内航班，没有官方页面把它扩展到国际航班；2026年7月央视报道称国际或地区航班上境外正规渠道购买、符合能量要求的充电宝可正常通行。但只要行程含国内航段或国内转机，国内安检会严格查3C。",
+    "summary_en": "The CAAC notice and the Air China and China Eastern notices limit the 3C rule to domestic flights, and no official page extends it to international flights. A July 2026 CCTV report says power banks bought abroad that meet the Wh limits pass on international flights, but any domestic leg or domestic connection gets the strict 3C check.",
+    "steps_zh": "直飞国际航班可带无3C充电宝，但要符合 Wh 和数量限制；行程有国内段就换成3C款。",
+    "steps_en": "On a direct international flight a non-3C power bank within the Wh and count limits is accepted; if the trip has any domestic leg, carry a 3C unit.",
+    "sources": [
+      {
+        "url": "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班",
+        "publisher": "caac.gov.cn",
+        "type": "official",
+        "date": "2025-06-26",
+        "fetched": true,
+        "quote": "没有3C标识、3C标识不清晰、被召回型号或批次的充电宝乘坐境内航班"
+      },
+      {
+        "url": "https://webresource.airchina.com.cn/zh-CN/content/c/2026-08-04/30035.shtml",
+        "title": "国航服务公告：关于加强充电宝、锂电池机上安全风险管控的提示",
+        "publisher": "airchina.com.cn",
+        "type": "official",
+        "date": "2026-08-04",
+        "fetched": true,
+        "quote": "乘坐中国境内航班须有清晰3C标识"
+      },
+      {
+        "url": "https://www.ithome.com/0/975/500.htm",
+        "title": "充电宝乘机新规实施一年：境内航班严查 3C 认证，不合规可现场邮寄或暂存",
+        "publisher": "ithome.com",
+        "type": "news",
+        "date": "2026-07-11",
+        "fetched": true,
+        "quote": "在境外正规渠道购买的充电宝可正常通行"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406724/400",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #400",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-07-01",
+        "fetched": true,
+        "quote": "没有3c的绿联充电宝只是看了一看，没有没收"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406724/449",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #449",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-08-14",
+        "fetched": true,
+        "quote": "hkg-lax完全不查顺利把充电宝带回来了"
+      }
+    ]
+  },
+  {
+    "product": "power-bank-3c",
+    "row": "cnca_lookup",
+    "row_label_zh": "3C证书查询",
+    "row_label_en": "How to check a 3C certificate",
+    "status": "works_with_steps",
+    "confirm_count": 3,
+    "last_date": "2025-12-22",
+    "summary_zh": "可在认监委全国认证认可信息公共服务平台 cx.cnca.cn 输入证书编号查询，也可在中国质量认证中心 CQC 信息查询平台的 CCC证书查询页按证书编号、生产厂或产品名称查，看状态是有效、暂停还是撤销。2026年3月1日起新获证充电宝要在3C标志右侧加追溯二维码，扫码可看证书编号和状态。cx.cnca.cn 从美国访问返回错误未能打开，CQC 手机 App 未核实。",
+    "summary_en": "Look up the certificate number on the CNCA platform cx.cnca.cn, or on the CQC CCC certificate query page by number, factory or product name, and check whether the status is valid, suspended or revoked. From 2026-03-01 newly certified power banks carry a traceability QR code next to the CCC mark that shows certificate number and status. cx.cnca.cn returned an error from a US connection, and the CQC mobile app was not verified.",
+    "steps_zh": "1. 从机身或包装找3C证书编号；2. 打开 http://cx.cnca.cn/CertECloud/index/index/page 或 https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do 输入编号；3. 核对型号、生产厂和状态是否有效；4. 新款有二维码的直接扫码。",
+    "steps_en": "1. Find the certificate number on the casing or box. 2. Open http://cx.cnca.cn/CertECloud/index/index/page or https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do and enter it. 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
+    "sources": [
+      {
+        "url": "https://ics-resources.xiaomi.com/ics-resources/articles/685e58f6e4d3337d23177d19.html",
+        "title": "小米移动电源3C证书查询方法 (undated, accessed 2026-12-08)",
+        "publisher": "xiaomi.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "首页->证书查询，进行查询。"
+      },
+      {
+        "url": "https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do",
+        "title": "CQC信息查询平台 CCC证书查询 (undated, accessed 2026-12-08)",
+        "publisher": "cqccms.com.cn",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "证书编号Certificate No.: 生产厂Factory: 申请人 Applicant:"
+      },
+      {
+        "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/rzjgs/art/2025/art_89a9cba1f9664173a093d04e07647d09.html",
+        "title": "国家认监委关于充电宝等产品强制性产品认证标志试点改革事项的公告",
+        "publisher": "samr.gov.cn",
+        "type": "official",
+        "date": "2025-12-22",
+        "fetched": true,
+        "quote": "包括认证证书编号、生产者名称、产品规格型号、证书状态、发证机构等"
+      }
+    ]
+  },
+  {
+    "product": "power-bank-3c",
+    "row": "us_bought",
+    "row_label_zh": "美国买的充电宝",
+    "row_label_en": "US-bought power banks (Anker etc.)",
+    "status": "no",
+    "confirm_count": 4,
+    "last_date": "2026-12-03",
+    "summary_zh": "美国市场的 Anker 等充电宝通常没有3C标识，2025年9月有用户报告美国买的 Anker 在桂林机场被拦，2026年8月仍有人说回国飞机安检真的查。2025年12月有人把苹果磁吸电池说成外接电源在上海过了国内线，但本人也说运气成分居多。安克国内旗舰店有带3C证书的型号在售，美国也能买到小米3C款。",
+    "summary_en": "US-market Anker and similar power banks usually have no 3C mark; a user reported a US-bought Anker stopped at Guilin airport in Sept 2025, and in Aug 2026 users still said domestic security checks. One Dec 2025 report got an Apple MagSafe battery through at SHA, but the poster called it mostly luck. Anker's China flagship store sells models with 3C certificates, and a Xiaomi 3C model is sold in the US.",
+    "steps_zh": "回国坐国内航班前换一个机身有 CCC 标志的充电宝，比如国内买的安克或小米3C款；已带的无3C款可在机场邮寄或暂存。",
+    "steps_en": "Before a China domestic flight, switch to a power bank with a CCC mark on the casing, such as a China-market Anker or a Xiaomi 3C model; a non-3C unit can be mailed or stored at the airport.",
+    "sources": [
+      {
+        "url": "https://www.uscardforum.com/t/topic/406724/456",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #456",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-09-25",
+        "fetched": true,
+        "quote": "桂林机场，美国买的anker顺利的被安检拦下，说没有3c标志"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/527352/8",
+        "title": "有没有推荐的充电宝 #8",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2026-08-25",
+        "fetched": true,
+        "quote": "要买个3C的，不然回中国坐飞机会被没收，安检真的查"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406724/473",
+        "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #473",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-12-27",
+        "fetched": true,
+        "quote": "我把苹果那个吸附在手机上，然后跟他说这是外接电源"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/527352/3",
+        "title": "有没有推荐的充电宝 #3",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2026-08-25",
+        "fetched": true,
+        "quote": "小米的3C充电宝 3C认证中美畅通"
+      },
+      {
+        "url": "https://www.sina.cn/weibo/detail/5372033542132336.html",
+        "title": "安克充电宝证书暂停，客服回应：外观调整，不影响带上飞机 (南方都市报)",
+        "publisher": "sina.cn",
+        "type": "news",
+        "date": "2026-12-03",
+        "fetched": true,
+        "quote": "证书编号为2026100914004173"
+      }
+    ]
+  },
+  {
+    "product": "cn-phone-us",
+    "row": "bands",
+    "row_label_zh": "频段",
+    "row_label_en": "Cellular bands",
+    "status": "works_with_steps",
+    "confirm_count": 2,
+    "last_date": "2025-12-28",
+    "summary_zh": "频段按具体型号查 Kimovil 频段检测器，记得选国行版本；Kimovil 自己也提醒频段兼容不等于运营商允许入网。坛友 2025年12月提到国行新机里小米17 Pro Max 有 B71，17 Ultra 去掉了。",
+    "summary_en": "Check your exact model on the Kimovil frequency checker and pick the China variant; Kimovil itself warns that matching bands does not mean the carrier allows the device. A Dec 2025 forum post says among new China models the Xiaomi 17 Pro Max has B71 and the 17 Ultra dropped it.",
+    "steps_zh": "在 kimovil.com 搜你的型号，选 China 版本，再选运营商看 4G 和 5G 频段覆盖。",
+    "steps_en": "Search your model on kimovil.com, choose the China variant, then pick your carrier to see 4G and 5G band coverage.",
+    "sources": [
+      {
+        "url": "https://www.kimovil.com/en/frequency-checker",
+        "title": "Will My Phone Work in USA? 4G and 5G bands in USA (undated, accessed 2026-12-08)",
+        "publisher": "kimovil.com",
+        "type": "review",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "some operators, despite having compatible bands, don't allow the use of the device"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/2",
+        "title": "现在从国内带手机值得么？能在美国用么？ #2",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-24",
+        "fetched": true,
+        "quote": "记得在顶部选择国行版本"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/469569/10",
+        "title": "2026国内有什么手机方便带到美国用的 #10",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-12-28",
+        "fetched": true,
+        "quote": "国内版最新的只有小米17 pro max有B71"
+      }
+    ]
+  },
+  {
+    "product": "cn-phone-us",
+    "row": "volte",
+    "row_label_zh": "VoLTE 与运营商白名单",
+    "row_label_en": "VoLTE and carrier whitelists",
+    "status": "mixed",
+    "confirm_count": 6,
+    "last_date": "2025-12-28",
+    "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信，要逐台测试；2025年有国行一加用 T-Mobile 正常、国行小米15 Ultra 用 Visible 不能用的报告。",
+    "summary_en": "All three carriers ask you to check the IMEI first. Forum users agree AT&T and Verizon use whitelists that block most China-market phones, while T-Mobile and most MVNOs accept them. T-Mobile 2G is shut down, so without VoLTE you only get data and texts; 2025 reports include a China OnePlus working on T-Mobile and a China Xiaomi 15 Ultra failing on Visible.",
+    "steps_zh": "选 T-Mobile 或基于 T-Mobile 网络的 MVNO；先在运营商官网输入 IMEI 检查；插卡后确认能开 VoLTE 并实测打电话，同时打开 Wi-Fi Calling。",
+    "steps_en": "Use T-Mobile or a T-Mobile based MVNO, run the carrier's IMEI check first, then confirm VoLTE turns on and test a real call, and enable Wi-Fi Calling.",
+    "sources": [
+      {
+        "url": "https://www.t-mobile.com/support/devices/not-sold-by-t-mobile/bring-your-own-device-byod-guide",
+        "title": "T-Mobile Bring your own device (BYOD) guide (undated, accessed 2026-12-08)",
+        "publisher": "t-mobile.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Determine if your device supports VoLTE and Extended Range LTE."
+      },
+      {
+        "url": "https://www.att.com/wireless/how-to-bring-your-own-device/",
+        "title": "How to Bring Your Phone or Device to AT&T (undated, accessed 2026-12-08)",
+        "publisher": "att.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "make sure it's unlocked and compatible with the AT&T network"
+      },
+      {
+        "url": "https://www.verizon.com/support/bring-your-own-device-faqs/",
+        "title": "Verizon Bring your own mobile device (BYOD) FAQs (undated, accessed 2026-12-08)",
+        "publisher": "verizon.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "its hardware and software must be compatible with our mobile network"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/2",
+        "title": "现在从国内带手机值得么？能在美国用么？ #2",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-24",
+        "fetched": true,
+        "quote": "Verizon和ATT有白名单，不能直接用"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/4",
+        "title": "现在从国内带手机值得么？能在美国用么？ #4",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-25",
+        "fetched": true,
+        "quote": "用tMobile打开volte仍然有可能会有问题，这个只能一个个手机试了"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/17",
+        "title": "现在从国内带手机值得么？能在美国用么？ #17",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-25",
+        "fetched": true,
+        "quote": "一加国行在美国用T-Mobile和使用T-Mobile网络的mvno是没问题的"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/47",
+        "title": "现在从国内带手机值得么？能在美国用么？ #47",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-10-01",
+        "fetched": true,
+        "quote": "手持15 ultra。visible的电话卡用不了"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/287107/13",
+        "title": "国行的OnePlus手机可以在美国正常使用吗？ #13 (2024, older)",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2024-08-16",
+        "fetched": true,
+        "quote": "白名单是att的IMEI白名单，不在这里面的，短信都收不到"
+      }
+    ]
+  },
+  {
+    "product": "cn-phone-us",
+    "row": "gms",
+    "row_label_zh": "谷歌服务",
+    "row_label_en": "Google Play services",
+    "status": "works_with_steps",
+    "confirm_count": 4,
+    "last_date": "2025-12-28",
+    "summary_zh": "坛友2025年报告除华为外，国行小米、一加、vivo、OPPO 都能直接装谷歌套件不用刷机，但小米国行 HyperOS 用不了 Android Auto，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。",
+    "summary_en": "2025 forum reports say China-market Xiaomi, OnePlus, vivo and OPPO can install Google services without flashing, except Huawei; Android Auto does not work on China HyperOS Xiaomi but does on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
+    "steps_zh": "小米在设置里搜索 谷歌基础服务 并打开，再从应用商店装 Google Play；首次激活谷歌服务要能访问 Google 的网络，在美国直接可以。",
+    "steps_en": "On Xiaomi, search Settings for 谷歌基础服务 (Google basic services), turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
+    "sources": [
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/2",
+        "title": "现在从国内带手机值得么？能在美国用么？ #2",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-24",
+        "fetched": true,
+        "quote": "除了华为都可以直接安装谷歌套件"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/22",
+        "title": "现在从国内带手机值得么？能在美国用么？ #22",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-25",
+        "fetched": true,
+        "quote": "vivo国行有Android Auto支持。但是小米没有"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/469569/8",
+        "title": "2026国内有什么手机方便带到美国用的 #8",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-12-28",
+        "fetched": true,
+        "quote": "激活之后就有全部套件，包括android auto"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/27",
+        "title": "现在从国内带手机值得么？能在美国用么？ #27",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-26",
+        "fetched": true,
+        "quote": "但是华为不能装谷歌套件。"
+      },
+      {
+        "url": "https://www.androidpolice.com/huawei-mate-70-harmonyos-next-launch/",
+        "title": "Huawei finally leaves Android behind for good with new Mate 70 series (2024, older)",
+        "publisher": "androidpolice.com",
+        "type": "news",
+        "date": "2024-11-26",
+        "fetched": true,
+        "quote": "is built only to run native HarmonyOS apps"
+      }
+    ]
+  },
+  {
+    "product": "cn-phone-us",
+    "row": "oneplus_lock",
+    "row_label_zh": "一加国行区域锁",
+    "row_label_en": "OnePlus China ROM region call lock",
+    "status": "mixed",
+    "confirm_count": 5,
+    "last_date": "2024-10-28",
+    "summary_zh": "最早的一手报告来自俄罗斯 4PDA 论坛，2023年2月 IT之家和 Android Headlines 转述：国行一加11正常用约两周后弹窗提示通话功能在当地受限。2024年的一篇博客称一加11、12、Ace2、Ace3 都有，美国在触发名单里，可凭发票找售后解锁。没有找到一加13、15在美国2025到2026年的一手报告。",
+    "summary_en": "The first-hand report came from the Russian 4PDA forum, relayed by IT之家 and Android Headlines in Feb 2023: a China OnePlus 11 worked for about two weeks, then a popup said calling is restricted in your region. A 2024 blog says OnePlus 11, 12, Ace 2 and Ace 3 are affected, lists the US as a trigger region, and says service can unlock with an invoice. No 2025 or 2026 first-hand report for OnePlus 13 or 15 in the US was found.",
+    "steps_zh": "出国前在国内插国内卡开机激活；拨号盘输入 *#*#3932433284#*#* 看状态，1 为已锁、2 为已解锁；被锁后带发票找官方售后申请解锁。",
+    "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",
+    "sources": [
+      {
+        "url": "https://www.androidheadlines.com/2023/02/chinese-oneplus-11-models-region-locked.html",
+        "title": "Chinese OnePlus 11 models seem to be region-locked",
+        "publisher": "androidheadlines.com",
+        "type": "news",
+        "date": "2023-02-13",
+        "fetched": true,
+        "quote": "worked fine for about two weeks"
+      },
+      {
+        "url": "https://tech.ifeng.com/c/8NN7AGcZTp7",
+        "title": "一加11手机国行版被曝锁区 在部分海外市场限制呼叫通话 (IT之家)",
+        "publisher": "ifeng.com",
+        "type": "news",
+        "date": "2023-02-13",
+        "fetched": true,
+        "quote": "它的呼叫功能在您所在的地区受到限制。"
+      },
+      {
+        "url": "https://tousu.sina.com.cn/complaint/view/17365035003",
+        "title": "一加手机锁区未在详情页注明，导致出国后手机变成砖不能接打电话",
+        "publisher": "sina.com.cn",
+        "type": "forum_dp",
+        "date": "2023-02-22",
+        "fetched": true,
+        "quote": "在国外正常激活使用时手机不能正常接打电话"
+      },
+      {
+        "url": "https://www.daxiaamu.com/8116/",
+        "title": "一加12、ACE 3遇到区域锁的情况，国内购买的手机带到国外不能打电话",
+        "publisher": "daxiaamu.com",
+        "type": "review",
+        "date": "2024-02-02",
+        "fetched": true,
+        "quote": "You are using a region-customized phone"
+      },
+      {
+        "url": "https://global.v2ex.com/t/1003082",
+        "title": "一加拿国外（美国）用会锁区吗",
+        "publisher": "v2ex.com",
+        "type": "forum_dp",
+        "date": "2023-12-25",
+        "fetched": true,
+        "quote": "本产品仅限中国大陆地区境内销售、激活以及维保。"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/312273/5",
+        "title": "国行一加13能上AT&T嘛 #5",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2024-10-28",
+        "fetched": true,
+        "quote": "直接拿着发票联系美国售后可以帮你解"
+      }
+    ]
+  },
+  {
+    "product": "cn-phone-us",
+    "row": "account",
+    "row_label_zh": "+86 与中国账号",
+    "row_label_en": "+86 number and Chinese accounts",
+    "status": "works_with_steps",
+    "confirm_count": 3,
+    "last_date": "2025-12-28",
+    "summary_zh": "没有找到可靠来源说国行小米开机激活必须 +86 手机号；摩擦主要在两处：一加官方写明只在大陆激活，坛友称需插国内卡约48小时，小米国行解锁 BL 刷机不能用国际版小米账号，要满足社区等级等要求。谷歌服务首次激活只需能连上 Google。",
+    "summary_en": "No reliable source says a China Xiaomi needs a +86 number to set up. The friction is elsewhere: OnePlus states China units are activated only in mainland China and users say a Chinese SIM for about 48 hours is needed, and Xiaomi China bootloader unlock cannot use an international Xiaomi account and needs community-level requirements. Google services only need a connection that reaches Google.",
+    "steps_zh": "一加最好在国内插国内卡激活后再带出；小米要刷国际版的话在国内用中国账号先解锁 BL；微信等 App 按自己的账号登录即可。",
+    "steps_en": "Activate a OnePlus in China with a Chinese SIM before bringing it over; if you plan to flash a Xiaomi, unlock the bootloader in China with a China account first.",
+    "sources": [
+      {
+        "url": "https://global.v2ex.com/t/1003082",
+        "title": "一加拿国外（美国）用会锁区吗",
+        "publisher": "v2ex.com",
+        "type": "forum_dp",
+        "date": "2023-12-25",
+        "fetched": true,
+        "quote": "本产品仅限中国大陆地区境内销售、激活以及维保。"
+      },
+      {
+        "url": "https://m.cnbeta.com.tw/wap/view/1449900.htm",
+        "title": "小米手机开始限制跨区解锁BL 国行版设备禁止使用国际账号申请解锁 (2024, older)",
+        "publisher": "cnbeta.com.tw",
+        "type": "news",
+        "date": "2024-10-21",
+        "fetched": true,
+        "quote": "不得注册和利用国际版小米账号申请解锁"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/406156/41",
+        "title": "现在从国内带手机值得么？能在美国用么？ #41",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-06-26",
+        "fetched": true,
+        "quote": "出厂hyperOS的国行设备需要高等级小米社区账号"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/469569/8",
+        "title": "2026国内有什么手机方便带到美国用的 #8",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "date": "2025-12-28",
+        "fetched": true,
+        "quote": "当然需要墙外/翻墙才能激活"
+      }
+    ]
+  },
+  {
+    "product": "cn-phone-us",
+    "row": "warranty",
+    "row_label_zh": "美国保修",
+    "row_label_en": "US warranty and repair",
+    "status": "no",
+    "confirm_count": 3,
+    "last_date": "2026-11-23",
+    "summary_zh": "小米手机不在美国官方销售，小米国际联保只覆盖在 Table 1 市场购买并激活的指定机型，表里没有中国大陆也没有美国。一加官方写明国行只在大陆维保，且一加2026年7月宣布停止在北美推出新品，美国官网只保留现有设备支持。国行机在美国坏了基本只能寄回国或找第三方修。",
+    "summary_en": "Xiaomi does not sell phones in the US, and its international warranty only covers listed models bought and activated in Table 1 markets, which include neither mainland China nor the US. OnePlus states China units are serviced only in mainland China, and in July 2026 OnePlus ended product rollouts in North America, leaving the US site for existing device support only.",
+    "steps_zh": "回国时找国内官方售后，或在美国找第三方维修店；买前把发票保存好。",
+    "steps_en": "Use official service on a trip back to China or a third-party repair shop in the US, and keep the invoice.",
+    "sources": [
+      {
+        "url": "https://www.mi.com/ae-en/support/policy/xiaomi15ultra-iws/",
+        "title": "International Warranty Service for Xiaomi 15 Ultra (undated, accessed 2026-12-08)",
+        "publisher": "mi.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Products are not sold and activated in the Markets listed in the “Table 1”."
+      },
+      {
+        "url": "https://global.v2ex.com/t/1003082",
+        "title": "一加拿国外（美国）用会锁区吗",
+        "publisher": "v2ex.com",
+        "type": "forum_dp",
+        "date": "2023-12-25",
+        "fetched": true,
+        "quote": "本产品仅限中国大陆地区境内销售、激活以及维保。"
+      },
+      {
+        "url": "https://www.androidauthority.com/oneplus-us-website-3738551/",
+        "title": "OnePlus US website shifts strictly to device support",
+        "publisher": "androidauthority.com",
+        "type": "news",
+        "date": "2026-11-23",
+        "fetched": true,
+        "quote": "leaving the North American and European markets"
+      }
+    ]
+  }
+]

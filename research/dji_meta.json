@@ -1,0 +1,81 @@
+[
+  {
+    "slug": "dji-pocket-4",
+    "name_zh": "大疆 Osmo Pocket 4",
+    "name_en": "DJI Osmo Pocket 4",
+    "brand": "DJI",
+    "cn_price_cny": {
+      "value": 2999,
+      "note": "标准套装，全能套装 3799",
+      "source_url": "https://www.ithome.com/0/940/047.htm",
+      "date": "2026-04-16"
+    },
+    "us_price_usd": null,
+    "launch_date": "2026-04-16",
+    "tldr_zh": "Pocket 4 是第一款因为没拿到 FCC 授权而不在美国发售的大疆相机，美国没有官方售后。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
+    "tldr_en": "The Pocket 4 is not sold in the US because DJI says its FCC authorization is still pending, and DJI offers no US support. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China."
+  },
+  {
+    "slug": "dji-pocket-3",
+    "name_zh": "大疆 Osmo Pocket 3",
+    "name_en": "DJI Osmo Pocket 3",
+    "brand": "DJI",
+    "cn_price_cny": {
+      "value": 3499,
+      "note": "首发标准版",
+      "source_url": "https://www.ithome.com/0/727/633.htm",
+      "date": "2023-10-25"
+    },
+    "us_price_usd": {
+      "value": 439,
+      "note": "Standard Combo on DJI US Store, sold out when checked",
+      "source_url": "https://us.store.dji.com/search?q=osmo",
+      "date": "2026-12-08"
+    },
+    "launch_date": "2023-10-25",
+    "tldr_zh": "Pocket 3 有 FCC 授权，美国也有官方销售，App 是全球同一个 Mimo，充电走 USB-C。国行机在美国激活还没有一手记录，网上说必须用中国版 Mimo 的内容来自 AI 写的指南。保修只在国内，想在美国送修需要在国内同时买随心换。",
+    "tldr_en": "The Pocket 3 has an FCC grant, is sold by DJI in the US, uses the single global Mimo app and charges over USB-C. No first-hand report confirms a China unit activating in the US, and claims about a China-only Mimo come from AI-written guides. Warranty is China-only unless you bought China DJI Care Refresh with it."
+  },
+  {
+    "slug": "dji-osmo-360",
+    "name_zh": "大疆 Osmo 360",
+    "name_en": "DJI Osmo 360",
+    "brand": "DJI",
+    "cn_price_cny": {
+      "value": 2999,
+      "note": "标准套装，畅拍套装 3799",
+      "source_url": "https://www.ithome.com/0/872/171.htm",
+      "date": "2025-07-31"
+    },
+    "us_price_usd": {
+      "value": 549.99,
+      "note": "Standard Combo on DJI US Store, sold out when checked",
+      "source_url": "https://us.store.dji.com/search?q=osmo",
+      "date": "2026-12-08"
+    },
+    "launch_date": "2025-07-31",
+    "tldr_zh": "初代 Osmo 360 在 Covered List 之前拿到 FCC 授权，现在大疆美国商店也有列出。App、充电都没有地区差异的证据，但国行机在美国激活和升级还缺一手记录。保修方面随心换国际保修覆盖 Osmo 360。",
+    "tldr_en": "The first Osmo 360 got its FCC grant before the Covered List action and is now listed on DJI's US store. There is no evidence of app or charging differences, but no first-hand report yet of a China unit activating or updating in the US. DJI Care Refresh international service covers the Osmo 360."
+  },
+  {
+    "slug": "dji-osmo-action",
+    "name_zh": "大疆 Osmo Action 6",
+    "name_en": "DJI Osmo Action 6",
+    "brand": "DJI",
+    "cn_price_cny": {
+      "value": 2998,
+      "note": "标准套装，畅拍套装 3698",
+      "source_url": "https://www.ithome.com/0/897/273.htm",
+      "date": "2025-11-13"
+    },
+    "us_price_usd": {
+      "value": 436,
+      "note": "Standard Combo on DJI US Store",
+      "source_url": "https://us.store.dji.com/search?q=osmo",
+      "date": "2026-12-08"
+    },
+    "launch_date": "2025-11-13",
+    "tldr_zh": "Action 6 有 FCC 记录，大疆美国商店现在也在卖。App 是全球同一个 Mimo，充电用普通 USB-C PD 充电器即可。国行机在美国激活和升级还没有一手记录，保修可以靠国内一起买的随心换国际保修。",
+    "tldr_en": "The Action 6 has an FCC record and DJI's US store now sells it. It uses the single global Mimo app and any USB-C PD charger. No first-hand report yet of a China unit activating or updating in the US, and warranty depends on buying China DJI Care Refresh with it for international service."
+  }
+]

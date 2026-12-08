@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "bambu-a1",
+    "name_zh": "拓竹 A1",
+    "name_en": "Bambu Lab A1",
+    "brand": "Bambu Lab 拓竹",
+    "cn_price_cny": null,
+    "cn_price_note": "No official China list price found; not filled",
+    "us_price_usd": {
+      "price": 399,
+      "sale_price": 359,
+      "url": "https://us.store.bambulab.com/products/a1",
+      "date": "2026-12-08",
+      "note": "Typical Price $399, sale $359 on 2026-12-08"
+    },
+    "launch_date": "2023-12",
+    "tldr_zh": "国行 A1 在美国能打印，电源 100 到 240 伏通用，但绑不了国际账号，手机 App 基本用不了，只能走局域网模式。固件可以从拓竹中国官网下离线包升级。美国不保修。",
+    "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account and the phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty."
+  },
+  {
+    "slug": "bambu-p1s",
+    "name_zh": "拓竹 P1S",
+    "name_en": "Bambu Lab P1S",
+    "brand": "Bambu Lab 拓竹",
+    "cn_price_cny": null,
+    "cn_price_note": "No official China list price found; not filled",
+    "us_price_usd": {
+      "price": 579,
+      "sale_price": 509,
+      "url": "https://us.store.bambulab.com/products/p1s",
+      "date": "2026-12-08",
+      "note": "Typical Price $579, sale $509 on 2026-12-08"
+    },
+    "launch_date": "2023-07",
+    "tldr_zh": "国行 P1S 在美国能用局域网模式打印，电源通用。2024 年起加了 IP 检查，中国手机号也很难绑账号。固件有车主实测可以不登录直接 SD 卡离线升级。美国不保修。",
+    "tldr_en": "A China P1S works in the US in LAN mode and the PSU is universal. Since 2024 an IP check makes binding hard even with a Chinese number. An owner verified SD card offline updates with no account. No US warranty."
+  },
+  {
+    "slug": "bambu-p2s",
+    "name_zh": "拓竹 P2S",
+    "name_en": "Bambu Lab P2S",
+    "brand": "Bambu Lab 拓竹",
+    "cn_price_cny": {
+      "price": 3699,
+      "url": "https://www.ithome.com/0/889/530.htm",
+      "date": "2025-10-15",
+      "note": "Launch price reported by IT之家; combo 5199"
+    },
+    "us_price_usd": {
+      "price": 749,
+      "sale_price": 649,
+      "url": "https://us.store.bambulab.com/products/p2s",
+      "date": "2026-12-08",
+      "note": "Typical Price $749, sale $649 on 2026-12-08"
+    },
+    "launch_date": "2025-10-14",
+    "tldr_zh": "P2S 分 110 伏和 220 伏两个版本，国行机大概率是 220 伏版，美国普通插座带不动，这是最大的坑。账号同样锁区，只能局域网用，固件有中国站离线包。国行 P2S 的一手资料很少。",
+    "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one that will not run on a normal US outlet, which is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce."
+  },
+  {
+    "slug": "bambu-h2d",
+    "name_zh": "拓竹 H2D",
+    "name_en": "Bambu Lab H2D",
+    "brand": "Bambu Lab 拓竹",
+    "cn_price_cny": {
+      "price": 11999,
+      "url": "https://www.ithome.com/0/840/729.htm",
+      "date": "2025-03-25",
+      "note": "Launch price reported by IT之家; laser bundles 17999 and 22999"
+    },
+    "us_price_usd": {
+      "price": 1749,
+      "sale_price": 1649,
+      "url": "https://us.store.bambulab.com/products/h2d",
+      "date": "2026-12-08",
+      "note": "Typical Price $1,749, sale $1,649 on 2026-12-08"
+    },
+    "launch_date": "2025-03-25",
+    "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外车主局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
+    "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one that will not run on a normal US outlet, so check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty."
+  }
+]

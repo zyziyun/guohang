@@ -1,0 +1,436 @@
+[
+  {
+    "product": "insta360-x5",
+    "row": "account",
+    "status": "works_with_steps",
+    "confirm_count": 3,
+    "last_date": "2026-12-08",
+    "summary_zh": "官方手册写明相机和 Insta360 账号或手机没有绑定关系，海外可以用邮箱、Apple、谷歌账号登录。海外使用要把相机所在地区改成当前国家，否则可能连不上。没有找到国行 X5 在美国使用的一手报告。",
+    "summary_en": "Insta360's manual says the camera is not bound to any account or phone, and outside China you can sign in with email, Apple, Google or Facebook. Abroad you should set the camera region to your current country or the app may fail to connect. No first-hand report of a China-market X5 in the US was found.",
+    "steps_zh": "安卓：Insta360 App 我的，设置相机所在区域，选美国，应用到相机后重启相机。iPhone：系统设置里把地区改为美国，再打开 App 重新连接。",
+    "steps_en": "Android: Insta360 app, Me, Set current region to camera, choose United States, apply and restart the camera. iPhone: set iOS Region to United States in Settings, then reopen the app and reconnect.",
+    "sources": [
+      {
+        "url": "https://onlinemanual.insta360.com/x5/zh-cn/operating_tutorials/connect/connect-app",
+        "title": "X系列：相机如何连接Insta360 App (undated, accessed 2026-12-08)",
+        "publisher": "onlinemanual.insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "相机与 Insta360 账号或手机之间无绑定关系。"
+      },
+      {
+        "url": "https://onlinemanual.insta360.com/app/zh-cn/operation_tutorial/page_introduction/account-setting",
+        "title": "Insta360 App：个人、账号设置页 (undated, accessed 2026-12-08; X5 listed as applicable)",
+        "publisher": "onlinemanual.insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "其他国家及地区：支持使用邮箱、Apple ID、Facebook、谷歌账号登录"
+      },
+      {
+        "url": "https://onlinemanual.insta360.com/app/en-us/operation-tutorial/camera-connection/region-set",
+        "title": "Insta360 App: Set Current Region to Camera (undated, accessed 2026-12-08; X5 listed)",
+        "publisher": "onlinemanual.insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "you need to update the camera's location to your current country or region"
+      }
+    ]
+  },
+  {
+    "product": "insta360-x5",
+    "row": "app",
+    "status": "works",
+    "confirm_count": 1,
+    "last_date": "2026-12-08",
+    "summary_zh": "同一个 Insta360 App 按地区提供不同登录方式。中国大陆可用 +86 手机号或微信，其他地区用邮箱、Apple ID、Facebook 或谷歌账号，不需要 +86 手机号。",
+    "summary_en": "The Insta360 app offers different sign-in methods by region. Mainland China supports +86 phone and WeChat, while other regions use email, Apple ID, Facebook or Google, so no +86 number is needed.",
+    "sources": [
+      {
+        "url": "https://onlinemanual.insta360.com/app/zh-cn/operation_tutorial/page_introduction/account-setting",
+        "title": "Insta360 App：个人、账号设置页 (undated, accessed 2026-12-08; X5 listed as applicable)",
+        "publisher": "onlinemanual.insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "其他国家及地区：支持使用邮箱、Apple ID、Facebook、谷歌账号登录"
+      }
+    ],
+    "steps_zh": "",
+    "steps_en": ""
+  },
+  {
+    "product": "insta360-x5",
+    "row": "firmware",
+    "status": "works",
+    "confirm_count": 2,
+    "last_date": "2026-11-12",
+    "summary_zh": "国际站和中国站 X5 固件下载页列出同一个版本 v1.14.21，日期都是 2026-11-12。手册说明可以通过 App 升级，或者把固件文件拷到相机里离线升级。没有在国行机上一手验证过。",
+    "summary_en": "The global and China X5 firmware pages list the same version v1.14.21 dated 2026-11-12. Updates can go through the app or by copying the firmware file to the camera. This was not verified first-hand on a China unit.",
+    "steps_zh": "App 连接后在我的，设备设置，固件版本里升级；或从官网下载 Insta360X5FW.bin，用数据线文件传输模式拷到相机根目录。",
+    "steps_en": "Update in the app under Me, Device Settings, Firmware Version, or download Insta360X5FW.bin from insta360.com and copy it to the camera over USB in file transfer mode.",
+    "sources": [
+      {
+        "url": "https://www.insta360.com/download/insta360-x5",
+        "title": "Insta360 X5 App, Firmware Download (global site)",
+        "publisher": "insta360.com",
+        "type": "official",
+        "date": "2026-11-12",
+        "fetched": true,
+        "quote": "Insta360 X5 Firmware ... v1.14.21 | 2026-11-12"
+      },
+      {
+        "url": "https://www.insta360.com/cn/download/insta360-x5",
+        "title": "Insta360 X5 应用下载 (中国站)",
+        "publisher": "insta360.com",
+        "type": "official",
+        "date": "2026-11-12",
+        "fetched": true,
+        "quote": "部分固件可能采用灰度发布策略，逐步随机推送给用户"
+      }
+    ]
+  },
+  {
+    "product": "insta360-x5",
+    "row": "power",
+    "status": "works",
+    "confirm_count": 1,
+    "last_date": "2026-12-08",
+    "summary_zh": "X5 用 USB-C 充电，官方测试用 9V 3A 的 PD 充电器。任何美国 USB-C PD 充电器都可以用，不需要变压器。",
+    "summary_en": "The X5 charges over USB-C, and Insta360 tests it with a 9V 3A PD charger. Any US USB-C PD charger works, with no transformer needed.",
+    "sources": [
+      {
+        "url": "https://www.insta360.com/specs/x5",
+        "title": "Product Specs - X5 (undated, accessed 2026-12-08)",
+        "publisher": "insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "80% in 20 mins (9V 3A)"
+      }
+    ],
+    "steps_zh": "",
+    "steps_en": ""
+  },
+  {
+    "product": "insta360-x5",
+    "row": "radio",
+    "status": "works_with_steps",
+    "confirm_count": 4,
+    "last_date": "2026-02-27",
+    "summary_zh": "型号 CINSAAHA 的 X5 有 FCC ID 2AWWH-CINSAAHA，2025-04-22 获批，同日在美国官网和亚马逊开卖。2026 年 ITC 裁决只涉及部分旧款 Ace，不影响现售产品。FCC Covered List 上没有 Insta360。国行机是否同一型号没有核实，海外要把相机国家码改成美国。",
+    "summary_en": "The X5 model CINSAAHA holds FCC ID 2AWWH-CINSAAHA, granted 2025-04-22, and went on US sale the same day. The 2026 ITC order covers only some legacy Ace models, and Insta360 is not on the FCC Covered List. Whether a China unit carries the same model code was not verified, and its country code should be set to the US.",
+    "steps_zh": "在 App 里把相机所在区域设为美国并重启相机。",
+    "steps_en": "Set the camera region to United States in the app and restart the camera.",
+    "sources": [
+      {
+        "url": "https://fccid.io/2AWWH-CINSAAHA",
+        "title": "FCC ID 2AWWH-CINSAAHA Camera by Arashi Vision Inc.",
+        "publisher": "fccid.io",
+        "type": "official",
+        "date": "2025-04-22",
+        "fetched": true,
+        "quote": "Grantee Arashi Vision Inc., FCC ID 2AWWH-CINSAAHA, grant 04/22/2025"
+      },
+      {
+        "url": "https://www.prnewswire.com/news-releases/insta360-unveils-x5-the-smartest-toughest-360-camera-ever-made-302434726.html",
+        "title": "Insta360 Unveils X5: The Smartest, Toughest 360° Camera Ever Made",
+        "publisher": "prnewswire.com",
+        "type": "official",
+        "date": "2025-04-22",
+        "fetched": true,
+        "quote": "Insta360 X5 is on sale from April 22, 2025, at the Insta360 Official Store, Amazon"
+      },
+      {
+        "url": "https://www.insta360.com/blog/news/insta360-complete-victory-itc-final-ruling.html",
+        "title": "Insta360 Secures Complete Victory in ITC Final Ruling",
+        "publisher": "insta360.com",
+        "type": "official",
+        "date": "2026-02-27",
+        "fetched": true,
+        "quote": "has no impact on Insta360's current product offerings in the United States"
+      },
+      {
+        "url": "https://www.fcc.gov/supplychain/coveredlist",
+        "title": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act (undated, accessed 2026-12-08)",
+        "publisher": "fcc.gov",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Telecommunications equipment produced by Huawei Technologies Company"
+      },
+      {
+        "url": "https://onlinemanual.insta360.com/x5/zh-cn/troubleshooting/connection/app-connection",
+        "title": "X系列：无法连接手机Insta360 App (undated, accessed 2026-12-08)",
+        "publisher": "onlinemanual.insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "请核对相机国家码，若与当前所在地区不匹配，请调整至一致。"
+      }
+    ]
+  },
+  {
+    "product": "insta360-x5",
+    "row": "warranty",
+    "status": "no",
+    "confirm_count": 2,
+    "last_date": "2026-12-08",
+    "summary_zh": "影石官方政策说产品不支持全球联保，只能在指定区域维修中心保修。国行机在美国维修中心只能视库存提供付费维修，免费保修要寄回国内。",
+    "summary_en": "Insta360's policy says products have no global warranty and are serviced only at the designated regional center. A China unit at a US center can get paid repair at most, subject to parts stock, so free warranty means shipping it back to China.",
+    "sources": [
+      {
+        "url": "https://onlinemanual.insta360.com/service/en-us/service/service-policy",
+        "title": "After-Sales Service Policy (undated, accessed 2026-12-08)",
+        "publisher": "onlinemanual.insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Insta360 products do not support a global warranty"
+      },
+      {
+        "url": "https://onlinemanual.insta360.com/service/zh-cn/service/service-policy",
+        "title": "售后服务政策 (undated, accessed 2026-12-08)",
+        "publisher": "onlinemanual.insta360.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "如果需要在非购买区域指定维修中心维修，影石Insta360会根据当地的库存情况酌情处理，且仅能提供付费服务"
+      },
+      {
+        "url": "https://insta360eu.zendesk.com/hc/en-us/articles/28263116826130-Activation-Time-Extended-Warranty",
+        "title": "Activation Time & (Extended) Warranty, Insta360EU Zendesk (behind sign-in when opened; seen only as search snippet, date approx. mid 2025)",
+        "publisher": "insta360eu.zendesk.com",
+        "type": "official",
+        "date": "2025-07-01",
+        "fetched": false,
+        "quote": "you can still claim the warranty"
+      }
+    ],
+    "steps_zh": "",
+    "steps_en": ""
+  },
+  {
+    "product": "xiaomi-home",
+    "row": "account",
+    "status": "mixed",
+    "confirm_count": 5,
+    "last_date": "2026-09-28",
+    "summary_zh": "国行米家设备只能绑定在中国大陆服务器，海外做法是把 App 地区改成中国大陆。2026-06-29 起谷歌 Play 版 11.6.602.4004 提示后续非大陆版将不再支持大陆服务，还没有公布具体日期，iOS 版据报不受影响。",
+    "summary_en": "China-market Mijia devices bind only to the Mainland China server, and the usual workaround abroad is setting the app region to Mainland China. Since 2026-06-29, Google Play version 11.6.602.4004 warns that future non-mainland versions will drop mainland service, with no date given, and the iOS app is reported as unaffected.",
+    "steps_zh": "在米家 App 设置里把地区改成中国大陆再添加设备。安卓用户要准备改用大陆版米家，iPhone 在登录时选择中国大陆。",
+    "steps_en": "Set Region to Mainland China in the app settings before adding devices. Android users should plan to switch to the mainland edition of the app, while iPhone users pick Mainland China at sign-in.",
+    "sources": [
+      {
+        "url": "https://new.c.mi.com/global/post/2291166",
+        "title": "Google Play Version of Xiaomi Home App Will No Longer Support Mainland China Services",
+        "publisher": "new.c.mi.com (Xiaomi Community, Xiaomi News)",
+        "type": "official",
+        "date": "2026-06-29",
+        "fetched": true,
+        "quote": "The notice appears in Xiaomi Home version 11.6.602.4004"
+      },
+      {
+        "url": "https://www.ithome.com/0/969/987.htm",
+        "title": "谷歌 Play 版小米米家 App 未来将不再支持中国大陆地区服务",
+        "publisher": "ithome.com",
+        "type": "news",
+        "date": "2026-06-29",
+        "fetched": true,
+        "quote": "非中国大陆版‘米家’后续版本将不再支持中国大陆地区服务"
+      },
+      {
+        "url": "https://www.landian.news/archives/113700.html",
+        "title": "小米米家谷歌Play版后续将不再支持中国大陆地区使用",
+        "publisher": "landian.news",
+        "type": "news",
+        "date": "2026-06-30",
+        "fetched": true,
+        "quote": "iOS 版米家在注册或登录时可以选择不同的国家或地区"
+      },
+      {
+        "url": "https://www.mundoxiaomi.com/noticias/mucho-ojo-compras-dispositivos-domesticos-xiaomi-fuera-espana-app-xiaomi-home-puede-dejarte-acceso-a-parte-tu-ecosistema",
+        "title": "El problema de comprar domótica Xiaomi fuera de España (Daniel Vega)",
+        "publisher": "mundoxiaomi.com",
+        "type": "news",
+        "date": "2026-07-01",
+        "fetched": true,
+        "quote": "la versión disponible en Google Play podría dejar de ofrecer acceso completo"
+      },
+      {
+        "url": "https://github.com/xiaomi/ha_xiaomi_home",
+        "title": "XiaoMi/ha_xiaomi_home README (undated; latest release v0.5.0 on 2026-09-28; accessed 2026-12-08)",
+        "publisher": "github.com/XiaoMi",
+        "type": "github",
+        "date": "2026-09-28",
+        "fetched": true,
+        "quote": "As user data in Xiaomi Cloud of different regions is isolated"
+      },
+      {
+        "url": "https://xiaomi.eu/community/threads/xiaomi-products-stopped-connecting-to-china-mainland-server.73671/",
+        "title": "XIAOMI products stopped connecting to China mainland server (older, 2024)",
+        "publisher": "xiaomi.eu community",
+        "type": "forum_dp",
+        "date": "2024-07-30",
+        "fetched": true,
+        "quote": "the app said it only works on Chinese Mainland"
+      },
+      {
+        "url": "https://community.home-assistant.io/t/these-are-the-mijia-hub-gateway-devices-compatible-with-all-servers/491449",
+        "title": "These are the mijia Hub Gateway devices Compatible with all servers (older, 2022 with 2023 edits)",
+        "publisher": "community.home-assistant.io",
+        "type": "forum_dp",
+        "date": "2022-11-20",
+        "fetched": true,
+        "quote": "This is the Chinese version, please select Mainland China when connecting"
+      }
+    ]
+  },
+  {
+    "product": "xiaomi-home",
+    "row": "app",
+    "status": "works_with_steps",
+    "confirm_count": 2,
+    "last_date": "2026-06-30",
+    "summary_zh": "App 语言和服务器地区是分开的，选中国大陆后界面仍可用英文，但部分设备插件可能显示中文。按蓝点网报道，小米主要按注册手机号判断账号地区，iOS 版登录时可选国家。",
+    "summary_en": "App language is independent of the server region, so the UI can stay in English on Mainland China, though some device plugins may show Chinese. Landian reports Xiaomi mainly uses the account's phone number to decide region, and the iOS app lets you pick a country at login.",
+    "steps_zh": "手机系统语言设为英文，米家地区设为中国大陆。",
+    "steps_en": "Set the phone language to English and the app region to Mainland China.",
+    "sources": [
+      {
+        "url": "https://www.renick.io/en/blog/post/xiaomi-home-using-chinese-and-european-gadgets-simultaneously",
+        "title": "Smart Home: Using Chinese and European Gadgets Simultaneously, Renick Büttner (page shows only '2 years ago'; accessed 2026-12-08)",
+        "publisher": "renick.io",
+        "type": "review",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "The language settings are independent of this."
+      },
+      {
+        "url": "https://www.openhab.org/addons/bindings/mihome/",
+        "title": "openHAB Xiaomi Mi Smart Home binding docs (undated, accessed 2026-12-08)",
+        "publisher": "openhab.org",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "it may appear in Chinese"
+      },
+      {
+        "url": "https://www.landian.news/archives/113700.html",
+        "title": "小米米家谷歌Play版后续将不再支持中国大陆地区使用",
+        "publisher": "landian.news",
+        "type": "news",
+        "date": "2026-06-30",
+        "fetched": true,
+        "quote": "iOS 版米家在注册或登录时可以选择不同的国家或地区"
+      }
+    ]
+  },
+  {
+    "product": "xiaomi-home",
+    "row": "firmware",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": null,
+    "summary_zh": "没有找到有日期、可信的资料说明国行米家设备在美国选中国大陆地区后能否正常收到固件更新。",
+    "summary_en": "No dated, trustworthy source was found on whether China-market Mijia devices on the Mainland China region receive firmware updates from the US. Searched Xiaomi community, Home Assistant docs and forums, and xiaomi.eu.",
+    "sources": [],
+    "steps_zh": "",
+    "steps_en": ""
+  },
+  {
+    "product": "xiaomi-home",
+    "row": "power",
+    "status": "mixed",
+    "confirm_count": 4,
+    "last_date": "2026-12-08",
+    "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220V，电磁炉写明禁止用 220V 以外电源。扫地机器人充电座标 100 到 240V，摄像机是 5V 1A 供电。",
+    "summary_en": "It depends on the device. mi.com lists the Air Purifier MAX and induction cooker at 220V, and the cooker page forbids other voltages. The robot vacuum dock is rated 100 to 240V, and the camera takes 5V 1A.",
+    "steps_zh": "先看铭牌或官网参数：写 100 到 240V 的只需转插头，只写 220V 的大功率电器不要在美国 120V 插座上直接用。",
+    "steps_en": "Check the label or mi.com specs. Items rated 100 to 240V only need a plug adapter, while 220V-only appliances should not go straight into a US 120V outlet.",
+    "sources": [
+      {
+        "url": "https://www.mi.com/airmax/specs",
+        "title": "米家空气净化器MAX参数 (undated, accessed 2026-12-08)",
+        "publisher": "mi.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "额定电压 220V~"
+      },
+      {
+        "url": "https://www.mi.com/induction-cooker/specs",
+        "title": "米家电磁炉参数 DCL01CM (undated, accessed 2026-12-08)",
+        "publisher": "mi.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "禁止使用交流 220V 以外的电源,以免造成火灾触电。"
+      },
+      {
+        "url": "https://www.mi.com/roomrobot/specs",
+        "title": "米家扫地机器人参数 (undated, accessed 2026-12-08)",
+        "publisher": "mi.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "额定输入100 - 240V~"
+      },
+      {
+        "url": "https://www.mi.com/camera-360/specs/",
+        "title": "小米智能摄像机 云台版参数 (undated, accessed 2026-12-08)",
+        "publisher": "mi.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "电源输入 5V1A"
+      }
+    ]
+  },
+  {
+    "product": "xiaomi-home",
+    "row": "radio",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2026-12-08",
+    "summary_zh": "FCC 情况要按具体型号查，没有一个适用于整个米家生态的答案。2026-12-08 查看 FCC Covered List 时没有小米。没有找到国行米家设备 Wi-Fi 在美国的一手资料。",
+    "summary_en": "FCC status has to be checked per model, and there is no single answer for the whole Mijia range. Xiaomi was not named on the FCC Covered List when checked on 2026-12-08. No first-hand source on China-unit Wi-Fi behavior in the US was found.",
+    "sources": [
+      {
+        "url": "https://www.fcc.gov/supplychain/coveredlist",
+        "title": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act (undated, accessed 2026-12-08)",
+        "publisher": "fcc.gov",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Telecommunications equipment produced by Huawei Technologies Company"
+      }
+    ],
+    "steps_zh": "",
+    "steps_en": ""
+  },
+  {
+    "product": "xiaomi-home",
+    "row": "warranty",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2026-12-08",
+    "summary_zh": "小米美国官网没有公开保修政策，只写可以发邮件索取。没有找到官方说法说明国行米家设备在美国能否保修。",
+    "summary_en": "Xiaomi's US site publishes no warranty policy and only offers it on request by email. No official statement was found on whether China-market Mijia devices get warranty service in the US.",
+    "sources": [
+      {
+        "url": "https://www.mi.com/us/support/",
+        "title": "Xiaomi United States Support (undated, accessed 2026-12-08)",
+        "publisher": "mi.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Warranty policy details are available upon request."
+      }
+    ],
+    "steps_zh": "",
+    "steps_en": ""
+  }
+]
