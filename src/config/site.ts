@@ -17,6 +17,8 @@ export const REPORT = {
   email: '',
 };
 
+// Before turning ads on: put the real client and slot IDs here, and set up a Google-certified consent
+// message for EEA and UK visitors in AdSense. /ads.txt is generated from this block.
 export const ADS = {
   enabled: false,
   client: 'ca-pub-XXXXXXXXXXXXXXXX',

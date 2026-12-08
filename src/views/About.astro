@@ -2,15 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Legend from '../components/Legend.astro';
 import { products } from '../core/evidence';
-import { m, fmt, fmtDate, type Locale } from '../core/i18n';
+import { m, fmt, fmtDate, localePath, type Locale } from '../core/i18n';
 import { SITE, REPORT } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
 const A = s.about;
 const rows = products.flatMap((p) => p.rows);
+const desc = fmt(A.desc, { d: fmtDate(SITE.lastReviewed, lang) });
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'AboutPage', name: A.title, description: desc, inLanguage: s.meta.htmlLang,
+  dateModified: SITE.lastReviewed, url: new URL(localePath(lang, '/about/'), SITE.url).toString(),
+  isPartOf: { '@type': 'WebSite', name: s.siteName, url: new URL(localePath(lang, '/'), SITE.url).toString() },
+}];
 const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: rows.filter((r) => r.status === 'unknown').length };
 ---
-<Base lang={lang} title={`${A.title} | ${s.siteName}`} description={fmt(A.desc, { d: fmtDate(SITE.lastReviewed, lang) })} path="/about/" current="about">
+<Base lang={lang} title={`${A.title} | ${s.siteName}`} description={desc} path="/about/" current="about" jsonLd={ld}>
   <article class="prose">
     <h1>{A.title}</h1>
     <p>{fmt(A.intro, vars)}</p>

@@ -14,7 +14,7 @@ import { SITE } from '../config/site';
   <meta name="description" content={m('en').home.desc} />
   <link rel="canonical" href={new URL('/en/', SITE.url).toString()} />
   {LOCALES.map((l) => <link rel="alternate" hreflang={m(l).meta.htmlLang} href={new URL(`/${l}/`, SITE.url).toString()} />)}
-  <link rel="alternate" hreflang="x-default" href={new URL('/', SITE.url).toString()} />
+  <link rel="alternate" hreflang="x-default" href={new URL('/en/', SITE.url).toString()} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline>
     (function () {

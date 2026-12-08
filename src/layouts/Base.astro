@@ -21,7 +21,7 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(lang)} />}
   {LOCALES.map((l) => <link rel="alternate" hreflang={m(l).meta.htmlLang} href={abs(l)} />)}
-  <link rel="alternate" hreflang="x-default" href={path === '/' ? new URL('/', SITE.url).toString() : abs('en')} />
+  <link rel="alternate" hreflang="x-default" href={abs('en')} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -51,7 +51,7 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
     <nav aria-label={s.nav.main}>
       <a class="pill-link" href={localePath(lang, '/about/')} aria-current={current === 'about' ? 'page' : undefined}>{s.nav.method}</a>
       <details class="langs">
-        <summary class="pill-link" aria-label={s.nav.language}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>{s.meta.langName}</summary>
+        <summary class="pill-link" aria-label={`${s.meta.langName}, ${s.nav.language}`}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>{s.meta.langName}</summary>
         <ul>{LOCALES.map((l) => (
           <li><a href={localePath(l, path)} hreflang={m(l).meta.htmlLang} lang={m(l).meta.htmlLang} data-setlang={l} aria-current={l === lang ? 'true' : undefined}>{m(l).meta.langName}</a></li>
         ))}</ul>
