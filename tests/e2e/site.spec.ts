@@ -66,16 +66,20 @@ test('sources expand and show date and quote', async ({ page }) => {
   await expect(d.locator('.srclist li').first()).toContainText(/\d{4}-\d{2}-\d{2}/);
 });
 
-test('data point form opens a prefilled GitHub issue', async ({ page, context }) => {
+test('data point form opens a prefilled GitHub issue', async ({ page }) => {
   await page.goto('/en/p/dji-pocket-4/');
+  await page.evaluate(() => { (window as any).__opened = []; window.open = ((u: string) => { (window as any).__opened.push(u); return null; }) as any; });
   await page.selectOption('#dp select[name=row]', 'firmware');
   await page.fill('#dp input[name=date]', '2026-12-01');
   await page.fill('#dp textarea[name=notes]', 'Updated over Mimo on Wi-Fi in Seattle');
-  const [popup] = await Promise.all([context.waitForEvent('page'), page.click('#dp button[type=submit]')]);
-  const u = new URL(popup.url().includes('login') ? decodeURIComponent(new URL(popup.url()).searchParams.get('return_to') || popup.url()) : popup.url(), 'https://github.com');
-  expect(popup.url()).toContain('github.com');
-  expect(decodeURIComponent(popup.url())).toContain('dji-pocket-4 / firmware / works');
-  void u;
+  await page.click('#dp button[type=submit]');
+  const opened: string[] = await page.evaluate(() => (window as any).__opened);
+  expect(opened).toHaveLength(1);
+  const u = new URL(opened[0]);
+  expect(u.origin + u.pathname).toBe('https://github.com/zyziyun/guohang/issues/new');
+  expect(u.searchParams.get('title')).toBe('[data point] dji-pocket-4 / firmware / works');
+  expect(u.searchParams.get('body')).toContain('Updated over Mimo on Wi-Fi in Seattle');
+  expect(u.searchParams.get('body')).toContain('Date: 2026-12-01');
 });
 
 test('form requires date and notes', async ({ page }) => {
