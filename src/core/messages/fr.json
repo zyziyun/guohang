@@ -21,7 +21,7 @@
     "heroTitle": "Vous rapportez un gadget version chinoise aux États-Unis ? Voyez ce qui marche vraiment",
     "heroSub": "{p} produits, 6 vérifications chacun. Chaque point indique combien de sources le confirment et la date de la plus récente. Faute de source fiable, nous le disons.",
     "searchLabel": "Rechercher un produit",
-    "searchPlaceholder": "Pocket 4, P1S, Xiaomi…",
+    "searchPlaceholder": "Pocket 4, P1S…",
     "noHit": "Ce produit n'est pas encore couvert. La page Méthode explique ce que nous incluons.",
     "popular": "Populaires",
     "statRows": "points vérifiés",
@@ -120,7 +120,7 @@
     "undatedSrc": "page non datée, consultée le {d}",
     "unknownWhy": "Les sources ci-dessous donnent du contexte, mais aucune ne teste un appareil version chinoise, nous ne tirons donc aucune conclusion.",
     "recheck": "À revérifier : la source la plus récente date de plus de 180 jours",
-    "buy3c": "Batteries portables avec le marquage 3C",
+    "buy3c": "Batteries externes avec le marquage 3C",
     "inferredNotes": {
       "spec": "Déduit des caractéristiques et manuels officiels. Personne n'a signalé avoir testé un modèle chinois.",
       "media": "Déduit d'un article de presse sur le contenu de la boîte. Il n'y a ni page officielle ni test d'un modèle chinois par un propriétaire.",
