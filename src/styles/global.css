@@ -101,9 +101,9 @@ h1{font-size:48px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
 .phead{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
 @media(max-width:1000px){.phead{grid-template-columns:1fr;gap:16px}}
 .facts{background:var(--card);border-radius:var(--r);padding:22px 24px;display:grid;gap:10px;font-size:calc(var(--fs) - 1px)}
-.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--soft);padding-bottom:8px}
+.facts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;border-bottom:1px solid var(--soft);padding-bottom:8px}
 .facts div:last-child{border:0;padding:0}
-.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:700;text-align:right}
+.facts dt{color:var(--mute)}.facts dd{margin:0 0 0 auto;font-weight:700;text-align:right}
 .note{background:var(--card);border-left:6px solid var(--no);border-radius:14px;padding:20px 24px;margin:24px 0}
 .note h2{font-size:22px;margin:0 0 6px}
 .note p{margin:.4em 0}
