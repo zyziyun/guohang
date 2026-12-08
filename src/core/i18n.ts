@@ -39,54 +39,103 @@ const S = '[ \\u00a0]';
 const MON = `(?:${MONTHS})\\.?`;
 const RE_DAY_MONTH = new RegExp(`(?<![\\p{L}\\d])\\d{1,2}(?:er)?${S}+(?:de${S}+)?${MON}(?:${S}+(?:de${S}+)?\\d{4})?(?![\\p{L}])`, 'gu');
 const RE_MONTH_YEAR = new RegExp(`(?<![\\p{L}])${MON}${S}+(?:\\d{1,2},?${S}+)?(?:de${S}+)?\\d{4}(?!\\d)`, 'gu');
-// Longer units first, so 美元 and 毫安时 are tied as a whole.
-const ZH_UNIT = '毫安时|美元|小时|分钟|年|月|日|号|个|份|条|项|款|天|周|伏|瓦|元|次|位|万|亿';
-const UNIT = '(?:VAC|VDC|V|Hz|Wh|W|mAh)';
-/** Names that read wrong when their last word sits alone. */
-const PHRASES = ['Google Play services', 'Google Play'];
+// Longer units first, so 美元, 毫安时 and 赫兹 are tied as a whole.
+const ZH_UNIT = '毫安时|赫兹|美元|小时|分钟|余张|年|月|日|号|个|份|条|项|款|天|周|伏|瓦|元|次|位|万|亿|张|块|台';
+const UNIT = '(?:VAC|VDC|V~?|kHz|MHz|GHz|Hz|Wh|kW|W|mAh|mm|GB|TB|USD|EUR)';
+const NUM = '\\d+(?:[.,]\\d+)*';
+/** Time words a written range keeps: "10 to 20 minutes". */
+const TIME = 'minutes?|hours?|days?|minutos|horas|días|heures|jours';
+/** Words a count stays with, so "12 products" or "{n} sources" never split. Ordinary words after a number are left free. */
+const COUNT = 'sources?|pages?|rows|products|cited|owner|official|other|shown|reports?|fuentes?|puntos|productos|reportes?|páginas?|otras?|points|produits|témoignages?|autres?';
+/** Short names that read wrong when split. Each one is under 14 characters, so a tie never forces a word apart. */
+const PHRASES = ['Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA'];
+/** Capitalized words that start a sentence or a clause, not a model line, so "In 12 days" stays free. */
+const NOT_MODEL = new Set(['VAC', 'VDC', 'V', 'W', 'Wh', 'Hz', 'GHz', 'MHz', 'kHz', 'The', 'Does', 'Do', 'Is', 'Can', 'Will', 'Est', 'Es', 'In', 'On', 'At', 'By', 'For', 'From', 'Since', 'Until', 'After', 'Before', 'And', 'Or', 'Of', 'To', 'Up', 'Only', 'About', 'Over', 'With',
+  'Le', 'La', 'Les', 'Un', 'Une', 'De', 'Du', 'Des', 'En', 'Et', 'Sur', 'Dans', 'Avec', 'Depuis', 'Il', 'El', 'Los', 'Las', 'Una', 'Del', 'Con', 'Por', 'Para', 'Desde', 'Hasta', 'Y']);
+const tieSpaces = (x: string) => x.replace(/ /g, '\u00a0');
+const tieDash = (d: string) => (d === '-' ? '\u2011' : '\u2060–\u2060');
 
 /**
  * Line-break rules for any text a reader sees, in one place. It only swaps spaces and hyphens for their
- * no-break forms, so the words stay the same: "EE. UU." and "États-Unis" stay whole, a number stays with
- * its unit or the word after it ("220 V", "12 produits"), written-out dates hold together ("26 août 2025",
- * "2026 年 11 月 24 日"), and French gets a thin no-break space before ? ! : ; and inside « ».
+ * no-break forms, so the words stay the same. It ties short atomic tokens only: a number and its unit
+ * ("220 V", "5.1 GHz", "50 赫兹"), a range ("100–240 VAC", "100 到 240 伏"), a model name and its suffix
+ * ("Pocket 4", "17 Pro Max", "A1 mini"), a standard or document number ("PD 3.0", "DA 25-1086", "USD 549.99"),
+ * an FCC ID with its hyphen, a written-out date, a count and its noun, "EE. UU." and "États-Unis", and French
+ * thin spaces before ? ! : ; and inside « ». A number is never tied to an ordinary word after it.
  * Use plain() to undo it for meta tags, JSON-LD and search.
  */
 export function nb(text: string, l: Locale): string {
   if (!text) return text;
   let t = text;
-  // Rules for Latin numbers and model names, which also appear inside Chinese text.
-  // Ranges such as 100-240V~ or 100–240 VAC keep their dash on one line.
-  t = t.replace(new RegExp(`(\\d{2,4})([-–])(?=\\d{2,4} ?${UNIT}(?![A-Za-z]))`, 'g'), (_, a, d) => a + (d === '-' ? '\u2011' : '\u2060–\u2060'));
+  for (const ph of PHRASES) t = t.split(ph).join(ph.replace(/ /g, '\u00a0').replace(/-/g, '\u2011'));
+  // Ranges keep their dash and unit on one line: 100-240V~, 100–240 VAC, 5.150-5.250 GHz, 100 to 240 V.
+  t = t.replace(new RegExp(`(${NUM})( ?)([-–])( ?)(${NUM})( ?)(?=${UNIT}(?![A-Za-z]))`, 'g'), (_, a, s1, d, s2, b, s3) => a + tieSpaces(s1) + tieDash(d) + tieSpaces(s2) + b + tieSpaces(s3));
+  t = t.replace(new RegExp(`(${NUM}) (to|à|a) (${NUM})( ?)(?=(?:${UNIT}|${TIME})(?![A-Za-z]))`, 'g'), (_, a, w, b, sp) => `${a}\u00a0${w}\u00a0${b}${tieSpaces(sp)}`);
+  // A number stays with its unit, decimals included.
   t = t.replace(new RegExp(`(\\d) (?=${UNIT}(?![A-Za-z]))`, 'g'), '$1\u00a0');
-  // A model name keeps its number: "Pocket 4", "Action 6", "Mate 70", also before "." or "," and inside Chinese text.
-  t = t.replace(/(\b[A-Z][A-Za-z]*) (?=\d{1,3}(?!\d|[.,:]\d|[-\u2011]\d))/g, '$1\u00a0');
-  for (const ph of PHRASES) t = t.split(ph).join(ph.replace(/ /g, '\u00a0'));
+  // A model name keeps its number: "Pocket 4", "Action 6", "iPhone 17", also before "." or ",", not a year or a version.
+  t = t.replace(/(\b(?:[A-Z][A-Za-z]*|iPhone|iPad)) (?=\d{1,3}(?!\d|[.,:]\d|[-\u2011]\d))/g, (all, w) => (NOT_MODEL.has(w) ? all : `${w}\u00a0`));
+  // Model suffixes stay with the model: "17 Pro Max", "15 Ultra", "A1 mini", "5 Pro".
+  t = t.replace(/(\d[A-Za-z]*) (?=(?:Pro|Max|Ultra|mini|Mini|Plus|Lite|Combo|SE)\b)/g, '$1\u00a0');
+  t = t.replace(/\b(Pro|Ultra|Plus) (?=(?:Max|Plus|Ultra|Combo)\b)/g, '$1\u00a0');
+  // Standards, document numbers and amounts: "PD 3.0", "DA 25-1086", "USD 549.99".
+  t = t.replace(/(?<!\d[ \u00a0])\b(?!(?:VAC|VDC|GHz|MHz|kHz|Wh|mAh)\b)([A-Z]{2,4}) (?=\d)/g, '$1\u00a0');
+  t = t.replace(/(\b[A-Z]{2,4}\u00a0\d+)-(?=\d)/g, '$1\u2011');
+  // FCC IDs such as 2A6J8-PF003D: the grantee code and the product code stay together.
+  t = t.replace(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)([A-Z0-9]{3,6})-(?=[A-Z0-9]{2,}\b)/g, '$1\u2011');
   if (l === 'zh') {
+    // A Chinese brand keeps its model number: "小米 17 Pro Max", "一加 13".
+    t = t.replace(/(小米|红米|一加|华为|荣耀|大疆|拓竹|影石|苹果|三星|魅族|努比亚) (?=\d)/g, '$1\u00a0');
+    // Written ranges: "100 到 240 伏", "10 到 20 分钟", "100 到160Wh".
+    t = t.replace(new RegExp(`(\\d)( ?)到( ?)(?=${NUM}[ \\u00a0]?(?:${ZH_UNIT}|${UNIT}))`, 'g'), (_, d, a, b) => d + (a ? '\u00a0' : '\u2060') + '到' + (b ? '\u00a0' : '\u2060'));
     // A space next to a number becomes a no-break space; with no space, a word joiner stops the break.
     t = t.replace(new RegExp(`(\\d|\\{[a-z]\\})( ?)(?=${ZH_UNIT})`, 'g'), (_, d, sp) => d + (sp ? '\u00a0' : '\u2060'));
-    // A unit of two or more characters, such as 美元 or 小时, never breaks inside.
+    // A unit of two or more characters, such as 美元 or 赫兹, never breaks inside.
     t = t.replace(new RegExp(`(\\d[\\u00a0\\u2060])(${ZH_UNIT})`, 'g'), (_, d, u) => d + [...u].join('\u2060'));
     t = t.replace(/(年|月)( ?)(?=\d)/g, (_, w, sp) => w + (sp ? '\u00a0' : '\u2060'));
     return t;
   }
   t = t.replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
-  const tie = (x: string) => x.replace(/ /g, '\u00a0');
-  t = t.replace(RE_DAY_MONTH, tie).replace(RE_MONTH_YEAR, tie);
-  // A number, or a count placeholder such as {n}, stays with the word or unit after it.
-  t = t.replace(/(\d|\{[a-z]\})[ ](?=[\p{L}%°])/gu, '$1\u00a0');
+  t = t.replace(RE_DAY_MONTH, tieSpaces).replace(RE_MONTH_YEAR, tieSpaces);
+  // A count, or a count placeholder such as {n}, stays with its noun.
+  t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${COUNT})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
   if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f');
   return t;
 }
 
-/** Last word of a heading moves down with the one before it, so a short word never sits alone on the last line. */
+/**
+ * The last word of a Latin heading moves down with the one before it, so a short word never sits alone on the last line.
+ * Only when both words together stay short, so the tie never forces a word to break inside.
+ */
 export function noOrphan(text: string): string {
   if (/[一-鿿]/.test(text)) return text;
-  return text.replace(/ (\S{1,11})$/, '\u00a0$1');
+  return text.replace(/(^|\s)(\S+) (\S{1,6})$/, (all, sp, a, b) => ((a + b).length <= 13 ? `${sp}${a}\u00a0${b}` : all));
+}
+
+const ZH_SEG = new Intl.Segmenter('zh', { granularity: 'word' });
+const HAN = /^[一-鿿]+$/;
+/**
+ * Chinese headings use word-break: keep-all, so they break only where this adds a zero-width space: between words,
+ * never inside one such as 美国 or 失效, and never before punctuation. Single characters next to each other are
+ * kept together, so 国行 and 带回 stay whole, and a last single character stays with the word before it.
+ */
+export function zhWords(text: string, l: Locale): string {
+  if (l !== 'zh' || !text) return text;
+  const segs = [...ZH_SEG.segment(text)].map((x) => x.segment);
+  const chunks: string[] = [];
+  for (let i = 0; i < segs.length; i++) {
+    const s = segs[i], prev = chunks.at(-1);
+    const single = s.length === 1 && HAN.test(s);
+    const prevSingle = prev !== undefined && prev.length <= 3 && HAN.test(prev) && segs[i - 1]?.length === 1;
+    const last = single && (i === segs.length - 1 || !HAN.test(segs[i + 1][0]));
+    if (prev !== undefined && HAN.test(prev.slice(-1)) && HAN.test(s[0]) && ((single && prevSingle) || last)) chunks[chunks.length - 1] += s;
+    else chunks.push(s);
+  }
+  return chunks.reduce((out, c) => (out && HAN.test(out.slice(-1)) && HAN.test(c[0]) ? out + '\u200b' + c : out + c), '');
 }
 
 /** Undoes nb: the text as typed, for meta tags, JSON-LD, search keywords and issue text. */
-export const plain = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ').replace(/\u2011/g, '-').replace(/\u2060/g, '');
+export const plain = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ').replace(/\u2011/g, '-').replace(/[\u2060\u200b]/g, '');
 
 export const localePath = (l: Locale, path: string) => `/${l}${path}`;
 

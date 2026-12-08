@@ -1,6 +1,6 @@
 // Platform-free product data and verdict logic. Reads the generated products.json.
 import data from './products.json';
-import { m, fmt, plural, localePath, fmtDate, prose, nb, noOrphan, plain, LOCALES, type Locale } from './i18n';
+import { m, fmt, plural, localePath, fmtDate, prose, nb, noOrphan, zhWords, plain, LOCALES, type Locale } from './i18n';
 import { reportText, issueUrl } from './report';
 export { reportText, issueUrl, mailUrl, type ReportFields } from './report';
 import RULES from './rules.json';
@@ -47,7 +47,7 @@ export function rowText(p: Product, r: Row, l: Locale) {
 
 export function rowLabel(p: Product, r: Row, l: Locale): string {
   const custom = l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : tr(p, l)?.rows[r.key]?.label;
-  return noOrphan(custom ? nb(custom, l) : (m(l).rows as Record<string, string>)[r.key] ?? r.key);
+  return zhWords(noOrphan(custom ? nb(custom, l) : (m(l).rows as Record<string, string>)[r.key] ?? r.key), l);
 }
 
 type LabelRow = Pick<Row, 'status' | 'last_date' | 'checked'> & Partial<Pick<Row, 'key' | 'evidence' | 'inferred' | 'status_label_zh' | 'status_label_en'>>;
@@ -126,15 +126,24 @@ export function productTitle(p: Product, l: Locale) {
   }
   return pName(p, l);
 }
-/** Product name for headings: the Latin model name never breaks across lines, so "Osmo Pocket 4" stays whole. */
+/**
+ * Product name for headings. The end of the Latin model name is tied while it stays short, so "Osmo Pocket 4" and
+ * "Bambu Lab P1S" stay whole, and a longer name such as "DJI Osmo Pocket 4" can still wrap before "Osmo" on a phone.
+ */
 export function nbName(p: Product, l: Locale) {
   const n = nb(pName(p, l), l);
-  return isTopic(p) ? n : n.replace(/([A-Za-z0-9]) (?=[A-Za-z0-9])/g, '$1\u00a0');
+  if (isTopic(p)) return n;
+  return n.replace(/[A-Za-z0-9][A-Za-z0-9 \u00a0]*[A-Za-z0-9]/g, (run) => {
+    const words = run.split(/[ \u00a0]/);
+    let tail = words.pop()!;
+    while (words.length && (words.at(-1)! + ' ' + tail).length <= 14) tail = words.pop()! + '\u00a0' + tail;
+    return [...words, tail].join(' ');
+  });
 }
 
 export function productH1(p: Product, l: Locale) {
   const P = m(l).product;
-  return fmt(isTopic(p) ? P.topicH1 : P.h1, { name: nbName(p, l) });
+  return zhWords(fmt(isTopic(p) ? P.topicH1 : P.h1, { name: nbName(p, l) }), l);
 }
 
 /** Rows about policy (accounts, apps, firmware, warranty, flight rules) go stale; spec rows such as voltage do not. */

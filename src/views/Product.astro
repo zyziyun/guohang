@@ -4,7 +4,7 @@ import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProduct, products, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, type Locale } from '../core/i18n';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
 const hasEmail = !isPlaceholder(REPORT.email);
@@ -54,7 +54,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
 
   {note && (
     <section class="note">
-      <h2>{note.title}</h2>
+      <h2>{zhWords(note.title, lang)}</h2>
       {note.body.map((para) => <p><Nw text={prose(para, lang)} /></p>)}
       <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · <span class="nw">{fmtDate(l.date, lang)}</span></li>)}</ul>
     </section>
@@ -64,7 +64,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
   <div class="rows">
     {p.rows.map((r) => { const tx = rowText(p, r, lang); return (
       <section class="rowcard" id={r.key}>
-        <h3><StatusIcon status={r.status} />{rowLabel(p, r, lang)}</h3>
+        <h3><StatusIcon status={r.status} /><span class="lbl">{rowLabel(p, r, lang)}</span></h3>
         <div class={`verdict t-${r.status}`}>
           <span class="short">{shortLabel(r.status, lang)}</span>
           {r.status !== 'unknown' && <span class="long"><Nw text={statusLabel(r, lang, p)} /></span>}
@@ -97,7 +97,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
   {showAd && <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client={ADS.client} data-ad-slot={ADS.slots.product} data-ad-format="auto" data-full-width-responsive="true"></ins><script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></div>}
 
   <section class="report" id="report" aria-labelledby="rep-h">
-    <div><h2 id="rep-h">{R.title}</h2><p>{R.body}</p><p class="rp"><small>{R.privacy}</small></p></div>
+    <div><h2 id="rep-h">{zhWords(R.title, lang)}</h2><p>{R.body}</p><p class="rp"><small>{R.privacy}</small></p></div>
     <form id="dp" data-base={REPORT.issueUrl} data-email={hasEmail ? REPORT.email : ''} data-slug={p.slug} data-name={name} data-labels={JSON.stringify(Object.fromEntries(Object.entries(R.issue).map(([k, v]) => [k, plain(v)])))} data-future={R.dateFuture}>
       <label>{R.row}<select name="row">{p.rows.map((r) => <option value={r.key}>{rowLabel(p, r, lang)}</option>)}</select></label>
       <label>{R.result}<select name="result"><option value="works">{R.rWorks}</option><option value="workaround">{R.rWorkaround}</option><option value="no">{R.rNo}</option></select></label>
@@ -111,7 +111,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
     <noscript><a class="cta ghost" href={reportUrl(REPORT.issueUrl, p, lang)}>{R.cta}</a></noscript>
   </section>
 
-  <section class="related"><h2>{P.related}</h2>
+  <section class="related"><h2>{zhWords(P.related, lang)}</h2>
     <div class="pgrid">{others.map((x) => <ProductCard p={x} lang={lang} />)}</div></section>
 
   <script>

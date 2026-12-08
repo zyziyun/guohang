@@ -1,7 +1,7 @@
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.75 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:break-word;font:var(--fs)/1.75 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif}
 /* Chinese fonts lead only for Chinese text, so Latin hyphens and punctuation keep their own glyphs. */
 :lang(zh){font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif}
 a{color:var(--acc)}
@@ -54,7 +54,7 @@ h1{font-size:48px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
   .rowlist .v{text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
   .rowlist .v .d,.rowlist .v .inf{display:inline}
 }
-:lang(zh) .rowlist{word-break:keep-all;overflow-wrap:anywhere}
+:lang(zh) .rowlist{word-break:keep-all}
 
 .cta{display:inline-flex;min-height:56px;align-items:center;justify-content:center;padding:0 28px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:800;text-decoration:none;font-size:18px;border:0;cursor:pointer;font-family:inherit}
 .cta.ghost{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
@@ -207,9 +207,9 @@ details.src[open] summary::before{content:"－"}
 .vlist a b{flex:1 1 auto;min-width:0}.vlist a span{font-weight:800}
 .vlist p{margin:4px 0 0}
 
-.evidence,.rowcard h3,.verdict{overflow-wrap:anywhere;min-width:0}
+.evidence,.rowcard h3,.verdict,.rowcard h3 .lbl{min-width:0}
 .prose ul li a{display:inline-flex;min-height:48px;align-items:center}
-@media(max-width:480px){.lead-card{padding:18px}}
+@media(max-width:480px){.lead-card{padding:18px}.lead-card h2{font-size:24px}}
 
 .tag-re{background:var(--no-bg);color:var(--no)}
 .why-unk{color:var(--mute);font-size:calc(var(--fs) - 1px)}
@@ -248,6 +248,6 @@ p,li,.sub{text-wrap:pretty}
 .near-note{margin:12px 0 0;font-weight:700;color:var(--ink)}
 
 .facts a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
-/* Chinese headings break only at spaces or punctuation, so 美国, 国行带回美国 and a model name stay whole. */
-:lang(zh) :is(h1, h2, h3){word-break:keep-all;overflow-wrap:anywhere}
+/* Chinese headings break only at spaces, punctuation and the word breaks zhWords() adds, so 美国 or 失效 never split. */
+:lang(zh) :is(h1, h2, h3){word-break:keep-all}
 .nw, .d, .card .date{white-space:nowrap}

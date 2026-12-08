@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Legend from '../components/Legend.astro';
 import { products } from '../core/evidence';
-import { m, fmt, plural, nb, fmtDate, localePath, type Locale } from '../core/i18n';
+import { m, fmt, plural, nb, fmtDate, localePath, zhWords, type Locale } from '../core/i18n';
 import { SITE, REPORT } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
@@ -24,16 +24,16 @@ const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) =
 ---
 <Base lang={lang} title={`${A.title} | ${s.siteName}`} description={desc} path="/about/" current="about" jsonLd={ld}>
   <article class="prose">
-    <h1>{A.title}</h1>
+    <h1>{zhWords(A.title, lang)}</h1>
     <p>{nb(fmt(A.intro, vars), lang)}</p>
     <div class="cols"><div>
-      <h2>{A.h1}</h2><p>{p1}</p><p>{A.p2}</p>
-      <h2>{A.h2}</h2><p>{A.p3}</p>
+      <h2>{zhWords(A.h1, lang)}</h2><p>{p1}</p><p>{A.p2}</p>
+      <h2>{zhWords(A.h2, lang)}</h2><p>{A.p3}</p>
     </div><div>
-      <h2>{A.h3}</h2><p>{A.p4}</p>
-      <h2>{A.h4}</h2><p>{fmt(A.p5, { d: fmtDate(SITE.lastReviewed, lang) })}</p>
+      <h2>{zhWords(A.h3, lang)}</h2><p>{A.p4}</p>
+      <h2>{zhWords(A.h4, lang)}</h2><p>{fmt(A.p5, { d: fmtDate(SITE.lastReviewed, lang) })}</p>
       <p><a href={REPORT.issueUrl.replace('/new', '')}>{A.allReports}</a> · <a href={SITE.repo}>{A.dataCode}</a></p>
-      <h2>{A.h5}</h2><p>{s.disclaimer}</p>
+      <h2>{zhWords(A.h5, lang)}</h2><p>{s.disclaimer}</p>
     </div></div>
     <Legend lang={lang} />
   </article>

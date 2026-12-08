@@ -2,7 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { SITE, ANALYTICS, TOOLBOX, SOCIAL, ADS, PAYPAL, isPlaceholder } from '../config/site';
-import { m, LOCALES, localePath, clip, fmtDate, plain, type Locale } from '../core/i18n';
+import { m, LOCALES, localePath, clip, fmtDate, plain, zhWords, type Locale } from '../core/i18n';
 import tokens from '../core/tokens.json';
 
 interface Props { lang: Locale; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string; ogImage?: string }
@@ -66,17 +66,17 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
   <main id="main" class="wrap"><slot /></main>
   <footer class="site-footer"><div class="wrap cols">
     <div>
-      <h2>{s.siteName}</h2>
+      <h2>{zhWords(s.siteName, lang)}</h2>
       <p class="fp">{s.disclaimer}</p>
       <p class="fp">{s.footer.checked} {fmtDate(SITE.lastReviewed, lang)}</p>
       <a href={localePath(lang, '/about/')}>{s.footer.about}</a><a href={localePath(lang, '/voltage/')}>{s.nav.voltage}</a><a href={localePath(lang, '/privacy/')}>{s.footer.privacy}</a><a href={SITE.repo} rel="noopener">{s.footer.data}</a>{PAYPAL.enabled && !isPlaceholder(PAYPAL.url) && <a href={PAYPAL.url} rel="noopener">{s.footer.support}</a>}
     </div>
     <div>
-      <h2>{s.footer.toolbox}</h2>
+      <h2>{zhWords(s.footer.toolbox, lang)}</h2>
       <ul>{TOOLBOX.map((x) => <li><a href={x.urls[lang] ?? x.urls.en}>{x.names[lang] ?? x.names.en}</a></li>)}</ul>
     </div>
     <div>
-      {(SOCIAL.xiaohongshu || SOCIAL.x) && <h2>{s.footer.follow}</h2>}
+      {(SOCIAL.xiaohongshu || SOCIAL.x) && <h2>{zhWords(s.footer.follow, lang)}</h2>}
       {SOCIAL.xiaohongshu && <a href={SOCIAL.xiaohongshu} rel="noopener">小红书</a>}
       {SOCIAL.x && <a href={SOCIAL.x} rel="noopener">X</a>}
     </div>

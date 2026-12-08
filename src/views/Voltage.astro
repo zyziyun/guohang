@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import StatusIcon from '../components/StatusIcon.astro';
-import { products, rowText, shortLabel, productPath, nbName } from '../core/evidence';
-import { m, localePath, fmtDate, noOrphan, type Locale } from '../core/i18n';
+import Nw from '../components/Nw.astro';
+import { products, rowText, shortLabel, statusLabel, evidenceLine, productPath, nbName } from '../core/evidence';
+import { m, localePath, fmtDate, noOrphan, zhWords, type Locale } from '../core/i18n';
 import { SITE } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
@@ -18,18 +19,18 @@ const ld = [{
 ---
 <Base lang={lang} title={V.title} description={V.desc} path="/voltage/" jsonLd={ld} current="voltage">
   <article class="prose">
-    <h1>{noOrphan(V.h1)}</h1>
+    <h1>{zhWords(noOrphan(V.h1), lang)}</h1>
     <p class="sub">{V.intro}</p>
     <div class="cols">
-      <div><h2>{V.s1t}</h2><p>{V.s1}</p><h2>{V.s2t}</h2><p>{V.s2}</p></div>
-      <div><h2>{V.s3t}</h2><p>{V.s3}</p><h2>{V.s5t}</h2><p>{V.s5}</p></div>
+      <div><h2>{zhWords(V.s1t, lang)}</h2><p>{V.s1}</p><h2>{zhWords(V.s2t, lang)}</h2><p>{V.s2}</p></div>
+      <div><h2>{zhWords(V.s3t, lang)}</h2><p>{V.s3}</p><h2>{zhWords(V.s5t, lang)}</h2><p>{V.s5}</p></div>
     </div>
-    <h2>{V.s4t}</h2>
+    <h2>{zhWords(V.s4t, lang)}</h2>
     <p>{V.s4}</p>
     <ul class="vlist">{powerRows.map(({ p, r }) => (
       <li><a href={`${productPath(p.slug, lang)}#power`}><StatusIcon status={r.status} size="sm" /><b>{nbName(p, lang)}</b><span class={`t-${r.status}`}>{shortLabel(r.status, lang)}</span></a><p>{rowText(p, r, lang).summary}</p></li>
     ))}</ul>
-    <h2>{V.srcTitle}</h2>
+    <h2>{zhWords(V.srcTitle, lang)}</h2>
     <ul>{SOURCES.map((x) => <li><a href={x.url} rel="noopener">{x.label}</a> · {x.note}</li>)}</ul>
   </article>
 </Base>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { m, type Locale } from '../core/i18n';
+import { m, zhWords, type Locale } from '../core/i18n';
 import { ANALYTICS, ADS, isPlaceholder } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
@@ -8,7 +8,7 @@ const P = s.privacy;
 ---
 <Base lang={lang} title={`${P.title} | ${s.siteName}`} description={P.desc} path="/privacy/">
   <article class="prose">
-    <h1>{P.title}</h1>
+    <h1>{zhWords(P.title, lang)}</h1>
     <p>{P.p1}</p><p>{P.p2}</p><p>{P.p3}</p>
     <p>{ANALYTICS.plausibleDomain ? P.analyticsOn : P.analyticsOff}</p>
     <p>{ADS.enabled && !isPlaceholder(ADS.client) ? P.adsOn : P.adsOff}</p>

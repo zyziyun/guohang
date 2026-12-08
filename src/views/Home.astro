@@ -6,7 +6,7 @@ import StatusIcon from '../components/StatusIcon.astro';
 import Legend from '../components/Legend.astro';
 import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, nbName, shortName } from '../core/evidence';
 import { REPORT, SITE } from '../config/site';
-import { m, fmt, localePath, fmtDate, nb, type Locale } from '../core/i18n';
+import { m, fmt, localePath, fmtDate, nb, zhWords, type Locale } from '../core/i18n';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
 const groups = s.groups as Record<string, string>;
@@ -25,7 +25,7 @@ const ld = [
 <Base lang={lang} title={s.home.title} description={fmt(s.home.desc, counts)} path="/" jsonLd={ld}>
   <section class="hero">
     <div>
-      <h1>{s.home.heroTitle.split(/(?<=[，,?？:：])\s*/).map((part) => <span class="phrase">{part}</span>)}</h1>
+      <h1>{s.home.heroTitle.split(/(?<=[，,?？:：])\s*/).map((part) => <span class="phrase">{zhWords(part, lang)}</span>)}</h1>
       <p class="sub">{nb(fmt(s.home.heroSub, counts), lang)}</p>
       <div class="search" role="search">
         <svg class="sicon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
@@ -45,7 +45,7 @@ const ld = [
     </div>
     <div class="lead-card">
       <p class="eyebrow">{s.home.lead}</p>
-      <h2>{fmt(s.home.leadTitle, { name: nbName(lead, lang) })}</h2>
+      <h2>{zhWords(fmt(s.home.leadTitle, { name: nbName(lead, lang) }), lang)}</h2>
       <p class="why">{s.home.leadWhy}</p>
       <ul class="rowlist">{lead.rows.map((r) => (
         <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}</span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.inferred && <small class="inf">{s.product.inferred}</small>}{r.status !== 'unknown' && r.last_date && <small class="d">{fmtDate(r.last_date, lang)}</small>}</span><small class="evs"><Nw text={evidenceLine(r, lang, SITE.lastReviewed)} /></small></li>
