@@ -59,7 +59,9 @@ test('lead card is the Pocket 4 and links to it', async ({ page }) => {
 
 test('search filters, finds aliases, shows count and an empty state with a request link', async ({ page }) => {
   await page.goto('/zh/');
+  await expect(page.locator('#jump')).toBeHidden();
   await page.fill('#q', 'p1s');
+  await expect(page.locator('#jump')).toBeVisible();
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
   await expect(page.locator('#hits')).toBeVisible();
   await page.fill('#q', '一加');
@@ -68,6 +70,7 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(2);
   await page.fill('#q', 'zzzz');
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(0);
+  await expect(page.locator('#jump')).toBeHidden();
   await expect(page.locator('#nohit')).toBeVisible();
   await expect(page.locator('#nohit a[href*="issues/new"]')).toBeVisible();
   await expect(page.locator('#nohit a[href*="kimovil"]')).toBeHidden();

@@ -256,3 +256,25 @@ describe('locale formatting', () => {
     expect(localToday(new Date(2026, 11, 8, 23, 30))).toBe('2026-12-08');
   });
 });
+
+import { shortName } from '../../src/core/evidence';
+describe('chips', () => {
+  it('keep model names and use the category for topic pages', () => {
+    for (const l of LOCALES) for (const p of products) {
+      const n = shortName(p, l);
+      expect(n.length, `${l} ${p.slug} ${n}`).toBeLessThanOrEqual(40);
+      expect(n, `${l} ${p.slug}`).not.toMatch(/^(Home|and)\b/);
+    }
+  });
+});
+
+import { pick } from '../../functions/index.js';
+describe('Cloudflare root redirect', () => {
+  it('uses the cookie, then Accept-Language, then English', () => {
+    expect(pick('lang=fr', 'zh-CN')).toBe('fr');
+    expect(pick('', 'zh-CN,zh;q=0.9')).toBe('zh');
+    expect(pick('', 'es-419')).toBe('es');
+    expect(pick('', 'de-DE')).toBe('en');
+    expect(pick('lang=xx', '')).toBe('en');
+  });
+});
