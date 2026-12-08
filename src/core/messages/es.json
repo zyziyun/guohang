@@ -33,7 +33,7 @@
     "seeRows": "Ver la evidencia",
     "reqProduct": "Pedir que agreguemos este producto",
     "shown": "Mostrando {n}",
-    "noHitPhone": "¿Buscas las bandas de un teléfono? Consulta Kimovil."
+    "noHitPhone": "¿Buscas las bandas de frecuencia de un teléfono? Consulta Kimovil."
   },
   "legend": {
     "title": "Cómo leer las etiquetas. Ninguna dice solo “funciona”: cada una lleva fuentes y una fecha.",
@@ -88,7 +88,7 @@
     "mixed": "dividido"
   },
   "product": {
-    "title": "{name} versión china en EE. UU.: ¿funciona?",
+    "title": "{name} versión china en EE. UU.: ¿funciona? Cuenta, firmware, voltaje y garantía",
     "h1": "{name} versión china en EE. UU.",
     "back": "Todos los productos",
     "priceCn": "Precio en China",
@@ -108,12 +108,12 @@
     "related": "Relacionados",
     "stepDown": "¿Necesitas un convertidor elevador de voltaje?",
     "faqQ": "{name} versión china en EE. UU.: {row}",
-    "topicTitle": "{name}: qué funciona, punto por punto",
+    "topicTitle": "{name}: qué funciona, revisado punto por punto",
     "topicH1": "{name}, punto por punto",
     "faqTopic": "¿{row}?",
     "undatedSrc": "página sin fecha, consultada el {d}",
     "unknownWhy": "Las fuentes de abajo dan contexto, pero ninguna prueba una unidad de versión china, así que no sacamos conclusiones.",
-    "recheck": "Por revisar: la fuente más reciente tiene más de 180 días"
+    "recheck": "Hay que volver a revisar: la fuente más reciente tiene más de 180 días"
   },
   "report": {
     "title": "¿Tienes uno?",

@@ -33,7 +33,7 @@
     "seeRows": "Voir les preuves",
     "reqProduct": "Demander l'ajout de ce produit",
     "shown": "Résultats : {n}",
-    "noHitPhone": "Vous cherchez les bandes d’un téléphone ? Consultez Kimovil."
+    "noHitPhone": "Vous cherchez les bandes de fréquences d'un téléphone ? Consultez Kimovil."
   },
   "legend": {
     "title": "Comment lire les étiquettes. Aucune ne dit simplement « fonctionne » : chacune indique ses sources et une date.",
@@ -56,7 +56,7 @@
       "works_with_steps": "Fonctionne avec un contournement",
       "mixed": "Avis partagés",
       "no": "Confirmé : ne fonctionne pas",
-      "unknown": "Pas encore de donnée fiable",
+      "unknown": "Pas encore de données fiables",
       "works_official": "Fonctionne selon les sources officielles"
     },
     "latest": "dernière source du {d}",
@@ -88,7 +88,7 @@
     "mixed": "partagé"
   },
   "product": {
-    "title": "{name} version chinoise aux États-Unis : ça marche ?",
+    "title": "{name} version chinoise aux États-Unis : ça marche ? Compte, firmware, tension, garantie",
     "h1": "{name} version chinoise aux États-Unis",
     "back": "Tous les produits",
     "priceCn": "Prix en Chine",
@@ -108,12 +108,12 @@
     "related": "À voir aussi",
     "stepDown": "Besoin d'un convertisseur élévateur de tension ?",
     "faqQ": "{name} version chinoise aux États-Unis : {row}",
-    "topicTitle": "{name} : ce qui marche, point par point",
+    "topicTitle": "{name} : ce qui marche, vérifié point par point",
     "topicH1": "{name}, point par point",
     "faqTopic": "{row} ?",
     "undatedSrc": "page non datée, consultée le {d}",
-    "unknownWhy": "Les sources ci-dessous donnent le contexte, mais aucune ne teste un appareil version chinoise. Nous ne concluons donc pas.",
-    "recheck": "À revérifier : la source la plus récente a plus de 180 jours"
+    "unknownWhy": "Les sources ci-dessous donnent du contexte, mais aucune ne teste un appareil version chinoise, nous ne tirons donc aucune conclusion.",
+    "recheck": "À revérifier : la source la plus récente date de plus de 180 jours"
   },
   "report": {
     "title": "Vous en avez un ?",
