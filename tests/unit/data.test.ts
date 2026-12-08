@@ -157,6 +157,7 @@ describe('i18n core', () => {
     expect(pickLocale('fr-CA,fr;q=0.9')).toBe('fr');
     expect(pickLocale('es-MX')).toBe('es');
     expect(pickLocale('de-DE,ja;q=0.8')).toBe('en');
+    expect(pickLocale('de-DE,zh;q=0.8')).toBe('zh');
     expect(pickLocale('')).toBe('en');
   });
   it('plural picks one and other', () => {
@@ -268,13 +269,32 @@ describe('chips', () => {
   });
 });
 
-import { pick } from '../../functions/index.js';
+import { onRequest } from '../../functions/index';
 describe('Cloudflare root redirect', () => {
-  it('uses the cookie, then Accept-Language, then English', () => {
-    expect(pick('lang=fr', 'zh-CN')).toBe('fr');
-    expect(pick('', 'zh-CN,zh;q=0.9')).toBe('zh');
-    expect(pick('', 'es-419')).toBe('es');
-    expect(pick('', 'de-DE')).toBe('en');
-    expect(pick('lang=xx', '')).toBe('en');
+  const go = (h: Record<string, string>) => onRequest({ request: new Request('https://x.dev/?q=p1s', { headers: h }) }).headers.get('location');
+  it('uses the cookie, then Accept-Language by q, then English, and keeps the query', () => {
+    expect(go({ cookie: 'lang=fr', 'accept-language': 'zh-CN' })).toBe('/fr/?q=p1s');
+    expect(go({ 'accept-language': 'zh-CN,zh;q=0.9' })).toBe('/zh/?q=p1s');
+    expect(go({ 'accept-language': 'de-DE,zh;q=0.8' })).toBe('/zh/?q=p1s');
+    expect(go({ 'accept-language': 'en;q=0.5,es;q=0.9' })).toBe('/es/?q=p1s');
+    expect(go({ 'accept-language': 'de-DE', cookie: 'lang=xx' })).toBe('/en/?q=p1s');
+  });
+});
+
+describe('inferred rows', () => {
+  it('say what they were inferred from, and the basis matches the sources', () => {
+    for (const p of built) for (const r of p.rows) {
+      if (!r.inferred) continue;
+      const id = `${p.slug}/${r.key}`;
+      expect(['spec', 'media', 'global_unit'], id).toContain(r.inferred_basis);
+      if (r.inferred_basis === 'spec') expect(r.evidence.official, id).toBeGreaterThan(0);
+      if (r.inferred_basis === 'media') expect(r.evidence.official + r.evidence.owner, id).toBe(0);
+    }
+  });
+  it('never counts a context source as support', () => {
+    for (const p of built) for (const r of p.rows) {
+      const counted = r.sources.filter((x: any) => !x.context).length;
+      expect(r.evidence.owner + r.evidence.official + r.evidence.media, `${p.slug}/${r.key}`).toBe(counted);
+    }
   });
 });

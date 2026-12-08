@@ -84,6 +84,13 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
   await expect(page.locator('#grid .pcard:visible')).toHaveAttribute('href', /cn-phone-us/);
   await expect(page.locator('#nohit a[href*="kimovil"]')).toBeVisible();
+  await page.fill('#q', '拓竹p1s');
+  await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
+  await page.fill('#q', 'action 5 pro');
+  await expect(page.locator('#near')).toBeVisible();
+  await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
+  await page.fill('#q', '220v 电饭煲');
+  await expect(page.locator('#nohit a[href$="/voltage/"]')).toBeVisible();
   await page.fill('#q', 'mavic 4');
   await expect(page.locator('#nohit a[href*="faa.gov"]')).toBeVisible();
   await expect(page.locator('#hits')).toContainText('FAA');
@@ -185,7 +192,7 @@ test('sitemap, robots, icons', async ({ request }) => {
 });
 
 test('404 hands off to the page language and links to real pages', async ({ page }) => {
-  // The local static server has its own 404 page, so serve the built one the way Vercel does.
+  // The local static server has its own 404 page, so serve the built one the way Cloudflare Pages does.
   if (!process.env.BASE_URL) await page.route('**/fr/p/nope/', (r) => r.fulfill({ status: 404, contentType: 'text/html', path: 'dist/404.html' }));
   await page.goto('/fr/p/nope/');
   await page.waitForURL(/\/fr\/404\/$/);

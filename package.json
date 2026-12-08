@@ -16,7 +16,8 @@
     "shots": "node scripts/shots.mjs",
     "contrast": "node scripts/contrast.mjs",
     "freshness": "node scripts/check-freshness.mjs",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name guohang --branch main"
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name guohang --branch main",
+    "i18n:snapshot": "node scripts/snapshot-i18n.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

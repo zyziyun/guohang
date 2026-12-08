@@ -11,5 +11,6 @@ A static reference site in Chinese, English, French and Spanish. It checks 12 Ch
 - `node scripts/og.mjs` renders the OG cards for every locale and product.
 - Colors are Radix Colors scales: teal, slate, green, amber and red. `node scripts/contrast.mjs` checks WCAG contrast.
 - IDs and switches live in `src/config/site.ts`, with placeholders only.
+- Hosting is Cloudflare Pages at https://guohang.pages.dev. `npm run deploy` builds and uploads with wrangler. `functions/index.ts` sends `/` to a language by the `lang` cookie, then Accept-Language, then en, using `src/core/locale.ts`. `public/_redirects` keeps old URLs on 308.
 
 The information is for reference only. The maker and official sources always win. Nothing here is buying or legal advice.
