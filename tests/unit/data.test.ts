@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { build, validateCell } from '../../scripts/build-data.mjs';
 import { gate, isAnswered, isSourced } from '../../scripts/gate.mjs';
 import { products, statusLabel, verdictLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle, pTldr, searchKeywords } from '../../src/core/evidence';
-import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip, nb, plain, prose } from '../../src/core/i18n';
+import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip, nb, plain, prose, noOrphan, zhWords } from '../../src/core/i18n';
 import { searchOutcome, stripVoltage } from '../../src/core/search';
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -182,7 +182,7 @@ describe('i18n core', () => {
   it('no-break rules tie the pieces that must not split', () => {
     expect(nb('Funciona en EE. UU. con 220 V', 'es')).toBe('Funciona en EE.\u00a0UU. con 220\u00a0V');
     expect(nb('aux États-Unis ?', 'fr')).toBe('aux États\u2011Unis\u202f?');
-    expect(nb('le 26 août 2025 à 50/60 Hz', 'fr')).toBe('le 26\u00a0août\u00a02025\u00a0à 50/60\u00a0Hz');
+    expect(nb('le 26 août 2025 à 50/60 Hz', 'fr')).toBe('le 26\u00a0août\u00a02025 à 50/60\u00a0Hz');
     expect(nb('el 24 de noviembre de 2026', 'es')).toBe('el 24\u00a0de\u00a0noviembre\u00a0de\u00a02026');
     expect(nb('since February 2023, 1320 W', 'en')).toBe('since February\u00a02023, 1320\u00a0W');
     expect(nb('100-240V', 'en')).toBe('100\u2011240V');
@@ -199,12 +199,44 @@ describe('i18n core', () => {
     expect(nb('supports Osmo Pocket 4. DJI', 'en')).toBe('supports Osmo Pocket\u00a04. DJI');
     expect(nb('una Action 4, y', 'es')).toBe('una Action\u00a04, y');
     expect(nb('不卖 Pocket 4，比如 Osmo 360 和 Action 6', 'zh')).toBe('不卖 Pocket\u00a04，比如 Osmo\u00a0360 和 Action\u00a06');
-    expect(nb('Version 1.2 and DA 25-1086', 'en')).not.toMatch(/Version\u00a0|DA\u00a0/);
-    expect(nb('Google Play services', 'en')).toBe('Google\u00a0Play\u00a0services');
+    expect(nb('Version 1.2 and DA 25-1086', 'en')).toBe('Version 1.2 and DA\u00a025\u20111086');
+    expect(nb('Google Play services', 'en')).toBe('Google\u00a0Play services');
     for (const l of LOCALES) for (const t of ['100–240 VAC', '590 美元', 'Pocket 4.']) expect(plain(nb(t, l))).toBe(t);
     // nb runs twice on some strings, and the second pass changes nothing.
     for (const l of LOCALES) for (const t of ['100–240 VAC 590 美元', '100-240V~ Pocket 4']) expect(nb(nb(t, l), l)).toBe(nb(t, l));
     for (const l of LOCALES) for (const t of ['EE. UU. 220 V', 'États-Unis : 26 août 2025 ?', '2026 年 2 月 3月27日']) expect(plain(nb(t, l))).toBe(t);
+  });
+  it('ties units, ranges, model suffixes, standards, IDs and amounts, and nothing longer', () => {
+    // Every unit the e2e break test checks.
+    for (const [t, want] of [['5.1 GHz', '5.1\u00a0GHz'], ['50 kHz', '50\u00a0kHz'], ['2400 MHz', '2400\u00a0MHz'], ['20000 mAh', '20000\u00a0mAh'], ['99.5 Wh', '99.5\u00a0Wh'],
+      ['1320 W', '1320\u00a0W'], ['120 VAC', '120\u00a0VAC'], ['5 VDC', '5\u00a0VDC'], ['60 Hz', '60\u00a0Hz'], ['220 V', '220\u00a0V'], ['549.99 USD', '549.99\u00a0USD']] as const)
+      expect(nb(t, 'en'), t).toBe(want);
+    expect(nb('5.150-5.250 GHz', 'en')).toBe('5.150\u20115.250\u00a0GHz');
+    expect(nb('100 to 120 V version', 'en')).toBe('100\u00a0to\u00a0120\u00a0V version');
+    expect(nb('电源 100 到 240 伏，220 伏 50 赫兹，10 到 20 分钟，100 到160Wh', 'zh')).toBe('电源 100\u00a0到\u00a0240\u00a0伏，220\u00a0伏 50\u00a0赫\u2060兹，10\u00a0到\u00a020\u00a0分\u2060钟，100\u00a0到\u2060160Wh');
+    expect(nb('近9000张、600余张', 'zh')).toBe('近9000\u2060张、600\u2060余\u2060张');
+    expect(nb('小米17 Pro Max 和 17 Ultra，A1 mini', 'zh')).toBe('小米17\u00a0Pro\u00a0Max 和 17\u00a0Ultra，A1\u00a0mini');
+    expect(nb('PD 3.0, USD 549.99, FCC ID 2A6J8-PF003D, 2AWWH-CINSAAHA, T-Mobile', 'en')).toBe('PD\u00a03.0, USD\u00a0549.99, FCC ID\u00a02A6J8\u2011PF003D, 2AWWH\u2011CINSAAHA, T\u2011Mobile');
+    // A number is never tied to an ordinary word, so a date or a version never pulls the next word along.
+    expect(nb('24 de noviembre de 2026 indican el mismo firmware', 'es')).toBe('24\u00a0de\u00a0noviembre\u00a0de\u00a02026 indican el mismo firmware');
+    expect(nb('September 2026 warranty, 11.6.602.4004 warns, Osmo 360 utilise', 'fr')).toBe('September\u00a02026 warranty, 11.6.602.4004 warns, Osmo\u00a0360 utilise');
+    expect(nb('In 12 days the 12 products', 'en')).toBe('In 12 days the 12\u00a0products');
+    // ISO dates keep their plain hyphens, so the date component can still find them.
+    expect(nb('2026-12-01 and 2025-12-22', 'en')).toBe('2026-12-01 and 2025-12-22');
+    // No tied run in any message is long enough to force a word apart at 320px.
+    const flat = (o: any): string[] => Object.values(o).flatMap((v: any) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : flat(v)));
+    for (const l of ['en', 'fr', 'es'] as const) for (const v of flat(m(l))) for (const run of v.split(/[ \n]/)) expect(run.replace(/\u2060/g, '').length <= 24 || !/[\u00a0\u2011]/.test(run), `${l}: ${run}`).toBe(true);
+  });
+  it('heading orphan ties stay short, and Chinese headings break only between words', () => {
+    expect(noOrphan('Does 3C apply to international flights')).toBe('Does 3C apply to international flights');
+    expect(noOrphan('Account and cloud')).toBe('Account and\u00a0cloud');
+    expect(noOrphan('Bandes cellulaires')).toBe('Bandes cellulaires');
+    expect(zhWords('召回型号与证书失效', 'zh').split('\u200b')).toEqual(['召回', '型号', '与', '证书', '失效']);
+    const h = zhWords('国行设备带回美国，哪几项真能用', 'zh');
+    expect(h.split('\u200b')).toContain('美国，哪几项');
+    expect(h).not.toMatch(/美\u200b国|\u200b[，。？]/);
+    expect(zhWords('Bandes cellulaires', 'fr')).toBe('Bandes cellulaires');
+    expect(plain(zhWords('召回型号与证书失效', 'zh'))).toBe('召回型号与证书失效');
   });
   it('meta and JSON-LD text carries no no-break characters', () => {
     for (const l of LOCALES) for (const p of products) expect(JSON.stringify(faqJsonLd(p, l))).not.toMatch(/[\u00a0\u202f\u2011\u2060]/);
@@ -320,6 +352,41 @@ describe('search outcome', () => {
     expect(o.phone).toBe(false);
     expect(slugsOf('samsung tv')).not.toContain('cn-phone-us');
     expect(run('samsung galaxy s25').phone).toBe(true);
+  });
+  it('drone words in Chinese get the drone note before any DJI camera matches on 大疆', () => {
+    for (const q of ['大疆无人机', '大疆航拍', 'dji drone', 'drone dji', 'dron dji']) {
+      const o = run(q);
+      expect(o.drone, q).toBe(true);
+      expect(o.show, q).toEqual([]);
+      expect(o.request, q).toBe(false);
+    }
+  });
+  it('Xiaomi and Huawei devices that are not phones never land on the phone page', () => {
+    for (const q of ['小米空气净化器', '小米手环', '小米电视', 'xiaomi band 9', '华为手表', 'xiaomi tv', 'huawei watch']) {
+      expect(slugsOf(q), q).not.toContain('cn-phone-us');
+      expect(run(q).phone, q).toBe(false);
+    }
+    // The purifier is in the Xiaomi page's power row, so it is a full match; a band or a TV is only the closest page.
+    expect(slugsOf('小米空气净化器')).toEqual(['xiaomi-home']);
+    expect(run('小米空气净化器').near).toBe(false);
+    for (const q of ['小米手环', '小米电视', 'xiaomi band 9']) expect(run(q).near, q).toBe(true);
+    expect(run('华为手表').request).toBe(true);
+    expect(run('小米 15').phone).toBe(true);
+  });
+  it('a model plus a row topic is a full match on that product', () => {
+    for (const [q, slug] of [['osmo 360 firmware', 'dji-osmo-360'], ['bambu a1 warranty', 'bambu-a1'], ['p1s firmware', 'bambu-p1s'], ['pocket 4 固件', 'dji-pocket-4'],
+      ['pocket 4 firmware', 'dji-pocket-4'], ['pocket 4 garantie', 'dji-pocket-4'], ['pocket 3 保修', 'dji-pocket-3'], ['拓竹 a1 保修', 'bambu-a1'], ['x5 garantía', 'insta360-x5'],
+      ['mise à jour pocket 4', 'dji-pocket-4'], ['h2d 升级', 'bambu-h2d']]) {
+      expect(slugsOf(q), q).toEqual([slug]);
+      expect(run(q).near, q).toBe(false);
+    }
+  });
+  it('a row topic alone is not a product request', () => {
+    for (const q of ['保修', '固件', '账号', 'firmware', 'warranty', 'garantie', 'garantía']) {
+      const o = run(q);
+      expect(o.show, q).toHaveLength(12);
+      expect(o.request || o.notCovered, q).toBe(false);
+    }
   });
   it('a robot vacuum in fr or es finds the Xiaomi page alone', () => {
     expect(slugsOf('aspiradora xiaomi')).toEqual(['xiaomi-home']);
