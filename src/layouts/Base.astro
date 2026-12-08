@@ -2,13 +2,15 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { SITE, ANALYTICS, TOOLBOX, SOCIAL, ADS, PAYPAL, isPlaceholder } from '../config/site';
-import { m, LOCALES, localePath, clip, fmtDate, type Locale } from '../core/i18n';
+import { m, LOCALES, localePath, clip, fmtDate, plain, type Locale } from '../core/i18n';
 import tokens from '../core/tokens.json';
 
 interface Props { lang: Locale; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string; ogImage?: string }
-const { lang, title, description: rawDesc, path, jsonLd = [], noindex = false, current, ogImage } = Astro.props;
+const { lang, title: rawTitle, description: rawDesc, path, jsonLd = [], noindex = false, current, ogImage } = Astro.props;
+// Meta tags and JSON-LD carry the text as typed, without the no-break characters used on the page.
+const title = plain(rawTitle);
 const s = m(lang);
-const description = clip(rawDesc, 155, lang);
+const description = clip(plain(rawDesc), 155, lang);
 const abs = (l: Locale) => new URL(localePath(l, path), SITE.url).toString();
 const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
 ---
@@ -29,7 +31,7 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
   <meta name="theme-color" content={tokens.color.acc.hex} media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content={tokens.colorDark.bg.hex} media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={s.siteName} />
+  <meta property="og:site_name" content={plain(s.siteName)} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={abs(lang)} />
@@ -43,7 +45,7 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={og} />
   <meta name="twitter:image:alt" content={title} />
-  {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  {jsonLd.map((o) => <script type="application/ld+json" set:html={plain(JSON.stringify(o))} />)}
   {ANALYTICS.plausibleDomain && <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>}
   {ADS.enabled && !isPlaceholder(ADS.client) && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>}
 </head>

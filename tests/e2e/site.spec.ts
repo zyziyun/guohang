@@ -53,7 +53,7 @@ test('lead card is the Pocket 4 and links to it', async ({ page }) => {
   await page.goto('/zh/');
   await page.locator('.lead-card .cta').click();
   await expect(page).toHaveURL(/\/zh\/p\/dji-pocket-4\/$/);
-  await expect(page.locator('.note h2')).toContainText('为什么美国买不到');
+  await expect(page.locator('.note h2')).toContainText('为什么大疆不在美国卖');
   await expect(page.locator('h1')).toHaveText('国行大疆 Osmo Pocket 4 在美国能用吗');
 });
 
@@ -96,6 +96,11 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await expect(page.locator('#nohit a[href$="/voltage/"]')).toBeVisible();
   await page.fill('#q', '220v 电饭煲');
   await expect(page.locator('#nohit a[href$="/voltage/"]')).toBeVisible();
+  await expect(page.locator('#nohit .nh-msg')).toBeHidden();
+  await expect(page.locator('#nohit a.req')).toBeHidden();
+  await page.fill('#q', 'insta360 x4');
+  await expect(page.locator('#near')).toBeVisible();
+  await expect(page.locator('#grid .pcard:visible[href*="insta360-x5"]')).toHaveCount(1);
   await page.fill('#q', 'mavic 4');
   await expect(page.locator('#nohit a[href*="faa.gov"]')).toBeVisible();
   await expect(page.locator('#nohit a.req')).toBeHidden();
@@ -254,27 +259,89 @@ test('the language menu closes on an outside click', async ({ page }) => {
   await expect(page.locator('details.langs')).not.toHaveAttribute('open', '');
 });
 
-for (const w of [375, 1440]) {
-  test(`dates and counts never split across lines in en, fr and es at ${w}px`, async ({ page }) => {
-    await page.setViewportSize({ width: w, height: 900 });
-    for (const path of ['/en/p/bambu-a1/', '/fr/p/bambu-a1/', '/es/p/dji-pocket-4/']) {
-      await page.goto(path);
+const PAGES = ['/', '/about/', '/voltage/', ...slugs.map((x) => `/p/${x}/`)];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December',
+  'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sept', 'Sep', 'Oct', 'Nov', 'Dec',
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre', 'janv', 'févr', 'avr', 'juil', 'déc',
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre', 'ene', 'abr', 'ago', 'dic'];
+
+/** Every match of the patterns that must stay on one line and does not. Runs in the page. */
+function findSplits({ months, lang }: { months: string[]; lang: string }) {
+  const mon = `(?:${months.sort((a, b) => b.length - a.length).join('|')})\\.?`;
+  const sp = '[\\s\\u2060]';
+  const pats = [
+    /EE\.\sUU\./g,
+    /États[-‑]Unis/g,
+    /\d+(?:[.,/]\d+)*[\s⁠]?(?:V|Hz|W|Wh|mAh)(?![\p{L}])/gu,
+    new RegExp(`(?<![\\p{L}\\d])\\d{1,2}\\s(?:de\\s)?${mon}(?:\\s(?:de\\s)?\\d{4})?(?![\\p{L}])`, 'gu'),
+    new RegExp(`(?<![\\p{L}])${mon}\\s(?:\\d{1,2},?\\s)?(?:de\\s)?\\d{4}`, 'gu'),
+    /\d{4}-\d{2}(?:-\d{2})?/g,
+    new RegExp(`\\d{4}${sp}*年(?:${sp}*\\d{1,2}${sp}*月(?:${sp}*\\d{1,2}${sp}*日)?)?`, 'g'),
+    new RegExp(`\\d{1,2}${sp}*月${sp}*\\d{1,2}${sp}*日`, 'g'),
+    /\d+\s(?:sources?|pages?|reports?|fuentes?|páginas?|relatos?|retours?|produits|productos|products|points|puntos|rows)\b/gi,
+    ...(lang === 'fr' ? [/[\p{L}\d»)]\s[?!:;]/gu] : []),
+  ];
+  const bad: string[] = [];
+  const r = document.createRange();
+  const check = (n: Text, re: RegExp) => {
+    for (const mt of n.data.matchAll(re)) {
+      r.setStart(n, mt.index!); r.setEnd(n, mt.index! + mt[0].length);
+      const tops = new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
+      if (tops.size > 1) bad.push(mt[0]);
+    }
+  };
+  const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const n = walk.currentNode as Text;
+    for (const re of pats) check(n, re);
+    // Chinese words in the lead card rows never break in the middle, such as 手机号 or 其他来源.
+    if (lang === 'zh' && n.parentElement?.closest('.rowlist')) check(n, /[一-鿿]+/g);
+  }
+  return bad;
+}
+
+// Each page loads once and is checked at both widths; the pages are split in three parts so workers share them.
+for (const l of LOCALES) for (const part of [0, 1, 2]) {
+  const pages = PAGES.filter((_, i) => i % 3 === part);
+  test(`no split dates, units, EE. UU. or lone French punctuation in ${l}, pages ${part + 1} of 3, at 375 and 1440px`, async ({ page }) => {
+    test.setTimeout(90_000);
+    for (const path of pages) {
+      await page.setViewportSize({ width: 375, height: 900 });
+      await page.goto(`/${l}${path}`, { waitUntil: 'domcontentloaded' });
       await page.locator('details.src').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
-      const split = await page.evaluate(() => {
-        const bad: string[] = [];
-        const re = /\b(?:[A-Z][a-zé]{2,4}\.?|\d{1,2}\s[a-zé]{3,5}\.?)\s\d{1,2},?\s\d{4}|\d{1,2}\s[a-zé]{3,5}\.?\s\d{4}|\d+\s[a-zé]+\s?(?:sources?|pages?|reports?|fuentes?|páginas?|relatos?|retours?)/gi;
-        const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
-        const r = document.createRange();
-        while (walk.nextNode()) {
-          const n = walk.currentNode as Text;
-          for (const mt of n.data.matchAll(re)) {
-            r.setStart(n, mt.index!); r.setEnd(n, mt.index! + mt[0].length);
-            if (r.getClientRects().length > 1 && new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) bad.push(mt[0]);
-          }
-        }
-        return bad;
-      });
-      expect(split, path).toEqual([]);
+      for (const w of [375, 1440]) {
+        await page.setViewportSize({ width: w, height: 900 });
+        expect(await page.evaluate(findSplits, { months: MONTHS, lang: l }), `/${l}${path} at ${w}px`).toEqual([]);
+      }
     }
   });
 }
+
+for (const w of [360, 375]) {
+  test(`lead card rows at ${w}px: label and verdict never overlap, labels fit in 2 lines, in 4 languages`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    for (const l of LOCALES) {
+      await page.goto(`/${l}/`);
+      const rows = await page.locator('.rowlist li').evaluateAll((lis) => lis.map((li) => {
+        const box = (sel: string) => li.querySelector(sel)?.getBoundingClientRect();
+        const hit = (a?: DOMRect, b?: DOMRect) => !!a && !!b && a.width > 0 && b.width > 0 && !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+        const name = li.querySelector('.name') as HTMLElement;
+        const lines = Math.round(name.getBoundingClientRect().height / parseFloat(getComputedStyle(name).lineHeight));
+        return { label: name.textContent, overlap: hit(box('.name'), box('.v')) || hit(box('.evs'), box('.v')) || hit(box('.name'), box('.evs')), lines };
+      }));
+      expect(rows, l).toHaveLength(6);
+      for (const r of rows) {
+        expect(r.overlap, `${l} ${r.label}`).toBe(false);
+        expect(r.lines, `${l} ${r.label}`).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+}
+
+test('workaround steps start open on phones and have a +/- marker', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto('/en/p/bambu-a1/');
+  const d = page.locator('details.steps-d').first();
+  await expect(d).toHaveAttribute('open', '');
+  expect(await d.locator('summary').evaluate((e) => getComputedStyle(e, '::before').content)).toContain('－');
+});

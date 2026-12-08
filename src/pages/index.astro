@@ -3,15 +3,17 @@
 // so this page only shows on other hosts or when JS-free crawlers fetch it.
 import '../styles/tokens.css';
 import '../styles/global.css';
-import { LOCALES, m } from '../core/i18n';
+import { LOCALES, m, fmt, plain } from '../core/i18n';
 import { SITE } from '../config/site';
+import { products } from '../core/evidence';
+const desc = plain(fmt(m('en').home.desc, { p: products.length, n: products.reduce((k, p) => k + p.rows.length, 0) }));
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{m('zh').siteName} · {m('en').siteName}</title>
-  <meta name="description" content={m('en').home.desc} />
+  <title>{plain(`${m('zh').siteName} · ${m('en').siteName}`)}</title>
+  <meta name="description" content={desc} />
   <link rel="canonical" href={new URL('/en/', SITE.url).toString()} />
   {LOCALES.map((l) => <link rel="alternate" hreflang={m(l).meta.htmlLang} href={new URL(`/${l}/`, SITE.url).toString()} />)}
   <link rel="alternate" hreflang="x-default" href={new URL('/en/', SITE.url).toString()} />

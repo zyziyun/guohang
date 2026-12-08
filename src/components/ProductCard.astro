@@ -1,14 +1,15 @@
 ---
-import { tally, productPath, pName, nbName, ALIASES, type Product } from '../core/evidence';
-import { m, LOCALES, fmtDate, type Locale } from '../core/i18n';
+import { tally, productPath, pName, nbName, type Product } from '../core/evidence';
+import { ALIASES, NEAR_ALIASES } from '../core/search';
+import { m, LOCALES, fmtDate, plain, type Locale } from '../core/i18n';
 const { p, lang, anchor } = Astro.props as { p: Product; lang: Locale; anchor?: string };
 const s = m(lang);
 const c = tally(p);
 const groups = s.groups as Record<string, string>;
 const notUs = p.rows.some((r) => r.key === 'radio' && r.status === 'no');
-const keywords = [...LOCALES.map((l) => pName(p, l)), ...LOCALES.map((l) => (m(l).groups as Record<string, string>)[p.group]), p.slug, p.brand, ...(ALIASES[p.slug] ?? [])].join(' ').toLowerCase();
+const keywords = plain([...LOCALES.map((l) => pName(p, l)), ...LOCALES.map((l) => (m(l).groups as Record<string, string>)[p.group]), p.slug, p.brand, ...(ALIASES[p.slug] ?? [])].join(' ').toLowerCase());
 ---
-<a class="pcard" id={anchor} href={productPath(p.slug, lang)} data-search={keywords}>
+<a class="pcard" id={anchor} href={productPath(p.slug, lang)} data-search={keywords} data-near={(NEAR_ALIASES[p.slug] ?? []).join(' ')}>
   <span class="grp">{groups[p.group]}</span>
   <b>{nbName(p, lang)}</b>
   {notUs && <span class="flag">{s.card.notSoldUs}</span>}

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Legend from '../components/Legend.astro';
 import { products } from '../core/evidence';
-import { m, fmt, fmtDate, localePath, type Locale } from '../core/i18n';
+import { m, fmt, plural, nb, fmtDate, localePath, type Locale } from '../core/i18n';
 import { SITE, REPORT } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
@@ -14,14 +14,19 @@ const ld = [{
   dateModified: SITE.lastReviewed, url: new URL(localePath(lang, '/about/'), SITE.url).toString(),
   isPartOf: { '@type': 'WebSite', name: s.siteName, url: new URL(localePath(lang, '/'), SITE.url).toString() },
 }];
+// The counts in the method text come from the data, so they cannot drift from it.
+const dated = rows.filter((r) => r.last_date).length;
+const undated = rows.filter((r) => !r.last_date && r.checked).length;
+const none = rows.length - dated - undated;
+const p1 = nb(fmt(A.p1, { n: rows.length, dated, undated, noneLine: fmt(plural(A as unknown as Record<string, string>, 'none', none, lang), { none }) }), lang);
 const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: rows.filter((r) => r.status === 'unknown').length };
 ---
 <Base lang={lang} title={`${A.title} | ${s.siteName}`} description={desc} path="/about/" current="about" jsonLd={ld}>
   <article class="prose">
     <h1>{A.title}</h1>
-    <p>{fmt(A.intro, vars)}</p>
+    <p>{nb(fmt(A.intro, vars), lang)}</p>
     <div class="cols"><div>
-      <h2>{A.h1}</h2><p>{A.p1}</p><p>{A.p2}</p>
+      <h2>{A.h1}</h2><p>{p1}</p><p>{A.p2}</p>
       <h2>{A.h2}</h2><p>{A.p3}</p>
     </div><div>
       <h2>{A.h3}</h2><p>{A.p4}</p>

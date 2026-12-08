@@ -38,9 +38,22 @@ h1{font-size:48px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
 .lead-card h2{font-size:26px;margin:4px 0 6px;line-height:1.3}
 .lead-card .why{color:var(--mute);margin:0 0 14px;font-size:calc(var(--fs) - 1px)}
 .rowlist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
-.rowlist li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:8px 14px;min-height:52px}
-.rowlist .name{flex:1;font-weight:600}
-.rowlist .v{font-weight:800;font-size:calc(var(--fs) - 1px)}
+.rowlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic name v" "ic evs v";column-gap:12px;align-items:center;align-content:center;background:var(--card);border-radius:14px;padding:8px 14px;min-height:52px}
+.rowlist li>.ic{grid-area:ic}
+.rowlist .name{grid-area:name;font-weight:600;min-width:0;line-height:1.4}
+.rowlist .evs{grid-area:evs;display:block;min-width:0;font-size:calc(var(--fs) - 1px);font-weight:500;color:var(--mute);line-height:1.5}
+.rowlist .v{grid-area:v;font-weight:800;font-size:calc(var(--fs) - 1px);text-align:right;line-height:1.4}
+.rowlist .v .d{display:block;font-size:calc(var(--fs) - 1px);font-weight:600;color:var(--mute)}
+/* When the card is narrow, on phones and in the 1000 to 1200px two-column hero, the verdict moves under the row name
+   so the name gets the full width and never runs into the verdict. */
+.lead-card{container-type:inline-size}
+@container (max-width:400px){
+  .rowlist li{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ic name" "ic v" "ic evs";align-items:start;padding:10px 12px}
+  .rowlist li>.ic{margin-top:2px}
+  .rowlist .v{text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+  .rowlist .v .d{display:inline}
+}
+:lang(zh) .rowlist{word-break:keep-all;overflow-wrap:anywhere}
 
 .cta{display:inline-flex;min-height:56px;align-items:center;justify-content:center;padding:0 28px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:800;text-decoration:none;font-size:18px;border:0;cursor:pointer;font-family:inherit}
 .cta.ghost{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
@@ -179,7 +192,6 @@ details.src[open] summary::before{content:"－"}
 
 .srclist a{display:inline-block;padding:11px 0}
 .verdict .ev{display:block;font-size:calc(var(--fs) - 1px);color:var(--mute);font-weight:600;margin-top:4px}
-.rowlist .v .d{display:block;font-size:calc(var(--fs) - 1px);font-weight:600;color:var(--mute);text-align:right}
 .jump{margin-top:12px;border:2px solid var(--acc);color:var(--acc-strong);font-weight:700;cursor:pointer;font-family:inherit}
 .no-hit a{font-weight:700}
 @media(max-width:560px){.brand .bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.site-header nav{gap:6px}.pill-link{padding:0 14px}}
@@ -196,20 +208,15 @@ details.src[open] summary::before{content:"－"}
 
 .evidence,.rowcard h3,.verdict{overflow-wrap:anywhere;min-width:0}
 .prose ul li a{display:inline-flex;min-height:48px;align-items:center}
-.rowlist .name{flex:1 1 0;min-width:0}.rowlist .v{flex:none;text-align:right}
-/* On phones the lead card keeps each verdict beside its row; the dates stay on the product page. */
-@media(max-width:480px){.lead-card{padding:18px}.rowlist li{padding:8px 12px}.rowlist .v .d{display:none}}
+@media(max-width:480px){.lead-card{padding:18px}}
 
 .tag-re{background:var(--no-bg);color:var(--no)}
 .why-unk{color:var(--mute);font-size:calc(var(--fs) - 1px)}
-.rowlist .evs{display:block;font-size:calc(var(--fs) - 1px);font-weight:500;color:var(--mute)}
 
 .brand{min-width:48px;justify-content:flex-start}
 .site-footer a{padding:0 6px;min-width:48px;justify-content:center}
 .site-footer .cols>div>a:first-of-type{padding-left:0}
 
-.no-hit.only-hint>:not(.ph-hint):not(.vo-hint){display:none}
-.no-hit.only-hint{font-size:inherit}
 
 /* The legend sits under the search column on wide screens, so the hero has no dead block beside the lead card. */
 .hero-foot .legend{margin:0;padding:0;background:none;border-radius:0}
@@ -220,13 +227,18 @@ details.src[open] summary::before{content:"－"}
   .hero-foot{grid-column:1;grid-row:2;align-self:end}
 }
 @media(max-width:1000px){.hero-foot{border-top:2px solid var(--bg);padding-top:20px}}
-/* Long workaround steps fold on phones so a product page is not a wall of text. */
+/* Workaround steps start open everywhere; the marker matches the sources toggle. */
 .steps-d{margin-top:10px}
-.steps-d summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--acc-strong)}
+.steps-d summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--acc-strong);list-style:none}
+.steps-d summary::-webkit-details-marker{display:none}
+.steps-d summary::before{content:"－";margin-right:6px}
+.steps-d:not([open]) summary::before{content:"＋"}
 
 /* The hidden attribute must win over component display rules such as .pill-link. */
 [hidden]{display:none!important}
-h1{text-wrap:balance}
+h1,h2,h3{text-wrap:balance}
+/* No one-word last lines in running text, such as a lone 售。 */
+p,li,.sub{text-wrap:pretty}
 /* Hero title phrases wrap as units, so 美国 or a clause never splits across lines. */
 .phrase{display:inline-block}
 
