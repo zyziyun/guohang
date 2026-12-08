@@ -139,9 +139,9 @@
     "summary_zh": "国行 A1 无法绑定国际版 Bambu 账号，官方保修政策也写明跨区机器可能无法绑定账号和用云服务。有车主靠中国手机卡和中国网络绑定了国内账号，但之后又断开，只剩局域网可用。"
    },
    "app": {
-    "summary_en": "A China-region unit only binds to the China version of Bambu Handy, which registers with a mainland phone number, while the global app uses email accounts. Bambu Studio in LAN mode needs no account and runs in English.",
+    "summary_en": "A China-region unit only binds to the China version of Bambu Handy. That app is a separate China App Store listing that is not on the US App Store, and the bambulab.cn sign-up page asks only for a phone number and SMS code, while the global app uses email accounts. Bambu's warranty page, updated September 2026, says cross-region units may lose cloud printing and remote control. Bambu Studio in LAN mode needs no account and runs in English.",
     "steps_en": "Use Bambu Studio in LAN mode day to day. If you need the phone app, one owner made it work with a Chinese SIM that receives SMS, a China Apple ID to get the China Handy app, and a hotspot on Chinese mobile data while binding; the link later dropped.",
-    "summary_zh": "国行机只能绑定中国版 Bambu Handy，注册要中国大陆手机号，国际版 App 用邮箱账号，两者不互通。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。"
+    "summary_zh": "国行机只能绑定中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区 App Store 搜不到；bambulab.cn 注册页只要手机号和短信验证码，国际版 App 用邮箱账号，两者不互通。拓竹2026年9月更新的保修政策写明跨区机器可能用不了云打印和远程控制。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。"
    },
    "firmware": {
     "summary_en": "Bambu's China site publishes A1 offline firmware packages, and the download link answered a request from the US on 2026-12-08; the newest is 01.09.00.00. Owners report updating China A1 units through a China account or via LAN MQTT; no first-hand report of an SD card update on a China A1 was found.",
@@ -208,9 +208,9 @@
     "summary_zh": "官方保修政策说全部拓竹打印机都有严格的区域限制，跨区机器可能无法绑定账号。专门写国行 P2S 的一手资料很少，只找到一个海外开发者为锁区 P2S 做的局域网控制工具。"
    },
    "app": {
-    "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy and a Chinese phone number account. One GitHub project controls a region-locked P2S over LAN with Developer Mode; that is the only P2S-specific source.",
+    "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code. Bambu's September 2026 warranty page says cross-region units may lose cloud printing and remote control outside the local network. No first-hand report from a China P2S owner was found; one GitHub tool for region-locked P2S units runs over LAN Only mode with Developer Mode.",
     "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy 和中国手机号账号。P2S 有人在锁区机上用局域网和开发者模式控制打印，这部分证据只有一个来源。"
+    "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹2026年9月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 车主的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。"
    },
    "firmware": {
     "summary_en": "Bambu's China site publishes P2S offline packages, newest 01.03.00.00, and the download link answered a request from the US on 2026-12-08; the wiki has a P2S offline update guide. No first-hand report of a China P2S updated abroad was found.",
@@ -244,9 +244,9 @@
     "summary_zh": "国行 H2D 无法绑定国际账号。有车主花钱买了中国大陆 VPN 设备，又借了卖家的中国手机号，才绑到中国区账号；普通 VPN 大多只有香港节点不行。"
    },
    "app": {
-    "summary_en": "The phone app needs the China Bambu Handy and a Chinese number, which is impractical abroad. Bambu Studio in LAN mode prints and laser engraves fine, though one Chinese user reports LAN mode is flaky across multiple computers.",
+    "summary_en": "The phone app needs the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code, so it is impractical abroad. Owners print and laser engrave fine with Bambu Studio in LAN mode. A Chinese user with a region-locked A1 mini says LAN mode can be flaky across several computers. No 2026 first-hand H2D report was found.",
     "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "summary_zh": "手机 App 要中国版 Bambu Handy 加中国手机号，海外基本用不了。Bambu Studio 局域网模式可以正常打印和激光雕刻，但有中国用户反映多台电脑切换时局域网连接不稳定。"
+    "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。车主用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到2026年的 H2D 一手记录。"
    },
    "firmware": {
     "summary_en": "Until mid 2025 the H2D had no offline update, so China units were stuck on factory firmware. From late June 2025 USB offline updates worked and China-unit owners confirmed updating. Bambu's China site now lists H2D offline packages, newest 01.04.20.00, reachable from the US.",
@@ -350,27 +350,27 @@
    },
    "volte": {
     "label_en": "VoLTE and carrier whitelists",
-    "summary_en": "All three carriers ask you to check the IMEI first. Forum users agree AT&T and Verizon use whitelists that block most China-market phones, while T-Mobile and most MVNOs accept them. T-Mobile 2G is shut down, so without VoLTE you only get data and texts; 2025 reports include a China OnePlus working on T-Mobile and a China Xiaomi 15 Ultra failing on Visible.",
-    "steps_en": "Use T-Mobile or a T-Mobile based MVNO, run the carrier's IMEI check first, then confirm VoLTE turns on and test a real call, and enable Wi-Fi Calling.",
-    "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信，要逐台测试；2025年有国行一加用 T-Mobile 正常、国行小米15 Ultra 用 Visible 不能用的报告。"
+    "summary_en": "All three carriers ask you to check the IMEI first. Forum users agree AT&T and Verizon use whitelists that block most China-market phones, while T-Mobile and most MVNOs accept them, and 2026 posts say the same, including one user who runs several China phones on T-Mobile. T-Mobile 2G is shut down, so without VoLTE you only get data and texts. A China Xiaomi 15 Ultra failed on Visible in 2025, and in April 2026 one user could not turn on Wi-Fi Calling on a China phone.",
+    "steps_en": "Use T-Mobile or a T-Mobile based MVNO, run the carrier's IMEI check first, then confirm VoLTE turns on and test a real call. Try Wi-Fi Calling too, but it does not turn on for every China phone.",
+    "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用，2026年的帖子也这么说，有坛友多台国行安卓都在用 T-Mobile。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信。2025年有国行小米15 Ultra 用 Visible 不能用，2026年4月有坛友的国行手机开不了 Wi-Fi Calling。"
    },
    "gms": {
     "label_en": "Google Play services",
-    "summary_en": "2025 forum reports say China-market Xiaomi, OnePlus, vivo and OPPO can install Google services without flashing, except Huawei; Android Auto does not work on China HyperOS Xiaomi but does on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
-    "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services,, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
-    "summary_zh": "坛友2025年报告除华为外，国行小米、一加、vivo、OPPO 都能直接装谷歌套件不用刷机，但小米国行 HyperOS 用不了 Android Auto，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。"
+    "summary_en": "Forum reports from 2025 and 2026 say China-market Xiaomi, OnePlus, vivo and OPPO can run Google services without flashing, except Huawei. A 2026 owner of a China Xiaomi 17 Ultra uses Google services, though the Google entry is missing from Settings. Android Auto still does not work on China Xiaomi in a 2026 report, a 2026 post says the same for China OnePlus, and it does work on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
+    "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
+    "summary_zh": "坛友2025到2026年的报告都说除华为外，国行小米、一加、vivo、OPPO 都能用谷歌套件不用刷机。2026年有国行小米17 Ultra 车主在用谷歌服务，只是系统设置里找不到 Google 入口。2026年仍有报告说国行小米用不了 Android Auto，也有帖子说国行一加用不了，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。"
    },
    "oneplus_lock": {
     "label_en": "OnePlus China ROM region call lock",
-    "summary_en": "The first-hand report came from the Russian 4PDA forum, relayed by IT之家 and Android Headlines in Feb 2023: a China OnePlus 11 worked for about two weeks, then a popup said calling is restricted in your region. A 2024 blog says OnePlus 11, 12, Ace 2 and Ace 3 are affected, lists the US as a trigger region, and says service can unlock with an invoice. No 2025 or 2026 first-hand report for OnePlus 13 or 15 in the US was found.",
+    "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
     "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",
-    "summary_zh": "最早的一手报告来自俄罗斯 4PDA 论坛，2023年2月 IT之家和 Android Headlines 转述：国行一加11正常用约两周后弹窗提示通话功能在当地受限。2024年的一篇博客称一加11、12、Ace2、Ace3 都有，美国在触发名单里，可凭发票找售后解锁。没有找到一加13、15在美国2025到2026年的一手报告。"
+    "summary_zh": "区域锁确实存在，2026年仍在触发。最早是2023年2月国行一加11的报告；2026年有国行一加15车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2024年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到2026年在美国的报告；2025年5月有美国坛友说国行一加13暂时没遇到问题。"
    },
    "account": {
     "label_en": "+86 number and Chinese accounts",
-    "summary_en": "No reliable source says a China Xiaomi needs a +86 number to set up. The friction is elsewhere: OnePlus states China units are activated only in mainland China and users say a Chinese SIM for about 48 hours is needed, and Xiaomi China bootloader unlock cannot use an international Xiaomi account and needs community-level requirements. Google services only need a connection that reaches Google.",
-    "steps_en": "Activate a OnePlus in China with a Chinese SIM before bringing it over; if you plan to flash a Xiaomi, unlock the bootloader in China with a China account first.",
-    "summary_zh": "没有找到可靠来源说国行小米开机激活必须 +86 手机号；摩擦主要在两处：一加官方写明只在大陆激活，坛友称需插国内卡约48小时，小米国行解锁 BL 刷机不能用国际版小米账号，要满足社区等级等要求。谷歌服务首次激活只需能连上 Google。"
+    "summary_en": "No reliable source says a China Xiaomi needs a +86 number to set up. The friction is elsewhere: OnePlus states China units are activated only in mainland China and users say a Chinese SIM for about 48 hours is needed, and Xiaomi China bootloader unlock cannot use an international Xiaomi account. Since July 2026, IT之家 reports, unlocking a China OnePlus bootloader also needs an account with real-name and face verification and a bound phone number. Google services only need a connection that reaches Google.",
+    "steps_en": "Activate a OnePlus in China with a Chinese SIM before bringing it over. If you plan to flash a Xiaomi or OnePlus, unlock the bootloader in China with a China account first.",
+    "summary_zh": "没有找到可靠来源说国行小米开机激活必须 +86 手机号；摩擦主要在别处：一加官方写明只在大陆激活，坛友称需插国内卡约48小时；小米国行解锁 BL 不能用国际版小米账号。据 IT之家报道，2026年7月起一加国行解锁 BL 还要求账号完成实名、人脸认证并绑定手机号。谷歌服务首次激活只需能连上 Google。"
    },
    "warranty": {
     "label_en": "US warranty and repair",

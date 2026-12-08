@@ -40,6 +40,7 @@
         "title": "Buying a dji Pocket 4 from China and bringing it back to USA",
         "publisher": "dpreview.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2026-05-20",
         "fetched": true,
         "quote": "I was planning to buy a Pocket 4P and bring it back."
@@ -174,7 +175,7 @@
         "url": "https://fccid.io/2ANDR-PP041",
         "title": "FCC ID 2ANDR-PP041 Osmo Pocket 4P, fccid.io mirror of FCC record; 2ANDR-OP041 redirects here, no separate Pocket 4 grant shown",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2025-12-22",
         "fetched": true,
         "quote": "Date of Grant: 12/22/2025"
@@ -251,6 +252,7 @@
         "title": "Buying a dji Pocket 4 from China and bringing it back to USA",
         "publisher": "dpreview.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2026-06-11",
         "fetched": true,
         "quote": "it's easier for waranty work if needed"
@@ -289,6 +291,7 @@
         "title": "Would a OP3 purchased via Amazon Japan work in the US? (DJI support reply)",
         "publisher": "forum.dji.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-05-19",
         "fetched": true,
         "quote": "You can normally use a DJI Osmo Pocket 3 in the United States"
@@ -404,7 +407,7 @@
         "url": "https://fccid.io/2ANDR-PP1012023",
         "title": "FCC ID 2ANDR-PP1012023 Osmo Pocket 3, fccid.io mirror of FCC record",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2023-10-18",
         "fetched": true,
         "quote": "Date of Grant: 10/18/2023"
@@ -643,7 +646,7 @@
         "url": "https://fccid.io/2ANDR-OQ0012024",
         "title": "FCC ID 2ANDR-OQ0012024 DJI Osmo 360, fccid.io mirror of FCC record",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2024-10-18",
         "fetched": true,
         "quote": "Date of Grant: 10/18/2024"
@@ -760,6 +763,7 @@
         "title": "ios无法通过mimo传输action4 上的照片视频了 (Osmo Action 4 owner abroad, replies dated 2024-06-12 to 2024-06-14)",
         "publisher": "bbs.dji.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-06-14",
         "fetched": true,
         "quote": "连接时需要关闭数据网络，就可以正常使用了"
@@ -884,7 +888,7 @@
         "url": "https://fccid.io/2ANDR-AC00624",
         "title": "FCC ID 2ANDR-AC00624 Osmo Action 6, fccid.io mirror of FCC record",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2024-12-02",
         "fetched": true,
         "quote": "Date of Grant: 12/02/2024"

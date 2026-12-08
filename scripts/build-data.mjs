@@ -25,8 +25,11 @@ function price(p) {
 }
 
 export const ACCESS_DATE = '2026-12-08';
-const OWNER = new Set(['forum_dp', 'github']);
-const MEDIA = new Set(['news', 'review']);
+// Only a source flagged as a first-hand account counts as an owner report. Forum and GitHub posts that
+// are questions, plans or advice fall into "other sources", together with news, reviews and third-party mirrors.
+const OWNER_TYPES = new Set(['forum_dp', 'github']);
+export const SOURCE_TYPES = ['official', 'forum_dp', 'github', 'news', 'review', 'third_party'];
+const isOwner = (s) => OWNER_TYPES.has(s.type) && s.owner_report === true;
 
 /** Split research notes out of a source title and tell a real publish date from an access date. */
 export function normalizeSource(s) {
@@ -38,7 +41,7 @@ export function normalizeSource(s) {
   // "undated" pages are real event dates, such as a firmware release, so they stay.
   const undated = s.date === ACCESS_DATE;
   return {
-    url: s.url, title, publisher: s.publisher, type: s.type,
+    url: s.url, title, publisher: s.publisher, type: s.type, owner_report: s.owner_report === true,
     date: undated ? null : s.date, accessed: undated ? s.date : null,
     fetched: s.fetched !== false, quote: s.quote ?? '',
   };
@@ -56,6 +59,7 @@ export function dedupeSources(list) {
     if (!prev.date && s.accessed) prev.accessed = s.accessed;
     if (prev.date) prev.accessed = null;
     prev.fetched = prev.fetched || s.fetched;
+    prev.owner_report = prev.owner_report || s.owner_report;
   }
   return [...byUrl.values()];
 }
@@ -63,9 +67,9 @@ export function dedupeSources(list) {
 export function evidence(sources) {
   const e = { owner: 0, official: 0, media: 0 };
   for (const s of sources) {
-    if (OWNER.has(s.type)) e.owner++;
+    if (isOwner(s)) e.owner++;
     else if (s.type === 'official') e.official++;
-    else if (MEDIA.has(s.type)) e.media++;
+    else e.media++;
   }
   return e;
 }
@@ -74,6 +78,10 @@ export function validateCell(c) {
   const errs = [];
   const id = `${c.product}/${c.row}`;
   if (!STATUSES.includes(c.status)) errs.push(`${id}: bad status ${c.status}`);
+  for (const s of c.sources || []) {
+    if (!SOURCE_TYPES.includes(s.type)) errs.push(`${id}: bad source type ${s.type}`);
+    if (OWNER_TYPES.has(s.type) && typeof s.owner_report !== 'boolean') errs.push(`${id}: ${s.url} needs owner_report true or false`);
+  }
   if (!c.summary_zh || !c.summary_en) errs.push(`${id}: missing summary`);
   for (const s of c.sources || []) {
     if (!/^https?:\/\//.test(s.url || '')) errs.push(`${id}: bad url ${s.url}`);

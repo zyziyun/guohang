@@ -95,6 +95,7 @@
         "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #280",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-28",
         "fetched": true,
         "quote": "继前两天A1681被没收后 今天3c规定全面落地"
@@ -104,6 +105,7 @@
         "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #465",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-12-23",
         "fetched": true,
         "quote": "还要拿去另一个柜台扫码核验"
@@ -206,6 +208,7 @@
         "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #400",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-07-01",
         "fetched": true,
         "quote": "没有3c的绿联充电宝只是看了一看，没有没收"
@@ -215,6 +218,7 @@
         "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #449",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-08-14",
         "fetched": true,
         "quote": "hkg-lax完全不查顺利把充电宝带回来了"
@@ -281,6 +285,7 @@
         "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #456",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-09-25",
         "fetched": true,
         "quote": "桂林机场，美国买的anker顺利的被安检拦下，说没有3c标志"
@@ -290,6 +295,7 @@
         "title": "有没有推荐的充电宝 #8",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2026-08-25",
         "fetched": true,
         "quote": "要买个3C的，不然回中国坐飞机会被没收，安检真的查"
@@ -299,6 +305,7 @@
         "title": "民航局：禁止旅客携带无3C标识及被召回的充电宝乘坐境内航班 #473",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-12-27",
         "fetched": true,
         "quote": "我把苹果那个吸附在手机上，然后跟他说这是外接电源"
@@ -308,6 +315,7 @@
         "title": "有没有推荐的充电宝 #3",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2026-08-25",
         "fetched": true,
         "quote": "小米的3C充电宝 3C认证中美畅通"
@@ -350,6 +358,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #2",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-24",
         "fetched": true,
         "quote": "记得在顶部选择国行版本"
@@ -359,6 +368,7 @@
         "title": "2026国内有什么手机方便带到美国用的 #10",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-12-28",
         "fetched": true,
         "quote": "国内版最新的只有小米17 pro max有B71"
@@ -371,12 +381,12 @@
     "row_label_zh": "VoLTE 与运营商白名单",
     "row_label_en": "VoLTE and carrier whitelists",
     "status": "mixed",
-    "confirm_count": 6,
-    "last_date": "2025-12-28",
-    "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信，要逐台测试；2025年有国行一加用 T-Mobile 正常、国行小米15 Ultra 用 Visible 不能用的报告。",
-    "summary_en": "All three carriers ask you to check the IMEI first. Forum users agree AT&T and Verizon use whitelists that block most China-market phones, while T-Mobile and most MVNOs accept them. T-Mobile 2G is shut down, so without VoLTE you only get data and texts; 2025 reports include a China OnePlus working on T-Mobile and a China Xiaomi 15 Ultra failing on Visible.",
-    "steps_zh": "选 T-Mobile 或基于 T-Mobile 网络的 MVNO；先在运营商官网输入 IMEI 检查；插卡后确认能开 VoLTE 并实测打电话，同时打开 Wi-Fi Calling。",
-    "steps_en": "Use T-Mobile or a T-Mobile based MVNO, run the carrier's IMEI check first, then confirm VoLTE turns on and test a real call, and enable Wi-Fi Calling.",
+    "confirm_count": 7,
+    "last_date": "2026-07-23",
+    "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用，2026年的帖子也这么说，有坛友多台国行安卓都在用 T-Mobile。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信。2025年有国行小米15 Ultra 用 Visible 不能用，2026年4月有坛友的国行手机开不了 Wi-Fi Calling。",
+    "summary_en": "All three carriers ask you to check the IMEI first. Forum users agree AT&T and Verizon use whitelists that block most China-market phones, while T-Mobile and most MVNOs accept them, and 2026 posts say the same, including one user who runs several China phones on T-Mobile. T-Mobile 2G is shut down, so without VoLTE you only get data and texts. A China Xiaomi 15 Ultra failed on Visible in 2025, and in April 2026 one user could not turn on Wi-Fi Calling on a China phone.",
+    "steps_zh": "选 T-Mobile 或基于 T-Mobile 网络的 MVNO；先在运营商官网输入 IMEI 检查；插卡后确认能开 VoLTE 并实测打电话。也可以试着打开 Wi-Fi Calling，但不是每台国行机都能开。",
+    "steps_en": "Use T-Mobile or a T-Mobile based MVNO, run the carrier's IMEI check first, then confirm VoLTE turns on and test a real call. Try Wi-Fi Calling too, but it does not turn on for every China phone.",
     "sources": [
       {
         "url": "https://www.t-mobile.com/support/devices/not-sold-by-t-mobile/bring-your-own-device-byod-guide",
@@ -410,6 +420,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #2",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-24",
         "fetched": true,
         "quote": "Verizon和ATT有白名单，不能直接用"
@@ -419,6 +430,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #4",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-25",
         "fetched": true,
         "quote": "用tMobile打开volte仍然有可能会有问题，这个只能一个个手机试了"
@@ -428,6 +440,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #17",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-06-25",
         "fetched": true,
         "quote": "一加国行在美国用T-Mobile和使用T-Mobile网络的mvno是没问题的"
@@ -437,6 +450,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #47",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-10-01",
         "fetched": true,
         "quote": "手持15 ultra。visible的电话卡用不了"
@@ -446,9 +460,40 @@
         "title": "国行的OnePlus手机可以在美国正常使用吗？ #13 (2024, older)",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-08-16",
         "fetched": true,
         "quote": "白名单是att的IMEI白名单，不在这里面的，短信都收不到"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/463794/69",
+        "title": "2025年末哪个中国安卓手机在美国信号最好？ #69",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-07-23",
+        "fetched": true,
+        "quote": "用tmo就完事了，我手机除了一部iphone全都是国产安卓"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/413548/30",
+        "title": "tello可以在中国data漫游上美国网站，而无需翻墙或找VPN，机场等 #30",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-04-19",
+        "fetched": true,
+        "quote": "我现在是国行手机开不了WiFi calling"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/491431/233",
+        "title": "全系列Google Fi 打折75%OFF了 #233",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "owner_report": false,
+        "date": "2026-07-17",
+        "fetched": true,
+        "quote": "VISIBLE这些用VERIZON网络的国行安卓会出问题"
       }
     ]
   },
@@ -458,18 +503,19 @@
     "row_label_zh": "谷歌服务",
     "row_label_en": "Google Play services",
     "status": "works_with_steps",
-    "confirm_count": 4,
-    "last_date": "2025-12-28",
-    "summary_zh": "坛友2025年报告除华为外，国行小米、一加、vivo、OPPO 都能直接装谷歌套件不用刷机，但小米国行 HyperOS 用不了 Android Auto，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。",
-    "summary_en": "2025 forum reports say China-market Xiaomi, OnePlus, vivo and OPPO can install Google services without flashing, except Huawei; Android Auto does not work on China HyperOS Xiaomi but does on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
+    "confirm_count": 3,
+    "last_date": "2026-10-28",
+    "summary_zh": "坛友2025到2026年的报告都说除华为外，国行小米、一加、vivo、OPPO 都能用谷歌套件不用刷机。2026年有国行小米17 Ultra 车主在用谷歌服务，只是系统设置里找不到 Google 入口。2026年仍有报告说国行小米用不了 Android Auto，也有帖子说国行一加用不了，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。",
+    "summary_en": "Forum reports from 2025 and 2026 say China-market Xiaomi, OnePlus, vivo and OPPO can run Google services without flashing, except Huawei. A 2026 owner of a China Xiaomi 17 Ultra uses Google services, though the Google entry is missing from Settings. Android Auto still does not work on China Xiaomi in a 2026 report, a 2026 post says the same for China OnePlus, and it does work on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
     "steps_zh": "小米在设置里搜索 谷歌基础服务 并打开，再从应用商店装 Google Play；首次激活谷歌服务要能访问 Google 的网络，在美国直接可以。",
-    "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services,, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
+    "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
     "sources": [
       {
         "url": "https://www.uscardforum.com/t/topic/406156/2",
         "title": "现在从国内带手机值得么？能在美国用么？ #2",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-24",
         "fetched": true,
         "quote": "除了华为都可以直接安装谷歌套件"
@@ -479,6 +525,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #22",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-25",
         "fetched": true,
         "quote": "vivo国行有Android Auto支持。但是小米没有"
@@ -488,6 +535,7 @@
         "title": "2026国内有什么手机方便带到美国用的 #8",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-12-28",
         "fetched": true,
         "quote": "激活之后就有全部套件，包括android auto"
@@ -497,6 +545,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #27",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-26",
         "fetched": true,
         "quote": "但是华为不能装谷歌套件。"
@@ -509,6 +558,36 @@
         "date": "2024-11-26",
         "fetched": true,
         "quote": "is built only to run native HarmonyOS apps"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/542874/1",
+        "title": "【DP】小米 17 Ultra 国行 HyperOS 4 如何关闭 Google 自动验证电话号码 #1",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-10-28",
+        "fetched": true,
+        "quote": "最后发现 Google 设置页面其实还在"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/518494/55",
+        "title": "(正式官宣）一加要离开美国了。还有啥双物理手机卡槽推荐 #55",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-07-15",
+        "fetched": true,
+        "quote": "有些软件提醒不及时 比如slack 以及没有Android Auto"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/531968/109",
+        "title": "美版手机现在要兼容国内 physical sim 和美国 esim，三星是不是最优解？ #109",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "owner_report": false,
+        "date": "2026-10-01",
+        "fetched": true,
+        "quote": "国行的一加在这边用不了Android Auto"
       }
     ]
   },
@@ -518,10 +597,10 @@
     "row_label_zh": "一加国行区域锁",
     "row_label_en": "OnePlus China ROM region call lock",
     "status": "mixed",
-    "confirm_count": 5,
-    "last_date": "2024-10-28",
-    "summary_zh": "最早的一手报告来自俄罗斯 4PDA 论坛，2023年2月 IT之家和 Android Headlines 转述：国行一加11正常用约两周后弹窗提示通话功能在当地受限。2024年的一篇博客称一加11、12、Ace2、Ace3 都有，美国在触发名单里，可凭发票找售后解锁。没有找到一加13、15在美国2025到2026年的一手报告。",
-    "summary_en": "The first-hand report came from the Russian 4PDA forum, relayed by IT之家 and Android Headlines in Feb 2023: a China OnePlus 11 worked for about two weeks, then a popup said calling is restricted in your region. A 2024 blog says OnePlus 11, 12, Ace 2 and Ace 3 are affected, lists the US as a trigger region, and says service can unlock with an invoice. No 2025 or 2026 first-hand report for OnePlus 13 or 15 in the US was found.",
+    "confirm_count": 4,
+    "last_date": "2026-04-24",
+    "summary_zh": "区域锁确实存在，2026年仍在触发。最早是2023年2月国行一加11的报告；2026年有国行一加15车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2024年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到2026年在美国的报告；2025年5月有美国坛友说国行一加13暂时没遇到问题。",
+    "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
     "steps_zh": "出国前在国内插国内卡开机激活；拨号盘输入 *#*#3932433284#*#* 看状态，1 为已锁、2 为已解锁；被锁后带发票找官方售后申请解锁。",
     "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",
     "sources": [
@@ -548,6 +627,7 @@
         "title": "一加手机锁区未在详情页注明，导致出国后手机变成砖不能接打电话",
         "publisher": "sina.com.cn",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2023-02-22",
         "fetched": true,
         "quote": "在国外正常激活使用时手机不能正常接打电话"
@@ -566,6 +646,7 @@
         "title": "一加拿国外（美国）用会锁区吗",
         "publisher": "v2ex.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2023-12-25",
         "fetched": true,
         "quote": "本产品仅限中国大陆地区境内销售、激活以及维保。"
@@ -575,9 +656,40 @@
         "title": "国行一加13能上AT&T嘛 #5",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-10-28",
         "fetched": true,
         "quote": "直接拿着发票联系美国售后可以帮你解"
+      },
+      {
+        "url": "https://xdaforums.com/t/oneplus-15-china-region-lock-calls-not-working.4775030/",
+        "title": "OnePlus 15 (China) region lock, calls not working (post 1, owner in Nepal)",
+        "publisher": "xdaforums.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-01-10",
+        "fetched": true,
+        "quote": "Region-locked and tells calls are not supported"
+      },
+      {
+        "url": "https://community.oneplus.com/thread/2110813577576185865",
+        "title": "Region lock issue - OnePlus 15 China version (owner in Bangladesh; page shows Apr 24 without a year, 2026 since the OnePlus 15 launched in Oct 2025)",
+        "publisher": "community.oneplus.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-04-24",
+        "fetched": true,
+        "quote": "it suddenly triggered a region lock recently. Which disabled my call-functionality"
+      },
+      {
+        "url": "https://www.uscardforum.com/t/topic/386789/30",
+        "title": "决赛圈四选一 #30",
+        "publisher": "uscardforum.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2025-05-08",
+        "fetched": true,
+        "quote": "国行一加 13 目前在美国使用没遇到什么问题"
       }
     ]
   },
@@ -587,18 +699,19 @@
     "row_label_zh": "+86 与中国账号",
     "row_label_en": "+86 number and Chinese accounts",
     "status": "works_with_steps",
-    "confirm_count": 3,
-    "last_date": "2025-12-28",
-    "summary_zh": "没有找到可靠来源说国行小米开机激活必须 +86 手机号；摩擦主要在两处：一加官方写明只在大陆激活，坛友称需插国内卡约48小时，小米国行解锁 BL 刷机不能用国际版小米账号，要满足社区等级等要求。谷歌服务首次激活只需能连上 Google。",
-    "summary_en": "No reliable source says a China Xiaomi needs a +86 number to set up. The friction is elsewhere: OnePlus states China units are activated only in mainland China and users say a Chinese SIM for about 48 hours is needed, and Xiaomi China bootloader unlock cannot use an international Xiaomi account and needs community-level requirements. Google services only need a connection that reaches Google.",
-    "steps_zh": "一加最好在国内插国内卡激活后再带出；小米要刷国际版的话在国内用中国账号先解锁 BL；微信等 App 按自己的账号登录即可。",
-    "steps_en": "Activate a OnePlus in China with a Chinese SIM before bringing it over; if you plan to flash a Xiaomi, unlock the bootloader in China with a China account first.",
+    "confirm_count": 1,
+    "last_date": "2026-07-24",
+    "summary_zh": "没有找到可靠来源说国行小米开机激活必须 +86 手机号；摩擦主要在别处：一加官方写明只在大陆激活，坛友称需插国内卡约48小时；小米国行解锁 BL 不能用国际版小米账号。据 IT之家报道，2026年7月起一加国行解锁 BL 还要求账号完成实名、人脸认证并绑定手机号。谷歌服务首次激活只需能连上 Google。",
+    "summary_en": "No reliable source says a China Xiaomi needs a +86 number to set up. The friction is elsewhere: OnePlus states China units are activated only in mainland China and users say a Chinese SIM for about 48 hours is needed, and Xiaomi China bootloader unlock cannot use an international Xiaomi account. Since July 2026, IT之家 reports, unlocking a China OnePlus bootloader also needs an account with real-name and face verification and a bound phone number. Google services only need a connection that reaches Google.",
+    "steps_zh": "一加最好在国内插国内卡激活后再带出；小米或一加要刷机的话，在国内用中国账号先解锁 BL；微信等 App 按自己的账号登录即可。",
+    "steps_en": "Activate a OnePlus in China with a Chinese SIM before bringing it over. If you plan to flash a Xiaomi or OnePlus, unlock the bootloader in China with a China account first.",
     "sources": [
       {
         "url": "https://global.v2ex.com/t/1003082",
         "title": "一加拿国外（美国）用会锁区吗",
         "publisher": "v2ex.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2023-12-25",
         "fetched": true,
         "quote": "本产品仅限中国大陆地区境内销售、激活以及维保。"
@@ -617,6 +730,7 @@
         "title": "现在从国内带手机值得么？能在美国用么？ #41",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-06-26",
         "fetched": true,
         "quote": "出厂hyperOS的国行设备需要高等级小米社区账号"
@@ -626,9 +740,19 @@
         "title": "2026国内有什么手机方便带到美国用的 #8",
         "publisher": "uscardforum.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-12-28",
         "fetched": true,
         "quote": "当然需要墙外/翻墙才能激活"
+      },
+      {
+        "url": "https://www.ithome.com/0/981/128.htm",
+        "title": "一加调整深度测试 Bootloader 解锁申请条件：账号需注册满 60 天，一年解锁设备不超过 4 台",
+        "publisher": "ithome.com",
+        "type": "news",
+        "date": "2026-07-24",
+        "fetched": true,
+        "quote": "账号完成实名、人脸认证并绑定手机号码"
       }
     ]
   },
@@ -659,6 +783,7 @@
         "title": "一加拿国外（美国）用会锁区吗",
         "publisher": "v2ex.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2023-12-25",
         "fetched": true,
         "quote": "本产品仅限中国大陆地区境内销售、激活以及维保。"

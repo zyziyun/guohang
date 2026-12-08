@@ -132,7 +132,7 @@
         "url": "https://fccid.io/2AWWH-CINSAAHA",
         "title": "FCC ID 2AWWH-CINSAAHA Camera by Arashi Vision Inc.",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2025-04-22",
         "fetched": true,
         "quote": "Grantee Arashi Vision Inc., FCC ID 2AWWH-CINSAAHA, grant 04/22/2025"
@@ -222,8 +222,9 @@
         "title": "Google Play Version of Xiaomi Home App Will No Longer Support Mainland China Services",
         "publisher": "new.c.mi.com (Xiaomi Community, Xiaomi News)",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2026-06-29",
-        "fetched": false,
+        "fetched": true,
         "quote": "The notice appears in Xiaomi Home version 11.6.602.4004"
       },
       {
@@ -258,6 +259,7 @@
         "title": "XiaoMi/ha_xiaomi_home README (undated; latest release v0.5.0 on 2026-09-28; accessed 2026-12-08)",
         "publisher": "github.com/XiaoMi",
         "type": "github",
+        "owner_report": false,
         "date": "2026-09-28",
         "fetched": true,
         "quote": "As user data in Xiaomi Cloud of different regions is isolated"
@@ -267,6 +269,7 @@
         "title": "XIAOMI products stopped connecting to China mainland server (older, 2024)",
         "publisher": "xiaomi.eu community",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2024-07-30",
         "fetched": true,
         "quote": "got a message that this Hub works only on Chinese Mainland"
@@ -276,6 +279,7 @@
         "title": "These are the mijia Hub Gateway devices Compatible with all servers (older, 2022 with 2023 edits)",
         "publisher": "community.home-assistant.io",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2022-11-20",
         "fetched": true,
         "quote": "This is the Chinese version, please select Mainland China when connecting"
@@ -306,7 +310,7 @@
         "url": "https://www.openhab.org/addons/bindings/mihome/",
         "title": "openHAB Xiaomi Mi Smart Home binding docs (undated, accessed 2026-12-08)",
         "publisher": "openhab.org",
-        "type": "official",
+        "type": "third_party",
         "date": "2026-12-08",
         "fetched": true,
         "quote": "it may appear in Chinese"

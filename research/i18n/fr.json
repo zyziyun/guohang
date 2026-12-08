@@ -128,7 +128,7 @@
         "steps": "Activez le mode LAN Only sur l'imprimante et connectez-vous depuis Bambu Studio avec le code d'accès, sans ouvrir de session. L'impression cloud, la surveillance à distance et l'application mobile ne fonctionneront pas."
       },
       "app": {
-        "summary": "Une machine de région chinoise ne se lie qu'à la version chinoise de Bambu Handy, qui exige un numéro de téléphone de Chine continentale pour l'inscription, alors que l'application globale utilise des comptes par e-mail. Bambu Studio en mode LAN ne demande aucun compte et fonctionne en anglais.",
+        "summary": "Une machine de région chinoise ne se lie qu'à la version chinoise de Bambu Handy. Cette application est une fiche distincte de l'App Store chinois, absente de l'App Store américain, et la page d'inscription de bambulab.cn ne demande qu'un numéro de téléphone et un code SMS, alors que l'application globale utilise des comptes par e-mail. La page de garantie de Bambu, mise à jour en septembre 2026, indique qu'une machine utilisée hors de sa région peut perdre l'impression cloud et le contrôle à distance. Bambu Studio en mode LAN ne demande aucun compte et fonctionne en anglais.",
         "steps": "Au quotidien, utilisez Bambu Studio en mode LAN. Si vous avez besoin de l'application mobile, un propriétaire y est parvenu avec une SIM chinoise capable de recevoir des SMS, un identifiant Apple chinois pour obtenir l'application Handy chinoise, et un partage de connexion sur données mobiles chinoises pendant l'association. Le lien a sauté par la suite."
       },
       "firmware": {
@@ -188,7 +188,7 @@
         "steps": "Activez le mode LAN Only sur l'imprimante et connectez-vous depuis Bambu Studio avec le code d'accès, sans ouvrir de session. L'impression cloud, la surveillance à distance et l'application mobile ne fonctionneront pas."
       },
       "app": {
-        "summary": "Avec le système à deux applications de Bambu, une machine chinoise ne fonctionne qu'avec la Bambu Handy chinoise et un compte lié à un numéro de téléphone chinois. Un projet GitHub pilote une P2S verrouillée par région en LAN avec le Developer Mode. C'est la seule source propre à la P2S.",
+        "summary": "Avec le système à deux applications de Bambu, une machine chinoise ne fonctionne qu'avec le Bambu Handy chinois, une fiche distincte de l'App Store chinois absente de la boutique américaine, et l'inscription sur bambulab.cn ne demande qu'un numéro de téléphone et un code SMS. La page de garantie de Bambu de septembre 2026 indique qu'une machine utilisée hors de sa région peut perdre l'impression cloud et le contrôle à distance hors du réseau local. Aucun témoignage direct d'un propriétaire de P2S chinoise n'a été trouvé. Un outil GitHub pour les P2S verrouillées par région passe par le mode LAN uniquement avec le mode développeur.",
         "steps": "Activez le mode LAN Only sur l'imprimante et connectez-vous depuis Bambu Studio avec le code d'accès, sans ouvrir de session. L'impression cloud, la surveillance à distance et l'application mobile ne fonctionneront pas."
       },
       "firmware": {
@@ -218,7 +218,7 @@
         "steps": "Activez le mode LAN Only sur l'imprimante et connectez-vous depuis Bambu Studio avec le code d'accès, sans ouvrir de session. L'impression cloud, la surveillance à distance et l'application mobile ne fonctionneront pas."
       },
       "app": {
-        "summary": "L'application mobile exige la Bambu Handy chinoise et un numéro chinois, ce qui est peu pratique à l'étranger. Bambu Studio en mode LAN imprime et grave au laser sans problème, même si un utilisateur chinois juge le mode LAN instable sur plusieurs ordinateurs.",
+        "summary": "L'application mobile exige le Bambu Handy chinois, une fiche distincte de l'App Store chinois absente de la boutique américaine, et l'inscription sur bambulab.cn ne demande qu'un numéro de téléphone et un code SMS, ce qui la rend peu pratique à l'étranger. Les propriétaires impriment et gravent au laser sans problème avec Bambu Studio en mode LAN. Un utilisateur chinois qui possède une A1 mini verrouillée par région signale que le mode LAN peut être instable entre plusieurs ordinateurs. Aucun témoignage direct de 2026 sur la H2D n'a été trouvé.",
         "steps": "Activez le mode LAN Only sur l'imprimante et connectez-vous depuis Bambu Studio avec le code d'accès, sans ouvrir de session. L'impression cloud, la surveillance à distance et l'application mobile ne fonctionneront pas."
       },
       "firmware": {
@@ -309,23 +309,23 @@
         "label": "Bandes cellulaires"
       },
       "volte": {
-        "summary": "Les trois opérateurs demandent de vérifier d'abord l'IMEI. Sur les forums, les utilisateurs s'accordent à dire qu'AT&T et Verizon utilisent des listes blanches qui bloquent la plupart des smartphones version chinoise, alors que T-Mobile et la plupart des MVNO les acceptent. La 2G de T-Mobile est coupée : sans VoLTE, vous n'avez que les données et les SMS. Parmi les témoignages de 2025, un OnePlus chinois fonctionne sur T-Mobile et un Xiaomi 15 Ultra chinois échoue sur Visible.",
-        "steps": "Utilisez T-Mobile ou un MVNO basé sur T-Mobile, lancez d'abord la vérification IMEI de l'opérateur, puis confirmez que la VoLTE s'active, testez un vrai appel et activez les appels Wi-Fi.",
+        "summary": "Les trois opérateurs demandent de vérifier d'abord l'IMEI. Sur les forums, les utilisateurs s'accordent à dire qu'AT&T et Verizon utilisent des listes blanches qui bloquent la plupart des smartphones version chinoise, alors que T-Mobile et la plupart des MVNO les acceptent, et les messages de 2026 disent la même chose, dont celui d'un utilisateur qui fait tourner plusieurs téléphones chinois sur T-Mobile. La 2G de T-Mobile est coupée : sans VoLTE, vous n'avez que les données et les SMS. Un Xiaomi 15 Ultra chinois a échoué sur Visible en 2025, et en avril 2026 un utilisateur n'a pas pu activer les appels Wi-Fi sur un téléphone chinois.",
+        "steps": "Utilisez T-Mobile ou un MVNO basé sur T-Mobile, lancez d'abord la vérification IMEI de l'opérateur, puis confirmez que la VoLTE s'active et testez un vrai appel. Essayez aussi les appels Wi-Fi, mais ils ne s'activent pas sur tous les téléphones chinois.",
         "label": "VoLTE et listes blanches des opérateurs"
       },
       "gms": {
-        "summary": "Selon des témoignages de forum de 2025, les Xiaomi, OnePlus, vivo et OPPO version chinoise peuvent installer les services Google sans flasher, à l'exception de Huawei. Android Auto ne fonctionne pas sur les Xiaomi chinois sous HyperOS, mais fonctionne sur les vivo chinois. Les nouveaux Huawei tournent sous HarmonyOS NEXT, qui ne contient aucun code Android, ne fait tourner aucune application Android et n'a pas de services Google.",
+        "summary": "Selon des témoignages de forum de 2025 et 2026, les Xiaomi, OnePlus, vivo et OPPO version chinoise peuvent utiliser les services Google sans flasher, à l'exception de Huawei. En 2026, le propriétaire d'un Xiaomi 17 Ultra chinois utilise les services Google, même si l'entrée Google n'apparaît pas dans les Paramètres. Un témoignage de 2026 indique qu'Android Auto ne fonctionne toujours pas sur les Xiaomi chinois, un message de 2026 dit la même chose des OnePlus chinois, et il fonctionne sur les vivo chinois. Les nouveaux Huawei tournent sous HarmonyOS NEXT, qui ne contient aucun code Android, ne fait tourner aucune application Android et n'a pas de services Google.",
         "steps": "Sur Xiaomi, cherchez 谷歌基础服务, c'est-à-dire « services Google de base », dans les Paramètres, activez-le, puis installez Google Play. La première activation nécessite une connexion qui atteint Google, ce qui fonctionne directement aux États-Unis.",
         "label": "Services Google Play"
       },
       "oneplus_lock": {
-        "summary": "Le témoignage direct vient du forum russe 4PDA, relayé par IT之家 et Android Headlines en février 2023 : un OnePlus 11 chinois a fonctionné environ deux semaines, puis un message a indiqué que les appels étaient restreints dans sa région. Un blog de 2024 affirme que les OnePlus 11, 12, Ace 2 et Ace 3 sont concernés, cite les États-Unis parmi les régions qui déclenchent le blocage et indique que le SAV peut le lever sur présentation de la facture. Aucun témoignage direct de 2025 ou 2026 n'a été trouvé pour les OnePlus 13 ou 15 aux États-Unis.",
+        "summary": "Le verrouillage existe bien et se déclenche encore en 2026. Il a été signalé pour la première fois sur un OnePlus 11 chinois en février 2023, et en 2026 des propriétaires de OnePlus 15 chinois au Népal et au Bangladesh ont indiqué que les appels se sont bloqués au bout de quelques jours, alors que les données et les SMS fonctionnaient toujours. Un blog de 2024 place les États-Unis parmi les régions déclencheuses et indique que le service après-vente peut déverrouiller sur présentation de la facture. Aucun témoignage de 2026 aux États-Unis n'a été trouvé. En mai 2025, un utilisateur américain disait que son OnePlus 13 chinois n'avait posé aucun problème jusque-là.",
         "steps": "Activez le téléphone en Chine avec une SIM chinoise avant de partir. Composez *#*#3932433284#*#* pour vérifier l'état : 1 signifie verrouillé, 2 déverrouillé. S'il est verrouillé, contactez le service officiel avec la facture.",
         "label": "Verrouillage régional des appels sur la ROM chinoise OnePlus"
       },
       "account": {
-        "summary": "Aucune source fiable n'indique qu'un Xiaomi version chinoise exige un numéro +86 pour la configuration. La friction est ailleurs. OnePlus déclare que ses exemplaires chinois ne s'activent qu'en Chine continentale, et des utilisateurs disent qu'il faut une SIM chinoise pendant environ 48 heures. Le déverrouillage du bootloader d'un Xiaomi chinois ne peut pas se faire avec un compte Xiaomi international et impose des conditions liées au niveau du compte sur la communauté Xiaomi. Les services Google n'exigent qu'une connexion qui atteint Google.",
-        "steps": "Activez un OnePlus en Chine avec une SIM chinoise avant de l'emporter. Si vous comptez flasher un Xiaomi, déverrouillez d'abord le bootloader en Chine avec un compte chinois.",
+        "summary": "Aucune source fiable n'indique qu'un Xiaomi chinois a besoin d'un numéro +86 pour être configuré. Les difficultés sont ailleurs : OnePlus précise que ses modèles chinois ne s'activent qu'en Chine continentale, et des utilisateurs disent qu'il faut une SIM chinoise pendant environ 48 heures. Le déverrouillage du bootloader d'un Xiaomi chinois ne peut pas se faire avec un compte Xiaomi international. Selon IT之家, depuis juillet 2026, déverrouiller le bootloader d'un OnePlus chinois exige aussi un compte avec vérification d'identité et faciale et un numéro de téléphone associé. Les services Google demandent seulement une connexion qui atteint Google.",
+        "steps": "Activez le OnePlus en Chine avec une SIM chinoise avant de l'emporter. Si vous comptez flasher un Xiaomi ou un OnePlus, déverrouillez d'abord le bootloader en Chine avec un compte chinois.",
         "label": "Numéro +86 et comptes chinois"
       },
       "warranty": {

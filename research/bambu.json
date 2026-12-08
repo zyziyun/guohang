@@ -24,6 +24,7 @@
         "title": "Bambu Lab Region Lock (China), post 77",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-08-13",
         "fetched": true,
         "quote": "Hello, how about a1 combo? I cannot log in as well."
@@ -33,6 +34,7 @@
         "title": "Bambu Lab Region Lock (China), post 97",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-02-02",
         "fetched": true,
         "quote": "Inserted a Chinese SIM card to my phone."
@@ -42,6 +44,7 @@
         "title": "Bambu Lab Region Lock (China), post 98",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-02-03",
         "fetched": true,
         "quote": "Still able to connect to my A1 by LAN."
@@ -52,10 +55,10 @@
     "product": "bambu-a1",
     "row": "app",
     "status": "works_with_steps",
-    "confirm_count": 2,
-    "last_date": "2025-02-03",
-    "summary_zh": "国行机只能绑定中国版 Bambu Handy，注册要中国大陆手机号，国际版 App 用邮箱账号，两者不互通。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。",
-    "summary_en": "A China-region unit only binds to the China version of Bambu Handy, which registers with a mainland phone number, while the global app uses email accounts. Bambu Studio in LAN mode needs no account and runs in English.",
+    "confirm_count": 4,
+    "last_date": "2026-12-02",
+    "summary_zh": "国行机只能绑定中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区 App Store 搜不到；bambulab.cn 注册页只要手机号和短信验证码，国际版 App 用邮箱账号，两者不互通。拓竹2026年9月更新的保修政策写明跨区机器可能用不了云打印和远程控制。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。",
+    "summary_en": "A China-region unit only binds to the China version of Bambu Handy. That app is a separate China App Store listing that is not on the US App Store, and the bambulab.cn sign-up page asks only for a phone number and SMS code, while the global app uses email accounts. Bambu's warranty page, updated September 2026, says cross-region units may lose cloud printing and remote control. Bambu Studio in LAN mode needs no account and runs in English.",
     "steps_zh": "日常用 Bambu Studio 局域网模式。确实要用手机 App 的话，需要能收短信的中国手机号、中国区 Apple ID 下载中国版 Bambu Handy，并且绑定时用中国手机流量给打印机开热点；一位车主这样做成功过，但之后又断开。",
     "steps_en": "Use Bambu Studio in LAN mode day to day. If you need the phone app, one owner made it work with a Chinese SIM that receives SMS, a China Apple ID to get the China Handy app, and a hotspot on Chinese mobile data while binding; the link later dropped.",
     "sources": [
@@ -64,6 +67,7 @@
         "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-03-07",
         "fetched": true,
         "quote": "can only be bound to the Chinese version of the APP"
@@ -73,6 +77,7 @@
         "title": "Bambu Lab Region Lock (China), post 97",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-02-02",
         "fetched": true,
         "quote": "Download the Chinese version of the Bambu Handy."
@@ -82,9 +87,37 @@
         "title": "Bambu Lab Region Lock (China), post 98",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-02-03",
         "fetched": true,
         "quote": "Still able to connect to my A1 by LAN."
+      },
+      {
+        "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
+        "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-02",
+        "fetched": true,
+        "quote": "远程控制Bambu Lab（拓竹）打印机"
+      },
+      {
+        "url": "https://bambulab.cn/zh-cn/sign-up",
+        "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
+        "publisher": "bambulab.cn",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "手机号码* 验证码* 发送验证码"
+      },
+      {
+        "url": "https://bambulab.com/en/policies/warranty",
+        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+        "publisher": "bambulab.com",
+        "type": "official",
+        "date": "2026-09-22",
+        "fetched": true,
+        "quote": "the inability to use features such as cloud printing, remote control printing"
       }
     ]
   },
@@ -122,6 +155,7 @@
         "title": "Bambu Lab Region Lock (China), post 87",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2024-12-22",
         "fetched": true,
         "quote": "A1 with AMS lite, update both, the printer is 01.04.00.00 now"
@@ -131,6 +165,7 @@
         "title": "Bambu Lab Region Lock (China), post 98",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-02-03",
         "fetched": true,
         "quote": "The A1 is updated to the newest firmware"
@@ -179,7 +214,7 @@
         "url": "https://fccid.io/2A6J8-PF002A",
         "title": "FCC ID 2A6J8-PF002A - A1",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2026-02-17",
         "fetched": true,
         "quote": "Original Equipment 2023-12-14"
@@ -189,6 +224,7 @@
         "title": "Bambu Lab Region Lock (China), post 97",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-02-02",
         "fetched": true,
         "quote": "Connected my A1 to my home Wifi"
@@ -258,6 +294,7 @@
         "title": "Bambu Lab Region Lock (China), post 55",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2024-04-19",
         "fetched": true,
         "quote": "Newer version also lock IP too"
@@ -267,6 +304,7 @@
         "title": "P1P from China is region limited, post 18 (P1S owner in China)",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-04-02",
         "fetched": true,
         "quote": "you can’t connect/bind to the printer with the global version of the App"
@@ -276,6 +314,7 @@
         "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
         "publisher": "github.com",
         "type": "github",
+        "owner_report": false,
         "date": "2026-09-02",
         "fetched": true,
         "quote": "a global bambulab.com account cannot bind the printer"
@@ -285,6 +324,7 @@
         "title": "Bambu Lab Region Lock (China), post 35",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-01-04",
         "fetched": true,
         "quote": "contacting their Chinese support they indicated to me that even a VPN wouldn’t allow"
@@ -307,6 +347,7 @@
         "title": "P1P from China is region limited, post 18",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-04-02",
         "fetched": true,
         "quote": "the Chinese version of the App registers via a Chinese phone number"
@@ -316,6 +357,7 @@
         "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
         "publisher": "github.com",
         "type": "github",
+        "owner_report": false,
         "date": "2026-09-02",
         "fetched": true,
         "quote": "a global bambulab.com account cannot bind the printer"
@@ -325,6 +367,7 @@
         "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-03-07",
         "fetched": true,
         "quote": "can only be bound to the Chinese version of the APP"
@@ -347,6 +390,7 @@
         "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
         "publisher": "github.com",
         "type": "github",
+        "owner_report": true,
         "date": "2026-09-02",
         "fetched": true,
         "quote": "中國版與全球版 P1 韌體是同一份檔案"
@@ -365,6 +409,7 @@
         "title": "Bambu Lab Region Lock (China), post 56",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2024-04-19",
         "fetched": true,
         "quote": "my P1S now updated to 01.05.02"
@@ -383,6 +428,7 @@
         "title": "Bambu Lab Region Lock (China), post #105",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-10-12",
         "fetched": true,
         "quote": "this is a way that can update your p1s."
@@ -425,7 +471,7 @@
         "url": "https://fccid.io/2A6J8-PF001S",
         "title": "FCC ID 2A6J8-PF001S - P1P,P1S",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2026-02-12",
         "fetched": true,
         "quote": "FCC ID 2A6J8-PF001S P1P,P1S"
@@ -435,6 +481,7 @@
         "title": "Bambu Lab Region Lock (China), post 32",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2024-01-02",
         "fetched": true,
         "quote": "I am still able to use the Local LAN option"
@@ -444,6 +491,7 @@
         "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
         "publisher": "github.com",
         "type": "github",
+        "owner_report": true,
         "date": "2026-09-02",
         "fetched": true,
         "quote": "不需帳號、不需雲端、不需退出 LAN-only"
@@ -513,6 +561,7 @@
         "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
         "publisher": "github.com",
         "type": "github",
+        "owner_report": false,
         "date": "2026-04-19",
         "fetched": true,
         "quote": "bypasses the restrictions of region-locked (Chinese variant) firmwares"
@@ -523,10 +572,10 @@
     "product": "bambu-p2s",
     "row": "app",
     "status": "works_with_steps",
-    "confirm_count": 1,
-    "last_date": "2026-04-19",
-    "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy 和中国手机号账号。P2S 有人在锁区机上用局域网和开发者模式控制打印，这部分证据只有一个来源。",
-    "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy and a Chinese phone number account. One GitHub project controls a region-locked P2S over LAN with Developer Mode; that is the only P2S-specific source.",
+    "confirm_count": 3,
+    "last_date": "2026-12-02",
+    "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹2026年9月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 车主的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。",
+    "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code. Bambu's September 2026 warranty page says cross-region units may lose cloud printing and remote control outside the local network. No first-hand report from a China P2S owner was found; one GitHub tool for region-locked P2S units runs over LAN Only mode with Developer Mode.",
     "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
     "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
     "sources": [
@@ -535,6 +584,7 @@
         "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2024-03-07",
         "fetched": true,
         "quote": "can only be bound to the Chinese version of the APP"
@@ -544,9 +594,37 @@
         "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
         "publisher": "github.com",
         "type": "github",
+        "owner_report": false,
         "date": "2026-04-19",
         "fetched": true,
         "quote": "Enable **LAN Only Mode** (Note the IP address and Access Code)."
+      },
+      {
+        "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
+        "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-02",
+        "fetched": true,
+        "quote": "远程控制Bambu Lab（拓竹）打印机"
+      },
+      {
+        "url": "https://bambulab.cn/zh-cn/sign-up",
+        "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
+        "publisher": "bambulab.cn",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "手机号码* 验证码* 发送验证码"
+      },
+      {
+        "url": "https://bambulab.com/en/policies/warranty",
+        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+        "publisher": "bambulab.com",
+        "type": "official",
+        "date": "2026-09-22",
+        "fetched": true,
+        "quote": "the inability to use features such as cloud printing, remote control printing"
       }
     ]
   },
@@ -626,7 +704,7 @@
         "url": "https://fccid.io/2A6J8-PF004U",
         "title": "FCC ID 2A6J8-PF004U - 3D Printer with 2.4G Wi-Fi and 5G Wi-Fi",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2025-11-18",
         "fetched": true,
         "quote": "3D Printer with 2.4G Wi-Fi and 5G Wi-Fi"
@@ -636,6 +714,7 @@
         "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
         "publisher": "github.com",
         "type": "github",
+        "owner_report": false,
         "date": "2026-04-19",
         "fetched": true,
         "quote": "bypasses the restrictions of region-locked (Chinese variant) firmwares"
@@ -708,6 +787,7 @@
         "title": "Verdict - China Locked H2D vs Global, post 1",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-08-26",
         "fetched": true,
         "quote": "I ended up convincing an Alibaba seller to lend me his number"
@@ -717,6 +797,7 @@
         "title": "H2D update URL sniffing, post 3",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-05-06",
         "fetched": true,
         "quote": "All chinese models are region locked, i cant bind my acc without Chinese number"
@@ -726,6 +807,7 @@
         "title": "H2D update URL sniffing, post 9",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-05-20",
         "fetched": true,
         "quote": "Most VPN providers only offer servers in Hong Kong, not in Mainland China."
@@ -736,10 +818,10 @@
     "product": "bambu-h2d",
     "row": "app",
     "status": "works_with_steps",
-    "confirm_count": 2,
-    "last_date": "2025-08-27",
-    "summary_zh": "手机 App 要中国版 Bambu Handy 加中国手机号，海外基本用不了。Bambu Studio 局域网模式可以正常打印和激光雕刻，但有中国用户反映多台电脑切换时局域网连接不稳定。",
-    "summary_en": "The phone app needs the China Bambu Handy and a Chinese number, which is impractical abroad. Bambu Studio in LAN mode prints and laser engraves fine, though one Chinese user reports LAN mode is flaky across multiple computers.",
+    "confirm_count": 5,
+    "last_date": "2026-12-02",
+    "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。车主用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到2026年的 H2D 一手记录。",
+    "summary_en": "The phone app needs the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code, so it is impractical abroad. Owners print and laser engrave fine with Bambu Studio in LAN mode. A Chinese user with a region-locked A1 mini says LAN mode can be flaky across several computers. No 2026 first-hand H2D report was found.",
     "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
     "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
     "sources": [
@@ -748,6 +830,7 @@
         "title": "Verdict - China Locked H2D vs Global, post 1",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-08-26",
         "fetched": true,
         "quote": "started printing on the H2D using LAN mode"
@@ -757,6 +840,7 @@
         "title": "Verdict - China Locked H2D vs Global, post 4",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-08-27",
         "fetched": true,
         "quote": "whether or not the LAN mode works on another computer is just a huge “maybe”"
@@ -766,9 +850,37 @@
         "title": "H2D full offline use, post 1",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-05-02",
         "fetched": true,
         "quote": "Bambu Cloud and Handy app doesn’t work obviously"
+      },
+      {
+        "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
+        "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-02",
+        "fetched": true,
+        "quote": "远程控制Bambu Lab（拓竹）打印机"
+      },
+      {
+        "url": "https://bambulab.cn/zh-cn/sign-up",
+        "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
+        "publisher": "bambulab.cn",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "手机号码* 验证码* 发送验证码"
+      },
+      {
+        "url": "https://bambulab.com/en/policies/warranty",
+        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+        "publisher": "bambulab.com",
+        "type": "official",
+        "date": "2026-09-22",
+        "fetched": true,
+        "quote": "the inability to use features such as cloud printing, remote control printing"
       }
     ]
   },
@@ -788,6 +900,7 @@
         "title": "H2D full offline use, post 1",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-05-02",
         "fetched": true,
         "quote": "Offline update is not supported right now and it is confirmed by the support."
@@ -797,6 +910,7 @@
         "title": "Firmware version v01.01.04.00 is now available, post 13",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-06-30",
         "fetched": true,
         "quote": "Finally I can update"
@@ -806,6 +920,7 @@
         "title": "Verdict - China Locked H2D vs Global, post 1",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-08-26",
         "fetched": true,
         "quote": "they made new updates available via USB after a month"
@@ -875,7 +990,7 @@
         "url": "https://fccid.io/2A6J8-PF003D",
         "title": "FCC ID 2A6J8-PF003D - H2D",
         "publisher": "fccid.io",
-        "type": "official",
+        "type": "third_party",
         "date": "2025-03-26",
         "fetched": true,
         "quote": "FCC ID 2A6J8-PF003D H2D"
@@ -885,6 +1000,7 @@
         "title": "Verdict - China Locked H2D vs Global, post 1",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-08-26",
         "fetched": true,
         "quote": "started printing on the H2D using LAN mode"
@@ -894,6 +1010,7 @@
         "title": "H2D full offline use, post 1",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": true,
         "date": "2025-05-02",
         "fetched": true,
         "quote": "Other than that, it’s been perfect"
@@ -941,6 +1058,7 @@
         "title": "Verdict - China Locked H2D vs Global, post 4",
         "publisher": "forum.bambulab.com",
         "type": "forum_dp",
+        "owner_report": false,
         "date": "2025-08-27",
         "fetched": true,
         "quote": "Let alone warranties."
