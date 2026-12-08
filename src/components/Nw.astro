@@ -1,0 +1,6 @@
+---
+/** Renders text with every ISO date kept on one line, so 2026-12-01 never splits at a hyphen. */
+interface Props { text?: string | null | false }
+const parts = (Astro.props.text || '').split(/(\d{4}-\d{2}(?:-\d{2})?)/);
+---
+{parts.map((t, i) => (i % 2 ? <span class="nw">{t}</span> : t))}

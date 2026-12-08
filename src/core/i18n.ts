@@ -24,15 +24,40 @@ export function plural(group: Record<string, string>, base: string, n: number, l
 
 export const localePath = (l: Locale, path: string) => `/${l}${path}`;
 
-/** Meta descriptions over ~155 characters get cut by search engines; cut at a word or clause boundary instead. */
-export function clip(input: string, max = 155): string {
-  // Keep "EE. UU." together so a cut never strands "EE." at the end.
-  const text = input.replace(/EE\. UU\./g, 'EE.\u00a0UU.');
+/** Splits text into sentences. "EE. UU." stays inside its sentence, and "120 V." ends one only before a space. */
+export function sentences(input: string): string[] {
+  const text = input.replace(/EE\. UU\./g, 'EE\u0001\u00a0UU\u0001');
+  const parts = text.match(/[^.。!?！？]*(?:[。！？]+|[.!?]+(?=[ \n\t]|$)|$)/g) ?? [text];
+  // Rejoin pieces that ended on a period not followed by a space, such as "3.5" or "v1.2".
+  const out: string[] = [];
+  let buf = '';
+  for (const x of parts) {
+    buf += x;
+    if (/[。！？.!?]$/.test(buf) || x === '') { if (buf.trim()) out.push(buf.trim().replace(/\u0001/g, '.')); buf = ''; }
+  }
+  if (buf.trim()) out.push(buf.trim().replace(/\u0001/g, '.'));
+  return out.length ? out : [input];
+}
+
+/** The leading whole sentences of a text that fit in max characters, or '' when not even the first one fits. */
+export function fitSentences(input: string, l: Locale, max = 155): string {
+  let fit = '';
+  for (const x of sentences(input)) {
+    const next = fit ? `${fit}${l === 'zh' ? '' : ' '}${x}` : x;
+    if (next.length > max) break;
+    fit = next;
+  }
+  return fit;
+}
+
+/** Meta descriptions over ~155 characters get cut by search engines; cut at a sentence, else a word or clause boundary. */
+export function clip(input: string, max = 155, l: Locale = 'en'): string {
+  const text = input;
   if (text.length <= max) return text;
+  // Prefer ending on a full sentence when it keeps at least 45% of the budget.
+  const whole = fitSentences(text, l, max);
+  if (whole.length >= max * 0.45) return whole;
   const cut = text.slice(0, max);
-  // Prefer ending on a full sentence when one ends in the last 45% of the budget.
-  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('? '), cut.lastIndexOf('？'), cut.lastIndexOf('! '));
-  if (sentence > max * 0.2) return cut.slice(0, sentence + 1).trim();
   const i = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('，'), cut.lastIndexOf('。'), cut.lastIndexOf(','), cut.lastIndexOf('、'));
   return cut.slice(0, i > max * 0.6 ? i : max).replace(/[\s,，、。.;；:：]+$/, '') + '…';
 }

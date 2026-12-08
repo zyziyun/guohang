@@ -232,3 +232,6 @@ h1{text-wrap:pretty}
 .near-note{margin:12px 0 0;font-weight:700;color:var(--ink)}
 
 .facts a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
+/* Chinese headings break only at spaces or punctuation, so 美国, 国行带回美国 and a model name stay whole. */
+:lang(zh) :is(h1, h2, h3){word-break:keep-all;overflow-wrap:anywhere}
+.nw, .d, .card .date{white-space:nowrap}

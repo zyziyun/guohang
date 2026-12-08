@@ -8,7 +8,7 @@ import tokens from '../core/tokens.json';
 interface Props { lang: Locale; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string; ogImage?: string }
 const { lang, title, description: rawDesc, path, jsonLd = [], noindex = false, current, ogImage } = Astro.props;
 const s = m(lang);
-const description = clip(rawDesc);
+const description = clip(rawDesc, 155, lang);
 const abs = (l: Locale) => new URL(localePath(l, path), SITE.url).toString();
 const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
 ---
@@ -86,6 +86,13 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
       const d = document.querySelector<HTMLDetailsElement>('details.langs[open]');
       if (e.key === 'Escape' && d) { d.open = false; d.querySelector('summary')?.focus(); }
     });
+    // A click or focus outside the open menu closes it.
+    const closeLangs = (t: EventTarget | null) => {
+      const d = document.querySelector<HTMLDetailsElement>('details.langs[open]');
+      if (d && !(t instanceof Node && d.contains(t))) d.open = false;
+    };
+    document.addEventListener('click', (e) => closeLangs(e.target));
+    document.addEventListener('focusin', (e) => closeLangs(e.target));
     document.querySelectorAll<HTMLAnchorElement>('[data-setlang]').forEach((a) => a.addEventListener('click', () => {
       document.cookie = `lang=${a.dataset.setlang};path=/;max-age=31536000;samesite=lax`;
     }));

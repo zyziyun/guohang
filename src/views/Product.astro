@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProduct, products, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, fmtDate, fmtMoney, localizeDates, localToday, type Locale } from '../core/i18n';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, localizeDates, localToday, fitSentences, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
 const hasEmail = !isPlaceholder(REPORT.email);
@@ -18,9 +19,7 @@ const same = products.filter((x) => x.group === p.group && x.slug !== slug);
 const others = [...same, ...products.filter((x) => x.group !== p.group)].slice(0, Math.max(3, same.length));
 const tldr = pTldr(p, lang);
 // Whole sentences of the summary that fit a search snippet, otherwise the verdict counts, so nothing is cut mid-clause.
-const sentences = tldr.match(/[^.。!?！？]+(?:[.。!?！？]+|$)/g)?.map((x) => x.trim()) ?? [tldr];
-let fit = '';
-for (const x of sentences) { const next = fit ? `${fit}${lang === 'zh' ? '' : ' '}${x}` : x; if (next.length > 155) break; fit = next; }
+const fit = fitSentences(tldr, lang);
 const t = tally(p);
 const desc = fit.length >= 60 ? fit : fmt(isTopic(p) ? P.metaDescTopic : P.metaDesc, { name, w: t.works, s: t.works_with_steps + t.mixed, x: t.no, u: t.unknown });
 const ld = [faqJsonLd(p, lang), {
@@ -40,22 +39,22 @@ const R = s.report;
   <div class="phead">
     <div>
       <h1>{productH1(p, lang)}</h1>
-      <p class="sub">{tldr}</p>
+      <p class="sub"><Nw text={tldr} /></p>
     </div>
     <dl class="facts">
       {p.cn_price && <div><dt>{P.priceCn}</dt><dd><a href={p.cn_price.url} rel="nofollow noopener">{fmtMoney(p.cn_price.amount, 'CNY', lang)}</a></dd></div>}
       {p.us_price && <div><dt>{P.priceUs}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{fmtMoney(p.us_price.amount, 'USD', lang)}{p.us_price.sale ? ', ' + fmt(P.sale, { p: fmtMoney(p.us_price.sale, 'USD', lang) }) : ''}</a></dd></div>}
-      {p.launch_date && <div><dt>{P.launched}</dt><dd>{fmtDate(p.launch_date, lang)}</dd></div>}
-      <div><dt>{P.newest}</dt><dd>{fmtDate(p.newest_source, lang)}</dd></div>
-      <div><dt>{P.checked}</dt><dd>{fmtDate(SITE.lastReviewed, lang)}</dd></div>
+      {p.launch_date && <div><dt>{P.launched}</dt><dd class="nw">{fmtDate(p.launch_date, lang)}</dd></div>}
+      <div><dt>{P.newest}</dt><dd class="nw">{fmtDate(p.newest_source, lang)}</dd></div>
+      <div><dt>{P.checked}</dt><dd class="nw">{fmtDate(SITE.lastReviewed, lang)}</dd></div>
     </dl>
   </div>
 
   {note && (
     <section class="note">
       <h2>{note.title}</h2>
-      {note.body.map((para) => <p>{localizeDates(para, lang)}</p>)}
-      <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · {fmtDate(l.date, lang)}</li>)}</ul>
+      {note.body.map((para) => <p><Nw text={localizeDates(para, lang)} /></p>)}
+      <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · <span class="nw">{fmtDate(l.date, lang)}</span></li>)}</ul>
     </section>
   )}
 
@@ -66,21 +65,21 @@ const R = s.report;
         <h3><StatusIcon status={r.status} />{rowLabel(p, r, lang)}</h3>
         <div class={`verdict t-${r.status}`}>
           <span class="short">{shortLabel(r.status, lang)}</span>
-          {r.status !== 'unknown' && <span class="long">{statusLabel(r, lang)}</span>}
-          <span class="ev">{evidenceLine(r, lang, SITE.lastReviewed)}</span>
+          {r.status !== 'unknown' && <span class="long"><Nw text={statusLabel(r, lang)} /></span>}
+          <span class="ev"><Nw text={evidenceLine(r, lang, SITE.lastReviewed)} /></span>
           {r.inferred && <span class="tag-inf">{P.inferred}</span>}
           {needsRecheck(r, SITE.lastReviewed) && <span class="tag-inf tag-re">{P.recheck}</span>}
         </div>
         <div class="evidence">
-          <p>{tx.summary}</p>
+          <p><Nw text={tx.summary} /></p>
           {r.status === 'unknown' && r.sources.length > 0 && <p class="why-unk">{P.unknownWhy}</p>}
           {r.inferred && r.inferred_basis && <p class="inf-note">{(P.inferredNotes as Record<string, string>)[r.inferred_basis]}</p>}
-          {tx.steps && <details class="steps-d" open><summary>{P.steps}</summary><div class="steps">{tx.steps}</div></details>}
+          {tx.steps && <details class="steps-d" open><summary>{P.steps}</summary><div class="steps"><Nw text={tx.steps} /></div></details>}
           {r.sources.length > 0 && (
             <details class="src"><summary>{fmt(plural(P as Record<string, string>, 'sources', r.sources.length, lang), { n: r.sources.length })}</summary>
               <ol class="srclist">{r.sources.map((x) => (
                 <li><a href={x.url} rel="nofollow noopener">{x.title}</a>
-                  <span class="m">{x.publisher} · {x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })}{!x.fetched && ` · ${P.notFetched}`}{x.context && ` · ${P.contextSrc}`}</span>
+                  <span class="m">{x.publisher} · <Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && ` · ${P.notFetched}`}{x.context && ` · ${P.contextSrc}`}</span>
                   {x.quote && <q lang={/[一-鿿]/.test(x.quote) ? 'zh-CN' : 'en'}>{x.quote}</q>}</li>
               ))}</ol>
             </details>
