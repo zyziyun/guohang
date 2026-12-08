@@ -34,7 +34,7 @@ h1{font-size:48px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
 .search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
 .no-hit{display:none;color:var(--mute);margin-top:12px}
 
-.lead-card{background:var(--bg);border-radius:var(--r);padding:24px}
+.lead-card{background:var(--bg);border-radius:var(--r);padding:24px;min-width:0}
 .lead-card h2{font-size:26px;margin:4px 0 6px;line-height:1.3}
 .lead-card .why{color:var(--mute);margin:0 0 14px;font-size:calc(var(--fs) - 1px)}
 .rowlist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
@@ -196,7 +196,9 @@ details.src[open] summary::before{content:"－"}
 
 .evidence,.rowcard h3,.verdict{overflow-wrap:anywhere;min-width:0}
 .prose ul li a{display:inline-flex;min-height:48px;align-items:center}
-.rowlist li{flex-wrap:wrap}.rowlist .name{flex:1 1 9em}.rowlist .v{text-align:right;margin-left:auto}
+.rowlist .name{flex:1 1 0;min-width:0}.rowlist .v{flex:none;text-align:right}
+/* On phones the lead card keeps each verdict beside its row; the dates stay on the product page. */
+@media(max-width:480px){.lead-card{padding:18px}.rowlist li{padding:8px 12px}.rowlist .v .d{display:none}}
 
 .tag-re{background:var(--no-bg);color:var(--no)}
 .why-unk{color:var(--mute);font-size:calc(var(--fs) - 1px)}
@@ -224,7 +226,7 @@ details.src[open] summary::before{content:"－"}
 
 /* The hidden attribute must win over component display rules such as .pill-link. */
 [hidden]{display:none!important}
-h1{text-wrap:pretty}
+h1{text-wrap:balance}
 /* Hero title phrases wrap as units, so 美国 or a clause never splits across lines. */
 .phrase{display:inline-block}
 

@@ -80,6 +80,7 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
   await page.fill('#q', 'iPhone 17 国行');
   await expect(page.locator('#nohit a[href*="kimovil"]')).toBeVisible();
+  await expect(page.locator('#grid .pcard:visible')).toHaveAttribute('href', /cn-phone-us/);
   await page.fill('#q', '小米 15');
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
   await expect(page.locator('#grid .pcard:visible')).toHaveAttribute('href', /cn-phone-us/);
@@ -90,6 +91,7 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await expect(page.locator('#near')).toBeVisible();
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
   await page.fill('#q', 'H2D 电压');
+  await expect(page.locator('#near')).toBeHidden();
   await expect(page.locator('#grid .pcard:visible[href*="bambu-h2d"]')).toHaveCount(1);
   await expect(page.locator('#nohit a[href$="/voltage/"]')).toBeVisible();
   await page.fill('#q', '220v 电饭煲');
@@ -251,3 +253,28 @@ test('the language menu closes on an outside click', async ({ page }) => {
   await page.locator('main h1').click();
   await expect(page.locator('details.langs')).not.toHaveAttribute('open', '');
 });
+
+for (const w of [375, 1440]) {
+  test(`dates and counts never split across lines in en, fr and es at ${w}px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    for (const path of ['/en/p/bambu-a1/', '/fr/p/bambu-a1/', '/es/p/dji-pocket-4/']) {
+      await page.goto(path);
+      await page.locator('details.src').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
+      const split = await page.evaluate(() => {
+        const bad: string[] = [];
+        const re = /\b(?:[A-Z][a-zé]{2,4}\.?|\d{1,2}\s[a-zé]{3,5}\.?)\s\d{1,2},?\s\d{4}|\d{1,2}\s[a-zé]{3,5}\.?\s\d{4}|\d+\s[a-zé]+\s?(?:sources?|pages?|reports?|fuentes?|páginas?|relatos?|retours?)/gi;
+        const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+        const r = document.createRange();
+        while (walk.nextNode()) {
+          const n = walk.currentNode as Text;
+          for (const mt of n.data.matchAll(re)) {
+            r.setStart(n, mt.index!); r.setEnd(n, mt.index! + mt[0].length);
+            if (r.getClientRects().length > 1 && new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) bad.push(mt[0]);
+          }
+        }
+        return bad;
+      });
+      expect(split, path).toEqual([]);
+    }
+  });
+}

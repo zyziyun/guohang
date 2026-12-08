@@ -63,7 +63,7 @@ const ld = [
     {ordered.map((p, i, arr) => <ProductCard p={p} lang={lang} anchor={arr.findIndex((x) => x.group === p.group) === i ? `g-${p.group}` : undefined} />)}
   </div>
   <script>
-    import { matches, nearest, isPhoneQuery, isCnPhoneQuery, isDroneQuery, isVoltageQuery } from '../core/search';
+    import { matches, nearest, isPhoneQuery, isCnPhoneQuery, isDroneQuery, isVoltageQuery, stripVoltage } from '../core/search';
     const q = document.getElementById('q') as HTMLInputElement | null;
     const cards = [...document.querySelectorAll<HTMLElement>('#grid .pcard')];
     const nohit = document.getElementById('nohit')!;
@@ -82,21 +82,22 @@ const ld = [
     q?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !jump.hidden) { e.preventDefault(); toGrid(); } });
     q?.addEventListener('input', () => {
       const v = q.value.trim();
+      // A voltage query matches on its other words, so "H2D 电压" is a full match for H2D.
+      const isVolt = isVoltageQuery(v);
+      const mq = isVolt ? stripVoltage(v) : v;
       let n = 0;
       for (const c of cards) {
-        const hit = !v || matches(c.dataset.search || '', v);
+        const hit = !v || (mq !== '' && matches(c.dataset.search || '', mq));
         c.style.display = hit ? '' : 'none';
         if (hit) n++;
       }
-      // A China phone model we do not list still lands on the China-phone page.
-      if (!n && phoneCard && isCnPhoneQuery(v)) { phoneCard.style.display = ''; n = 1; }
+      // Any phone query, a China model or an iPhone, lands on the China-phone page.
+      if (!n && phoneCard && (isCnPhoneQuery(v) || isPhoneQuery(v))) { phoneCard.style.display = ''; n = 1; }
       const isDrone = !n && isDroneQuery(v);
-      const isVolt = isVoltageQuery(v);
       // Nothing matches every word: show the pages that match any word, marked as the closest.
-      // A voltage query such as "H2D 电压" gets both the closest page and the voltage link.
       let isNear = false;
       if (!n && v && !isDrone) {
-        const idx = nearest(cards.map((c) => c.dataset.search || ''), v);
+        const idx = nearest(cards.map((c) => c.dataset.search || ''), mq || v);
         for (const i of idx) cards[i].style.display = '';
         n = idx.length; isNear = n > 0;
       }

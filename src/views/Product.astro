@@ -4,7 +4,7 @@ import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProduct, products, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, fmtDate, fmtMoney, localizeDates, localToday, fitSentences, type Locale } from '../core/i18n';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, localizeDates, fitSentences, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
 const hasEmail = !isPlaceholder(REPORT.email);

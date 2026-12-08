@@ -38,6 +38,10 @@ export const isDroneQuery = (q: string) => /无人机|航拍|drone|dron|mavic|av
 /** Voltage, plug and appliance words. These go to the voltage page. */
 export const isVoltageQuery = (q: string) => /电压|伏|\b(110|120|220)\s*v\b|volt|变压|转换插头|插头|插座|电饭煲|电器|吹风机|rice cooker|hair dryer|appliance|plug|tension|voltaje|enchufe|prise/i.test(q);
 
+const VOLTAGE_WORDS = /电压|伏|\b(110|120|220)\s*v\b|volts?|voltage|变压|转换插头|插头|插座|电饭煲|电器|吹风机|rice cooker|hair dryer|appliance|plug|tension|voltaje|enchufe|prise/gi;
+/** The query without its voltage words, so "H2D 电压" matches the H2D page in full. */
+export const stripVoltage = (q: string) => q.replace(VOLTAGE_WORDS, ' ').replace(/\s+/g, ' ').trim();
+
 /** Cards that match at least one meaningful word, used as "closest pages" when nothing matches every word. */
 export function nearest(haystacks: string[], query: string): number[] {
   const ts = tokens(query).filter((t) => !/^\d+$/.test(t) && t.length >= 2);
