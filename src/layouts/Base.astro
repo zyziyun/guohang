@@ -1,43 +1,38 @@
 ---
-import '@radix-ui/colors/slate.css';
-import '@radix-ui/colors/teal.css';
-import '@radix-ui/colors/green.css';
-import '@radix-ui/colors/amber.css';
-import '@radix-ui/colors/red.css';
+import '../styles/tokens.css';
 import '../styles/global.css';
 import { SITE, ANALYTICS, TOOLBOX, SOCIAL } from '../config/site';
-import { t, href, altPath } from '../i18n/ui';
-import type { Lang } from '../lib/evidence';
+import { m, LOCALES, localePath, type Locale } from '../core/i18n';
 
-interface Props { lang: Lang; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string }
-const { lang, title, description, path, jsonLd = [], noindex = false, current } = Astro.props;
-const s = t(lang);
-const canonical = new URL(href(lang, path), SITE.url).toString();
-const zhUrl = new URL(href('zh', path), SITE.url).toString();
-const enUrl = new URL(href('en', path), SITE.url).toString();
-const og = new URL('/og.png', SITE.url).toString();
+interface Props { lang: Locale; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string; ogImage?: string }
+const { lang, title, description, path, jsonLd = [], noindex = false, current, ogImage = '/og.png' } = Astro.props;
+const s = m(lang);
+const abs = (l: Locale) => new URL(localePath(l, path), SITE.url).toString();
+const og = new URL(ogImage, SITE.url).toString();
 ---
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<html lang={s.meta.htmlLang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-  <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
-  <link rel="alternate" hreflang="en" href={enUrl} />
-  <link rel="alternate" hreflang="x-default" href={zhUrl} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(lang)} />}
+  {LOCALES.map((l) => <link rel="alternate" hreflang={m(l).meta.htmlLang} href={abs(l)} />)}
+  <link rel="alternate" hreflang="x-default" href={abs('en')} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta name="theme-color" content="#008573" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={s.siteName} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
+  <meta property="og:url" content={abs(lang)} />
   <meta property="og:image" content={og} />
-  <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+  <meta property="og:locale" content={s.meta.ogLocale} />
+  {LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={m(l).meta.ogLocale} />)}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -46,31 +41,42 @@ const og = new URL('/og.png', SITE.url).toString();
   {ANALYTICS.plausibleDomain && <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>}
 </head>
 <body>
-  <a class="skip" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+  <a class="skip" href="#main">{s.skip}</a>
   <header class="site-header"><div class="wrap row">
-    <a class="brand" href={href(lang, '/')}><img src="/favicon.svg" alt="" width="34" height="34" /><span>{s.siteName}</span></a>
-    <nav aria-label={lang === 'zh' ? '主导航' : 'Main'}>
-      <a class="pill-link hide-sm" href={href(lang, '/about/')} aria-current={current === 'about' ? 'page' : undefined}>{s.nav.method}</a>
-      <a class="pill-link" href={altPath(lang, href(lang, path))} hreflang={lang === 'zh' ? 'en' : 'zh-CN'} lang={lang === 'zh' ? 'en' : 'zh-CN'}>{s.langSwitch}</a>
+    <a class="brand" href={localePath(lang, '/')}><img src="/favicon.svg" alt="" width="34" height="34" /><span class="bname">{s.siteName}</span></a>
+    <nav aria-label={s.nav.main}>
+      <a class="pill-link" href={localePath(lang, '/about/')} aria-current={current === 'about' ? 'page' : undefined}>{s.nav.method}</a>
+      <details class="langs">
+        <summary class="pill-link" aria-label={s.nav.language}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>{s.meta.langName}</summary>
+        <ul>{LOCALES.map((l) => (
+          <li><a href={localePath(l, path)} hreflang={m(l).meta.htmlLang} lang={m(l).meta.htmlLang} data-setlang={l} aria-current={l === lang ? 'true' : undefined}>{m(l).meta.langName}</a></li>
+        ))}</ul>
+      </details>
     </nav>
   </div></header>
   <main id="main" class="wrap"><slot /></main>
   <footer class="site-footer"><div class="wrap cols">
     <div>
       <h2>{s.siteName}</h2>
-      <p style="margin:0">{s.disclaimer}</p>
-      <p style="margin:6px 0 0">{s.checked} {SITE.lastReviewed}</p>
-      <a href={href(lang, '/about/')}>{s.about}</a><a href={href(lang, '/privacy/')}>{s.privacy}</a><a href={SITE.repo} rel="noopener">{s.footerData}</a>
+      <p class="fp">{s.disclaimer}</p>
+      <p class="fp">{s.footer.checked} {SITE.lastReviewed}</p>
+      <a href={localePath(lang, '/about/')}>{s.footer.about}</a><a href={localePath(lang, '/voltage/')}>{s.nav.voltage}</a><a href={localePath(lang, '/privacy/')}>{s.footer.privacy}</a><a href={SITE.repo} rel="noopener">{s.footer.data}</a>
     </div>
     <div>
-      <h2>{s.toolbox}</h2>
-      <ul>{TOOLBOX.map((x) => <li><a href={x.url}>{lang === 'zh' ? x.zh : x.en}</a></li>)}</ul>
+      <h2>{s.footer.toolbox}</h2>
+      <ul>{TOOLBOX.map((x) => <li><a href={x.urls[lang] ?? x.urls.en}>{x.names[lang] ?? x.names.en}</a></li>)}</ul>
     </div>
     <div>
-      {(SOCIAL.xiaohongshu || SOCIAL.x) && <h2>{lang === 'zh' ? '关注更新' : 'Follow'}</h2>}
+      {(SOCIAL.xiaohongshu || SOCIAL.x) && <h2>{s.footer.follow}</h2>}
       {SOCIAL.xiaohongshu && <a href={SOCIAL.xiaohongshu} rel="noopener">小红书</a>}
       {SOCIAL.x && <a href={SOCIAL.x} rel="noopener">X</a>}
     </div>
   </div></footer>
+  <script>
+    // Remember the language the reader picked, so / sends them back to it next time.
+    document.querySelectorAll<HTMLAnchorElement>('[data-setlang]').forEach((a) => a.addEventListener('click', () => {
+      document.cookie = `lang=${a.dataset.setlang};path=/;max-age=31536000;samesite=lax`;
+    }));
+  </script>
 </body>
 </html>

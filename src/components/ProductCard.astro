@@ -1,24 +1,23 @@
 ---
-import { tally, productPath, GROUPS, type Product, type Lang } from '../lib/evidence';
-import { t } from '../i18n/ui';
-const { p, lang, anchor } = Astro.props as { p: Product; lang: Lang; anchor?: string };
-const s = t(lang);
+import { tally, productPath, pName, ALIASES, type Product } from '../core/evidence';
+import { m, LOCALES, type Locale } from '../core/i18n';
+const { p, lang, anchor } = Astro.props as { p: Product; lang: Locale; anchor?: string };
+const s = m(lang);
 const c = tally(p);
-const g = GROUPS.find((x) => x.key === p.group)!;
-const name = lang === 'zh' ? p.name_zh : p.name_en;
+const groups = s.groups as Record<string, string>;
 const notUs = p.rows.some((r) => r.key === 'radio' && r.status === 'no');
-const keywords = [p.name_zh, p.name_en, p.slug, p.brand, g.zh, g.en].join(' ').toLowerCase();
+const keywords = [...LOCALES.map((l) => pName(p, l)), ...LOCALES.map((l) => (m(l).groups as Record<string, string>)[p.group]), p.slug, p.brand, ...(ALIASES[p.slug] ?? [])].join(' ').toLowerCase();
 ---
 <a class="pcard" id={anchor} href={productPath(p.slug, lang)} data-search={keywords}>
-  <span class="grp">{lang === 'zh' ? g.zh : g.en}</span>
-  <b>{name}</b>
-  {notUs && <span class="flag">{s.notSoldUs}</span>}
+  <span class="grp">{groups[p.group]}</span>
+  <b>{pName(p, lang)}</b>
+  {notUs && <span class="flag">{s.card.notSoldUs}</span>}
   <div class="counts">
-    <span><i class="dot b-works"></i>{s.tally.works} {c.works}</span>
-    <span><i class="dot b-works_with_steps"></i>{s.tally.steps} {c.works_with_steps + c.mixed}</span>
-    <span><i class="dot b-no"></i>{s.tally.no} {c.no}</span>
-    <span><i class="dot b-unknown"></i>{s.tally.unknown} {c.unknown}</span>
+    <span><i class="dot b-works"></i>{s.card.works} {c.works}</span>
+    <span><i class="dot b-works_with_steps"></i>{s.card.steps} {c.works_with_steps + c.mixed}</span>
+    <span><i class="dot b-no"></i>{s.card.no} {c.no}</span>
+    <span><i class="dot b-unknown"></i>{s.card.unknown} {c.unknown}</span>
   </div>
   <div class="strip" aria-hidden="true">{p.rows.map((r) => <span class={`b-${r.status}`}></span>)}</div>
-  <span class="date">{s.newest} {p.newest_source}</span>
+  <span class="date">{s.card.newest} {p.newest_source}</span>
 </a>

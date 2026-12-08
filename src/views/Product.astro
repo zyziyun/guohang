@@ -2,122 +2,115 @@
 import Base from '../layouts/Base.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getProduct, products, statusLabel, rowLabel, SHORT, faqJsonLd, reportUrl, productPath, GROUPS, type Lang } from '../lib/evidence';
-import { NOTES } from '../data/notes';
-import { t, href } from '../i18n/ui';
+import { getProduct, products, statusLabel, evidenceLine, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
+import { m, fmt, plural, localePath, type Locale } from '../core/i18n';
+import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
-const { lang, slug } = Astro.props as { lang: Lang; slug: string };
-const s = t(lang);
+const { lang, slug } = Astro.props as { lang: Locale; slug: string };
+const s = m(lang);
+const P = s.product;
 const p = getProduct(slug)!;
-const name = lang === 'zh' ? p.name_zh : p.name_en;
-const note = NOTES[slug];
-const group = GROUPS.find((g) => g.key === p.group)!;
-const related = products.filter((x) => x.group === p.group && x.slug !== slug);
-const others = related.length ? related : products.filter((x) => x.slug === 'dji-pocket-4' && x.slug !== slug);
-const title = lang === 'zh' ? `国行${name}带回美国能用吗？账号、固件、电压、保修逐项查证` : `Will a China-market ${name} work in the US? Account, firmware, power, warranty`;
-const desc = lang === 'zh' ? p.tldr_zh.slice(0, 150) : p.tldr_en.slice(0, 160);
+const name = pName(p, lang);
+const note = NOTES[slug] ? (s.notes as Record<string, { title: string; body: string[] }>)[slug] : null;
+// Same group first; single-product groups fill up with other pages so the section is never thin.
+const same = products.filter((x) => x.group === p.group && x.slug !== slug);
+const others = [...same, ...products.filter((x) => x.group !== p.group)].slice(0, Math.max(3, same.length));
+const tldr = pTldr(p, lang);
+const desc = tldr.length > 158 ? tldr.slice(0, 155).replace(/[\s,，、。.;；:：]+\S*$/, '') + '…' : tldr;
 const ld = [faqJsonLd(p, lang), {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: s.siteName, item: new URL(href(lang, '/'), SITE.url).toString() },
+    { '@type': 'ListItem', position: 1, name: s.siteName, item: new URL(localePath(lang, '/'), SITE.url).toString() },
     { '@type': 'ListItem', position: 2, name, item: new URL(productPath(slug, lang), SITE.url).toString() },
   ],
 }];
-const fmtPrice = (pr: any, cur: string) => pr ? `${cur}${pr.amount.toLocaleString('en-US')}${pr.sale ? (lang === 'zh' ? `，促销 ${cur}${pr.sale}` : `, sale ${cur}${pr.sale}`) : ''}` : (lang === 'zh' ? '没有官方价' : 'No official price');
-const showStepDown = AFFILIATE.stepDown.enabled && !isPlaceholder(AFFILIATE.stepDown.url) && p.rows.some((r) => r.key === 'power' && r.status !== 'works');
+const money = (n: number, cur: string) => `${cur}${n.toLocaleString('en-US')}`;
+const showConverter = AFFILIATE.voltageConverter.enabled && !isPlaceholder(AFFILIATE.voltageConverter.url) && p.rows.some((r) => r.key === 'power' && r.status !== 'works');
 const showAd = ADS.enabled && !isPlaceholder(ADS.client);
+const groups = s.groups as Record<string, string>;
+const R = s.report;
 ---
-<Base lang={lang} title={title} description={desc} path={`/p/${slug}/`} jsonLd={ld}>
-  <p class="crumb"><a href={href(lang, '/')}>← {s.back}</a> · {lang === 'zh' ? group.zh : group.en}</p>
+<Base lang={lang} title={productTitle(p, lang)} description={desc} path={`/p/${slug}/`} jsonLd={ld} ogImage={`/og/${slug}.png`}>
+  <p class="crumb"><a href={localePath(lang, '/')}>← {P.back}</a> · {groups[p.group]}</p>
   <div class="phead">
     <div>
-      <h1>{lang === 'zh' ? `国行 ${name} 在美国能用吗` : `China-market ${name} in the US`}</h1>
-      <p class="sub">{lang === 'zh' ? p.tldr_zh : p.tldr_en}</p>
+      <h1>{productH1(p, lang)}</h1>
+      <p class="sub">{tldr}</p>
     </div>
     <dl class="facts">
-      {p.cn_price && <div><dt>{s.price.cn}</dt><dd><a href={p.cn_price.url} rel="nofollow noopener">¥{p.cn_price.amount.toLocaleString('en-US')}</a></dd></div>}
-      {p.us_price && <div><dt>{s.price.us}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{fmtPrice(p.us_price, '$')}</a></dd></div>}
-      {p.launch_date && <div><dt>{lang === 'zh' ? '发布' : 'Launched'}</dt><dd>{p.launch_date}</dd></div>}
-      <div><dt>{s.newest}</dt><dd>{p.newest_source}</dd></div>
-      <div><dt>{s.checked}</dt><dd>{SITE.lastReviewed}</dd></div>
+      {p.cn_price && <div><dt>{P.priceCn}</dt><dd><a href={p.cn_price.url} rel="nofollow noopener">{money(p.cn_price.amount, '¥')}</a></dd></div>}
+      {p.us_price && <div><dt>{P.priceUs}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{money(p.us_price.amount, '$')}{p.us_price.sale ? ', ' + fmt(P.sale, { p: money(p.us_price.sale, '$') }) : ''}</a></dd></div>}
+      {p.launch_date && <div><dt>{P.launched}</dt><dd>{p.launch_date}</dd></div>}
+      <div><dt>{P.newest}</dt><dd>{p.newest_source}</dd></div>
+      <div><dt>{P.checked}</dt><dd>{SITE.lastReviewed}</dd></div>
     </dl>
   </div>
 
   {note && (
     <section class="note">
-      <h2>{lang === 'zh' ? note.title_zh : note.title_en}</h2>
-      {(lang === 'zh' ? note.body_zh : note.body_en).map((para) => <p>{para}</p>)}
-      <ul>{note.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · {l.date}</li>)}</ul>
+      <h2>{note.title}</h2>
+      {note.body.map((para) => <p>{para}</p>)}
+      <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · {l.date}</li>)}</ul>
     </section>
   )}
 
-  <h2 class="visually-hidden">{s.rowsTitle}</h2>
+  <h2 class="visually-hidden">{P.rowsTitle}</h2>
   <div class="rows">
-    {p.rows.map((r) => (
+    {p.rows.map((r) => { const tx = rowText(p, r, lang); return (
       <section class="rowcard" id={r.key}>
-        <h3><StatusIcon status={r.status} />{rowLabel(r, lang)}</h3>
+        <h3><StatusIcon status={r.status} />{rowLabel(p, r, lang)}</h3>
         <div class={`verdict t-${r.status}`}>
-          <span class="short">{SHORT[r.status][lang]}</span>
-          <span class="long">{statusLabel(r, lang)}</span>
-          {r.status === 'unknown' && <span class="long">{lang === 'zh' ? `最后查找 ${SITE.lastReviewed}` : `Last searched ${SITE.lastReviewed}`}</span>}
-          {r.inferred && <span class="tag-inf" title={s.inferredNote}>{s.inferred}</span>}
+          <span class="short">{shortLabel(r.status, lang)}</span>
+          {r.status !== 'unknown' && <span class="long">{statusLabel(r, lang)}</span>}
+          <span class="ev">{evidenceLine(r, lang, SITE.lastReviewed)}</span>
+          {r.inferred && <span class="tag-inf">{P.inferred}</span>}
         </div>
         <div class="evidence">
-          <p>{lang === 'zh' ? r.summary_zh : r.summary_en}</p>
-          {r.inferred && <p class="inf-note">{s.inferredNote}</p>}
-          {(lang === 'zh' ? r.steps_zh : r.steps_en) && <div class="steps"><b>{s.steps}</b>{lang === 'zh' ? r.steps_zh : r.steps_en}</div>}
+          <p>{tx.summary}</p>
+          {r.inferred && <p class="inf-note">{P.inferredNote}</p>}
+          {tx.steps && <div class="steps"><b>{P.steps}</b>{tx.steps}</div>}
           {r.sources.length > 0 && (
-            <details class="src"><summary>{s.sources(r.sources.length)}</summary>
+            <details class="src"><summary>{fmt(plural(P as Record<string, string>, 'sources', r.sources.length, lang), { n: r.sources.length })}</summary>
               <ol class="srclist">{r.sources.map((x) => (
                 <li><a href={x.url} rel="nofollow noopener">{x.title}</a>
-                  <span class="m">{x.publisher} · {x.date}{!x.fetched && ` · ${s.notFetched}`}</span>
+                  <span class="m">{x.publisher} · {x.date ?? fmt(P.undatedSrc, { d: x.accessed ?? '' })}{!x.fetched && ` · ${P.notFetched}`}</span>
                   {x.quote && <q lang={/[一-鿿]/.test(x.quote) ? 'zh-CN' : 'en'}>{x.quote}</q>}</li>
               ))}</ol>
             </details>
           )}
-          <a class="rowreport" href={reportUrl(REPORT.issueUrl, p, lang, r.key)} rel="noopener">{s.reportRow} →</a>
+          <a class="rowreport" href={reportUrl(REPORT.issueUrl, p, lang, r.key)} rel="noopener">{P.reportRow} →</a>
         </div>
       </section>
-    ))}
+    ); })}
   </div>
 
-  {showStepDown && <p class="ad-slot"><a href={AFFILIATE.stepDown.url} rel="sponsored noopener">{lang === 'zh' ? '需要降压变压器？看这款' : 'Need a step-down transformer?'}</a></p>}
+  {showConverter && <p class="ad-slot"><a href={AFFILIATE.voltageConverter.url} rel="sponsored noopener">{P.stepDown}</a></p>}
   {showAd && <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client={ADS.client} data-ad-slot={ADS.slots.product}></ins></div>}
 
   <section class="report" id="report" aria-labelledby="rep-h">
-    <div><h2 id="rep-h">{s.reportTitle}</h2><p>{s.reportBody}</p>
-      <p style="margin-top:12px"><small>{lang === 'zh' ? '点提交会打开一个预填好的 GitHub issue，你确认后才会发出。本站不收集任何个人信息。' : 'Submitting opens a prefilled GitHub issue that you review before sending. This site collects no personal data.'}</small></p></div>
-    <form id="dp" data-base={REPORT.issueUrl} data-slug={p.slug} data-name={name} data-lang={lang}>
-      <label>{lang === 'zh' ? '哪一项' : 'Which row'}
-        <select name="row">{p.rows.map((r) => <option value={r.key}>{rowLabel(r, lang)}</option>)}</select></label>
-      <label>{lang === 'zh' ? '结果' : 'Result'}
-        <select name="result">
-          <option value="works">{lang === 'zh' ? '能用' : 'Works'}</option>
-          <option value="workaround">{lang === 'zh' ? '折腾后能用' : 'Works with a workaround'}</option>
-          <option value="no">{lang === 'zh' ? '不行' : 'Does not work'}</option>
-        </select></label>
-      <label>{lang === 'zh' ? '哪天试的' : 'Date tried'}<input name="date" type="date" required /></label>
-      <label>{lang === 'zh' ? '固件或 App 版本' : 'Firmware or app version'}<input name="version" placeholder={lang === 'zh' ? '比如 v01.02.00' : 'e.g. v01.02.00'} /></label>
-      <label class="full">{lang === 'zh' ? '怎么做的，遇到什么' : 'What you did and what happened'}<textarea name="notes" required></textarea></label>
-      <label class="full">{lang === 'zh' ? '证据链接，可选' : 'Evidence link, optional'}<input name="link" type="url" placeholder="https://" /></label>
-      <div class="full"><button class="cta" type="submit">{s.reportCta}</button></div>
+    <div><h2 id="rep-h">{R.title}</h2><p>{R.body}</p><p class="rp"><small>{R.privacy}</small></p></div>
+    <form id="dp" data-base={REPORT.issueUrl} data-slug={p.slug} data-name={name} data-labels={JSON.stringify(R.issue)}>
+      <label>{R.row}<select name="row">{p.rows.map((r) => <option value={r.key}>{rowLabel(p, r, lang)}</option>)}</select></label>
+      <label>{R.result}<select name="result"><option value="works">{R.rWorks}</option><option value="workaround">{R.rWorkaround}</option><option value="no">{R.rNo}</option></select></label>
+      <label>{R.date}<input name="date" type="date" required /></label>
+      <label>{R.version}<input name="version" placeholder={R.versionPh} /></label>
+      <label class="full">{R.city}<input name="city" autocomplete="address-level1" /></label>
+      <label class="full">{R.notes}<textarea name="notes" required></textarea></label>
+      <label class="full">{R.link}<input name="link" type="url" placeholder="https://" /></label>
+      <div class="full"><button class="cta" type="submit">{R.cta}</button></div>
     </form>
-    <noscript><a class="cta ghost" href={reportUrl(REPORT.issueUrl, p, lang)}>{s.reportCta}</a></noscript>
+    <noscript><a class="cta ghost" href={reportUrl(REPORT.issueUrl, p, lang)}>{R.cta}</a></noscript>
   </section>
 
-  {others.length > 0 && (
-    <section class="related"><h2>{s.related}</h2>
-      <div class="pgrid">{others.map((x) => <ProductCard p={x} lang={lang} />)}</div></section>
-  )}
+  <section class="related"><h2>{P.related}</h2>
+    <div class="pgrid">{others.map((x) => <ProductCard p={x} lang={lang} />)}</div></section>
 
   <script>
     const f = document.getElementById('dp') as HTMLFormElement | null;
     f?.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(f);
-      const zh = f.dataset.lang === 'zh';
-      const lines = zh
-        ? [`产品: ${f.dataset.name}`, `哪一项: ${d.get('row')}`, `结果: ${d.get('result')}`, `日期: ${d.get('date')}`, `版本: ${d.get('version') || ''}`, `经过: ${d.get('notes')}`, `证据: ${d.get('link') || ''}`]
-        : [`Product: ${f.dataset.name}`, `Row: ${d.get('row')}`, `Result: ${d.get('result')}`, `Date: ${d.get('date')}`, `Version: ${d.get('version') || ''}`, `Notes: ${d.get('notes')}`, `Evidence: ${d.get('link') || ''}`];
+      const L = JSON.parse(f.dataset.labels || '{}');
+      const lines = [`${L.product}: ${f.dataset.name}`, `${L.row}: ${d.get('row')}`, `${L.result}: ${d.get('result')}`, `${L.date}: ${d.get('date')}`, `${L.version}: ${d.get('version') || ''}`, `${L.city}: ${d.get('city') || ''}`, `${L.notes}: ${d.get('notes')}`, `${L.evidence}: ${d.get('link') || ''}`];
       const url = `${f.dataset.base}?title=${encodeURIComponent(`[data point] ${f.dataset.slug} / ${d.get('row')} / ${d.get('result')}`)}&body=${encodeURIComponent(lines.join('\n'))}&labels=data-point`;
       window.open(url, '_blank', 'noopener');
     });

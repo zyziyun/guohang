@@ -3,65 +3,67 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import Legend from '../components/Legend.astro';
-import { products, GROUPS, getProduct, rowLabel, SHORT, productPath, type Lang } from '../lib/evidence';
-import { t } from '../i18n/ui';
+import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, productPath, pName } from '../core/evidence';
+import { REPORT } from '../config/site';
+import { m, fmt, localePath, type Locale } from '../core/i18n';
 import { SITE } from '../config/site';
-const { lang } = Astro.props as { lang: Lang };
-const s = t(lang);
+const { lang } = Astro.props as { lang: Locale };
+const s = m(lang);
+const groups = s.groups as Record<string, string>;
 const lead = getProduct('dji-pocket-4')!;
 const allRows = products.flatMap((p) => p.rows);
 const nSrc = new Set(allRows.flatMap((r) => r.sources.map((x) => x.url))).size;
 const quick = ['dji-pocket-4', 'bambu-p1s', 'insta360-x5', 'xiaomi-home', 'power-bank-3c'].map((x) => getProduct(x)!);
-const ld = [{
-  '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: SITE.url, inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
-}, {
-  '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.map((p, i) => ({
-    '@type': 'ListItem', position: i + 1, name: lang === 'zh' ? p.name_zh : p.name_en, url: new URL(productPath(p.slug, lang), SITE.url).toString(),
-  })),
-}];
+const ordered = GROUP_ORDER.flatMap((g) => products.filter((p) => p.group === g));
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: new URL(`/${lang}/`, SITE.url).toString(), inLanguage: s.meta.htmlLang },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordered.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: pName(p, lang), url: new URL(productPath(p.slug, lang), SITE.url).toString() })) },
+];
 ---
-<Base lang={lang} title={s.homeTitle} description={s.homeDesc} path="/" jsonLd={ld}>
+<Base lang={lang} title={s.home.title} description={s.home.desc} path="/" jsonLd={ld}>
   <section class="hero">
     <div>
       <p class="eyebrow">{s.tagline}</p>
-      <h1>{s.heroTitle}</h1>
-      <p class="sub">{s.heroSub}</p>
+      <h1>{s.home.heroTitle}</h1>
+      <p class="sub">{s.home.heroSub}</p>
       <div class="search" role="search">
-        <svg style="color:var(--mute)" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-        <label class="visually-hidden" for="q">{lang === 'zh' ? '搜索产品' : 'Search products'}</label>
-        <input id="q" type="search" autocomplete="off" placeholder={lang === 'zh' ? '搜产品，比如 Pocket 4、P1S、米家' : 'Search, e.g. Pocket 4, P1S, Xiaomi'} />
+        <svg class="sicon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <label class="visually-hidden" for="q">{s.home.searchLabel}</label>
+        <input id="q" type="search" autocomplete="off" placeholder={s.home.searchPlaceholder} />
       </div>
-      <div class="quick"><span class="lbl">{lang === 'zh' ? '常查' : 'Popular'}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{(lang === 'zh' ? q.name_zh : q.name_en).replace(/^(大疆|拓竹|影石|DJI|Bambu Lab) /, '')}</a>)}</div>
+      <p class="hits" id="hits" role="status" aria-live="polite" data-tpl={s.home.shown}></p>
+      <p class="no-hit" id="nohit">{s.home.noHit} <a href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
+      <div class="quick"><span class="lbl">{s.home.popular}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{pName(q, lang).replace(/^(大疆|拓竹|影石|DJI|Bambu Lab) /, '')}</a>)}</div>
       <div class="stats">
-        <div><b>{allRows.length}</b><span>{lang === 'zh' ? '项逐一查证' : 'rows checked'}</span></div>
-        <div><b>{nSrc}</b><span>{lang === 'zh' ? '个带日期的来源' : 'dated sources'}</span></div>
-        <div><b>{allRows.filter((r) => r.status === 'unknown').length}</b><span>{lang === 'zh' ? '项写明没查到' : 'rows marked no data'}</span></div>
+        <div><b>{allRows.length}</b><span>{s.home.statRows}</span></div>
+        <div><b>{nSrc}</b><span>{s.home.statSources}</span></div>
+        <div><b>{allRows.filter((r) => r.status === 'unknown').length}</b><span>{s.home.statUnknown}</span></div>
       </div>
-      <p class="no-hit" id="nohit">{lang === 'zh' ? '这里还没有这款产品。可以在产品页底部提交数据，或者去“怎么查的”页看收录规则。' : 'That product is not covered yet. See the Method page for what we include.'}</p>
     </div>
     <div class="lead-card">
-      <p class="eyebrow">{s.lead}</p>
-      <h2>{lang === 'zh' ? `${lead.name_zh} 国行带回美国` : `China-market ${lead.name_en} in the US`}</h2>
-      <p class="why">{s.leadWhy}</p>
+      <p class="eyebrow">{s.home.lead}</p>
+      <h2>{fmt(s.home.leadTitle, { name: pName(lead, lang) })}</h2>
+      <p class="why">{s.home.leadWhy}</p>
       <ul class="rowlist">{lead.rows.map((r) => (
-        <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(r, lang)}</span><span class={`v t-${r.status}`}>{SHORT[r.status][lang]}</span></li>
+        <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}</span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.last_date && <small class="d">{r.last_date}</small>}</span></li>
       ))}</ul>
-      <a class="cta" href={productPath(lead.slug, lang)}>{s.seeRows}</a>
+      <a class="cta" href={productPath(lead.slug, lang)}>{s.home.seeRows}</a>
     </div>
   </section>
   <Legend lang={lang} />
-  <div class="tabs-wrap"><nav class="tabs" aria-label={lang === 'zh' ? '产品分类' : 'Categories'}>
-    {GROUPS.map((g) => <a class="pill-link" href={`#g-${g.key}`}>{lang === 'zh' ? g.zh : g.en}</a>)}
+  <p class="vlink"><a href={localePath(lang, '/voltage/')}>{s.voltage.h1} →</a></p>
+  <div class="tabs-wrap"><nav class="tabs" aria-label={s.nav.categories}>
+    {GROUP_ORDER.map((g) => <a class="pill-link" href={`#g-${g}`}>{groups[g]}</a>)}
   </nav></div>
   <div class="pgrid" id="grid">
-    {GROUPS.flatMap((g) => products.filter((p) => p.group === g.key)).map((p, i, arr) => (
-      <ProductCard p={p} lang={lang} anchor={arr.findIndex((x) => x.group === p.group) === i ? `g-${p.group}` : undefined} />
-    ))}
+    {ordered.map((p, i, arr) => <ProductCard p={p} lang={lang} anchor={arr.findIndex((x) => x.group === p.group) === i ? `g-${p.group}` : undefined} />)}
   </div>
   <script>
     const q = document.getElementById('q') as HTMLInputElement | null;
     const cards = [...document.querySelectorAll<HTMLElement>('#grid .pcard')];
     const nohit = document.getElementById('nohit')!;
+    const hits = document.getElementById('hits')!;
+    hits.addEventListener('click', () => document.getElementById('grid')?.scrollIntoView({ behavior: 'smooth' }));
     q?.addEventListener('input', () => {
       const v = q.value.trim().toLowerCase().replace(/\s+/g, '');
       let n = 0;
@@ -71,6 +73,8 @@ const ld = [{
         if (hit) n++;
       }
       nohit.style.display = n ? 'none' : 'block';
+      hits.textContent = v && n ? (hits.dataset.tpl || '').replace('{n}', String(n)) : '';
+      hits.classList.toggle('on', !!(v && n));
     });
   </script>
 </Base>

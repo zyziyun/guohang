@@ -23,7 +23,7 @@ export const ADS = {
 
 // Affiliate slots. Off until the owner joins a program and pastes a real link.
 export const AFFILIATE = {
-  stepDown: { enabled: false, url: 'https://example.com/?tag=XXXX' },
+  voltageConverter: { enabled: false, url: 'https://example.com/?tag=XXXX' },
   powerBank3c: { enabled: false, url: 'https://example.com/?tag=XXXX' },
 };
 
@@ -38,8 +38,11 @@ export const ANALYTICS = {
 export const SOCIAL = { xiaohongshu: '', x: '' };
 
 // Shared footer with sibling products, 海外华人工具箱.
-export const TOOLBOX = [
-  { zh: '美签出行自查', en: 'Visa Travel Check', url: 'https://visa-travel-check.vercel.app/zh/' },
+export const TOOLBOX: { names: Record<string, string>; urls: Record<string, string> }[] = [
+  {
+    names: { zh: '美签出行自查', en: 'Visa Travel Check' },
+    urls: { zh: 'https://visa-travel-check.vercel.app/zh/', en: 'https://visa-travel-check.vercel.app/' },
+  },
 ];
 
 export const isPlaceholder = (v: string) => !v || v.includes('XXXX');

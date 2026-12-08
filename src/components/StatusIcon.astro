@@ -1,5 +1,5 @@
 ---
-import type { Status } from '../lib/evidence';
+import type { Status } from '../core/evidence';
 const { status, size } = Astro.props as { status: Status; size?: 'sm' };
 const glyph: Record<Status, string> = { works: '✓', works_with_steps: '!', mixed: '±', no: '✕', unknown: '?' };
 ---
