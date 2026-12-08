@@ -38,6 +38,54 @@ test('root page picks a language from the browser and falls back to en', async (
   }
 });
 
+test('paths with no language prefix follow the browser language, then the cookie', async ({ browser }) => {
+  // Cloudflare functions do the redirect, so this runs against the live site only.
+  test.skip(!process.env.BASE_URL, 'needs the Cloudflare functions');
+  for (const [loc, path, want] of [['en-US', '/p/dji-pocket-4/', '/en/p/dji-pocket-4/'], ['fr-FR', '/voltage', '/fr/voltage/'], ['zh-CN', '/about/', '/zh/about/'], ['de-DE', '/privacy', '/en/privacy/']]) {
+    const ctx = await browser.newContext({ locale: loc });
+    const page = await ctx.newPage();
+    await page.goto(path);
+    await expect(page, `${loc} ${path}`).toHaveURL(new RegExp(`${want.replace(/\//g, '\\/')}$`));
+    await ctx.close();
+  }
+  const ctx = await browser.newContext({ locale: 'en-US' });
+  await ctx.addCookies([{ name: 'lang', value: 'es', url: process.env.BASE_URL! }]);
+  const page = await ctx.newPage();
+  await page.goto('/p/bambu-p1s');
+  await expect(page).toHaveURL(/\/es\/p\/bambu-p1s\/$/);
+  await ctx.close();
+});
+
+test('fr and es searches: appliances get the voltage link, phones get the band hint', async ({ page }) => {
+  await page.goto('/fr/');
+  await page.fill('#q', 'cuiseur à riz 220 V');
+  await expect(page.locator('#nohit a[href$="/fr/voltage/"]')).toBeVisible();
+  await expect(page.locator('#nohit a.req')).toBeHidden();
+  await page.fill('#q', 'pocket 4 aux états-unis');
+  await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
+  await expect(page.locator('#near')).toBeHidden();
+  await page.goto('/es/');
+  await page.fill('#q', 'olla arrocera 220 V');
+  await expect(page.locator('#nohit a[href$="/es/voltage/"]')).toBeVisible();
+  await expect(page.locator('#nohit a.req')).toBeHidden();
+  await page.fill('#q', 'móvil chino');
+  await expect(page.locator('#grid .pcard:visible')).toHaveAttribute('href', /cn-phone-us/);
+  await expect(page.locator('#nohit a[href*="kimovil"]')).toBeVisible();
+  await page.goto('/en/');
+  await page.fill('#q', 'h2d voltage');
+  await expect(page.locator('#grid .pcard:visible[href*="bambu-h2d"]')).toHaveCount(1);
+  await expect(page.locator('#near')).toBeHidden();
+  await page.fill('#q', 'samsung tv');
+  await expect(page.locator('#grid .pcard:visible[href*="cn-phone-us"]')).toHaveCount(0);
+});
+
+test('lead card keeps the inferred mark and shows a date on every row', async ({ page }) => {
+  await page.goto('/en/');
+  const power = page.locator('.rowlist li').filter({ hasText: 'Voltage and plug' });
+  await expect(power.locator('.inf')).toHaveText('Inferred');
+  for (const li of await page.locator('.rowlist li').all()) await expect(li).toContainText(/2026|2025/);
+});
+
 test('language choice persists through the cookie', async ({ page }) => {
   await page.goto('/en/');
   await page.locator('.langs summary').click();
@@ -279,6 +327,12 @@ function findSplits({ months, lang }: { months: string[]; lang: string }) {
     new RegExp(`\\d{4}${sp}*年(?:${sp}*\\d{1,2}${sp}*月(?:${sp}*\\d{1,2}${sp}*日)?)?`, 'g'),
     new RegExp(`\\d{1,2}${sp}*月${sp}*\\d{1,2}${sp}*日`, 'g'),
     /\d+\s(?:sources?|pages?|reports?|fuentes?|páginas?|relatos?|retours?|produits|productos|products|points|puntos|rows)\b/gi,
+    // Ranges with a hyphen, a no-break hyphen or an en dash, also "100–240 VAC" in quotes.
+    /\d{2,4}\u2060?[-‑–]\u2060?\d{2,4}\s?(?:VAC|VDC|V|W|Hz)(?![A-Za-z])/g,
+    // Money in Chinese: "590 美元" never splits, not even inside 美元.
+    /\d+[\s\u2060]*美\u2060?元/g,
+    // A model name keeps its number, in every language and before "." or ",".
+    /\b(?:Pocket|Action|Osmo|Mate|Galaxy|iPhone|Pixel|Xiaomi|X)\s\d{1,3}(?!\d)/g,
     ...(lang === 'fr' ? [/[\p{L}\d»)]\s[?!:;]/gu] : []),
   ];
   const bad: string[] = [];
@@ -290,6 +344,29 @@ function findSplits({ months, lang }: { months: string[]; lang: string }) {
       if (tops.size > 1) bad.push(mt[0]);
     }
   };
+  // A heading never ends on one short word alone, and a Chinese heading never on 1 or 2 characters.
+  for (const h of document.querySelectorAll('main h1, main h2, main h3')) {
+    if (!(h as HTMLElement).offsetParent || h.closest('.visually-hidden')) continue;
+    const chars: { c: string; top: number | null }[] = [];
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode as Text;
+      if (n.parentElement?.closest('.ic')) continue;
+      for (let i = 0; i < n.data.length; i++) {
+        if (n.data[i] === '\u2060') continue;
+        r.setStart(n, i); r.setEnd(n, i + 1);
+        const box = [...r.getClientRects()].find((x) => x.width > 0);
+        chars.push({ c: n.data[i], top: box && n.data[i].trim() ? Math.round(box.top + box.height / 2) : null });
+      }
+    }
+    // A space belongs to the line of the next letter.
+    for (let i = chars.length - 2; i >= 0; i--) if (chars[i].top === null) chars[i].top = chars[i + 1].top;
+    const tops = [...new Set(chars.map((x) => x.top).filter((t) => t !== null))].sort((a, b) => a! - b!);
+    if (tops.length < 2) continue;
+    const last = chars.filter((x) => x.top !== null && Math.abs(x.top - tops.at(-1)!) <= 4).map((x) => x.c).join('').trim();
+    const orphan = /[一-鿿]/.test(last) ? last.replace(/[。，？?！!\s]/g, '').length <= 2 : !/[\s\u00a0]/.test(last) && last.length < 12;
+    if (orphan) bad.push(`orphan "${last}" in: ${h.textContent}`);
+  }
   const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const n = walk.currentNode as Text;
@@ -300,17 +377,20 @@ function findSplits({ months, lang }: { months: string[]; lang: string }) {
   return bad;
 }
 
-// Each page loads once and is checked at both widths; the pages are split in three parts so workers share them.
-for (const l of LOCALES) for (const part of [0, 1, 2]) {
-  const pages = PAGES.filter((_, i) => i % 3 === part);
-  test(`no split dates, units, EE. UU. or lone French punctuation in ${l}, pages ${part + 1} of 3, at 375 and 1440px`, async ({ page }) => {
-    test.setTimeout(90_000);
+// Each page loads once and is checked at every width; the pages are split in parts so workers share them.
+const BREAK_WIDTHS = [360, 375, 768, 1280, 1440];
+const ALL_PAGES = [...PAGES, '/privacy/'];
+for (const l of LOCALES) for (const part of [0, 1, 2, 3]) {
+  const pages = ALL_PAGES.filter((_, i) => i % 4 === part);
+  test(`no horizontal scroll, no split dates, units, ranges, models, EE. UU. or heading orphans in ${l}, pages ${part + 1} of 4, at 360, 375, 768, 1280 and 1440px`, async ({ page }) => {
+    test.setTimeout(240_000);
     for (const path of pages) {
       await page.setViewportSize({ width: 375, height: 900 });
       await page.goto(`/${l}${path}`, { waitUntil: 'domcontentloaded' });
       await page.locator('details.src').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
-      for (const w of [375, 1440]) {
+      for (const w of BREAK_WIDTHS) {
         await page.setViewportSize({ width: w, height: 900 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `scroll /${l}${path} at ${w}px`).toBeLessThanOrEqual(0);
         expect(await page.evaluate(findSplits, { months: MONTHS, lang: l }), `/${l}${path} at ${w}px`).toEqual([]);
       }
     }
