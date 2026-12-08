@@ -8,7 +8,23 @@
   "us_price_usd": null,
   "launch_date": null,
   "tldr_zh": "自2025年6月28日起，没有3C标识、标识不清或属于召回批次的充电宝不能带上中国境内航班，2026年仍在严查。美国买的 Anker 等通常没有3C，坐国内航班会被拦；直飞国际航班一般不查3C，但要守 Wh 和每人两块的限制。",
-  "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights. Enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply."
+  "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights. Enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
+  "aliases": [
+   "充电宝",
+   "移动电源",
+   "3c",
+   "ccc",
+   "anker",
+   "安克",
+   "powerbank",
+   "飞机",
+   "flight",
+   "avion",
+   "vol",
+   "vuelo",
+   "batterie",
+   "batería"
+  ]
  },
  {
   "slug": "cn-phone-us",
@@ -19,6 +35,28 @@
   "us_price_usd": null,
   "launch_date": null,
   "tldr_zh": "频段先查 Kimovil；国行机基本只能用 T-Mobile 或其 MVNO，AT&T 和 Verizon 白名单会挡，VoLTE 要逐台实测。除华为外大多能装谷歌服务；一加有区域通话锁的历史，美国没有官方保修。",
-  "tldr_en": "China-market phones mostly work only on T-Mobile or its MVNOs, AT&T and Verizon whitelists block them, and VoLTE must be tested per phone. Most brands except Huawei can run Google services; OnePlus has a history of a region call lock, and there is no official US warranty. Check bands on Kimovil first."
+  "tldr_en": "China-market phones mostly work only on T-Mobile or its MVNOs, AT&T and Verizon whitelists block them, and VoLTE must be tested per phone. Most brands except Huawei can run Google services; OnePlus has a history of a region call lock, and there is no official US warranty. Check bands on Kimovil first.",
+  "aliases": [
+   "手机",
+   "小米",
+   "xiaomi",
+   "一加",
+   "oneplus",
+   "华为",
+   "huawei",
+   "vivo",
+   "oppo",
+   "honor",
+   "荣耀",
+   "phone",
+   "volte",
+   "t-mobile",
+   "móvil",
+   "movil",
+   "celular",
+   "téléphone",
+   "teléfono",
+   "smartphone"
+  ]
  }
 ]

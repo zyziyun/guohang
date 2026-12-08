@@ -13,7 +13,15 @@
     "us_price_usd": null,
     "launch_date": "2026-04-16",
     "tldr_zh": "大疆说 Pocket 4 的 FCC 授权还在等待中，所以大疆美国官方渠道不卖，也没有官方售后，亚马逊美国站上只有第三方卖家自己定价在卖。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
-    "tldr_en": "DJI does not sell the Pocket 4 through its US channels, because DJI says its FCC authorization is still pending, and it offers no US support. Third-party sellers list it on Amazon US at their own prices. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China."
+    "tldr_en": "DJI does not sell the Pocket 4 through its US channels, because DJI says its FCC authorization is still pending, and it offers no US support. Third-party sellers list it on Amazon US at their own prices. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
+    "aliases": [
+      "口袋4",
+      "pocket4",
+      "op4",
+      "osmo",
+      "大疆",
+      "dji"
+    ]
   },
   {
     "slug": "dji-pocket-3",
@@ -34,7 +42,15 @@
     },
     "launch_date": "2023-10-25",
     "tldr_zh": "Pocket 3 有 FCC 授权，美国也有官方销售，App 是全球同一个 Mimo，充电走 USB-C。国行机在美国激活还没有一手记录，网上说必须用中国版 Mimo 的内容来自 AI 写的指南。保修只在国内，想在美国送修需要在国内同时买随心换。",
-    "tldr_en": "The Pocket 3 has an FCC grant, is sold by DJI in the US, uses the single global Mimo app and charges over USB-C. No first-hand report confirms a China unit activating in the US, and claims about a China-only Mimo come from AI-written guides. Warranty is China-only unless you bought China DJI Care Refresh with it."
+    "tldr_en": "The Pocket 3 has an FCC grant, is sold by DJI in the US, uses the single global Mimo app and charges over USB-C. No first-hand report confirms a China unit activating in the US, and claims about a China-only Mimo come from AI-written guides. Warranty is China-only unless you bought China DJI Care Refresh with it.",
+    "aliases": [
+      "口袋3",
+      "pocket3",
+      "op3",
+      "osmo",
+      "大疆",
+      "dji"
+    ]
   },
   {
     "slug": "dji-osmo-360",
@@ -55,7 +71,14 @@
     },
     "launch_date": "2025-07-31",
     "tldr_zh": "初代 Osmo 360 在 Covered List 之前拿到 FCC 授权，现在大疆美国商店也有列出。App、充电都没有地区差异的证据，但国行机在美国激活和升级还缺一手记录。保修方面随心换国际保修覆盖 Osmo 360。",
-    "tldr_en": "The first Osmo 360 got its FCC grant before the Covered List action and is now listed on DJI's US store. There is no evidence of app or charging differences, but no first-hand report yet of a China unit activating or updating in the US. DJI Care Refresh international service covers the Osmo 360."
+    "tldr_en": "The first Osmo 360 got its FCC grant before the Covered List action and is now listed on DJI's US store. There is no evidence of app or charging differences, but no first-hand report yet of a China unit activating or updating in the US. DJI Care Refresh international service covers the Osmo 360.",
+    "aliases": [
+      "360",
+      "osmo",
+      "全景",
+      "大疆",
+      "dji"
+    ]
   },
   {
     "slug": "dji-osmo-action",
@@ -76,6 +99,17 @@
     },
     "launch_date": "2025-11-13",
     "tldr_zh": "Action 6 有 FCC 记录，大疆美国商店现在也在卖。App 是全球同一个 Mimo，充电用普通 USB-C PD 充电器即可。国行机在美国激活和升级还没有一手记录，保修可以靠国内一起买的随心换国际保修。",
-    "tldr_en": "The Action 6 has an FCC record and DJI's US store now sells it. It uses the single global Mimo app and any USB-C PD charger. No first-hand report yet of a China unit activating or updating in the US, and warranty depends on buying China DJI Care Refresh with it for international service."
+    "tldr_en": "The Action 6 has an FCC record and DJI's US store now sells it. It uses the single global Mimo app and any USB-C PD charger. No first-hand report yet of a China unit activating or updating in the US, and warranty depends on buying China DJI Care Refresh with it for international service.",
+    "aliases": [
+      "action6",
+      "运动相机",
+      "osmo",
+      "大疆",
+      "dji"
+    ],
+    "near_aliases": [
+      "gopro",
+      "hero"
+    ]
   }
 ]

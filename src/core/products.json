@@ -19,6 +19,15 @@
    "tldr_zh": "大疆说 Pocket 4 的 FCC 授权还在等待中，所以大疆美国官方渠道不卖，也没有官方售后，亚马逊美国站上只有第三方卖家自己定价在卖。App 是全球同一个 DJI Mimo，有英文，但国行机在美国激活和升级还没有找到一手记录。买前要接受坏了只能寄回国内修。",
    "tldr_en": "DJI does not sell the Pocket 4 through its US channels, because DJI says its FCC authorization is still pending, and it offers no US support. Third-party sellers list it on Amazon US at their own prices. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
    "newest_source": "2026-12-07",
+   "aliases": [
+    "口袋4",
+    "pocket4",
+    "op4",
+    "osmo",
+    "大疆",
+    "dji"
+   ],
+   "near_aliases": [],
    "rows": [
     {
      "key": "account",
@@ -536,6 +545,15 @@
    "tldr_zh": "Pocket 3 有 FCC 授权，美国也有官方销售，App 是全球同一个 Mimo，充电走 USB-C。国行机在美国激活还没有一手记录，网上说必须用中国版 Mimo 的内容来自 AI 写的指南。保修只在国内，想在美国送修需要在国内同时买随心换。",
    "tldr_en": "The Pocket 3 has an FCC grant, is sold by DJI in the US, uses the single global Mimo app and charges over USB-C. No first-hand report confirms a China unit activating in the US, and claims about a China-only Mimo come from AI-written guides. Warranty is China-only unless you bought China DJI Care Refresh with it.",
    "newest_source": "2026-12-01",
+   "aliases": [
+    "口袋3",
+    "pocket3",
+    "op3",
+    "osmo",
+    "大疆",
+    "dji"
+   ],
+   "near_aliases": [],
    "rows": [
     {
      "key": "account",
@@ -979,6 +997,14 @@
    "tldr_zh": "初代 Osmo 360 在 Covered List 之前拿到 FCC 授权，现在大疆美国商店也有列出。App、充电都没有地区差异的证据，但国行机在美国激活和升级还缺一手记录。保修方面随心换国际保修覆盖 Osmo 360。",
    "tldr_en": "The first Osmo 360 got its FCC grant before the Covered List action and is now listed on DJI's US store. There is no evidence of app or charging differences, but no first-hand report yet of a China unit activating or updating in the US. DJI Care Refresh international service covers the Osmo 360.",
    "newest_source": "2026-12-01",
+   "aliases": [
+    "360",
+    "osmo",
+    "全景",
+    "大疆",
+    "dji"
+   ],
+   "near_aliases": [],
    "rows": [
     {
      "key": "account",
@@ -1398,6 +1424,17 @@
    "tldr_zh": "Action 6 有 FCC 记录，大疆美国商店现在也在卖。App 是全球同一个 Mimo，充电用普通 USB-C PD 充电器即可。国行机在美国激活和升级还没有一手记录，保修可以靠国内一起买的随心换国际保修。",
    "tldr_en": "The Action 6 has an FCC record and DJI's US store now sells it. It uses the single global Mimo app and any USB-C PD charger. No first-hand report yet of a China unit activating or updating in the US, and warranty depends on buying China DJI Care Refresh with it for international service.",
    "newest_source": "2026-12-01",
+   "aliases": [
+    "action6",
+    "运动相机",
+    "osmo",
+    "大疆",
+    "dji"
+   ],
+   "near_aliases": [
+    "gopro",
+    "hero"
+   ],
    "rows": [
     {
      "key": "account",
@@ -1835,6 +1872,18 @@
    "tldr_zh": "国行 A1 在美国能打印，电源 100 到 240 伏通用，但绑不了国际账号，手机 App 基本用不了，只能走局域网模式。固件可以从拓竹中国官网下离线包升级。美国不保修。",
    "tldr_en": "A China A1 prints fine in the US and its PSU accepts 100 to 240 V, but it cannot bind a global account. The phone app is effectively unavailable, so you run it in LAN mode. Firmware can be updated with offline packages from Bambu's China site. No US warranty.",
    "newest_source": "2026-12-02",
+   "aliases": [
+    "拓竹",
+    "bambu",
+    "3d",
+    "打印机",
+    "printer",
+    "imprimante",
+    "impresora"
+   ],
+   "near_aliases": [
+    "a1mini"
+   ],
    "rows": [
     {
      "key": "account",
@@ -2296,6 +2345,18 @@
    "tldr_zh": "国行 P1S 在美国能用局域网模式打印，规格书写的是 100 到 240 伏通用电源。2024 年起加了 IP 检查，中国手机号也很难绑账号。固件方面，车主实测打印机上有不登录的离线升级入口，2024 年也有人用局域网方式升级成功。美国不保修。",
    "tldr_en": "A China P1S works in the US in LAN mode, and the spec sheet lists a 100 to 240 V supply. Since 2024 an IP check makes binding hard even with a Chinese number. For firmware, an owner found an offline update option that needs no login, and another owner updated over LAN in 2024. No US warranty.",
    "newest_source": "2026-09-22",
+   "aliases": [
+    "拓竹",
+    "bambu",
+    "3d",
+    "打印机",
+    "printer",
+    "imprimante",
+    "impresora"
+   ],
+   "near_aliases": [
+    "p1p"
+   ],
    "rows": [
     {
      "key": "account",
@@ -2751,6 +2812,16 @@
    "tldr_zh": "P2S 分 110 伏和 220 伏两个版本，国行机大概率是 220 伏版，美国普通插座带不动，这是最大的坑。账号同样锁区，只能局域网用，固件有中国站离线包。国行 P2S 的一手资料很少。",
    "tldr_en": "The P2S ships in separate 110 V and 220 V versions, and a China unit is very likely the 220 V one, which will not run on a normal US outlet. That is the biggest catch. The account is region locked too, so LAN mode only, and offline firmware is on the China site. First-hand reports on China P2S units are scarce.",
    "newest_source": "2026-12-02",
+   "aliases": [
+    "拓竹",
+    "bambu",
+    "3d",
+    "打印机",
+    "printer",
+    "imprimante",
+    "impresora"
+   ],
+   "near_aliases": [],
    "rows": [
     {
      "key": "account",
@@ -3158,6 +3229,18 @@
    "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外车主局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
    "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
    "newest_source": "2026-12-02",
+   "aliases": [
+    "拓竹",
+    "bambu",
+    "3d",
+    "打印机",
+    "printer",
+    "imprimante",
+    "impresora"
+   ],
+   "near_aliases": [
+    "h2s"
+   ],
    "rows": [
     {
      "key": "account",
@@ -3661,6 +3744,15 @@
    "tldr_zh": "国行 X5 在美国基本能用：账号不绑定相机，海外 App 用邮箱或谷歌登录，固件版本与国际站一致，USB-C 充电。要把相机地区改成美国。最大的问题是保修，官方不支持全球联保，在美国只能付费维修。",
    "tldr_en": "A China-market X5 should mostly work in the US: the camera is not account-bound and the app signs in with email or Google. Firmware matches the global site, and it charges over USB-C. Set the camera region to the US. The main catch is warranty, since Insta360 has no global warranty and US service would be paid only.",
    "newest_source": "2026-11-12",
+   "aliases": [
+    "影石",
+    "全景",
+    "insta"
+   ],
+   "near_aliases": [
+    "x4",
+    "x3"
+   ],
    "rows": [
     {
      "key": "account",
@@ -4044,6 +4136,23 @@
    "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
    "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
    "newest_source": "2026-09-28",
+   "aliases": [
+    "米家",
+    "mijia",
+    "mihome",
+    "小米",
+    "xiaomi",
+    "扫地机",
+    "摄像头",
+    "vacuum",
+    "camera",
+    "aspirateur",
+    "aspiradora",
+    "robot",
+    "caméra",
+    "cámara"
+   ],
+   "near_aliases": [],
    "rows": [
     {
      "key": "account",
@@ -4450,6 +4559,29 @@
    "tldr_zh": "频段先查 Kimovil；国行机基本只能用 T-Mobile 或其 MVNO，AT&T 和 Verizon 白名单会挡，VoLTE 要逐台实测。除华为外大多能装谷歌服务；一加有区域通话锁的历史，美国没有官方保修。",
    "tldr_en": "China-market phones mostly work only on T-Mobile or its MVNOs, AT&T and Verizon whitelists block them, and VoLTE must be tested per phone. Most brands except Huawei can run Google services; OnePlus has a history of a region call lock, and there is no official US warranty. Check bands on Kimovil first.",
    "newest_source": "2026-11-23",
+   "aliases": [
+    "手机",
+    "小米",
+    "xiaomi",
+    "一加",
+    "oneplus",
+    "华为",
+    "huawei",
+    "vivo",
+    "oppo",
+    "honor",
+    "荣耀",
+    "phone",
+    "volte",
+    "t-mobile",
+    "móvil",
+    "movil",
+    "celular",
+    "téléphone",
+    "teléfono",
+    "smartphone"
+   ],
+   "near_aliases": [],
    "rows": [
     {
      "key": "bands",
@@ -5145,6 +5277,23 @@
    "tldr_zh": "自2025年6月28日起，没有3C标识、标识不清或属于召回批次的充电宝不能带上中国境内航班，2026年仍在严查。美国买的 Anker 等通常没有3C，坐国内航班会被拦；直飞国际航班一般不查3C，但要守 Wh 和每人两块的限制。",
    "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights. Enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
    "newest_source": "2026-12-03",
+   "aliases": [
+    "充电宝",
+    "移动电源",
+    "3c",
+    "ccc",
+    "anker",
+    "安克",
+    "powerbank",
+    "飞机",
+    "flight",
+    "avion",
+    "vol",
+    "vuelo",
+    "batterie",
+    "batería"
+   ],
+   "near_aliases": [],
    "rows": [
     {
      "key": "domestic_rule",
@@ -5661,7 +5810,7 @@
       "intl_flights": {
        "summary": "El aviso de la CAAC y los avisos de Air China y China Eastern limitan la norma 3C a los vuelos domésticos, y ninguna página oficial la extiende a los vuelos internacionales. Un reporte de CCTV de julio de 2026 dice que las baterías portátiles compradas en el extranjero que cumplen los límites de Wh pasan en vuelos internacionales, pero cualquier tramo doméstico o conexión doméstica pasa por la revisión estricta de 3C.",
        "steps": "En un vuelo internacional directo se acepta una batería portátil sin 3C que cumpla los límites de Wh y de cantidad. Si el viaje tiene algún tramo doméstico, lleva una unidad con 3C.",
-       "label": "¿La norma 3C aplica a vuelos internacionales?"
+       "label": "¿La norma 3C se aplica a vuelos internacionales?"
       },
       "cnca_lookup": {
        "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",

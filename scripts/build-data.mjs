@@ -159,6 +159,8 @@ export function build() {
       cn_price: price(m.cn_price_cny), us_price: price(m.us_price_usd),
       tldr_zh: m.tldr_zh, tldr_en: m.tldr_en,
       newest_source: dates.at(-1) ?? null,
+      // Extra search words, and other models the page is close to but does not cover.
+      aliases: m.aliases ?? [], near_aliases: m.near_aliases ?? [],
       rows,
       i18n,
     };
