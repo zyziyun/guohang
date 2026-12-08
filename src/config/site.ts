@@ -4,7 +4,7 @@
 export const SITE = {
   name: '国行能用吗',
   nameEn: 'Will My China Gadget Work',
-  url: 'https://guohang.vercel.app',
+  url: 'https://guohang.pages.dev',
   repo: 'https://github.com/zyziyun/guohang',
   // Date of the last full review of every row.
   lastReviewed: '2026-12-08',
@@ -45,7 +45,7 @@ export const SOCIAL = { xiaohongshu: '', x: '' };
 export const TOOLBOX: { names: Record<string, string>; urls: Record<string, string> }[] = [
   {
     names: { zh: '美签出行自查', en: 'Visa Travel Check' },
-    urls: { zh: 'https://visa-travel-check.vercel.app/zh/', en: 'https://visa-travel-check.vercel.app/' },
+    urls: { zh: 'https://visa-travel-check.pages.dev/zh/', en: 'https://visa-travel-check.pages.dev/' },
   },
 ];
 

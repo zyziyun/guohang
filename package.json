@@ -15,7 +15,8 @@
     "og": "node scripts/og.mjs",
     "shots": "node scripts/shots.mjs",
     "contrast": "node scripts/contrast.mjs",
-    "freshness": "node scripts/check-freshness.mjs"
+    "freshness": "node scripts/check-freshness.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name guohang --branch main"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
