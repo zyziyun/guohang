@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import Legend from '../components/Legend.astro';
-import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName } from '../core/evidence';
+import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, shortName } from '../core/evidence';
 import { REPORT } from '../config/site';
 import { m, fmt, localePath, fmtDate, type Locale } from '../core/i18n';
 import { SITE } from '../config/site';
@@ -23,7 +23,6 @@ const ld = [
 <Base lang={lang} title={s.home.title} description={s.home.desc} path="/" jsonLd={ld}>
   <section class="hero">
     <div>
-      <p class="eyebrow">{s.tagline}</p>
       <h1>{s.home.heroTitle}</h1>
       <p class="sub">{s.home.heroSub}</p>
       <div class="search" role="search">
@@ -31,9 +30,10 @@ const ld = [
         <label class="visually-hidden" for="q">{s.home.searchLabel}</label>
         <input id="q" type="search" autocomplete="off" placeholder={s.home.searchPlaceholder} />
       </div>
-      <p class="hits" id="hits" role="status" aria-live="polite" data-tpl={s.home.shown}></p>
+      <p class="visually-hidden" id="hits" role="status" aria-live="polite"></p>
+      <button class="pill-link jump" id="jump" type="button" hidden data-tpl={s.home.shown}></button>
       <p class="no-hit" id="nohit"><span>{s.home.noHit}</span> <span class="dr-hint" hidden>{s.home.noHitDrone} <a href="https://www.faa.gov/uas" rel="noopener">FAA →</a></span> <span class="ph-hint" hidden>{s.home.noHitPhone} <a href="https://www.kimovil.com/en/frequency-checker" rel="noopener">Kimovil →</a></span> <a href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
-      <div class="quick"><span class="lbl">{s.home.popular}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{pName(q, lang).replace(/^(大疆|拓竹|影石|DJI|Bambu Lab) /, '')}</a>)}</div>
+      <div class="quick"><span class="lbl">{s.home.popular}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{shortName(q, lang)}</a>)}</div>
       <div class="stats">
         <div><b>{allRows.length}</b><span>{s.home.statRows}</span></div>
         <div><b>{nSrc}</b><span>{s.home.statSources}</span></div>
@@ -69,7 +69,11 @@ const ld = [
     const phone = nohit.querySelector<HTMLElement>('.ph-hint')!;
     const drone = nohit.querySelector<HTMLElement>('.dr-hint')!;
     const phoneCard = cards.find((c) => c.getAttribute('href')?.includes('/cn-phone-us/'));
-    hits.addEventListener('click', () => document.getElementById('grid')?.scrollIntoView({ behavior: 'smooth' }));
+    const jump = document.getElementById('jump') as HTMLButtonElement;
+    const toGrid = () => document.getElementById('grid')?.scrollIntoView({ behavior: 'smooth' });
+    jump.addEventListener('click', toGrid);
+    // Enter jumps to the results, which sit below the lead card on phones.
+    q?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !jump.hidden) { e.preventDefault(); toGrid(); } });
     q?.addEventListener('input', () => {
       const v = q.value.trim();
       let n = 0;
@@ -88,9 +92,16 @@ const ld = [
       // One live region announces the outcome, reading only what is visible.
       const visible = n ? [phone.hidden ? '' : phone.textContent] : [...nohit.childNodes].filter((x) => !(x instanceof HTMLElement && x.hidden)).map((x) => x.textContent);
       const extra = visible.join(' ').replace(/→/g, '').replace(/\s+/g, ' ').trim();
-      hits.textContent = !v ? '' : n ? [(hits.dataset.tpl || '').replace('{n}', String(n)), extra].filter(Boolean).join('. ') : extra;
-      hits.classList.toggle('on', !!(v && n));
-      hits.classList.toggle('sr', !!(v && !n));
+      const shown = (jump.dataset.tpl || '').replace('{n}', String(n));
+      hits.textContent = !v ? '' : n ? [shown, extra].filter(Boolean).join('. ') : extra;
+      jump.hidden = !(v && n);
+      jump.textContent = shown + ' ↓';
+      // Keep the query in the URL so a search can be shared, e.g. /zh/?q=pocket.
+      const u = new URL(location.href);
+      if (v) u.searchParams.set('q', v); else u.searchParams.delete('q');
+      history.replaceState(null, '', u);
     });
+    const initial = new URLSearchParams(location.search).get('q');
+    if (q && initial) { q.value = initial; q.dispatchEvent(new Event('input')); }
   </script>
 </Base>

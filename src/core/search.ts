@@ -1,18 +1,28 @@
-// Platform-free product search: split the query into words, drop filler words, require every word to match.
-const STOP = ['国行', '国行版', '中国版', '能用吗', '能用', '美国', '带回', 'china', 'chinese', 'version', 'market', 'usa', 'us', 'in', 'the', 'work', 'works', 'will', 'chine', 'chinoise', 'china-market', 'versión', 'china?'];
+// Platform-free product search. Split the query into words, drop filler, and require every word to match.
+// Chinese is often typed without spaces, so a Chinese word also matches when it contains a product keyword.
+const STOP = ['国行', '国行版', '中国版', '能在美国用吗', '在美国能用吗', '美国能用吗', '能不能用', '可以用吗', '能用吗', '能用', '好用吗', '在美国', '美国', '带回', '带到',
+  'china', 'chinese', 'version', 'market', 'usa', 'us', 'in', 'the', 'work', 'works', 'will', 'does', 'it', 'chine', 'chinoise', 'china-market', 'versión', 'china?'];
+const CJK = /[一-鿿]/;
 
 export function tokens(query: string): string[] {
   let q = query.toLowerCase();
   // Remove Chinese filler that is usually typed without spaces, longest first.
-  for (const w of [...STOP].sort((a, b) => b.length - a.length)) if (/[一-鿿]/.test(w)) q = q.split(w).join(' ');
-  return q.split(/[\s,，、/]+/).map((t) => t.trim()).filter((t) => t && !STOP.includes(t));
+  for (const w of [...STOP].sort((a, b) => b.length - a.length)) if (CJK.test(w)) q = q.split(w).join(' ');
+  return q.split(/[\s,，、/?？!！]+/).map((t) => t.trim()).filter((t) => t && !STOP.includes(t));
 }
 
-/** True when every query word appears in the haystack. Spaces are ignored inside words, so "pocket4" finds "pocket 4". */
+/**
+ * True when every query word matches the haystack. Spaces inside words are ignored, so "pocket4" finds "pocket 4".
+ * A Chinese word such as "米家扫地机器人" also matches when it contains one of the product's keywords of 2+ characters.
+ */
 export function matches(haystack: string, query: string): boolean {
-  const hay = haystack.toLowerCase().replace(/\s+/g, '');
-  const ts = tokens(query);
-  return ts.every((t) => hay.includes(t.replace(/\s+/g, '')));
+  const lower = haystack.toLowerCase();
+  const hay = lower.replace(/\s+/g, '');
+  const words = lower.split(/\s+/).filter((w) => w.length >= 2 && CJK.test(w));
+  return tokens(query).every((t) => {
+    const tt = t.replace(/\s+/g, '');
+    return hay.includes(tt) || (CJK.test(tt) && words.some((w) => tt.includes(w)));
+  });
 }
 
 /** Words that mean the reader is after phone bands, which this site leaves to Kimovil. */
