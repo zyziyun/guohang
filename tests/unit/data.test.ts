@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { build, validateCell } from '../../scripts/build-data.mjs';
 import { gate, isAnswered, isSourced } from '../../scripts/gate.mjs';
 import { products, statusLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle } from '../../src/core/evidence';
-import { LOCALES, m, pickLocale, plural } from '../../src/core/i18n';
+import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip } from '../../src/core/i18n';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const { products: built, errors } = build();
@@ -67,6 +67,10 @@ describe('validateCell', () => {
       const flagged = r.sources.filter((x: any) => x.owner_report && ['forum_dp', 'github'].includes(x.type)).length;
       expect(r.evidence.owner, `${p.slug}/${r.key}`).toBe(flagged);
     }
+  });
+  it('rejects a reseller page typed official', () => {
+    expect(validateCell({ ...ok, sources: [{ url: 'https://www.djiusa.com/pages/x', type: 'official', date: '2026-01-01', fetched: true }] }).length).toBe(1);
+    expect(validateCell({ ...ok, sources: [{ url: 'https://www.djiusa.com/pages/x', type: 'third_party', date: '2026-01-01', fetched: true }] })).toEqual([]);
   });
   it('rejects em-dashes', () => expect(validateCell({ ...ok, summary_en: 'a — b' }).length).toBe(1));
 });
@@ -136,6 +140,13 @@ describe('structured data and report links', () => {
 });
 
 describe('i18n core', () => {
+  it('sentence cutting keeps EE. UU. whole and never ends mid-sentence', () => {
+    expect(sentences('Funciona en EE. UU. con 120 V. Hay garantía.')).toHaveLength(2);
+    expect(fitSentences('Funciona en EE. UU. con 120 V. Hay garantía.', 'es', 35)).toMatch(/120 V\.$/);
+    expect(fitSentences('一句话。第二句话。', 'zh', 6)).toBe('一句话。');
+    expect(clip('A'.repeat(80) + '. ' + 'B'.repeat(120) + '.', 155)).toBe('A'.repeat(80) + '.');
+  });
+
   const keys = (o: any, pre = ''): string[] => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? keys(v, pre + k + '.') : [pre + k]));
   it('every locale has exactly the English key set', () => {
     const en = keys(m('en')).sort();

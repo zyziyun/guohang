@@ -29,6 +29,8 @@ export const ACCESS_DATE = '2026-12-08';
 // are questions, plans or advice fall into "other sources", together with news, reviews and third-party mirrors.
 const OWNER_TYPES = new Set(['forum_dp', 'github']);
 export const SOURCE_TYPES = ['official', 'forum_dp', 'github', 'news', 'review', 'third_party'];
+// Resellers can look official; djiusa.com is run by an authorized reseller, not by DJI.
+export const RESELLER_DOMAINS = ['djiusa.com'];
 const isOwner = (s) => OWNER_TYPES.has(s.type) && s.owner_report === true;
 
 /** Split research notes out of a source title and tell a real publish date from an access date. */
@@ -83,6 +85,7 @@ export function validateCell(c) {
   if (c.inferred && !['spec', 'media', 'global_unit'].includes(c.inferred_basis)) errs.push(`${id}: inferred needs inferred_basis spec, media or global_unit`);
   for (const s of c.sources || []) {
     if (!SOURCE_TYPES.includes(s.type)) errs.push(`${id}: bad source type ${s.type}`);
+    if (s.type === 'official' && RESELLER_DOMAINS.some((d) => new URL(s.url).hostname.endsWith(d))) errs.push(`${id}: ${s.url} is a reseller, not official`);
     if (OWNER_TYPES.has(s.type) && typeof s.owner_report !== 'boolean') errs.push(`${id}: ${s.url} needs owner_report true or false`);
   }
   if (!c.summary_zh || !c.summary_en) errs.push(`${id}: missing summary`);
