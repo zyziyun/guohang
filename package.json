@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "gate": "node scripts/gate.mjs",
     "data": "node scripts/build-data.mjs",
-    "build": "node scripts/build-data.mjs && astro build",
+    "build": "node scripts/build-tokens.mjs && node scripts/build-data.mjs && astro build",
     "preview": "astro preview",
     "test": "vitest run",
     "test:e2e": "playwright test",

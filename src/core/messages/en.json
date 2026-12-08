@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "htmlLang": "en",
+    "ogLocale": "en_US",
+    "langName": "English"
+  },
+  "siteName": "Will My China Gadget Work",
+  "tagline": "China-market gadgets in the US, checked row by row",
+  "skip": "Skip to content",
+  "nav": {
+    "main": "Main",
+    "method": "Method",
+    "language": "Language",
+    "categories": "Categories",
+    "voltage": "Voltage and plugs"
+  },
+  "disclaimer": "For reference only. The maker and official sources win. Not buying or legal advice.",
+  "home": {
+    "title": "Will my China-market gadget work in the US? DJI, Bambu Lab, Insta360, Xiaomi, checked",
+    "desc": "Will a China-market DJI Pocket 4, Bambu Lab P1S or Insta360 X5 activate, update, run on 110V and get serviced in the US? 12 products, 72 rows, each with a date and a source.",
+    "heroTitle": "Bringing a China-market gadget to the US? See what actually works",
+    "heroSub": "12 products, 6 checks each. Every row says how many sources back it and how recent the latest one is. If nothing reliable exists, it says so.",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search, e.g. Pocket 4, P1S, Xiaomi",
+    "noHit": "That product is not covered yet. See the Method page for what we include.",
+    "popular": "Popular",
+    "statRows": "rows checked",
+    "statSources": "dated sources",
+    "statUnknown": "rows marked no data",
+    "lead": "Start here",
+    "leadTitle": "China-market {name} in the US",
+    "leadWhy": "After DJI landed on the FCC Covered List, the Pocket 4 has no official US sale.",
+    "seeRows": "See the evidence",
+    "reqProduct": "Ask us to add this product",
+    "shown": "{n} shown"
+  },
+  "legend": {
+    "title": "How to read the labels. No label is a bare \"works\": each one carries sources and a date.",
+    "works": "Works: with source count and latest date",
+    "works_with_steps": "Workaround: works if you follow steps",
+    "mixed": "Mixed: reports go both ways",
+    "no": "No: evidence says it does not work",
+    "unknown": "No data: nothing reliable, we do not guess"
+  },
+  "status": {
+    "short": {
+      "works": "Works",
+      "works_with_steps": "Workaround",
+      "mixed": "Mixed",
+      "no": "No",
+      "unknown": "No data"
+    },
+    "long": {
+      "works": "Works",
+      "works_with_steps": "Works with a workaround",
+      "mixed": "Mixed reports",
+      "no": "Confirmed not working",
+      "unknown": "No reliable data yet"
+    },
+    "latest": "latest {d}",
+    "undated": "source pages are undated, checked {d}"
+  },
+  "rows": {
+    "account": "Account and cloud",
+    "app": "App and +86 number",
+    "firmware": "Firmware updates",
+    "power": "Voltage and plug",
+    "radio": "FCC and US sale",
+    "warranty": "US warranty"
+  },
+  "groups": {
+    "dji": "DJI handheld cameras",
+    "bambu": "Bambu Lab 3D printers",
+    "insta360": "Insta360 cameras",
+    "xiaomi": "Xiaomi Home devices",
+    "phone": "China-market phones",
+    "powerbank": "Power banks in China"
+  },
+  "card": {
+    "works": "works",
+    "steps": "workaround",
+    "no": "no",
+    "unknown": "no data",
+    "newest": "Newest source",
+    "notSoldUs": "No official US sale"
+  },
+  "product": {
+    "title": "Will a China-market {name} work in the US? Account, firmware, power, warranty",
+    "h1": "China-market {name} in the US",
+    "back": "All products",
+    "priceCn": "China price",
+    "priceUs": "US price",
+    "sale": "sale {p}",
+    "launched": "Launched",
+    "newest": "Newest source",
+    "checked": "Last full review",
+    "rowsTitle": "Six checks, one by one",
+    "inferred": "Inferred",
+    "inferredNote": "This row is inferred from official specs. Nobody has tested a China unit.",
+    "steps": "What to do",
+    "sources_one": "{n} source",
+    "sources_other": "{n} sources",
+    "notFetched": "Seen in a search snippet only",
+    "reportRow": "Add to this row",
+    "related": "Related",
+    "stepDown": "Need a step-up voltage converter?",
+    "faqQ": "China-market {name} in the US: {row}?",
+    "topicTitle": "{name}: what works, checked row by row",
+    "topicH1": "{name}, checked row by row",
+    "faqTopic": "{name}: {row}?",
+    "undatedSrc": "undated page, checked {d}"
+  },
+  "report": {
+    "title": "Do you own one?",
+    "body": "Tell us what happened, with the date and firmware or app version. We check it and add it to the page, marked as a reader report.",
+    "privacy": "Submitting opens a prefilled GitHub issue that you review before sending. This site collects no personal data.",
+    "row": "Which row",
+    "result": "Result",
+    "rWorks": "Works",
+    "rWorkaround": "Works with a workaround",
+    "rNo": "Does not work",
+    "date": "Date tried",
+    "version": "Firmware or app version",
+    "versionPh": "e.g. v01.02.00",
+    "notes": "What you did and what happened",
+    "link": "Evidence link, optional",
+    "cta": "Report a data point",
+    "issue": {
+      "product": "Product",
+      "row": "Row",
+      "result": "Result",
+      "date": "Date",
+      "version": "Version",
+      "notes": "Notes",
+      "evidence": "Evidence",
+      "city": "State or city"
+    },
+    "city": "State or city"
+  },
+  "footer": {
+    "checked": "Last full review",
+    "about": "Method",
+    "privacy": "Privacy",
+    "data": "Data and code are open",
+    "toolbox": "Toolbox for Chinese abroad",
+    "follow": "Follow"
+  },
+  "about": {
+    "title": "Method",
+    "desc": "How this site checks China-market gadgets: dated primary sources only, labels with source counts and dates, reader data points, last full review {d}.",
+    "intro": "{p} products, {n} rows, {s} cited sources. {u} rows have no reliable record yet and say so on the page.",
+    "h1": "Only traceable sources",
+    "p1": "Every row has at least one link we opened, with its publish date and a short quote. Sources are maker sites and support pages, FCC and other official pages, owner posts on the Bambu Lab forum and uscardforum, owner-written GitHub guides, and bylined news such as IT之家 and PetaPixel.",
+    "p2": "No AI-written buying guides. The top results for \"China version Pocket 3 in the US\" contradict each other and cite nothing, so none of them is used.",
+    "h2": "No bare \"works\"",
+    "p3": "A wrong \"works\" can cost someone hundreds of dollars. Every verdict carries a source count and the latest date. Verdicts inferred from official specs, with no owner test, are marked \"Inferred\".",
+    "h3": "What this site does not do",
+    "p4": "It does not say whether bringing a device in or importing it is allowed. It lists FCC facts and links only. Drones are out, because US rules such as Remote ID make a mistake cost more than money. Phone bands are not duplicated; we link to Kimovil.",
+    "h4": "How rows get updated",
+    "p5": "Readers can report a data point on any product page. It opens a prefilled GitHub issue. After checking, it goes into the data file marked as a reader report with its date. Last full review: {d}.",
+    "allReports": "All reader reports",
+    "dataCode": "Data and code",
+    "h5": "Disclaimer"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "desc": "Privacy: a static site with no accounts, one cookie that remembers your language, and reader reports sent through your own GitHub account.",
+    "p1": "This is a static site with no accounts. It sets one first-party cookie, lang, only to remember the language you picked. It collects no personal data.",
+    "p2": "The data-point form only builds a GitHub issue link in your browser. You decide on GitHub whether to send it and from which account, and the content is public.",
+    "analyticsOn": "Visits are counted with Plausible, which uses no cookies and records no identity.",
+    "analyticsOff": "Analytics are not turned on.",
+    "adsOn": "This site shows Google AdSense ads, and Google may use cookies.",
+    "adsOff": "This site shows no ads."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The product may not be covered yet, or the link is wrong.",
+    "home": "Back to all products"
+  },
+  "pick": {
+    "title": "Choose your language",
+    "body": "Pick a language. We remember it next time."
+  },
+  "notes": {
+    "dji-pocket-4": {
+      "title": "Why the Pocket 4 is not sold in the US",
+      "body": [
+        "On 2025-12-22 the FCC released Public Notice DA 25-1086. It added the communications and video equipment named in Section 1709 of the FY2025 NDAA to the Covered List, and DJI is named there. Equipment on the list cannot receive new FCC equipment authorizations.",
+        "The Pocket 4 launched on 2026-04-16. DJI says its US authorization is still pending, so neither DJI US nor Best Buy sells it. Models authorized earlier, such as the Pocket 3, are not affected by this action.",
+        "This site lists facts and primary links only. It does not judge whether bringing one in or importing one is allowed."
+      ]
+    }
+  },
+  "evidence": {
+    "owner_one": "{n} owner report",
+    "owner_other": "{n} owner reports",
+    "official_one": "{n} official page",
+    "official_other": "{n} official pages",
+    "media_one": "{n} news article",
+    "media_other": "{n} news articles",
+    "none": "No reliable source found, searched {d}"
+  },
+  "voltage": {
+    "title": "China-market electronics in the US: 120V, plugs and voltage converters",
+    "desc": "US outlets are 120V 60Hz, mainland China is 220V 50Hz. How to read the rating label, when a plug adapter is enough, when you need a step-up converter, and where each product on this site falls.",
+    "h1": "Voltage and plugs: read the label first",
+    "intro": "US household outlets are 120V at 60Hz with type A and B plugs. Mainland China is 220V at 50Hz with type A, C and I plugs. Whether a device works in the US comes down to the voltage range its power supply accepts.",
+    "s1t": "Step 1: read the rating label",
+    "s1": "If the adapter or the device label says 100-240V~ 50/60Hz, it is a universal supply and works in the US, at most with a plug adapter. If it only says 220V~ or 220-240V~, do not plug it into a US outlet.",
+    "s2t": "Step 2: the plug shape",
+    "s2": "A two flat pin type A plug fits US outlets as is. The common Chinese three pin type I plug, with angled pins, does not fit and needs an adapter. An adapter only changes the shape, not the voltage, so a 220V device still will not work through one.",
+    "s3t": "Step 3: if it only takes 220V",
+    "s3": "A 220V-only device needs a step-up converter that raises 120V to 220V. The converter's rated power must be above the wattage on the device label, with extra margin for motors and heaters, which draw more current when they start. A converter changes voltage, not frequency, so devices with motors or timers that rely on the grid frequency may run at the wrong speed or keep the wrong time on 60Hz. For high-power devices a US model is often the simpler buy.",
+    "s4t": "Where the products on this site fall",
+    "s4": "This is the voltage row for every product on this site. Open a product to see its sources.",
+    "s5t": "Devices that charge over USB-C",
+    "s5": "The DJI Pocket, Osmo 360, Action and the Insta360 X5 charge over USB-C. China kits usually ship a cable but no wall plug, so a US USB-C PD charger is all you need.",
+    "srcTitle": "Sources",
+    "srcVde": "VDE table of voltages and plug types by country",
+    "nav": "Voltage and plugs"
+  }
+}

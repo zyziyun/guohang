@@ -1,73 +1,94 @@
-import data from '../data/products.json';
+// Platform-free product data and verdict logic. Reads the generated products.json.
+import data from './products.json';
+import { m, fmt, plural, localePath, type Locale } from './i18n';
 
-export type Lang = 'zh' | 'en';
 export type Status = 'works' | 'works_with_steps' | 'mixed' | 'no' | 'unknown';
-export type Source = { url: string; title: string; publisher: string; type: string; date: string; fetched: boolean; quote: string };
+export type Source = { url: string; title: string; publisher: string; type: string; date: string | null; accessed: string | null; fetched: boolean; quote: string };
+export type Evidence = { owner: number; official: number; media: number };
 export type Row = {
-  key: string; label_zh: string | null; label_en: string | null; status: Status; count: number;
-  last_date: string | null; inferred: boolean; summary_zh: string; summary_en: string;
+  key: string; label_zh: string | null; label_en: string | null; status: Status; evidence: Evidence;
+  last_date: string | null; checked: string | null; inferred: boolean; summary_zh: string; summary_en: string;
   steps_zh: string; steps_en: string; sources: Source[];
 };
 export type Price = { amount: number; sale: number | null; note: string; url: string; date: string } | null;
+type Tr = { name: string; tldr: string; rows: Record<string, { summary: string; steps: string; label?: string }> };
 export type Product = {
   slug: string; group: string; brand: string; name_zh: string; name_en: string; launch_date: string | null;
   cn_price: Price; us_price: Price; tldr_zh: string; tldr_en: string; newest_source: string | null; rows: Row[];
+  i18n: Partial<Record<Locale, Tr>>;
 };
 
-export const products = data.products as Product[];
-export const generated = data.generated as string;
+export const products = data.products as unknown as Product[];
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const GROUP_ORDER = ['dji', 'bambu', 'insta360', 'xiaomi', 'phone', 'powerbank'] as const;
 
-export const ROW_LABELS: Record<string, { zh: string; en: string }> = {
-  account: { zh: '账号与云服务', en: 'Account and cloud' },
-  app: { zh: 'App 与 +86 手机号', en: 'App and +86 number' },
-  firmware: { zh: '固件更新', en: 'Firmware updates' },
-  power: { zh: '电压与插头', en: 'Voltage and plug' },
-  radio: { zh: 'FCC 与美国销售', en: 'FCC and US sale' },
-  warranty: { zh: '美国保修', en: 'US warranty' },
-};
+const tr = (p: Product, l: Locale) => p.i18n?.[l];
 
-export const rowLabel = (r: Row, lang: Lang) =>
-  (lang === 'zh' ? r.label_zh : r.label_en) ?? ROW_LABELS[r.key]?.[lang] ?? r.key;
+export const pName = (p: Product, l: Locale) => (l === 'zh' ? p.name_zh : l === 'en' ? p.name_en : tr(p, l)?.name ?? p.name_en);
+export const pTldr = (p: Product, l: Locale) => (l === 'zh' ? p.tldr_zh : l === 'en' ? p.tldr_en : tr(p, l)?.tldr ?? p.tldr_en);
 
-export const GROUPS: { key: string; zh: string; en: string }[] = [
-  { key: 'dji', zh: '大疆手持相机', en: 'DJI handheld cameras' },
-  { key: 'bambu', zh: '拓竹 3D 打印机', en: 'Bambu Lab 3D printers' },
-  { key: 'insta360', zh: 'Insta360 全景相机', en: 'Insta360 cameras' },
-  { key: 'xiaomi', zh: '米家智能家居', en: 'Xiaomi Home devices' },
-  { key: 'phone', zh: '国行手机', en: 'China-market phones' },
-  { key: 'powerbank', zh: '充电宝带回国', en: 'Power banks in China' },
-];
-
-/** Plain-language evidence label. Never a bare "works": always a count and a date. */
-export function statusLabel(r: Pick<Row, 'status' | 'count' | 'last_date'>, lang: Lang): string {
-  const n = Math.max(r.count, 1);
-  const d = r.last_date ?? '';
-  if (lang === 'zh') {
-    switch (r.status) {
-      case 'works': return `${n} 个来源确认可用，最近一次 ${d}`;
-      case 'works_with_steps': return `能用但要折腾，${n} 个来源，最近一次 ${d}`;
-      case 'mixed': return `有人成功也有人失败，最近一次 ${d}`;
-      case 'no': return `确认不行，最近一次 ${d}`;
-      default: return '没查到可靠记录';
-    }
-  }
-  switch (r.status) {
-    case 'works': return `Works per ${n} source${n > 1 ? 's' : ''}, latest ${d}`;
-    case 'works_with_steps': return `Works with a workaround, ${n} source${n > 1 ? 's' : ''}, latest ${d}`;
-    case 'mixed': return `Mixed reports, latest ${d}`;
-    case 'no': return `Confirmed not working, latest ${d}`;
-    default: return 'No reliable data yet';
-  }
+export function rowText(p: Product, r: Row, l: Locale) {
+  if (l === 'zh') return { summary: r.summary_zh, steps: r.steps_zh };
+  if (l === 'en') return { summary: r.summary_en, steps: r.steps_en };
+  const t = tr(p, l)?.rows[r.key];
+  return { summary: t?.summary ?? r.summary_en, steps: t?.steps ?? r.steps_en };
 }
 
-export const SHORT: Record<Status, { zh: string; en: string }> = {
-  works: { zh: '可用', en: 'Works' },
-  works_with_steps: { zh: '要折腾', en: 'Workaround' },
-  mixed: { zh: '有分歧', en: 'Mixed' },
-  no: { zh: '不行', en: 'No' },
-  unknown: { zh: '没查到', en: 'No data' },
+export function rowLabel(p: Product, r: Row, l: Locale): string {
+  const custom = l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : tr(p, l)?.rows[r.key]?.label;
+  return custom ?? (m(l).rows as Record<string, string>)[r.key] ?? r.key;
+}
+
+/** Verdict plus how recent the newest dated source is. Undated official pages say so. */
+export function statusLabel(r: Pick<Row, 'status' | 'last_date' | 'checked'>, l: Locale): string {
+  const S = m(l).status;
+  const long = S.long[r.status];
+  if (r.status === 'unknown') return long;
+  const sep = l === 'zh' ? '，' : ', ';
+  if (r.last_date) return long + sep + fmt(S.latest, { d: r.last_date });
+  return long + sep + fmt(S.undated, { d: r.checked ?? '' });
+}
+
+/** "2 owner reports · 1 official page". Never collapses owners and officials into one count. */
+export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, checkedOn: string): string {
+  const E = m(l).evidence as Record<string, string>;
+  const parts: string[] = [];
+  for (const k of ['owner', 'official', 'media'] as const) {
+    const n = r.evidence[k];
+    if (n) parts.push(fmt(plural(E, k, n, l), { n }));
+  }
+  if (!parts.length) return fmt(E.none, { d: checkedOn });
+  return parts.join(' · ');
+}
+
+/** Pages that are a topic rather than one device read badly in the device title template. */
+export const isTopic = (p: Product) => ['phone', 'powerbank', 'xiaomi'].includes(p.group);
+export function productTitle(p: Product, l: Locale) {
+  const P = m(l).product;
+  return fmt(isTopic(p) ? P.topicTitle : P.title, { name: pName(p, l) });
+}
+export function productH1(p: Product, l: Locale) {
+  const P = m(l).product;
+  return fmt(isTopic(p) ? P.topicH1 : P.h1, { name: pName(p, l) });
+}
+
+/** Extra search words per product, so 口袋, 一加 or anker find the right page. */
+export const ALIASES: Record<string, string[]> = {
+  'dji-pocket-4': ['口袋4', 'pocket4', 'op4', 'osmo', '大疆', 'dji'],
+  'dji-pocket-3': ['口袋3', 'pocket3', 'op3', 'osmo', '大疆', 'dji'],
+  'dji-osmo-360': ['360', 'osmo', '全景', '大疆', 'dji'],
+  'dji-osmo-action': ['action6', '运动相机', 'gopro', 'osmo', '大疆', 'dji'],
+  'bambu-a1': ['a1mini', '拓竹', 'bambu', '3d', '打印机', 'printer'],
+  'bambu-p1s': ['p1p', '拓竹', 'bambu', '3d', '打印机', 'printer'],
+  'bambu-p2s': ['拓竹', 'bambu', '3d', '打印机', 'printer'],
+  'bambu-h2d': ['h2s', '拓竹', 'bambu', '3d', '打印机', 'printer'],
+  'insta360-x5': ['x4', '影石', '全景', 'insta'],
+  'xiaomi-home': ['米家', 'mijia', 'mihome', '小米', 'xiaomi', '扫地机', '摄像头', 'vacuum', 'camera'],
+  'cn-phone-us': ['手机', '小米', 'xiaomi', '一加', 'oneplus', '华为', 'huawei', 'vivo', 'oppo', 'honor', '荣耀', 'phone', 'volte', 't-mobile'],
+  'power-bank-3c': ['充电宝', '移动电源', '3c', 'ccc', 'anker', '安克', 'powerbank', '飞机', 'flight'],
 };
+
+export const shortLabel = (s: Status, l: Locale) => m(l).status.short[s];
 
 export function tally(p: Product) {
   const t: Record<Status, number> = { works: 0, works_with_steps: 0, mixed: 0, no: 0, unknown: 0 };
@@ -75,28 +96,24 @@ export function tally(p: Product) {
   return t;
 }
 
-export const productPath = (slug: string, lang: Lang) => (lang === 'zh' ? `/p/${slug}/` : `/en/p/${slug}/`);
+export const productPath = (slug: string, l: Locale) => localePath(l, `/p/${slug}/`);
 
-export function faqJsonLd(p: Product, lang: Lang) {
-  const name = lang === 'zh' ? p.name_zh : p.name_en;
+export function faqJsonLd(p: Product, l: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    inLanguage: m(l).meta.htmlLang,
     mainEntity: p.rows.map((r) => ({
       '@type': 'Question',
-      name: lang === 'zh' ? `国行${name}在美国：${rowLabel(r, lang)}？` : `China-market ${name} in the US: ${rowLabel(r, lang)}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${statusLabel(r, lang)}. ${lang === 'zh' ? r.summary_zh : r.summary_en}`,
-      },
+      name: fmt(isTopic(p) ? m(l).product.faqTopic : m(l).product.faqQ, { name: pName(p, l), row: rowLabel(p, r, l) }),
+      acceptedAnswer: { '@type': 'Answer', text: `${statusLabel(r, l)}. ${rowText(p, r, l).summary}` },
     })),
   };
 }
 
-export function reportUrl(base: string, p: Product, lang: Lang, rowKey?: string) {
+export function reportUrl(base: string, p: Product, l: Locale, rowKey?: string) {
+  const I = m(l).report.issue;
   const title = `[data point] ${p.slug}${rowKey ? ' / ' + rowKey : ''}`;
-  const body = lang === 'zh'
-    ? `产品: ${p.name_zh}\n哪一项: ${rowKey ?? ''}\n结果 (能用/不行/要折腾):\n日期:\n固件或 App 版本:\n你在哪个州或城市:\n怎么做的:\n证据链接 (可选):\n`
-    : `Product: ${p.name_en}\nRow: ${rowKey ?? ''}\nResult (works / does not / workaround):\nDate:\nFirmware or app version:\nState or city:\nWhat you did:\nEvidence link (optional):\n`;
+  const body = [`${I.product}: ${pName(p, l)}`, `${I.row}: ${rowKey ?? ''}`, `${I.result}:`, `${I.date}:`, `${I.version}:`, `${I.city}:`, `${I.notes}:`, `${I.evidence}:`].join('\n') + '\n';
   return `${base}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=data-point`;
 }
