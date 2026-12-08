@@ -1,5 +1,5 @@
 ---
-import { tally, productPath, pName, ALIASES, type Product } from '../core/evidence';
+import { tally, productPath, pName, nbName, ALIASES, type Product } from '../core/evidence';
 import { m, LOCALES, fmtDate, type Locale } from '../core/i18n';
 const { p, lang, anchor } = Astro.props as { p: Product; lang: Locale; anchor?: string };
 const s = m(lang);
@@ -10,7 +10,7 @@ const keywords = [...LOCALES.map((l) => pName(p, l)), ...LOCALES.map((l) => (m(l
 ---
 <a class="pcard" id={anchor} href={productPath(p.slug, lang)} data-search={keywords}>
   <span class="grp">{groups[p.group]}</span>
-  <b>{pName(p, lang)}</b>
+  <b>{nbName(p, lang)}</b>
   {notUs && <span class="flag">{s.card.notSoldUs}</span>}
   <div class="counts">
     {/* Only statuses this product actually has, so the line stays short; the strip below shows all six rows. */}

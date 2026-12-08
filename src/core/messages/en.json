@@ -17,7 +17,7 @@
   "disclaimer": "For reference only. The maker and official sources win. Not buying or legal advice.",
   "home": {
     "title": "Will my China-market gadget work in the US? Checked row by row",
-    "desc": "Will a China-market DJI Pocket 4, Bambu Lab P1S or Insta360 X5 activate, update, run on 120V and get serviced in the US? 12 products, 72 rows, each dated and sourced, or marked as not found.",
+    "desc": "Will a China-market DJI Pocket 4, Bambu Lab P1S or Insta360 X5 work in the US? 12 products, 72 rows, each sourced or marked as not found.",
     "heroTitle": "Bringing a China-market gadget to the US? See what actually works",
     "heroSub": "12 products, 6 checks each. Every row says how many sources back it and how recent the latest one is. If nothing reliable exists, it says so.",
     "searchLabel": "Search products",
@@ -25,7 +25,7 @@
     "noHit": "That product is not covered yet. See the Method page for what we include.",
     "popular": "Popular",
     "statRows": "rows checked",
-    "statSources": "dated sources",
+    "statSources": "sources",
     "statUnknown": "rows marked no data",
     "lead": "Start here",
     "leadTitle": "China-market {name} in the US",
@@ -34,7 +34,9 @@
     "reqProduct": "Ask us to add this product",
     "shown": "{n} shown",
     "noHitPhone": "Looking for phone bands? Check Kimovil.",
-    "noHitDrone": "Drones are not covered. DJI drones in the US fall under separate FAA registration and FCC rules, so handheld findings do not carry over."
+    "noHitDrone": "Drones are not covered. DJI drones in the US fall under separate FAA registration and FCC rules, so handheld findings do not carry over.",
+    "noHitVoltage": "Asking about voltage or plugs? See this page",
+    "nearest": "No exact match. These are the closest pages"
   },
   "legend": {
     "title": "How to read the labels. No label is a bare \"works\": each one carries sources and a date.",
@@ -101,7 +103,6 @@
     "checked": "Last full review",
     "rowsTitle": "Six checks, one by one",
     "inferred": "Inferred",
-    "inferredNote": "This row is inferred from official specs. Nobody has tested a China unit.",
     "steps": "What to do",
     "sources_one": "{n} source",
     "sources_other": "{n} sources",
@@ -116,7 +117,15 @@
     "undatedSrc": "undated page, checked {d}",
     "unknownWhy": "The sources below give context, but none is a test of a China-market unit, so we draw no conclusion.",
     "recheck": "Needs a recheck: newest source is over 180 days old",
-    "buy3c": "Power banks with the 3C mark"
+    "buy3c": "Power banks with the 3C mark",
+    "inferredNotes": {
+      "spec": "Inferred from official specs and manuals. Nobody has reported testing a China unit.",
+      "media": "Inferred from a news report of the box contents. There is no official page and no owner test of a China unit.",
+      "global_unit": "Inferred from the FCC grant for the global model. China units have no FCC record of their own, and no official page says the radio is identical."
+    },
+    "contextSrc": "background, not counted",
+    "metaDesc": "{name} from China in the US, row by row: {w} work, {s} need steps or are mixed, {x} do not, {u} have no reliable data yet.",
+    "metaDescTopic": "{name}, row by row: {w} work, {s} need steps or are mixed, {x} do not, {u} have no reliable data yet."
   },
   "report": {
     "title": "Do you own one?",
@@ -158,7 +167,7 @@
   },
   "about": {
     "title": "Method",
-    "desc": "Last full review {d}. How this site checks China-market gadgets: dated primary sources only, labels with source counts and dates, and reader data points.",
+    "desc": "Last full review {d}. How we check China-market gadgets: dated primary sources, labels with source counts and dates, and reader reports.",
     "intro": "{p} products, {n} rows, {s} cited sources. {u} rows have no reliable record yet and say so on the page.",
     "h1": "Only traceable sources",
     "p1": "Every row has at least one link we opened, with its publish date and a short quote. Sources are maker sites and support pages, FCC and other official pages, owner posts on the Bambu Lab forum and uscardforum, owner-written GitHub guides, and bylined news such as IT之家 and PetaPixel.",
@@ -182,7 +191,7 @@
     "analyticsOff": "Analytics are not turned on.",
     "adsOn": "This site shows Google AdSense ads, and Google may use cookies.",
     "adsOff": "This site shows no ads.",
-    "p3": "The site is hosted on Vercel, which keeps standard request logs such as IP address and time. We do not read or export them."
+    "p3": "The site is hosted on Cloudflare Pages, which processes standard request logs such as IP address and time. We do not read or export them."
   },
   "notFound": {
     "title": "Page not found",
@@ -214,7 +223,7 @@
   },
   "voltage": {
     "title": "China-market electronics in the US: 120V, plugs and voltage converters",
-    "desc": "US outlets are 120V 60Hz, mainland China is 220V 50Hz. How to read the rating label, when a plug adapter is enough, when you need a step-up converter, and where each product on this site falls.",
+    "desc": "US outlets are 120V 60Hz, mainland China is 220V 50Hz. How to read the rating label, and when a plug adapter is enough or you need a converter.",
     "h1": "Voltage and plugs: read the label first",
     "intro": "US household outlets are 120V at 60Hz with type A and B plugs. Mainland China is 220V at 50Hz with type A, C and I plugs. Whether a device works in the US comes down to the voltage range its power supply accepts.",
     "s1t": "Step 1: read the rating label",

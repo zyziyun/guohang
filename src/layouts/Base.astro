@@ -81,6 +81,11 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
   </div></footer>
   <script>
     // Remember the language the reader picked, so / sends them back to it next time.
+    // Esc closes the language menu and returns focus to its button.
+    document.addEventListener('keydown', (e) => {
+      const d = document.querySelector<HTMLDetailsElement>('details.langs[open]');
+      if (e.key === 'Escape' && d) { d.open = false; d.querySelector('summary')?.focus(); }
+    });
     document.querySelectorAll<HTMLAnchorElement>('[data-setlang]').forEach((a) => a.addEventListener('click', () => {
       document.cookie = `lang=${a.dataset.setlang};path=/;max-age=31536000;samesite=lax`;
     }));

@@ -25,7 +25,7 @@
     "noHit": "这里还没有这款产品。可以去“怎么查的”页看收录规则。",
     "popular": "常查",
     "statRows": "项逐一查证",
-    "statSources": "个带日期的来源",
+    "statSources": "个来源",
     "statUnknown": "项写明没查到",
     "lead": "先看这台",
     "leadTitle": "{name} 国行带回美国",
@@ -34,7 +34,9 @@
     "reqProduct": "想让我们收录这款产品",
     "shown": "显示 {n} 款",
     "noHitPhone": "找手机频段？直接查 Kimovil。",
-    "noHitDrone": "无人机不在收录范围：大疆无人机在美国另有 FAA 注册和 FCC 规定，情况和手持设备不同。"
+    "noHitDrone": "无人机不在收录范围：大疆无人机在美国另有 FAA 注册和 FCC 规定，情况和手持设备不同。",
+    "noHitVoltage": "想查电压和插头？看这一页",
+    "nearest": "没有完全对上的，最接近的是下面这些"
   },
   "legend": {
     "title": "标签怎么读。没有一个标签是单独的“能用”，每条都带来源和日期。",
@@ -101,7 +103,6 @@
     "checked": "全站最后核对",
     "rowsTitle": "六项逐一看",
     "inferred": "推断",
-    "inferredNote": "这一条是根据官方规格推断的，没有人实测过国行机。",
     "steps": "怎么办",
     "sources_one": "{n} 个来源",
     "sources_other": "{n} 个来源",
@@ -116,7 +117,15 @@
     "undatedSrc": "页面未标日期，{d} 查看",
     "unknownWhy": "下面的来源说明了背景，但没有一条是国行机的实测记录，所以不下结论。",
     "recheck": "需复查：最新来源超过 180 天",
-    "buy3c": "带 3C 标志的充电宝"
+    "buy3c": "带 3C 标志的充电宝",
+    "inferredNotes": {
+      "spec": "这一项是根据官方规格和说明推断的，还没有人报告实测过国行机。",
+      "media": "这一项是根据媒体报道的包装内容推断的，没有官方页面，也没有人报告实测过国行机。",
+      "global_unit": "这一项是根据国际版的 FCC 授权推断的。国行机没有单独的 FCC 记录，射频是否完全相同没有官方说明。"
+    },
+    "contextSrc": "背景资料，不计入来源数",
+    "metaDesc": "{name}带回美国逐项查证：{w} 项可用，{s} 项要折腾或有分歧，{x} 项不行，{u} 项没查到。",
+    "metaDescTopic": "{name}逐项查证：{w} 项可用，{s} 项要折腾或有分歧，{x} 项不行，{u} 项没查到。"
   },
   "report": {
     "title": "你手上有这台吗",
@@ -182,7 +191,7 @@
     "analyticsOff": "本站目前没有开启访问统计。",
     "adsOn": "本站展示 Google AdSense 广告，Google 可能使用 cookie。",
     "adsOff": "本站目前没有广告。",
-    "p3": "网站托管在 Vercel，Vercel 会按常规保留访问日志，例如 IP 地址和访问时间，这些日志我们不读取也不导出。"
+    "p3": "网站托管在 Cloudflare Pages，Cloudflare 会按常规处理访问日志，例如 IP 地址和访问时间，这些日志我们不读取也不导出。"
   },
   "notFound": {
     "title": "这个页面不存在",

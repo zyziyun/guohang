@@ -156,6 +156,7 @@ details.src[open] summary::before{content:"－"}
 .stats b{display:block;font-size:34px;line-height:1.1}
 .stats span{font-size:calc(var(--fs) - 1px);color:var(--mute)}
 @media(max-width:620px){.stats b{font-size:26px}.stats{gap:8px}.stats div{padding:12px}}
+@media(max-width:480px){.stats{grid-template-columns:1fr}.stats div{display:flex;align-items:baseline;gap:10px;padding:10px 14px}.stats b{display:inline}}
 
 /* teal-11 is under 4.5:1 on the slate-3 page background, so text sitting on it uses teal-12 */
 .lead-card .eyebrow,.crumb,.related a.pcard .grp{color:var(--acc-strong)}
@@ -205,7 +206,7 @@ details.src[open] summary::before{content:"－"}
 .site-footer a{padding:0 6px;min-width:48px;justify-content:center}
 .site-footer .cols>div>a:first-of-type{padding-left:0}
 
-.no-hit.only-hint>:not(.ph-hint){display:none}
+.no-hit.only-hint>:not(.ph-hint):not(.vo-hint){display:none}
 .no-hit.only-hint{font-size:inherit}
 
 /* The legend sits under the search column on wide screens, so the hero has no dead block beside the lead card. */
@@ -223,4 +224,11 @@ details.src[open] summary::before{content:"－"}
 
 /* The hidden attribute must win over component display rules such as .pill-link. */
 [hidden]{display:none!important}
-h1{text-wrap:balance}
+h1{text-wrap:pretty}
+/* Hero title phrases wrap as units, so 美国 or a clause never splits across lines. */
+.phrase{display:inline-block}
+
+.no-hit a{display:inline-flex;align-items:center;min-height:48px}
+.near-note{margin:12px 0 0;font-weight:700;color:var(--ink)}
+
+.facts a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}

@@ -17,7 +17,7 @@
   "disclaimer": "Solo como referencia. Lo que digan el fabricante y las fuentes oficiales tiene prioridad. No es asesoría de compra ni legal.",
   "home": {
     "title": "¿Funcionará mi gadget chino en EE. UU.? Revisado punto por punto",
-    "desc": "¿Una DJI Pocket 4, una Bambu Lab P1S o una Insta360 X5 versión china se activa, se actualiza, funciona con 120 V y tiene servicio técnico en EE. UU.? 12 productos, 72 puntos, cada uno con fecha y fuente, o marcado como no encontrado.",
+    "desc": "¿Una DJI Pocket 4, Bambu Lab P1S o Insta360 X5 versión china funciona en EE. UU.? 12 productos, 72 puntos, con fuente o marcados como no encontrados.",
     "heroTitle": "¿Vas a traer un gadget versión china a EE. UU.? Mira qué funciona de verdad",
     "heroSub": "12 productos, 6 revisiones cada uno. Cada punto indica cuántas fuentes lo respaldan y qué tan reciente es la última. Si no hay nada confiable, lo decimos.",
     "searchLabel": "Buscar productos",
@@ -25,7 +25,7 @@
     "noHit": "Ese producto todavía no está incluido. En la página Método explicamos qué incluimos.",
     "popular": "Populares",
     "statRows": "puntos revisados",
-    "statSources": "fuentes con fecha",
+    "statSources": "fuentes",
     "statUnknown": "puntos sin datos",
     "lead": "Empieza aquí",
     "leadTitle": "{name} versión china en EE. UU.",
@@ -34,7 +34,9 @@
     "reqProduct": "Pedir que agreguemos este producto",
     "shown": "Mostrando {n}",
     "noHitPhone": "¿Buscas las bandas de frecuencia de un teléfono? Consulta Kimovil.",
-    "noHitDrone": "Los drones no están incluidos. En EE. UU. los drones DJI tienen su propio registro ante la FAA y reglas de la FCC, así que lo que vale para los dispositivos de mano no se aplica."
+    "noHitDrone": "Los drones no están incluidos. En EE. UU. los drones DJI tienen su propio registro ante la FAA y reglas de la FCC, así que lo que vale para los dispositivos de mano no se aplica.",
+    "noHitVoltage": "¿Dudas sobre voltaje o enchufes? Mira esta página",
+    "nearest": "No hay coincidencia exacta. Estas son las páginas más cercanas"
   },
   "legend": {
     "title": "Cómo leer las etiquetas. Ninguna dice solo “funciona”: cada una lleva fuentes y una fecha.",
@@ -101,7 +103,6 @@
     "checked": "Última revisión completa",
     "rowsTitle": "Seis revisiones, una por una",
     "inferred": "Deducido",
-    "inferredNote": "Este punto se deduce de las especificaciones oficiales. Nadie ha probado una unidad china.",
     "steps": "Qué hacer",
     "sources_one": "{n} fuente",
     "sources_other": "{n} fuentes",
@@ -116,7 +117,15 @@
     "undatedSrc": "página sin fecha, consultada el {d}",
     "unknownWhy": "Las fuentes de abajo dan contexto, pero ninguna prueba una unidad de versión china, así que no sacamos conclusiones.",
     "recheck": "Hay que volver a revisar: la fuente más reciente tiene más de 180 días",
-    "buy3c": "Baterías portátiles con el sello 3C"
+    "buy3c": "Baterías portátiles con el sello 3C",
+    "inferredNotes": {
+      "spec": "Deducido de las especificaciones y manuales oficiales. Nadie ha reportado probar una unidad china.",
+      "media": "Deducido de una nota de prensa sobre el contenido de la caja. No hay página oficial ni prueba de un usuario con una unidad china.",
+      "global_unit": "Deducido de la autorización FCC del modelo internacional. Las unidades chinas no tienen registro propio en la FCC, y ninguna página oficial dice que la radio sea idéntica."
+    },
+    "contextSrc": "contexto, no se cuenta",
+    "metaDesc": "{name} versión china en EE. UU., punto por punto: {w} funcionan, {s} con pasos o divididos, {x} no, {u} sin datos fiables.",
+    "metaDescTopic": "{name}: {w} funcionan, {s} con pasos o divididos, {x} no, {u} sin datos fiables."
   },
   "report": {
     "title": "¿Tienes uno?",
@@ -158,7 +167,7 @@
   },
   "about": {
     "title": "Método",
-    "desc": "Última revisión completa el {d}. Cómo verificamos: solo fuentes primarias con fecha, etiquetas con número de fuentes y fecha, y reportes de lectores.",
+    "desc": "Última revisión completa el {d}. Cómo verificamos: fuentes primarias con fecha, etiquetas con número de fuentes y fecha, y reportes de lectores.",
     "intro": "{p} productos, {n} puntos, {s} fuentes citadas. {u} puntos todavía no tienen un registro confiable y la página lo indica.",
     "h1": "Solo fuentes verificables",
     "p1": "Cada punto tiene al menos un enlace que abrimos, con su fecha de publicación y una cita breve. Las fuentes son sitios y páginas de soporte de los fabricantes, la FCC y otras páginas oficiales, publicaciones de dueños en el foro de Bambu Lab y en uscardforum, guías en GitHub escritas por dueños y notas firmadas de medios como IT之家 y PetaPixel.",
@@ -182,7 +191,7 @@
     "analyticsOff": "La analítica no está activada.",
     "adsOn": "Este sitio muestra anuncios de Google AdSense, y Google puede usar cookies.",
     "adsOff": "Este sitio no muestra anuncios.",
-    "p3": "El sitio está alojado en Vercel, que guarda registros de acceso estándar, como la dirección IP y la hora. No los leemos ni los exportamos."
+    "p3": "El sitio está alojado en Cloudflare Pages, que procesa registros de acceso estándar, como la dirección IP y la hora. No los leemos ni los exportamos."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -214,7 +223,7 @@
   },
   "voltage": {
     "title": "Aparatos chinos en EE. UU.: 120 V, enchufes y convertidores",
-    "desc": "Los tomacorrientes de EE. UU. son de 120 V 60 Hz y los de China continental, de 220 V 50 Hz. Cómo leer la etiqueta de especificaciones, cuándo basta un adaptador de enchufe, cuándo necesitas un convertidor elevador y en qué caso está cada producto de este sitio.",
+    "desc": "Enchufes de EE. UU. a 120 V 60 Hz, China continental a 220 V 50 Hz. Cómo leer la etiqueta y cuándo basta un adaptador o hace falta un convertidor.",
     "h1": "Voltaje y enchufes: primero lee la etiqueta",
     "intro": "En EE. UU., los tomacorrientes de las casas dan 120 V a 60 Hz y usan enchufes tipo A y B. China continental usa 220 V a 50 Hz, con enchufes tipo A, C e I. Que un dispositivo funcione en EE. UU. depende del rango de voltaje que acepta su fuente de poder.",
     "s1t": "Paso 1: lee la etiqueta de especificaciones",

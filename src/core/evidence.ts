@@ -4,11 +4,11 @@ import { m, fmt, plural, localePath, fmtDate, localizeDates, type Locale } from 
 import RULES from './rules.json';
 
 export type Status = 'works' | 'works_with_steps' | 'mixed' | 'no' | 'unknown';
-export type Source = { url: string; title: string; publisher: string; type: string; date: string | null; accessed: string | null; fetched: boolean; quote: string };
+export type Source = { url: string; title: string; publisher: string; type: string; date: string | null; accessed: string | null; fetched: boolean; quote: string; owner_report?: boolean; context?: boolean };
 export type Evidence = { owner: number; official: number; media: number };
 export type Row = {
   key: string; label_zh: string | null; label_en: string | null; status: Status; evidence: Evidence;
-  last_date: string | null; checked: string | null; inferred: boolean; summary_zh: string; summary_en: string;
+  last_date: string | null; checked: string | null; inferred: boolean; inferred_basis: 'spec' | 'media' | 'global_unit' | null; summary_zh: string; summary_en: string;
   steps_zh: string; steps_en: string; sources: Source[];
 };
 export type Price = { amount: number; sale: number | null; note: string; url: string; date: string } | null;
@@ -83,9 +83,15 @@ export function productTitle(p: Product, l: Locale) {
   // Search results cut titles near 65 characters; a long topic name stands on its own.
   return t.length <= 68 ? t : pName(p, l);
 }
+/** Product name for headings: the Latin model name never breaks across lines, so "Osmo Pocket 4" stays whole. */
+export function nbName(p: Product, l: Locale) {
+  const n = pName(p, l);
+  return isTopic(p) ? n : n.replace(/([A-Za-z0-9]) (?=[A-Za-z0-9])/g, '$1\u00a0');
+}
+
 export function productH1(p: Product, l: Locale) {
   const P = m(l).product;
-  return fmt(isTopic(p) ? P.topicH1 : P.h1, { name: pName(p, l) });
+  return fmt(isTopic(p) ? P.topicH1 : P.h1, { name: nbName(p, l) });
 }
 
 /** Extra search words per product, so 口袋, 一加 or anker find the right page. */
