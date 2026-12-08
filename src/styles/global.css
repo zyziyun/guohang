@@ -207,6 +207,9 @@ details.src[open] summary::before{content:"－"}
 .vlist a b{flex:1 1 auto;min-width:0}.vlist a span{font-weight:800}
 .vlist p{margin:4px 0 0}
 
+.vlist .vmeta{display:flex;flex-direction:column;font-size:calc(var(--fs) - 1px);font-weight:600}
+.vlist .vmeta .ev{color:var(--mute)}
+.vlist .tag-inf{margin-top:0}
 .evidence,.rowcard h3,.verdict,.rowcard h3 .lbl{min-width:0}
 .prose ul li a{display:inline-flex;min-height:48px;align-items:center}
 @media(max-width:480px){.lead-card{padding:18px}.lead-card h2{font-size:24px}}
