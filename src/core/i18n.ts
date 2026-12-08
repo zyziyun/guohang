@@ -74,7 +74,8 @@ export function fmtDate(iso: string | null | undefined, l: Locale): string {
   if (l === 'zh' || (!day && !month)) return iso;
   const d = new Date((month ? iso + '-15' : iso) + 'T12:00:00Z');
   const opts: Intl.DateTimeFormatOptions = month ? { year: 'numeric', month: 'long', timeZone: 'UTC' } : { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' };
-  return new Intl.DateTimeFormat(DATE_LOCALE[l], opts).format(d);
+  // No-break spaces keep "Sep 22, 2026" on one line.
+  return new Intl.DateTimeFormat(DATE_LOCALE[l], opts).format(d).replace(/\s/g, '\u00a0');
 }
 
 /** Today's date in the reader's own time zone, as YYYY-MM-DD. */

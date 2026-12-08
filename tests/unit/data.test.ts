@@ -72,6 +72,9 @@ describe('validateCell', () => {
     expect(validateCell({ ...ok, sources: [{ url: 'https://www.djiusa.com/pages/x', type: 'official', date: '2026-01-01', fetched: true }] }).length).toBe(1);
     expect(validateCell({ ...ok, sources: [{ url: 'https://www.djiusa.com/pages/x', type: 'third_party', date: '2026-01-01', fetched: true }] })).toEqual([]);
   });
+  it('an inferred works says inferred, not official', () => {
+    expect(statusLabel({ status: 'works', last_date: '2026-01-01', checked: null, inferred: true, evidence: { owner: 0, official: 2, media: 0 } } as any, 'en')).toMatch(/^Likely works, inferred/);
+  });
   it('rejects em-dashes', () => expect(validateCell({ ...ok, summary_en: 'a — b' }).length).toBe(1));
 });
 
@@ -102,12 +105,12 @@ describe('labels', () => {
   });
   it('separates owner reports from official pages', () => {
     const r = { status: 'works' as const, evidence: { owner: 2, official: 1, media: 0 } };
-    expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2 owner reports · 1 official page');
-    expect(evidenceLine(r, 'zh', '2026-12-08')).toBe('车主实测 2 份 · 官方页面 1 个');
-    expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched Dec 8, 2026');
+    expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2\u00a0owner reports · 1\u00a0official page');
+    expect(evidenceLine(r, 'zh', '2026-12-08')).toBe('车主实测\u00a02\u00a0份 · 官方页面\u00a01\u00a0个');
+    expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched Dec\u00a08,\u00a02026');
   });
   it('says when a verdict rests on undated pages', () => {
-    expect(statusLabel({ status: 'works', last_date: null, checked: '2026-12-08' }, 'en')).toBe('Works, source pages are undated, checked Dec 8, 2026');
+    expect(statusLabel({ status: 'works', last_date: null, checked: '2026-12-08' }, 'en')).toBe('Works, source pages are undated, checked Dec\u00a08,\u00a02026');
   });
   it('uses custom row labels for the power bank page in every locale', () => {
     const pb = products.find((p) => p.slug === 'power-bank-3c')!;
@@ -257,10 +260,10 @@ import { fmtDate, localizeDates, fmtMoney, localToday } from '../../src/core/i18
 describe('locale formatting', () => {
   it('writes dates and prices the way each reader does', () => {
     expect(fmtDate('2025-12-22', 'zh')).toBe('2025-12-22');
-    expect(fmtDate('2023-07', 'fr')).toBe('juillet 2023');
-    expect(fmtDate('2023-07', 'en')).toBe('July 2023');
-    expect(fmtDate('2025-12-22', 'en')).toBe('Dec 22, 2025');
-    expect(fmtDate('2025-12-22', 'fr')).toMatch(/^22 déc\.? 2025$/);
+    expect(fmtDate('2023-07', 'fr')).toBe('juillet\u00a02023');
+    expect(fmtDate('2023-07', 'en')).toBe('July\u00a02023');
+    expect(fmtDate('2025-12-22', 'en')).toBe('Dec\u00a022,\u00a02025');
+    expect(fmtDate('2025-12-22', 'fr')).toMatch(/^22\u00a0déc\.?\u00a02025$/);
     expect(localizeDates('Le 2025-12-22, la FCC', 'fr')).not.toContain('2025-12-22');
     expect(localizeDates('2025-12-22 起', 'zh')).toBe('2025-12-22 起');
     expect(fmtMoney(2999, 'CNY', 'fr')).toMatch(/2\s?999/);

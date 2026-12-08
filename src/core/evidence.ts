@@ -42,11 +42,13 @@ export function rowLabel(p: Product, r: Row, l: Locale): string {
 }
 
 /** Verdict plus how recent the newest dated source is. Undated official pages say so. */
-export function statusLabel(r: Pick<Row, 'status' | 'last_date' | 'checked'> & { evidence?: Evidence }, l: Locale): string {
+export function statusLabel(r: Pick<Row, 'status' | 'last_date' | 'checked'> & { evidence?: Evidence; inferred?: boolean }, l: Locale): string {
   const S = m(l).status;
   // A "works" with no owner report says what it rests on instead: official pages, or media only.
   const e = r.evidence;
-  const long = r.status === 'works' && e && e.owner === 0 ? (e.official > 0 ? S.long.works_official : S.long.works_media) : S.long[r.status];
+  // An inferred "works" says so instead of leaning on pages about a different unit.
+  const long = r.status === 'works' && r.inferred ? S.long.works_inferred
+    : r.status === 'works' && e && e.owner === 0 ? (e.official > 0 ? S.long.works_official : S.long.works_media) : S.long[r.status];
   if (r.status === 'unknown') return long;
   const sep = l === 'zh' ? '，' : ', ';
   if (r.last_date) return long + sep + fmt(S.latest, { d: fmtDate(r.last_date, l) });
@@ -59,7 +61,8 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, che
   const parts: string[] = [];
   for (const k of ['owner', 'official', 'media'] as const) {
     const n = r.evidence[k];
-    if (n) parts.push(fmt(plural(E, k, n, l), { n }));
+    // A no-break space ties the count to its word, so "1 | other source" never splits.
+    if (n) parts.push(fmt(plural(E, k, n, l), { n }).replace(/(\d) /, '$1\u00a0').replace(/ (\d)/, '\u00a0$1'));
   }
   if (!parts.length) return fmt(E.none, { d: fmtDate(checkedOn, l) });
   return parts.join(' · ');
