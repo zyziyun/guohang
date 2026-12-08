@@ -47,7 +47,7 @@ describe('research data', () => {
       expect(r.last_date).toBe(max);
     }
   });
-  it('src/data/products.json is in sync with research/', () => {
+  it('src/core/products.json is in sync with research/', () => {
     expect(products.map((p) => p.rows.map((r) => r.status + r.summary_en))).toEqual(built.map((p) => p.rows.map((r) => r.status + r.summary_en)));
   });
 });
@@ -82,17 +82,17 @@ describe('labels', () => {
   it('never renders a bare works label: every verdict carries a date or says the page is undated', () => {
     for (const l of LOCALES) for (const p of products) for (const r of p.rows) {
       if (r.status === 'unknown') continue;
-      expect(statusLabel(r, l), `${l} ${p.slug}/${r.key}`).toMatch(/\d{4}-\d{2}-\d{2}/);
+      expect(statusLabel(r, l), `${l} ${p.slug}/${r.key}`).toMatch(/\d{4}年\d{1,2}月\d{1,2}日|\b\d{4}\b/);
     }
   });
   it('separates owner reports from official pages', () => {
     const r = { status: 'works' as const, evidence: { owner: 2, official: 1, media: 0 } };
     expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2 owner reports · 1 official page');
     expect(evidenceLine(r, 'zh', '2026-12-08')).toBe('车主实测 2 份 · 官方页面 1 个');
-    expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched 2026-12-08');
+    expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched Dec 8, 2026');
   });
   it('says when a verdict rests on undated pages', () => {
-    expect(statusLabel({ status: 'works', last_date: null, checked: '2026-12-08' }, 'en')).toBe('Works, source pages are undated, checked 2026-12-08');
+    expect(statusLabel({ status: 'works', last_date: null, checked: '2026-12-08' }, 'en')).toBe('Works, source pages are undated, checked Dec 8, 2026');
   });
   it('uses custom row labels for the power bank page in every locale', () => {
     const pb = products.find((p) => p.slug === 'power-bank-3c')!;
@@ -194,6 +194,15 @@ describe('search', () => {
 });
 
 describe('labels and freshness', () => {
+  it('never lists the same page twice in a row', () => {
+    for (const p of built) for (const r of p.rows) {
+      const urls = r.sources.map((x: any) => x.url.replace(/#.*$/, '').replace(/\/$/, ''));
+      expect(new Set(urls).size, `${p.slug}/${r.key}`).toBe(urls.length);
+    }
+  });
+  it('labels a media-only works row as media, not official', () => {
+    expect(statusLabel({ status: 'works', last_date: '2026-10-01', checked: null, evidence: { owner: 0, official: 0, media: 1 } } as any, 'en')).toContain(m('en').status.long.works_media);
+  });
   it('says "official pages say it works" when no owner has confirmed', () => {
     expect(statusLabel({ status: 'works', last_date: '2026-10-01', checked: null, evidence: { owner: 0, official: 1, media: 0 } } as any, 'zh')).toContain(m('zh').status.long.works_official);
     expect(statusLabel({ status: 'works', last_date: '2026-10-01', checked: null, evidence: { owner: 2, official: 0, media: 0 } } as any, 'zh')).toContain(m('zh').status.long.works);
@@ -210,5 +219,18 @@ describe('FAQ questions', () => {
   it('never doubles question marks', () => {
     for (const p of products) for (const l of LOCALES) for (const q of (faqJsonLd(p, l) as any).mainEntity)
       expect(q.name, `${p.slug} ${l}`).not.toMatch(/[?？]\s*[?？]|¿¿/);
+  });
+});
+
+import { fmtDate, localizeDates, fmtMoney } from '../../src/core/i18n';
+describe('locale formatting', () => {
+  it('writes dates and prices the way each reader does', () => {
+    expect(fmtDate('2025-12-22', 'zh')).toBe('2025年12月22日');
+    expect(fmtDate('2025-12-22', 'en')).toBe('Dec 22, 2025');
+    expect(fmtDate('2025-12-22', 'fr')).toMatch(/^22 déc\.? 2025$/);
+    expect(localizeDates('Le 2025-12-22, la FCC', 'fr')).not.toContain('2025-12-22');
+    expect(localizeDates('2025-12-22 起', 'zh')).toBe('2025-12-22 起');
+    expect(fmtMoney(2999, 'CNY', 'fr')).toMatch(/2\s?999/);
+    expect(fmtMoney(2999, 'USD', 'en')).toBe('$2,999');
   });
 });

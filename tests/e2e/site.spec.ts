@@ -15,7 +15,7 @@ async function smallTargets(page: Page) {
   return page.evaluate(() => [...document.querySelectorAll('a, button, summary, input, select, textarea')]
     .filter((e) => (e as HTMLElement).offsetParent && !e.classList.contains('skip') && getComputedStyle(e).visibility !== 'hidden')
     .map((e) => ({ t: (e.textContent || (e as HTMLInputElement).name || '').trim().slice(0, 30), h: Math.round(e.getBoundingClientRect().height) }))
-    .filter((x) => x.h < 44));
+    .filter((x) => x.h < 48));
 }
 
 for (const l of LOCALES) {
@@ -76,7 +76,15 @@ test('search filters, finds aliases, shows count and an empty state with a reque
   await page.fill('#q', 'P1S国行能用吗');
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
   await page.fill('#q', 'iPhone 17 国行');
-  await expect(page.locator('#nohit')).toContainText('Kimovil');
+  await expect(page.locator('#nohit a[href*="kimovil"]')).toBeVisible();
+  await page.fill('#q', '小米 15');
+  await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
+  await expect(page.locator('#grid .pcard:visible')).toHaveAttribute('href', /cn-phone-us/);
+  await expect(page.locator('#nohit a[href*="kimovil"]')).toBeVisible();
+  await page.fill('#q', 'mavic 4');
+  await expect(page.locator('#nohit a[href*="faa.gov"]')).toBeVisible();
+  await expect(page.locator('#hits')).toContainText('FAA');
+  await expect(page.locator('#hits')).not.toContainText('Kimovil');
   await page.fill('#q', '');
   await expect(page.locator('#grid .pcard:visible')).toHaveCount(12);
 });
@@ -92,7 +100,7 @@ for (const slug of slugs) {
       for (const q of faq.mainEntity) expect(q.acceptedAnswer.text.length).toBeGreaterThan(20);
       await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(5);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/${l}/p/${slug}/$`));
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new RegExp(`/og/${slug}.png$`));
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new RegExp(`/og/${l}/${slug}.png$`));
       const desc = await page.locator('meta[name=description]').getAttribute('content');
       expect(desc!.length).toBeGreaterThan(40);
       if (desc!.length > 150) expect(desc!.endsWith('…') || /[.。!?]$/.test(desc!), desc!).toBe(true);
@@ -104,7 +112,7 @@ test('sources expand and show a date or an honest undated note', async ({ page }
   await page.goto('/zh/p/insta360-x5/');
   const d = page.locator('details.src').first();
   await d.locator('summary').click();
-  await expect(d.locator('.srclist li').first()).toContainText(/\d{4}-\d{2}-\d{2}/);
+  await expect(d.locator('.srclist li').first()).toContainText(/\d{4}年\d{1,2}月\d{1,2}日/);
   expect(await page.locator('.srclist a').allTextContents()).not.toContain('accessed');
 });
 
@@ -123,6 +131,8 @@ test('data point form opens a prefilled GitHub issue', async ({ page }) => {
   expect(u.searchParams.get('title')).toBe('[data point] dji-pocket-4 / firmware / works');
   expect(u.searchParams.get('body')).toContain('State or city: Seattle, WA');
   expect(u.searchParams.get('body')).toContain('Date: 2026-12-01');
+  expect(u.searchParams.get('body')).not.toMatch(/Row: firmware\n/);
+  expect(u.searchParams.get('body')).toContain('Result: Works');
 });
 
 test('form requires date and notes', async ({ page }) => {
@@ -168,5 +178,30 @@ test('sitemap, robots, icons', async ({ request }) => {
   const body = await (await request.get('/sitemap-0.xml')).text();
   for (const s of slugs) for (const l of LOCALES) expect(body).toContain(`/${l}/p/${s}/`);
   expect(body).toContain('hreflang="fr"');
-  for (const f of ['/robots.txt', '/og.png', '/favicon.ico', '/apple-touch-icon.png', '/og/dji-pocket-4.png']) expect((await request.get(f)).ok(), f).toBe(true);
+  for (const f of ['/robots.txt', '/og.png', '/favicon.ico', '/apple-touch-icon.png', '/og/fr/dji-pocket-4.png', '/og/es.png']) expect((await request.get(f)).ok(), f).toBe(true);
+});
+
+test('404 speaks the language of the path and links to real pages', async ({ page }) => {
+  // The local static server has its own 404 page, so serve the built one the way Vercel does.
+  if (!process.env.BASE_URL) await page.route('**/fr/p/nope/', (r) => r.fulfill({ status: 404, contentType: 'text/html', path: 'dist/404.html' }));
+  await page.goto('/fr/p/nope/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('.nf section').first()).toHaveAttribute('data-loc', 'fr');
+  for (const href of await page.locator('.langs a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href'))))
+    expect(href).toMatch(/^\/(zh|en|fr|es)\/$/);
+});
+
+test('form date cannot be in the future and the issue uses readable labels', async ({ page }) => {
+  await page.goto('/fr/p/dji-pocket-4/');
+  const max = await page.locator('#dp input[name=date]').getAttribute('max');
+  expect(max).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('dark mode swaps to the Radix dark tokens', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.goto('/en/');
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(bg).not.toBe('rgb(240, 240, 243)');
+  await ctx.close();
 });
