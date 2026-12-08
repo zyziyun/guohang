@@ -124,8 +124,8 @@
       "global_unit": "Inferred from the FCC grant for the global model. China units have no FCC record of their own, and no official page says the radio is identical."
     },
     "contextSrc": "background, not counted",
-    "metaDesc": "{name} from China in the US, row by row: {w} work, {s} need steps or are mixed, {x} do not, {u} have no reliable data yet.",
-    "metaDescTopic": "{name}, row by row: {w} work, {s} need steps or are mixed, {x} do not, {u} have no reliable data yet."
+    "metaDesc": "{name} from China in the US, six rows with dated sources. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}.",
+    "metaDescTopic": "{name}, six rows with dated sources. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}."
   },
   "report": {
     "title": "Do you own one?",

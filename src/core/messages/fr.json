@@ -124,8 +124,8 @@
       "global_unit": "Déduit de l'autorisation FCC du modèle international. Les modèles chinois n'ont pas de dossier FCC propre, et aucune page officielle ne dit que la radio est identique."
     },
     "contextSrc": "contexte, non compté",
-    "metaDesc": "{name} version chinoise aux États-Unis, point par point : {w} OK, {s} avec manip ou mitigés, {x} non, {u} sans données fiables.",
-    "metaDescTopic": "{name} : {w} OK, {s} avec manip ou mitigés, {x} non, {u} sans données fiables."
+    "metaDesc": "{name} version chinoise aux États-Unis, six points avec sources datées. Fonctionne : {w}. Avec manip ou mitigé : {s}. Non : {x}. Sans données : {u}.",
+    "metaDescTopic": "{name}, six points avec sources datées. Fonctionne : {w}. Avec manip ou mitigé : {s}. Non : {x}. Sans données : {u}."
   },
   "report": {
     "title": "Vous en avez un ?",

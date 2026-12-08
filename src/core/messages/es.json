@@ -124,8 +124,8 @@
       "global_unit": "Deducido de la autorización FCC del modelo internacional. Las unidades chinas no tienen registro propio en la FCC, y ninguna página oficial dice que la radio sea idéntica."
     },
     "contextSrc": "contexto, no se cuenta",
-    "metaDesc": "{name} versión china en EE. UU., punto por punto: {w} funcionan, {s} con pasos o divididos, {x} no, {u} sin datos fiables.",
-    "metaDescTopic": "{name}: {w} funcionan, {s} con pasos o divididos, {x} no, {u} sin datos fiables."
+    "metaDesc": "{name} versión china en EE. UU., seis puntos con fuentes fechadas. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}.",
+    "metaDescTopic": "{name}, seis puntos con fuentes fechadas. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}."
   },
   "report": {
     "title": "¿Tienes uno?",
