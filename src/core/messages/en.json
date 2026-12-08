@@ -16,10 +16,10 @@
   },
   "disclaimer": "For reference only. The maker and official sources win. Not buying or legal advice.",
   "home": {
-    "title": "Will my China-market gadget work in the US? Checked row by row",
-    "desc": "Will a China-market DJI Pocket 4, Bambu Lab P1S or Insta360 X5 work in the US? 12 products, 72 rows, each sourced or marked as not found.",
+    "title": "Will my China-market gadget work in the US? Row by row",
+    "desc": "Will a China-market DJI Pocket 4, Bambu Lab P1S or Insta360 X5 work in the US? {p} products, {n} rows, each sourced or marked as not found.",
     "heroTitle": "Bringing a China-market gadget to the US? See what actually works",
-    "heroSub": "12 products, 6 checks each. Every row says how many sources back it and how recent the latest one is. If nothing reliable exists, it says so.",
+    "heroSub": "{p} products, 6 checks each. Every row says how many sources back it and how recent the latest one is. If nothing reliable exists, it says so.",
     "searchLabel": "Search products",
     "searchPlaceholder": "Search, e.g. Pocket 4, P1S, Xiaomi",
     "noHit": "That product is not covered yet. See the Method page for what we include.",
@@ -62,7 +62,9 @@
       "unknown": "No reliable data yet",
       "works_official": "Works per official info",
       "works_media": "Works per secondary sources",
-      "works_inferred": "Likely works, inferred"
+      "works_inferred": "Likely works, inferred",
+      "no_inferred": "Likely does not work, inferred",
+      "no_warranty": "Confirmed: no US warranty service"
     },
     "latest": "latest {d}",
     "undated": "source pages are undated, checked {d}"
@@ -112,7 +114,7 @@
     "related": "Related",
     "stepDown": "Need a step-up voltage converter?",
     "faqQ": "China-market {name} in the US: {row}?",
-    "topicTitle": "{name}: what works, checked row by row",
+    "topicTitle": "{name}: what works, row by row",
     "topicH1": "{name}, checked row by row",
     "faqTopic": "{name}: {row}?",
     "undatedSrc": "undated page, checked {d}",
@@ -168,10 +170,10 @@
   },
   "about": {
     "title": "Method",
-    "desc": "Last full review {d}. How we check China-market gadgets: dated primary sources, labels with source counts and dates, and reader reports.",
+    "desc": "Last full review {d}. How we check China-market gadgets: linked sources with quotes, labels with source counts and dates, and reader reports.",
     "intro": "{p} products, {n} rows, {s} cited sources. {u} rows have no reliable record yet and say so on the page.",
     "h1": "Only traceable sources",
-    "p1": "Every row has at least one link we opened, with its publish date and a short quote. Sources are maker sites and support pages, FCC and other official pages, owner posts on the Bambu Lab forum and uscardforum, owner-written GitHub guides, and bylined news such as IT之家 and PetaPixel.",
+    "p1": "Each row shows a date: the newest publish date among its sources, or the day we checked a page that has no date. Of {n} rows, {dated} cite at least one dated source and {undated} rest only on undated pages, which their label says. {noneLine} Each source is a link we opened, with a short quote. Sources are maker sites and support pages, FCC and other official pages, owner posts on the Bambu Lab forum and uscardforum, owner-written GitHub guides, and bylined news such as IT之家 and PetaPixel.",
     "p2": "No AI-written buying guides. The top results for \"China version Pocket 3 in the US\" contradict each other and cite nothing, so none of them is used.",
     "h2": "No bare \"works\"",
     "p3": "A wrong \"works\" can cost someone hundreds of dollars. Every verdict carries a source count and the latest date. Verdicts inferred from official specs, with no owner test, are marked \"Inferred\".",
@@ -181,7 +183,9 @@
     "p5": "Readers can report a data point on any product page. It opens a prefilled GitHub issue. After checking, it goes into the data file marked as a reader report with its date. Last full review: {d}.",
     "allReports": "All reader reports",
     "dataCode": "Data and code",
-    "h5": "Disclaimer"
+    "h5": "Disclaimer",
+    "none_one": "{none} row has no reliable source yet and is marked no data.",
+    "none_other": "{none} rows have no reliable source yet and are marked no data."
   },
   "privacy": {
     "title": "Privacy",
@@ -205,7 +209,7 @@
   },
   "notes": {
     "dji-pocket-4": {
-      "title": "Why the Pocket 4 is not sold in the US",
+      "title": "Why DJI does not sell the Pocket 4 in the US",
       "body": [
         "On 2025-12-22 the FCC released Public Notice DA 25-1086. It added the communications and video equipment named in Section 1709 of the FY2025 NDAA to the Covered List, and DJI is named there. Equipment on the list cannot receive new FCC equipment authorizations.",
         "The Pocket 4 launched on 2026-04-16. DJI says its US authorization is still pending, so neither DJI US nor Best Buy sells it. Models authorized earlier, such as the Pocket 3, are not affected by this action.",
@@ -252,7 +256,7 @@
   "og": {
     "tagline": "China-market gadget in the US?<br/>Checked row by row",
     "sub": "China-market unit in the US",
-    "chip": "72 rows, each with a check date",
-    "sources": "every row sourced"
+    "chip": "{n} rows, each with a check date",
+    "sources": "each row sourced or marked no data"
   }
 }

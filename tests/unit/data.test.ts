@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { build, validateCell } from '../../scripts/build-data.mjs';
 import { gate, isAnswered, isSourced } from '../../scripts/gate.mjs';
-import { products, statusLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle } from '../../src/core/evidence';
-import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip } from '../../src/core/i18n';
+import { products, statusLabel, verdictLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle, pTldr } from '../../src/core/evidence';
+import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip, nb, plain, prose } from '../../src/core/i18n';
+import { searchOutcome, ALIASES, NEAR_ALIASES } from '../../src/core/search';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const { products: built, errors } = build();
@@ -74,6 +75,25 @@ describe('validateCell', () => {
   });
   it('an inferred works says inferred, not official', () => {
     expect(statusLabel({ status: 'works', last_date: '2026-01-01', checked: null, inferred: true, evidence: { owner: 0, official: 2, media: 0 } } as any, 'en')).toMatch(/^Likely works, inferred/);
+  });
+  it('an inferred no says inferred, never confirmed', () => {
+    const r = { status: 'no', last_date: '2026-01-01', checked: null, inferred: true, evidence: { owner: 0, official: 2, media: 0 } } as any;
+    for (const l of LOCALES) expect(verdictLabel(r, l)).toBe(m(l).status.long.no_inferred);
+    const h2d = products.find((p) => p.slug === 'bambu-h2d')!.rows.find((x) => x.key === 'power')!;
+    expect(statusLabel(h2d, 'en')).toMatch(/^Likely does not work, inferred/);
+  });
+  it('a row can carry its own verdict wording in every locale', () => {
+    const p4 = products.find((p) => p.slug === 'dji-pocket-4')!;
+    const radio = p4.rows.find((x) => x.key === 'radio')!;
+    expect(verdictLabel(radio, 'en', p4)).toBe('Not FCC-authorized and not sold by DJI in the US');
+    for (const l of LOCALES) expect(verdictLabel(radio, l, p4), l).not.toBe(m(l).status.long.no);
+    const pb = products.find((p) => p.slug === 'power-bank-3c')!;
+    for (const r of pb.rows.filter((x) => x.status === 'no')) for (const l of LOCALES) expect(verdictLabel(r, l, pb), `${l} ${r.key}`).not.toBe(m(l).status.long.no);
+  });
+  it('the Pocket 4 summary says DJI does not sell it, matching the Amazon note', () => {
+    const p4 = products.find((p) => p.slug === 'dji-pocket-4')!;
+    expect(pTldr(p4, 'en')).toMatch(/through its US channels/);
+    expect(pTldr(p4, 'en')).not.toMatch(/is not sold in the US/);
   });
   it('rejects em-dashes', () => expect(validateCell({ ...ok, summary_en: 'a — b' }).length).toBe(1));
 });
@@ -151,6 +171,20 @@ describe('i18n core', () => {
   });
 
   const keys = (o: any, pre = ''): string[] => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? keys(v, pre + k + '.') : [pre + k]));
+  it('no-break rules tie the pieces that must not split', () => {
+    expect(nb('Funciona en EE. UU. con 220 V', 'es')).toBe('Funciona en EE.\u00a0UU. con 220\u00a0V');
+    expect(nb('aux États-Unis ?', 'fr')).toBe('aux États\u2011Unis\u202f?');
+    expect(nb('le 26 août 2025 à 50/60 Hz', 'fr')).toBe('le 26\u00a0août\u00a02025\u00a0à 50/60\u00a0Hz');
+    expect(nb('el 24 de noviembre de 2026', 'es')).toBe('el 24\u00a0de\u00a0noviembre\u00a0de\u00a02026');
+    expect(nb('since February 2023, 1320 W', 'en')).toBe('since February\u00a02023, 1320\u00a0W');
+    expect(nb('100-240V', 'en')).toBe('100\u2011240V');
+    expect(nb('2026 年 2 月和 3月27日', 'zh')).toBe('2026\u00a0年\u00a02\u00a0月和 3\u2060月\u206027\u2060日');
+    expect(prose('FCC 在 2025 年 12 月 22 日发布', 'zh')).toBe('FCC 在 2025-12-22 发布');
+    for (const l of LOCALES) for (const t of ['EE. UU. 220 V', 'États-Unis : 26 août 2025 ?', '2026 年 2 月 3月27日']) expect(plain(nb(t, l))).toBe(t);
+  });
+  it('meta and JSON-LD text carries no no-break characters', () => {
+    for (const l of LOCALES) for (const p of products) expect(JSON.stringify(faqJsonLd(p, l))).not.toMatch(/[\u00a0\u202f\u2011\u2060]/);
+  });
   it('every locale has exactly the English key set', () => {
     const en = keys(m('en')).sort();
     for (const l of LOCALES) expect(keys(m(l)).sort(), l).toEqual(en);
@@ -186,6 +220,46 @@ describe('i18n core', () => {
       const src = readFileSync(new URL(f, dir), 'utf8');
       expect(src, f).not.toMatch(/from ['"](astro|react|vue)|document\.|window\./);
     }
+  });
+});
+
+describe('search outcome', () => {
+  const cards = products.map((p) => ({ search: [p.name_en, p.name_zh, p.slug, ...(ALIASES[p.slug] ?? [])].join(' ').toLowerCase(), near: (NEAR_ALIASES[p.slug] ?? []).join(' ') }));
+  const phone = products.findIndex((p) => p.slug === 'cn-phone-us');
+  const run = (q: string) => searchOutcome(q, cards, phone);
+  const slugsOf = (q: string) => run(q).show.map((i) => products[i].slug);
+  it('an empty query shows every card and no hint', () => {
+    const o = run('  ');
+    expect(o.show).toHaveLength(12);
+    expect(o.notCovered || o.request || o.volt || o.phone).toBe(false);
+  });
+  it('full matches, aliases and Chinese filler', () => {
+    expect(slugsOf('P1S国行能用吗')).toEqual(['bambu-p1s']);
+    expect(slugsOf('pocket 4 国行')).toEqual(['dji-pocket-4']);
+    expect(run('pocket 4 国行').near).toBe(false);
+  });
+  it('a voltage-only query leads with the voltage page, not the request link', () => {
+    for (const q of ['220v 电饭煲', '吹风机', '110v']) {
+      const o = run(q);
+      expect(o.show, q).toEqual([]);
+      expect(o.volt && !o.notCovered && !o.request, q).toBe(true);
+    }
+    expect(slugsOf('H2D 电压')).toEqual(['bambu-h2d']);
+    expect(run('H2D 电压').near).toBe(false);
+  });
+  it('a different model of a covered line shows as the closest page', () => {
+    expect(slugsOf('insta360 x4')).toEqual(['insta360-x5']);
+    expect(run('insta360 x4').near).toBe(true);
+    expect(slugsOf('GoPro')).toEqual(['dji-osmo-action']);
+    expect(run('GoPro').near).toBe(true);
+    expect(run('action 5 pro').near).toBe(true);
+  });
+  it('phones land on the phone page, drones get the FAA note', () => {
+    expect(slugsOf('iPhone 17')).toEqual(['cn-phone-us']);
+    expect(run('小米 15').phone).toBe(true);
+    const d = run('mavic 4');
+    expect(d.drone && !d.request && d.show.length === 0).toBe(true);
+    expect(run('asdfgh').request).toBe(true);
   });
 });
 

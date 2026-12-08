@@ -16,12 +16,12 @@
   },
   "disclaimer": "Solo como referencia. Lo que digan el fabricante y las fuentes oficiales tiene prioridad. No es asesoría de compra ni legal.",
   "home": {
-    "title": "¿Funcionará mi gadget chino en EE. UU.? Revisado punto por punto",
-    "desc": "¿Una DJI Pocket 4, Bambu Lab P1S o Insta360 X5 versión china funciona en EE. UU.? 12 productos, 72 puntos, con fuente o marcados como no encontrados.",
+    "title": "¿Funcionará mi gadget chino en EE. UU.? Punto por punto",
+    "desc": "¿Una DJI Pocket 4, Bambu Lab P1S o Insta360 X5 versión china funciona en EE. UU.? {p} productos, {n} puntos, con fuente o marcados como no encontrados.",
     "heroTitle": "¿Vas a traer un gadget versión china a EE. UU.? Mira qué funciona de verdad",
-    "heroSub": "12 productos, 6 revisiones cada uno. Cada punto indica cuántas fuentes lo respaldan y qué tan reciente es la última. Si no hay nada confiable, lo decimos.",
+    "heroSub": "{p} productos, 6 revisiones cada uno. Cada punto indica cuántas fuentes lo respaldan y qué tan reciente es la última. Si no hay nada confiable, lo decimos.",
     "searchLabel": "Buscar productos",
-    "searchPlaceholder": "Busca, por ejemplo Pocket 4, P1S, Xiaomi",
+    "searchPlaceholder": "Ej.: Pocket 4, P1S, Xiaomi",
     "noHit": "Ese producto todavía no está incluido. En la página Método explicamos qué incluimos.",
     "popular": "Populares",
     "statRows": "puntos revisados",
@@ -62,7 +62,9 @@
       "unknown": "Todavía sin datos confiables",
       "works_official": "Funciona según fuentes oficiales",
       "works_media": "Funciona según fuentes secundarias",
-      "works_inferred": "Probablemente funciona, por deducción"
+      "works_inferred": "Probablemente funciona, por deducción",
+      "no_inferred": "Probablemente no funciona, por deducción",
+      "no_warranty": "Confirmado: sin garantía en EE. UU."
     },
     "latest": "fuente más reciente del {d}",
     "undated": "fuentes sin fecha, consultadas el {d}"
@@ -125,8 +127,8 @@
       "global_unit": "Deducido de la autorización FCC del modelo internacional. Las unidades chinas no tienen registro propio en la FCC, y ninguna página oficial dice que la radio sea idéntica."
     },
     "contextSrc": "contexto, no se cuenta",
-    "metaDesc": "{name} versión china en EE. UU., revisado punto por punto. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}.",
-    "metaDescTopic": "{name}, revisado punto por punto. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}."
+    "metaDesc": "{name} versión china en EE. UU., revisado punto por punto. Funciona: {w}. Con truco u opiniones divididas: {s}. No: {x}. Sin datos: {u}.",
+    "metaDescTopic": "{name}, revisado punto por punto. Funciona: {w}. Con truco u opiniones divididas: {s}. No: {x}. Sin datos: {u}."
   },
   "report": {
     "title": "¿Tienes uno?",
@@ -168,10 +170,10 @@
   },
   "about": {
     "title": "Método",
-    "desc": "Última revisión completa el {d}. Cómo verificamos: fuentes primarias con fecha, etiquetas con número de fuentes y fecha, y reportes de lectores.",
+    "desc": "Última revisión completa el {d}. Cómo verificamos: fuentes enlazadas y citadas, etiquetas con número de fuentes y fecha, y reportes de lectores.",
     "intro": "{p} productos, {n} puntos, {s} fuentes citadas. {u} puntos todavía no tienen un registro confiable y la página lo indica.",
     "h1": "Solo fuentes verificables",
-    "p1": "Cada punto tiene al menos un enlace que abrimos, con su fecha de publicación y una cita breve. Las fuentes son sitios y páginas de soporte de los fabricantes, la FCC y otras páginas oficiales, publicaciones de dueños en el foro de Bambu Lab y en uscardforum, guías en GitHub escritas por dueños y notas firmadas de medios como IT之家 y PetaPixel.",
+    "p1": "Cada punto muestra una fecha: la de la fuente más reciente, o el día en que revisamos una página sin fecha. De {n} puntos, {dated} citan al menos una fuente con fecha y {undated} se apoyan solo en páginas sin fecha, y su etiqueta lo indica. {noneLine} Cada fuente es un enlace que abrimos, con una cita breve. Las fuentes son sitios y páginas de soporte de los fabricantes, la FCC y otras páginas oficiales, publicaciones de dueños en el foro de Bambu Lab y en uscardforum, guías en GitHub escritas por dueños y notas firmadas de medios como IT之家 y PetaPixel.",
     "p2": "Nada de guías de compra escritas por IA. Los primeros resultados de “Pocket 3 versión china en EE. UU.” se contradicen y no citan nada, así que no usamos ninguno.",
     "h2": "Nunca un “funciona” a secas",
     "p3": "Un “funciona” equivocado le puede costar a alguien cientos de dólares. Cada veredicto lleva un número de fuentes y la fecha más reciente. Los veredictos deducidos de especificaciones oficiales, sin prueba de un dueño, se marcan como “Deducido”.",
@@ -181,7 +183,9 @@
     "p5": "Los lectores pueden reportar un dato en cualquier página de producto. Se abre un issue de GitHub ya rellenado. Después de revisarlo, entra al archivo de datos marcado como reporte de un lector, con su fecha. Última revisión completa: {d}.",
     "allReports": "Todos los reportes de lectores",
     "dataCode": "Datos y código",
-    "h5": "Aviso legal"
+    "h5": "Aviso legal",
+    "none_one": "{none} punto todavía no tiene ninguna fuente confiable y está marcado sin datos.",
+    "none_other": "{none} puntos todavía no tienen ninguna fuente confiable y están marcados sin datos."
   },
   "privacy": {
     "title": "Privacidad",
@@ -205,7 +209,7 @@
   },
   "notes": {
     "dji-pocket-4": {
-      "title": "Por qué la Pocket 4 no se vende en EE. UU.",
+      "title": "Por qué DJI no vende la Pocket 4 en EE. UU.",
       "body": [
         "El 2025-12-22 la FCC publicó el aviso público DA 25-1086. Este agregó a la Covered List los equipos de comunicaciones y video señalados en la sección 1709 de la NDAA del año fiscal 2025, donde se nombra a DJI. Los equipos de esa lista no pueden recibir nuevas autorizaciones de equipos de la FCC.",
         "La Pocket 4 salió el 2026-04-16. DJI dice que su autorización en EE. UU. sigue pendiente, así que ni DJI US ni Best Buy la venden. Los modelos autorizados antes, como la Pocket 3, no se ven afectados por esta medida.",
@@ -252,7 +256,7 @@
   "og": {
     "tagline": "¿Un aparato chino en EE. UU.?<br/>Revisado punto por punto",
     "sub": "Versión china en EE. UU.",
-    "chip": "72 puntos, cada uno con fecha de revisión",
-    "sources": "cada punto con fuente"
+    "chip": "{n} puntos, cada uno con fecha de revisión",
+    "sources": "cada punto con fuente o marcado sin datos"
   }
 }

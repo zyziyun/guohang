@@ -1,6 +1,8 @@
 // Platform-free product data and verdict logic. Reads the generated products.json.
 import data from './products.json';
-import { m, fmt, plural, localePath, fmtDate, localizeDates, type Locale } from './i18n';
+import { m, fmt, plural, localePath, fmtDate, prose, nb, plain, type Locale } from './i18n';
+import { ALIASES } from './search';
+export { ALIASES };
 import RULES from './rules.json';
 
 export type Status = 'works' | 'works_with_steps' | 'mixed' | 'no' | 'unknown';
@@ -8,11 +10,12 @@ export type Source = { url: string; title: string; publisher: string; type: stri
 export type Evidence = { owner: number; official: number; media: number };
 export type Row = {
   key: string; label_zh: string | null; label_en: string | null; status: Status; evidence: Evidence;
+  status_label_zh?: string | null; status_label_en?: string | null;
   last_date: string | null; checked: string | null; inferred: boolean; inferred_basis: 'spec' | 'media' | 'global_unit' | null; summary_zh: string; summary_en: string;
   steps_zh: string; steps_en: string; sources: Source[];
 };
 export type Price = { amount: number; sale: number | null; note: string; url: string; date: string } | null;
-type Tr = { name: string; tldr: string; rows: Record<string, { summary: string; steps: string; label?: string }> };
+type Tr = { name: string; tldr: string; rows: Record<string, { summary: string; steps: string; label?: string; status_label?: string }> };
 export type Product = {
   slug: string; group: string; brand: string; name_zh: string; name_en: string; launch_date: string | null;
   cn_price: Price; us_price: Price; tldr_zh: string; tldr_en: string; newest_source: string | null; rows: Row[];
@@ -21,34 +24,49 @@ export type Product = {
 
 export const products = data.products as unknown as Product[];
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
-export const GROUP_ORDER = ['dji', 'bambu', 'insta360', 'xiaomi', 'phone', 'powerbank'] as const;
+/** Groups in the order products.json lists them, which build-data sets from PRODUCT_ORDER. */
+export const GROUP_ORDER = [...new Set(products.map((p) => p.group))];
 
 const tr = (p: Product, l: Locale) => p.i18n?.[l];
 
 export const pName = (p: Product, l: Locale) => (l === 'zh' ? p.name_zh : l === 'en' ? p.name_en : tr(p, l)?.name ?? p.name_en);
-export const pTldr = (p: Product, l: Locale) => localizeDates(l === 'zh' ? p.tldr_zh : l === 'en' ? p.tldr_en : tr(p, l)?.tldr ?? p.tldr_en, l);
+export const pTldr = (p: Product, l: Locale) => prose(l === 'zh' ? p.tldr_zh : l === 'en' ? p.tldr_en : tr(p, l)?.tldr ?? p.tldr_en, l);
 
+/** Summary and steps as the reader sees them, with dates and line breaks done in core. */
 export function rowText(p: Product, r: Row, l: Locale) {
-  if (l === 'zh') return { summary: r.summary_zh, steps: r.steps_zh };
-  if (l === 'en') return { summary: localizeDates(r.summary_en, l), steps: r.steps_en && localizeDates(r.steps_en, l) };
-  const t = tr(p, l)?.rows[r.key];
-  const summary = t?.summary ?? r.summary_en, steps = t?.steps ?? r.steps_en;
-  return { summary: localizeDates(summary, l), steps: steps && localizeDates(steps, l) };
+  const t = l === 'zh' || l === 'en' ? undefined : tr(p, l)?.rows[r.key];
+  const summary = l === 'zh' ? r.summary_zh : l === 'en' ? r.summary_en : t?.summary ?? r.summary_en;
+  const steps = l === 'zh' ? r.steps_zh : l === 'en' ? r.steps_en : t?.steps ?? r.steps_en;
+  return { summary: prose(summary, l), steps: steps && prose(steps, l) };
 }
 
 export function rowLabel(p: Product, r: Row, l: Locale): string {
   const custom = l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : tr(p, l)?.rows[r.key]?.label;
-  return custom ?? (m(l).rows as Record<string, string>)[r.key] ?? r.key;
+  return custom ? nb(custom, l) : (m(l).rows as Record<string, string>)[r.key] ?? r.key;
+}
+
+type LabelRow = Pick<Row, 'status' | 'last_date' | 'checked'> & Partial<Pick<Row, 'key' | 'evidence' | 'inferred' | 'status_label_zh' | 'status_label_en'>>;
+
+/** The long verdict alone. A row can carry its own wording where the generic one would misread it. */
+export function verdictLabel(r: LabelRow, l: Locale, p?: Product): string {
+  const S = m(l).status;
+  const own = l === 'zh' ? r.status_label_zh : l === 'en' ? r.status_label_en : p && r.key ? tr(p, l)?.rows[r.key]?.status_label : undefined;
+  if (own) return nb(own, l);
+  const e = r.evidence;
+  // An inferred verdict says so instead of leaning on pages about a different unit.
+  if (r.inferred && r.status === 'works') return S.long.works_inferred;
+  if (r.inferred && r.status === 'no') return S.long.no_inferred;
+  // A "works" with no owner report says what it rests on instead: official pages, or media only.
+  if (r.status === 'works' && e && e.owner === 0) return e.official > 0 ? S.long.works_official : S.long.works_media;
+  // "Confirmed not working" reads wrong on a warranty row, which is about service, not the device.
+  if (r.status === 'no' && r.key === 'warranty') return S.long.no_warranty;
+  return S.long[r.status];
 }
 
 /** Verdict plus how recent the newest dated source is. Undated official pages say so. */
-export function statusLabel(r: Pick<Row, 'status' | 'last_date' | 'checked'> & { evidence?: Evidence; inferred?: boolean }, l: Locale): string {
+export function statusLabel(r: LabelRow, l: Locale, p?: Product): string {
   const S = m(l).status;
-  // A "works" with no owner report says what it rests on instead: official pages, or media only.
-  const e = r.evidence;
-  // An inferred "works" says so instead of leaning on pages about a different unit.
-  const long = r.status === 'works' && r.inferred ? S.long.works_inferred
-    : r.status === 'works' && e && e.owner === 0 ? (e.official > 0 ? S.long.works_official : S.long.works_media) : S.long[r.status];
+  const long = verdictLabel(r, l, p);
   if (r.status === 'unknown') return long;
   const sep = l === 'zh' ? '，' : ', ';
   if (r.last_date) return long + sep + fmt(S.latest, { d: fmtDate(r.last_date, l) });
@@ -62,9 +80,9 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, che
   for (const k of ['owner', 'official', 'media'] as const) {
     const n = r.evidence[k];
     // A no-break space ties the count to its word, so "1 | other source" never splits.
-    if (n) parts.push(fmt(plural(E, k, n, l), { n }).replace(/(\d) /, '$1\u00a0').replace(/ (\d)/, '\u00a0$1'));
+    if (n) parts.push(nb(fmt(plural(E, k, n, l), { n }), l).replace(/ (\d)/, '\u00a0$1'));
   }
-  if (!parts.length) return fmt(E.none, { d: fmtDate(checkedOn, l) });
+  if (!parts.length) return nb(fmt(E.none, { d: fmtDate(checkedOn, l) }), l);
   return parts.join(' · ');
 }
 
@@ -82,13 +100,17 @@ export function shortName(p: Product, l: Locale) {
 
 export function productTitle(p: Product, l: Locale) {
   const P = m(l).product;
-  const t = fmt(isTopic(p) ? P.topicTitle : P.title, { name: pName(p, l) });
-  // Search results cut titles near 65 characters; a long topic name stands on its own.
-  return t.length <= 68 ? t : pName(p, l);
+  const tpl = isTopic(p) ? P.topicTitle : P.title;
+  // Search results cut titles near 60 characters: drop the brand first, then let a long topic name stand on its own.
+  for (const name of [pName(p, l), shortName(p, l)]) {
+    const t = fmt(tpl, { name });
+    if (plain(t).length <= 60) return t;
+  }
+  return pName(p, l);
 }
 /** Product name for headings: the Latin model name never breaks across lines, so "Osmo Pocket 4" stays whole. */
 export function nbName(p: Product, l: Locale) {
-  const n = pName(p, l);
+  const n = nb(pName(p, l), l);
   return isTopic(p) ? n : n.replace(/([A-Za-z0-9]) (?=[A-Za-z0-9])/g, '$1\u00a0');
 }
 
@@ -96,22 +118,6 @@ export function productH1(p: Product, l: Locale) {
   const P = m(l).product;
   return fmt(isTopic(p) ? P.topicH1 : P.h1, { name: nbName(p, l) });
 }
-
-/** Extra search words per product, so 口袋, 一加 or anker find the right page. */
-export const ALIASES: Record<string, string[]> = {
-  'dji-pocket-4': ['口袋4', 'pocket4', 'op4', 'osmo', '大疆', 'dji'],
-  'dji-pocket-3': ['口袋3', 'pocket3', 'op3', 'osmo', '大疆', 'dji'],
-  'dji-osmo-360': ['360', 'osmo', '全景', '大疆', 'dji'],
-  'dji-osmo-action': ['action6', '运动相机', 'gopro', 'osmo', '大疆', 'dji'],
-  'bambu-a1': ['a1mini', '拓竹', 'bambu', '3d', '打印机', 'printer'],
-  'bambu-p1s': ['p1p', '拓竹', 'bambu', '3d', '打印机', 'printer'],
-  'bambu-p2s': ['拓竹', 'bambu', '3d', '打印机', 'printer'],
-  'bambu-h2d': ['h2s', '拓竹', 'bambu', '3d', '打印机', 'printer'],
-  'insta360-x5': ['x4', '影石', '全景', 'insta'],
-  'xiaomi-home': ['米家', 'mijia', 'mihome', '小米', 'xiaomi', '扫地机', '摄像头', 'vacuum', 'camera'],
-  'cn-phone-us': ['手机', '小米', 'xiaomi', '一加', 'oneplus', '华为', 'huawei', 'vivo', 'oppo', 'honor', '荣耀', 'phone', 'volte', 't-mobile'],
-  'power-bank-3c': ['充电宝', '移动电源', '3c', 'ccc', 'anker', '安克', 'powerbank', '飞机', 'flight'],
-};
 
 /** Rows about policy (accounts, apps, firmware, warranty, flight rules) go stale; spec rows such as voltage do not. */
 const SPEC_ROWS = new Set(RULES.specRows);
@@ -147,8 +153,8 @@ export function faqJsonLd(p: Product, l: Locale) {
     inLanguage: m(l).meta.htmlLang,
     mainEntity: p.rows.map((r) => ({
       '@type': 'Question',
-      name: faqName(p, r, l),
-      acceptedAnswer: { '@type': 'Answer', text: `${statusLabel(r, l)}${l === 'zh' ? '。' : '. '}${rowText(p, r, l).summary}` },
+      name: plain(faqName(p, r, l)),
+      acceptedAnswer: { '@type': 'Answer', text: plain(`${statusLabel(r, l, p)}${l === 'zh' ? '。' : '. '}${rowText(p, r, l).summary}`) },
     })),
   };
 }
@@ -174,5 +180,6 @@ export const mailUrl = (to: string, t: { title: string; body: string }) =>
 
 export function reportUrl(base: string, p: Product, l: Locale, rowKey?: string) {
   const r = rowKey ? p.rows.find((x) => x.key === rowKey) : undefined;
-  return issueUrl(base, reportText(p, pName(p, l), m(l).report.issue, { row: rowKey, rowLabel: r && rowLabel(p, r, l) }));
+  const labels = Object.fromEntries(Object.entries(m(l).report.issue).map(([k, v]) => [k, plain(v)]));
+  return issueUrl(base, reportText(p, pName(p, l), labels, { row: rowKey, rowLabel: r && plain(rowLabel(p, r, l)) }));
 }

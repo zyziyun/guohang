@@ -9,8 +9,13 @@ import type { Locale } from './locale';
 export { LOCALES, DEFAULT_LOCALE, isLocale, pickLocale, acceptedTags, type Locale } from './locale';
 export type Messages = typeof en;
 
-const ALL: Record<Locale, Messages> = { zh, en, fr: fr as Messages, es: es as Messages };
-export const m = (l: Locale): Messages => ALL[l];
+const RAW: Record<Locale, Messages> = { zh, en, fr: fr as Messages, es: es as Messages };
+/** Every message string goes through nb once, so headings, labels and prose share one set of line-break rules. */
+const deepNb = <T,>(v: T, l: Locale): T =>
+  (typeof v === 'string' ? nb(v, l) : Array.isArray(v) ? v.map((x) => deepNb(x, l)) : v && typeof v === 'object'
+    ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepNb(x, l)])) : v) as T;
+const ALL = {} as Record<Locale, Messages>;
+export const m = (l: Locale): Messages => (ALL[l] ??= deepNb(RAW[l], l));
 
 export function fmt(s: string, vars: Record<string, string | number> = {}) {
   return s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
@@ -22,11 +27,59 @@ export function plural(group: Record<string, string>, base: string, n: number, l
   return group[`${base}_${cat === 'one' ? 'one' : 'other'}`] ?? group[`${base}_other`];
 }
 
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December',
+  'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sept', 'Sep', 'Oct', 'Nov', 'Dec',
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+  'janv', 'févr', 'avr', 'juil', 'sept', 'oct', 'nov', 'déc',
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+  'ene', 'abr', 'ago', 'dic',
+].sort((a, b) => b.length - a.length).join('|');
+const S = '[ \\u00a0]';
+const MON = `(?:${MONTHS})\\.?`;
+const RE_DAY_MONTH = new RegExp(`(?<![\\p{L}\\d])\\d{1,2}${S}+(?:de${S}+)?${MON}(?:${S}+(?:de${S}+)?\\d{4})?(?![\\p{L}])`, 'gu');
+const RE_MONTH_YEAR = new RegExp(`(?<![\\p{L}])${MON}${S}+(?:\\d{1,2},?${S}+)?(?:de${S}+)?\\d{4}(?!\\d)`, 'gu');
+const ZH_UNIT = '年|月|日|号|个|份|条|项|款|天|小时|分钟|周|伏|瓦|元|美元|次|位|万|亿|毫安时';
+
+/**
+ * Line-break rules for any text a reader sees, in one place. It only swaps spaces and hyphens for their
+ * no-break forms, so the words stay the same: "EE. UU." and "États-Unis" stay whole, a number stays with
+ * its unit or the word after it ("220 V", "12 produits"), written-out dates hold together ("26 août 2025",
+ * "2026 年 11 月 24 日"), and French gets a thin no-break space before ? ! : ; and inside « ».
+ * Use plain() to undo it for meta tags, JSON-LD and search.
+ */
+export function nb(text: string, l: Locale): string {
+  if (!text) return text;
+  let t = text;
+  if (l === 'zh') {
+    // A space next to a number becomes a no-break space; with no space, a word joiner stops the break.
+    t = t.replace(new RegExp(`(\\d|\\{[a-z]\\})( ?)(?=${ZH_UNIT})`, 'g'), (_, d, sp) => d + (sp ? '\u00a0' : '\u2060'));
+    t = t.replace(/(年|月)( ?)(?=\d)/g, (_, w, sp) => w + (sp ? '\u00a0' : '\u2060'));
+    t = t.replace(/(\d) (?=V\b|Hz|W\b|Wh|mAh)/g, '$1\u00a0');
+    return t;
+  }
+  t = t.replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
+  const tie = (x: string) => x.replace(/ /g, '\u00a0');
+  t = t.replace(RE_DAY_MONTH, tie).replace(RE_MONTH_YEAR, tie);
+  // Voltage and wattage ranges such as 100-240V keep their hyphen on one line.
+  t = t.replace(/(\d{2,4})-(?=\d{2,4} ?(?:V|W|Hz)\b)/g, '$1\u2011');
+  // A number, or a count placeholder such as {n}, stays with the word or unit after it.
+  t = t.replace(/(\d|\{[a-z]\})[ ](?=[\p{L}%°])/gu, '$1\u00a0');
+  // A model name keeps its number: "Pocket 4", "Action 6", "Mate 70".
+  t = t.replace(/(\b[A-Z][A-Za-z]*) (?=\d{1,3}(?![\d,.:\-]))/g, '$1\u00a0');
+  if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f');
+  return t;
+}
+
+/** Undoes nb: the text as typed, for meta tags, JSON-LD, search keywords and issue text. */
+export const plain = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ').replace(/\u2011/g, '-').replace(/\u2060/g, '');
+
 export const localePath = (l: Locale, path: string) => `/${l}${path}`;
 
 /** Splits text into sentences. "EE. UU." stays inside its sentence, and "120 V." ends one only before a space. */
 export function sentences(input: string): string[] {
-  const text = input.replace(/EE\. UU\./g, 'EE\u0001\u00a0UU\u0001');
+  // "EE. UU." ends a sentence only when a capital letter follows, as in "en EE. UU. La cámara".
+  const text = input.replace(/EE\.[ \u00a0]UU\.(?= [A-ZÁÉÍÓÚÑ¿¡])/g, 'EE\u0001\u00a0UU.').replace(/EE\.[ \u00a0]UU\./g, 'EE\u0001\u00a0UU\u0001');
   const parts = text.match(/[^.。!?！？]*(?:[。！？]+|[.!?]+(?=[ \n\t]|$)|$)/g) ?? [text];
   // Rejoin pieces that ended on a period not followed by a space, such as "3.5" or "v1.2".
   const out: string[] = [];
@@ -84,9 +137,13 @@ export function localToday(now = new Date()): string {
   return `${now.getFullYear()}-${z(now.getMonth() + 1)}-${z(now.getDate())}`;
 }
 
-/** ISO dates inside running text, rewritten for en, fr and es. Chinese keeps ISO, which reads naturally there. */
+/** ISO dates inside running text, rewritten for en, fr and es. Chinese uses ISO everywhere, so 2025 年 12 月 22 日 becomes 2025-12-22. */
 export function localizeDates(text: string, l: Locale): string {
-  if (l === 'zh' || !text) return text;
+  if (!text) return text;
+  if (l === 'zh') return text
+    .replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日/g, (_, y, mo, d) => `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`)
+    // A space between an ISO date and Chinese text, as everywhere else on the site.
+    .replace(/(?<=[一-鿿])(\d{4}-\d{2}-\d{2})/g, ' $1').replace(/(\d{4}-\d{2}-\d{2})(?=[一-鿿])/g, '$1 ');
   let out = text.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (x) => fmtDate(x, l));
   // Translated prose sometimes writes "USD 549.99"; show it as each locale writes money.
   if (l !== 'en') out = out.replace(/\bUSD\s?(\d+(?:\.\d+)?)\b/g, (_, n) => fmtMoney(Number(n), 'USD', l));
@@ -96,3 +153,6 @@ export function localizeDates(text: string, l: Locale): string {
 export function fmtMoney(n: number, currency: 'CNY' | 'USD', l: Locale): string {
   return new Intl.NumberFormat(DATE_LOCALE[l], { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 }
+
+/** Running text as a reader sees it: dates in the reader's style, then the no-break rules. */
+export const prose = (text: string, l: Locale) => nb(localizeDates(text, l), l);
