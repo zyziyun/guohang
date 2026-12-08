@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import Legend from '../components/Legend.astro';
-import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, shortName } from '../core/evidence';
+import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, nbName, shortName } from '../core/evidence';
 import { REPORT } from '../config/site';
 import { m, fmt, localePath, fmtDate, type Locale } from '../core/i18n';
 import { SITE } from '../config/site';
@@ -23,7 +23,7 @@ const ld = [
 <Base lang={lang} title={s.home.title} description={s.home.desc} path="/" jsonLd={ld}>
   <section class="hero">
     <div>
-      <h1>{s.home.heroTitle}</h1>
+      <h1>{s.home.heroTitle.split(/(?<=[，,?？:：])\s*/).map((part) => <span class="phrase">{part}</span>)}</h1>
       <p class="sub">{s.home.heroSub}</p>
       <div class="search" role="search">
         <svg class="sicon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
@@ -32,7 +32,8 @@ const ld = [
       </div>
       <p class="visually-hidden" id="hits" role="status" aria-live="polite"></p>
       <button class="pill-link jump" id="jump" type="button" hidden data-tpl={s.home.shown}></button>
-      <p class="no-hit" id="nohit"><span>{s.home.noHit}</span> <span class="dr-hint" hidden>{s.home.noHitDrone} <a href="https://www.faa.gov/uas" rel="noopener">FAA →</a></span> <span class="ph-hint" hidden>{s.home.noHitPhone} <a href="https://www.kimovil.com/en/frequency-checker" rel="noopener">Kimovil →</a></span> <a href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
+      <p class="near-note" id="near" hidden>{s.home.nearest}</p>
+      <p class="no-hit" id="nohit"><span class="nh-msg">{s.home.noHit} <a href={localePath(lang, '/about/')}>{s.nav.method} →</a></span> <span class="vo-hint" hidden><a href={localePath(lang, '/voltage/')}>{s.home.noHitVoltage} →</a></span> <span class="dr-hint" hidden>{s.home.noHitDrone} <a href="https://www.faa.gov/uas" rel="noopener">FAA →</a></span> <span class="ph-hint" hidden>{s.home.noHitPhone} <a href="https://www.kimovil.com/en/frequency-checker" rel="noopener">Kimovil →</a></span> <a href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
       <div class="quick"><span class="lbl">{s.home.popular}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{shortName(q, lang)}</a>)}</div>
       <div class="stats">
         <div><b>{allRows.length}</b><span>{s.home.statRows}</span></div>
@@ -42,7 +43,7 @@ const ld = [
     </div>
     <div class="lead-card">
       <p class="eyebrow">{s.home.lead}</p>
-      <h2>{fmt(s.home.leadTitle, { name: pName(lead, lang) })}</h2>
+      <h2>{fmt(s.home.leadTitle, { name: nbName(lead, lang) })}</h2>
       <p class="why">{s.home.leadWhy}</p>
       <ul class="rowlist">{lead.rows.map((r) => (
         <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}<small class="evs">{r.status !== 'unknown' && evidenceLine(r, lang, '')}</small></span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.status !== 'unknown' && r.last_date && <small class="d">{fmtDate(r.last_date, lang)}</small>}</span></li>
@@ -61,13 +62,15 @@ const ld = [
     {ordered.map((p, i, arr) => <ProductCard p={p} lang={lang} anchor={arr.findIndex((x) => x.group === p.group) === i ? `g-${p.group}` : undefined} />)}
   </div>
   <script>
-    import { matches, isPhoneQuery, isCnPhoneQuery, isDroneQuery } from '../core/search';
+    import { matches, nearest, isPhoneQuery, isCnPhoneQuery, isDroneQuery, isVoltageQuery } from '../core/search';
     const q = document.getElementById('q') as HTMLInputElement | null;
     const cards = [...document.querySelectorAll<HTMLElement>('#grid .pcard')];
     const nohit = document.getElementById('nohit')!;
     const hits = document.getElementById('hits')!;
     const phone = nohit.querySelector<HTMLElement>('.ph-hint')!;
     const drone = nohit.querySelector<HTMLElement>('.dr-hint')!;
+    const volt = nohit.querySelector<HTMLElement>('.vo-hint')!;
+    const near = document.getElementById('near')!;
     const phoneCard = cards.find((c) => c.getAttribute('href')?.includes('/cn-phone-us/'));
     const jump = document.getElementById('jump') as HTMLButtonElement;
     const toGrid = () => document.getElementById('grid')?.scrollIntoView({ behavior: 'smooth' });
@@ -85,12 +88,23 @@ const ld = [
       // A China phone model we do not list still lands on the China-phone page.
       if (!n && phoneCard && isCnPhoneQuery(v)) { phoneCard.style.display = ''; n = 1; }
       const isDrone = !n && isDroneQuery(v);
-      nohit.style.display = n && !isPhoneQuery(v) ? 'none' : 'block';
+      const isVolt = isVoltageQuery(v);
+      // Nothing matches every word: show the pages that match any word, marked as the closest.
+      let isNear = false;
+      if (!n && v && !isDrone && !isVolt) {
+        const idx = nearest(cards.map((c) => c.dataset.search || ''), v);
+        for (const i of idx) cards[i].style.display = '';
+        n = idx.length; isNear = n > 0;
+      }
+      near.hidden = !isNear;
+      volt.hidden = !isVolt;
+      nohit.style.display = n && !isPhoneQuery(v) && !isVolt ? 'none' : 'block';
       nohit.classList.toggle('only-hint', n > 0);
+      nohit.classList.toggle('show-volt', isVolt);
       phone.hidden = !isPhoneQuery(v);
       drone.hidden = !isDrone;
       // One live region announces the outcome, reading only what is visible.
-      const visible = n ? [phone.hidden ? '' : phone.textContent] : [...nohit.childNodes].filter((x) => !(x instanceof HTMLElement && x.hidden)).map((x) => x.textContent);
+      const visible = n ? [isNear ? near.textContent : '', phone.hidden ? '' : phone.textContent, volt.hidden ? '' : volt.textContent] : [...nohit.childNodes].filter((x) => !(x instanceof HTMLElement && x.hidden)).map((x) => x.textContent);
       const extra = visible.join(' ').replace(/→/g, '').replace(/\s+/g, ' ').trim();
       const shown = (jump.dataset.tpl || '').replace('{n}', String(n));
       hits.textContent = !v ? '' : n ? [shown, extra].filter(Boolean).join('. ') : extra;

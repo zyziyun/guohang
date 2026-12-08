@@ -5,7 +5,8 @@ const STOP = ['国行', '国行版', '中国版', '能在美国用吗', '在美�
 const CJK = /[一-鿿]/;
 
 export function tokens(query: string): string[] {
-  let q = query.toLowerCase();
+  // "拓竹p1s" is two words: split where Chinese meets Latin letters or digits.
+  let q = query.toLowerCase().replace(/([一-鿿])([a-z0-9])/g, '$1 $2').replace(/([a-z0-9])([一-鿿])/g, '$1 $2');
   // Remove Chinese filler that is usually typed without spaces, longest first.
   for (const w of [...STOP].sort((a, b) => b.length - a.length)) if (CJK.test(w)) q = q.split(w).join(' ');
   return q.split(/[\s,，、/?？!！]+/).map((t) => t.trim()).filter((t) => t && !STOP.includes(t));
@@ -33,3 +34,13 @@ export const isCnPhoneQuery = (q: string) => /小米\s*\d|xiaomi\s*\d|redmi|红�
 
 /** Drone words. Drones are out of scope and get a short reason instead of an empty page. */
 export const isDroneQuery = (q: string) => /无人机|航拍|drone|dron|mavic|avata|\bair\s*3|\bmini\s*[345]\b|\bneo\b|\bflip\b|穿越机|fpv/i.test(q);
+
+/** Voltage, plug and appliance words. These go to the voltage page. */
+export const isVoltageQuery = (q: string) => /电压|伏|\b(110|120|220)\s*v\b|volt|变压|转换插头|插头|插座|电饭煲|电器|吹风机|rice cooker|hair dryer|appliance|plug|tension|voltaje|enchufe|prise/i.test(q);
+
+/** Cards that match at least one meaningful word, used as "closest pages" when nothing matches every word. */
+export function nearest(haystacks: string[], query: string): number[] {
+  const ts = tokens(query).filter((t) => !/^\d+$/.test(t) && t.length >= 2);
+  if (!ts.length) return [];
+  return haystacks.map((h, i) => (ts.some((t) => matches(h, t)) ? i : -1)).filter((i) => i >= 0);
+}
