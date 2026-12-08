@@ -3,8 +3,10 @@
 // and exits 1 when anything needs a human, so CI can open an issue.
 import { readFileSync } from 'node:fs';
 
-const MAX_DAYS = Number(process.env.MAX_DAYS || 90);
-const SPEC_ROWS = new Set(['power', 'radio', 'capacity', 'cnca_lookup', 'bands']);
+// Same threshold and spec rows as the 需复查 badge on the site.
+const RULES = JSON.parse(readFileSync(new URL('../src/core/rules.json', import.meta.url)));
+const MAX_DAYS = Number(process.env.MAX_DAYS || RULES.recheckDays);
+const SPEC_ROWS = new Set(RULES.specRows);
 const today = new Date(process.env.TODAY || new Date().toISOString().slice(0, 10));
 const { products } = JSON.parse(readFileSync(new URL('../src/core/products.json', import.meta.url)));
 const checkLinks = !process.argv.includes('--no-links');

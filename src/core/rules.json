@@ -1,0 +1,10 @@
+{
+  "recheckDays": 180,
+  "specRows": [
+    "power",
+    "radio",
+    "capacity",
+    "cnca_lookup",
+    "bands"
+  ]
+}

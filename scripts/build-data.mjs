@@ -1,4 +1,4 @@
-// Merge research/*.json into src/data/products.json, normalize meta and validate every cell.
+// Merge research/*.json into src/core/products.json, normalize meta and validate every cell.
 // Fails the build on any cell that breaks the evidence rules, so bad data never ships.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -44,6 +44,22 @@ export function normalizeSource(s) {
   };
 }
 
+/** One entry per URL. Two quotes from the same page become one item, so counts mean distinct pages. */
+export function dedupeSources(list) {
+  const byUrl = new Map();
+  for (const s of list) {
+    const key = s.url.replace(/#.*$/, '').replace(/\/$/, '');
+    const prev = byUrl.get(key);
+    if (!prev) { byUrl.set(key, { ...s }); continue; }
+    if (s.quote && !prev.quote.includes(s.quote)) prev.quote = prev.quote ? `${prev.quote} … ${s.quote}` : s.quote;
+    if (s.date && (!prev.date || s.date > prev.date)) prev.date = s.date;
+    if (!prev.date && s.accessed) prev.accessed = s.accessed;
+    if (prev.date) prev.accessed = null;
+    prev.fetched = prev.fetched || s.fetched;
+  }
+  return [...byUrl.values()];
+}
+
 export function evidence(sources) {
   const e = { owner: 0, official: 0, media: 0 };
   for (const s of sources) {
@@ -85,7 +101,7 @@ export function build() {
     const m = metas.find((x) => x.slug === slug);
     if (!m) { errors.push(`${slug}: no meta`); return null; }
     const rows = cells.filter((c) => c.product === slug).map((c) => {
-      const sources = (c.sources || []).map(normalizeSource);
+      const sources = dedupeSources((c.sources || []).map(normalizeSource));
       const dated = sources.map((x) => x.date).filter(Boolean).sort();
       return {
       key: c.row,

@@ -1,6 +1,7 @@
 // Platform-free product data and verdict logic. Reads the generated products.json.
 import data from './products.json';
-import { m, fmt, plural, localePath, type Locale } from './i18n';
+import { m, fmt, plural, localePath, fmtDate, localizeDates, type Locale } from './i18n';
+import RULES from './rules.json';
 
 export type Status = 'works' | 'works_with_steps' | 'mixed' | 'no' | 'unknown';
 export type Source = { url: string; title: string; publisher: string; type: string; date: string | null; accessed: string | null; fetched: boolean; quote: string };
@@ -29,9 +30,10 @@ export const pTldr = (p: Product, l: Locale) => (l === 'zh' ? p.tldr_zh : l === 
 
 export function rowText(p: Product, r: Row, l: Locale) {
   if (l === 'zh') return { summary: r.summary_zh, steps: r.steps_zh };
-  if (l === 'en') return { summary: r.summary_en, steps: r.steps_en };
+  if (l === 'en') return { summary: localizeDates(r.summary_en, l), steps: r.steps_en && localizeDates(r.steps_en, l) };
   const t = tr(p, l)?.rows[r.key];
-  return { summary: t?.summary ?? r.summary_en, steps: t?.steps ?? r.steps_en };
+  const summary = t?.summary ?? r.summary_en, steps = t?.steps ?? r.steps_en;
+  return { summary: localizeDates(summary, l), steps: steps && localizeDates(steps, l) };
 }
 
 export function rowLabel(p: Product, r: Row, l: Locale): string {
@@ -42,12 +44,13 @@ export function rowLabel(p: Product, r: Row, l: Locale): string {
 /** Verdict plus how recent the newest dated source is. Undated official pages say so. */
 export function statusLabel(r: Pick<Row, 'status' | 'last_date' | 'checked'> & { evidence?: Evidence }, l: Locale): string {
   const S = m(l).status;
-  // A "works" with no owner report is labeled as resting on official information.
-  const long = r.status === 'works' && r.evidence && r.evidence.owner === 0 ? S.long.works_official : S.long[r.status];
+  // A "works" with no owner report says what it rests on instead: official pages, or media only.
+  const e = r.evidence;
+  const long = r.status === 'works' && e && e.owner === 0 ? (e.official > 0 ? S.long.works_official : S.long.works_media) : S.long[r.status];
   if (r.status === 'unknown') return long;
   const sep = l === 'zh' ? '，' : ', ';
-  if (r.last_date) return long + sep + fmt(S.latest, { d: r.last_date });
-  return long + sep + fmt(S.undated, { d: r.checked ?? '' });
+  if (r.last_date) return long + sep + fmt(S.latest, { d: fmtDate(r.last_date, l) });
+  return long + sep + fmt(S.undated, { d: fmtDate(r.checked, l) });
 }
 
 /** "2 owner reports · 1 official page". Never collapses owners and officials into one count. */
@@ -58,7 +61,7 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'>, l: Locale, che
     const n = r.evidence[k];
     if (n) parts.push(fmt(plural(E, k, n, l), { n }));
   }
-  if (!parts.length) return fmt(E.none, { d: checkedOn });
+  if (!parts.length) return fmt(E.none, { d: fmtDate(checkedOn, l) });
   return parts.join(' · ');
 }
 
@@ -90,8 +93,8 @@ export const ALIASES: Record<string, string[]> = {
 };
 
 /** Rows about policy (accounts, apps, firmware, warranty, flight rules) go stale; spec rows such as voltage do not. */
-const SPEC_ROWS = new Set(['power', 'radio', 'capacity', 'cnca_lookup', 'bands']);
-export const RECHECK_DAYS = 180;
+const SPEC_ROWS = new Set(RULES.specRows);
+export const RECHECK_DAYS = RULES.recheckDays;
 export function needsRecheck(r: Pick<Row, 'key' | 'status' | 'last_date'>, today: string): boolean {
   if (r.status === 'unknown' || SPEC_ROWS.has(r.key) || !r.last_date) return false;
   return (Date.parse(today) - Date.parse(r.last_date)) / 86400000 > RECHECK_DAYS;
@@ -122,14 +125,31 @@ export function faqJsonLd(p: Product, l: Locale) {
     mainEntity: p.rows.map((r) => ({
       '@type': 'Question',
       name: faqName(p, r, l),
-      acceptedAnswer: { '@type': 'Answer', text: `${statusLabel(r, l)}. ${rowText(p, r, l).summary}` },
+      acceptedAnswer: { '@type': 'Answer', text: `${statusLabel(r, l)}${l === 'zh' ? '。' : '. '}${rowText(p, r, l).summary}` },
     })),
   };
 }
 
+export interface ReportFields { row?: string; rowLabel?: string; result?: string; resultLabel?: string; date?: string; version?: string; city?: string; notes?: string; link?: string }
+
+/** The issue text for a reader data point. Labels are in the reader's language; the title keeps stable keys for triage. */
+export function reportText(p: Pick<Product, 'slug'>, name: string, labels: Record<string, string>, f: ReportFields = {}) {
+  const title = ['[data point] ' + p.slug, f.row, f.result].filter(Boolean).join(' / ');
+  const body = [
+    `${labels.product}: ${name}`, `${labels.row}: ${f.rowLabel ?? f.row ?? ''}`, `${labels.result}: ${f.resultLabel ?? ''}`,
+    `${labels.date}: ${f.date ?? ''}`, `${labels.version}: ${f.version ?? ''}`, `${labels.city}: ${f.city ?? ''}`,
+    `${labels.notes}: ${f.notes ?? ''}`, `${labels.evidence}: ${f.link ?? ''}`,
+  ].join('\n') + '\n';
+  return { title, body };
+}
+
+export const issueUrl = (base: string, t: { title: string; body: string }) =>
+  `${base}?title=${encodeURIComponent(t.title)}&body=${encodeURIComponent(t.body)}&labels=data-point`;
+
+export const mailUrl = (to: string, t: { title: string; body: string }) =>
+  `mailto:${to}?subject=${encodeURIComponent(t.title)}&body=${encodeURIComponent(t.body)}`;
+
 export function reportUrl(base: string, p: Product, l: Locale, rowKey?: string) {
-  const I = m(l).report.issue;
-  const title = `[data point] ${p.slug}${rowKey ? ' / ' + rowKey : ''}`;
-  const body = [`${I.product}: ${pName(p, l)}`, `${I.row}: ${rowKey ?? ''}`, `${I.result}:`, `${I.date}:`, `${I.version}:`, `${I.city}:`, `${I.notes}:`, `${I.evidence}:`].join('\n') + '\n';
-  return `${base}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=data-point`;
+  const r = rowKey ? p.rows.find((x) => x.key === rowKey) : undefined;
+  return issueUrl(base, reportText(p, pName(p, l), m(l).report.issue, { row: rowKey, rowLabel: r && rowLabel(p, r, l) }));
 }

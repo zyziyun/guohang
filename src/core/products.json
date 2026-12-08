@@ -686,7 +686,7 @@
      "status": "mixed",
      "evidence": {
       "owner": 0,
-      "official": 5,
+      "official": 3,
       "media": 1
      },
      "last_date": "2026-10-21",
@@ -705,17 +705,7 @@
        "date": "2026-05-13",
        "accessed": null,
        "fetched": true,
-       "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
-      },
-      {
-       "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-       "title": "保修政策介绍",
-       "publisher": "support.dji.com",
-       "type": "official",
-       "date": "2026-05-13",
-       "accessed": null,
-       "fetched": true,
-       "quote": "DJI 大疆会根据当地的库存情况酌情处理，且只提供付费服务"
+       "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务 … DJI 大疆会根据当地的库存情况酌情处理，且只提供付费服务"
       },
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
@@ -735,17 +725,7 @@
        "date": "2026-10-21",
        "accessed": null,
        "fetched": true,
-       "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2."
-      },
-      {
-       "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-       "title": "About DJI Care Refresh International Warranty Service",
-       "publisher": "repair.dji.com",
-       "type": "official",
-       "date": "2026-10-21",
-       "accessed": null,
-       "fetched": true,
-       "quote": "must be purchased in the same country or region."
+       "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2. … must be purchased in the same country or region."
       },
       {
        "url": "https://news.mydrivers.com/1/1048/1048318.htm",
@@ -1085,7 +1065,7 @@
      "status": "mixed",
      "evidence": {
       "owner": 0,
-      "official": 4,
+      "official": 3,
       "media": 0
      },
      "last_date": "2026-10-21",
@@ -1124,17 +1104,7 @@
        "date": "2026-10-21",
        "accessed": null,
        "fetched": true,
-       "quote": "Osmo 360 Series: Osmo 360."
-      },
-      {
-       "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-       "title": "About DJI Care Refresh International Warranty Service",
-       "publisher": "repair.dji.com",
-       "type": "official",
-       "date": "2026-10-21",
-       "accessed": null,
-       "fetched": true,
-       "quote": "must be purchased in the same country or region."
+       "quote": "Osmo 360 Series: Osmo 360. … must be purchased in the same country or region."
       }
      ]
     }
@@ -1484,7 +1454,7 @@
      "status": "mixed",
      "evidence": {
       "owner": 0,
-      "official": 4,
+      "official": 3,
       "media": 0
      },
      "last_date": "2026-10-21",
@@ -1523,17 +1493,7 @@
        "date": "2026-10-21",
        "accessed": null,
        "fetched": true,
-       "quote": "Osmo Action Series: Osmo Action 6, Osmo Action 5 Pro"
-      },
-      {
-       "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-       "title": "About DJI Care Refresh International Warranty Service",
-       "publisher": "repair.dji.com",
-       "type": "official",
-       "date": "2026-10-21",
-       "accessed": null,
-       "fetched": true,
-       "quote": "must be purchased in the same country or region."
+       "quote": "Osmo Action Series: Osmo Action 6, Osmo Action 5 Pro … must be purchased in the same country or region."
       }
      ]
     }
@@ -1887,7 +1847,7 @@
      "status": "no",
      "evidence": {
       "owner": 0,
-      "official": 2,
+      "official": 1,
       "media": 0
      },
      "last_date": "2026-09-22",
@@ -1906,17 +1866,7 @@
        "date": "2026-09-22",
        "accessed": null,
        "fetched": true,
-       "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-       "url": "https://bambulab.com/en/policies/warranty",
-       "title": "Warranty Statement",
-       "publisher": "bambulab.com",
-       "type": "official",
-       "date": "2026-09-22",
-       "accessed": null,
-       "fetched": true,
-       "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+       "quote": "Bambu Lab does not support cross-regional service. … only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
       }
      ]
     }
@@ -2290,7 +2240,7 @@
      "status": "no",
      "evidence": {
       "owner": 0,
-      "official": 2,
+      "official": 1,
       "media": 0
      },
      "last_date": "2026-09-22",
@@ -2309,17 +2259,7 @@
        "date": "2026-09-22",
        "accessed": null,
        "fetched": true,
-       "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-       "url": "https://bambulab.com/en/policies/warranty",
-       "title": "Warranty Statement",
-       "publisher": "bambulab.com",
-       "type": "official",
-       "date": "2026-09-22",
-       "accessed": null,
-       "fetched": true,
-       "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+       "quote": "Bambu Lab does not support cross-regional service. … only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
       }
      ]
     }
@@ -2629,7 +2569,7 @@
      "status": "no",
      "evidence": {
       "owner": 0,
-      "official": 2,
+      "official": 1,
       "media": 0
      },
      "last_date": "2026-09-22",
@@ -2648,17 +2588,7 @@
        "date": "2026-09-22",
        "accessed": null,
        "fetched": true,
-       "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-       "url": "https://bambulab.com/en/policies/warranty",
-       "title": "Warranty Statement",
-       "publisher": "bambulab.com",
-       "type": "official",
-       "date": "2026-09-22",
-       "accessed": null,
-       "fetched": true,
-       "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+       "quote": "Bambu Lab does not support cross-regional service. … only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
       }
      ]
     }
@@ -3038,7 +2968,7 @@
      "status": "no",
      "evidence": {
       "owner": 1,
-      "official": 2,
+      "official": 1,
       "media": 0
      },
      "last_date": "2026-09-22",
@@ -3057,17 +2987,7 @@
        "date": "2026-09-22",
        "accessed": null,
        "fetched": true,
-       "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-       "url": "https://bambulab.com/en/policies/warranty",
-       "title": "Warranty Statement",
-       "publisher": "bambulab.com",
-       "type": "official",
-       "date": "2026-09-22",
-       "accessed": null,
-       "fetched": true,
-       "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+       "quote": "Bambu Lab does not support cross-regional service. … only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
       },
       {
        "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660/4",
@@ -3498,7 +3418,7 @@
    "slug": "xiaomi-home",
    "group": "xiaomi",
    "brand": "Xiaomi",
-   "name_zh": "米家智能家居生态 国行设备",
+   "name_zh": "国行米家设备",
    "name_en": "Xiaomi Home and Mijia, China-market devices",
    "launch_date": null,
    "cn_price": null,
