@@ -29,3 +29,23 @@ export function pickLocale(acceptLanguage: string | null | undefined, cookie = '
   }
   return DEFAULT_LOCALE;
 }
+
+/**
+ * Where a path with no language prefix should go, such as /p/dji-pocket-4 or /voltage: the same page under the
+ * reader's language, picked like the root. Returns null for paths that are not a known page.
+ */
+export function localizedPath(pathname: string, acceptLanguage: string | null | undefined, cookie = ''): string | null {
+  const m = pathname.match(/^\/(?:(p)\/([a-z0-9-]+)|(about|privacy|voltage))\/?$/);
+  if (!m) return null;
+  const l = pickLocale(acceptLanguage, cookie);
+  return m[1] ? `/${l}/p/${m[2]}/` : `/${l}/${m[3]}/`;
+}
+
+/** The redirect a Cloudflare function sends for a path with no language prefix, or null to fall through to the static 404. */
+export function localeRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const to = localizedPath(url.pathname, request.headers.get('accept-language'), request.headers.get('cookie') ?? '');
+  const headers = { Vary: 'Cookie, Accept-Language', 'Cache-Control': 'private, no-store' };
+  if (!to) return null;
+  return new Response(null, { status: 307, headers: { ...headers, Location: to + url.search } });
+}
