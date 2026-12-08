@@ -53,10 +53,21 @@ describe('research data', () => {
 });
 
 describe('validateCell', () => {
-  const ok = { product: 'x', row: 'power', status: 'works', summary_zh: 'a', summary_en: 'b', sources: [{ url: 'https://a.com', date: '2026-01-01', fetched: true }] };
+  const ok = { product: 'x', row: 'power', status: 'works', summary_zh: 'a', summary_en: 'b', sources: [{ url: 'https://a.com', type: 'official', date: '2026-01-01', fetched: true }] };
   it('accepts a good cell', () => expect(validateCell(ok)).toEqual([]));
-  it('rejects a verdict with only unfetched sources', () => expect(validateCell({ ...ok, sources: [{ url: 'https://a.com', date: '2026-01-01', fetched: false }] }).length).toBe(1));
-  it('rejects banned sources and bad dates', () => expect(validateCell({ ...ok, sources: [{ url: 'https://electronics.alibaba.com/x', date: '2026', fetched: true }] }).length).toBe(2));
+  it('rejects a verdict with only unfetched sources', () => expect(validateCell({ ...ok, sources: [{ url: 'https://a.com', type: 'official', date: '2026-01-01', fetched: false }] }).length).toBe(1));
+  it('rejects banned sources and bad dates', () => expect(validateCell({ ...ok, sources: [{ url: 'https://electronics.alibaba.com/x', type: 'official', date: '2026', fetched: true }] }).length).toBe(2));
+  it('needs an explicit owner_report on forum and GitHub sources, and a known type', () => {
+    expect(validateCell({ ...ok, sources: [{ url: 'https://f.com', type: 'forum_dp', date: '2026-01-01', fetched: true }] }).length).toBe(1);
+    expect(validateCell({ ...ok, sources: [{ url: 'https://f.com', type: 'forum_dp', owner_report: false, date: '2026-01-01', fetched: true }] })).toEqual([]);
+    expect(validateCell({ ...ok, sources: [{ url: 'https://f.com', type: 'blog', date: '2026-01-01', fetched: true }] }).length).toBe(1);
+  });
+  it('counts only flagged first-hand posts as owner reports', () => {
+    for (const p of built) for (const r of p.rows) {
+      const flagged = r.sources.filter((x: any) => x.owner_report && ['forum_dp', 'github'].includes(x.type)).length;
+      expect(r.evidence.owner, `${p.slug}/${r.key}`).toBe(flagged);
+    }
+  });
   it('rejects em-dashes', () => expect(validateCell({ ...ok, summary_en: 'a — b' }).length).toBe(1));
 });
 
@@ -82,7 +93,7 @@ describe('labels', () => {
   it('never renders a bare works label: every verdict carries a date or says the page is undated', () => {
     for (const l of LOCALES) for (const p of products) for (const r of p.rows) {
       if (r.status === 'unknown') continue;
-      expect(statusLabel(r, l), `${l} ${p.slug}/${r.key}`).toMatch(/\d{4}年\d{1,2}月\d{1,2}日|\b\d{4}\b/);
+      expect(statusLabel(r, l), `${l} ${p.slug}/${r.key}`).toMatch(/\b\d{4}\b/);
     }
   });
   it('separates owner reports from official pages', () => {
@@ -187,6 +198,14 @@ describe('search', () => {
     expect(matches('米家 Xiaomi Home 扫地机 空气净化器', '米家 扫地机')).toBe(true);
     expect(matches('Bambu Lab P1S', 'P1S H2D')).toBe(false);
   });
+  it('matches Chinese typed without spaces by product keywords', () => {
+    const xiaomi = '国行米家设备 xiaomi home 米家 mijia 扫地机 摄像头', pb = '充电宝 3c 与中国航班 安克 移动电源';
+    expect(matches(xiaomi, '米家扫地机器人')).toBe(true);
+    expect(matches(xiaomi, '米家摄像头')).toBe(true);
+    expect(matches(pb, '安克充电宝')).toBe(true);
+    expect(matches('dji osmo pocket 4 大疆', 'pocket 4 能在美国用吗')).toBe(true);
+    expect(matches(pb, '米家扫地机器人')).toBe(false);
+  });
   it('spots phone band questions', () => {
     expect(isPhoneQuery('iPhone 17 国行')).toBe(true);
     expect(isPhoneQuery('Pocket 4')).toBe(false);
@@ -222,15 +241,18 @@ describe('FAQ questions', () => {
   });
 });
 
-import { fmtDate, localizeDates, fmtMoney } from '../../src/core/i18n';
+import { fmtDate, localizeDates, fmtMoney, localToday } from '../../src/core/i18n';
 describe('locale formatting', () => {
   it('writes dates and prices the way each reader does', () => {
-    expect(fmtDate('2025-12-22', 'zh')).toBe('2025年12月22日');
+    expect(fmtDate('2025-12-22', 'zh')).toBe('2025-12-22');
+    expect(fmtDate('2023-07', 'fr')).toBe('juillet 2023');
+    expect(fmtDate('2023-07', 'en')).toBe('July 2023');
     expect(fmtDate('2025-12-22', 'en')).toBe('Dec 22, 2025');
     expect(fmtDate('2025-12-22', 'fr')).toMatch(/^22 déc\.? 2025$/);
     expect(localizeDates('Le 2025-12-22, la FCC', 'fr')).not.toContain('2025-12-22');
     expect(localizeDates('2025-12-22 起', 'zh')).toBe('2025-12-22 起');
     expect(fmtMoney(2999, 'CNY', 'fr')).toMatch(/2\s?999/);
     expect(fmtMoney(2999, 'USD', 'en')).toBe('$2,999');
+    expect(localToday(new Date(2026, 11, 8, 23, 30))).toBe('2026-12-08');
   });
 });

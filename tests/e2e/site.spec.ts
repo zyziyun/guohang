@@ -112,7 +112,7 @@ test('sources expand and show a date or an honest undated note', async ({ page }
   await page.goto('/zh/p/insta360-x5/');
   const d = page.locator('details.src').first();
   await d.locator('summary').click();
-  await expect(d.locator('.srclist li').first()).toContainText(/\d{4}年\d{1,2}月\d{1,2}日/);
+  await expect(d.locator('.srclist li').first()).toContainText(/\d{4}-\d{2}-\d{2}/);
   expect(await page.locator('.srclist a').allTextContents()).not.toContain('accessed');
 });
 
@@ -181,20 +181,25 @@ test('sitemap, robots, icons', async ({ request }) => {
   for (const f of ['/robots.txt', '/og.png', '/favicon.ico', '/apple-touch-icon.png', '/og/fr/dji-pocket-4.png', '/og/es.png']) expect((await request.get(f)).ok(), f).toBe(true);
 });
 
-test('404 speaks the language of the path and links to real pages', async ({ page }) => {
+test('404 hands off to the page language and links to real pages', async ({ page }) => {
   // The local static server has its own 404 page, so serve the built one the way Vercel does.
   if (!process.env.BASE_URL) await page.route('**/fr/p/nope/', (r) => r.fulfill({ status: 404, contentType: 'text/html', path: 'dist/404.html' }));
   await page.goto('/fr/p/nope/');
+  await page.waitForURL(/\/fr\/404\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page.locator('.nf section').first()).toHaveAttribute('data-loc', 'fr');
+  await expect(page.locator('h1')).toHaveText('Page introuvable');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   for (const href of await page.locator('.langs a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href'))))
     expect(href).toMatch(/^\/(zh|en|fr|es)\/$/);
 });
 
-test('form date cannot be in the future and the issue uses readable labels', async ({ page }) => {
+test('form date max is today in the reader time zone, even late in the evening in California', async ({ browser }) => {
+  const ctx = await browser.newContext({ timezoneId: 'America/Los_Angeles' });
+  const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date('2026-12-08T20:30:00-08:00'));
   await page.goto('/fr/p/dji-pocket-4/');
-  const max = await page.locator('#dp input[name=date]').getAttribute('max');
-  expect(max).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  await expect(page.locator('#dp input[name=date]')).toHaveAttribute('max', '2026-12-08');
+  await ctx.close();
 });
 
 test('dark mode swaps to the Radix dark tokens', async ({ browser }) => {
