@@ -107,6 +107,13 @@ export function tally(p: Product) {
 
 export const productPath = (slug: string, l: Locale) => localePath(l, `/p/${slug}/`);
 
+/** Topic rows whose label is already a question keep it as is, so no "? ?" or "¿¿". */
+function faqName(p: Product, r: Row, l: Locale): string {
+  const row = rowLabel(p, r, l);
+  if (isTopic(p) && /[?？]$/.test(row)) return row;
+  return fmt(isTopic(p) ? m(l).product.faqTopic : m(l).product.faqQ, { name: pName(p, l), row });
+}
+
 export function faqJsonLd(p: Product, l: Locale) {
   return {
     '@context': 'https://schema.org',
@@ -114,7 +121,7 @@ export function faqJsonLd(p: Product, l: Locale) {
     inLanguage: m(l).meta.htmlLang,
     mainEntity: p.rows.map((r) => ({
       '@type': 'Question',
-      name: fmt(isTopic(p) ? m(l).product.faqTopic : m(l).product.faqQ, { name: pName(p, l), row: rowLabel(p, r, l) }),
+      name: faqName(p, r, l),
       acceptedAnswer: { '@type': 'Answer', text: `${statusLabel(r, l)}. ${rowText(p, r, l).summary}` },
     })),
   };

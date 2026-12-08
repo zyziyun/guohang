@@ -205,3 +205,10 @@ describe('labels and freshness', () => {
     expect(needsRecheck({ key: 'app', status: 'unknown', last_date: '2020-01-01' }, '2026-12-08')).toBe(false);
   });
 });
+
+describe('FAQ questions', () => {
+  it('never doubles question marks', () => {
+    for (const p of products) for (const l of LOCALES) for (const q of (faqJsonLd(p, l) as any).mainEntity)
+      expect(q.name, `${p.slug} ${l}`).not.toMatch(/[?？]\s*[?？]|¿¿/);
+  });
+});
