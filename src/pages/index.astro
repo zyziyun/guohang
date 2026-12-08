@@ -1,5 +1,5 @@
 ---
-// Root: language picker. On Cloudflare Pages, functions/index.js redirects / by cookie and Accept-Language first,
+// Root: language picker. On Cloudflare Pages, functions/index.ts redirects / by cookie and Accept-Language first,
 // so this page only shows on other hosts or when JS-free crawlers fetch it.
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -16,14 +16,11 @@ import { SITE } from '../config/site';
   {LOCALES.map((l) => <link rel="alternate" hreflang={m(l).meta.htmlLang} href={new URL(`/${l}/`, SITE.url).toString()} />)}
   <link rel="alternate" hreflang="x-default" href={new URL('/en/', SITE.url).toString()} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script is:inline>
-    (function () {
-      var L = ['zh', 'en', 'fr', 'es'];
-      var c = (document.cookie.match(/(?:^|; )lang=(\w+)/) || [])[1];
-      var pick = L.indexOf(c) >= 0 ? c : null;
-      if (!pick) { var langs = navigator.languages || [navigator.language || 'en']; for (var i = 0; i < langs.length && !pick; i++) { var b = String(langs[i]).toLowerCase().split('-')[0]; if (L.indexOf(b) >= 0) pick = b; } }
-      location.replace('/' + (pick || 'en') + '/' + location.search + location.hash);
-    })();
+  <script>
+    // Same rule as functions/index.ts, for hosts or visits where the edge function did not run.
+    import { pickLocale } from '../core/locale';
+    const l = pickLocale((navigator.languages || [navigator.language]).join(','), document.cookie);
+    location.replace('/' + l + '/' + location.search + location.hash);
   </script>
 </head>
 <body>
