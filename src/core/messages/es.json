@@ -16,8 +16,8 @@
   },
   "disclaimer": "Solo como referencia. Lo que digan el fabricante y las fuentes oficiales tiene prioridad. No es asesoría de compra ni legal.",
   "home": {
-    "title": "¿Funcionará mi gadget versión china en EE. UU.? DJI, Bambu Lab, Insta360 y Xiaomi revisados",
-    "desc": "¿Una DJI Pocket 4, una Bambu Lab P1S o una Insta360 X5 versión china se activa, se actualiza, funciona con 110 V y tiene servicio técnico en EE. UU.? 12 productos, 72 puntos, cada uno con fecha y fuente.",
+    "title": "¿Funcionará mi gadget chino en EE. UU.? Revisado punto por punto",
+    "desc": "¿Una DJI Pocket 4, una Bambu Lab P1S o una Insta360 X5 versión china se activa, se actualiza, funciona con 120 V y tiene servicio técnico en EE. UU.? 12 productos, 72 puntos, cada uno con fecha y fuente.",
     "heroTitle": "¿Vas a traer un gadget versión china a EE. UU.? Mira qué funciona de verdad",
     "heroSub": "12 productos, 6 revisiones cada uno. Cada punto indica cuántas fuentes lo respaldan y qué tan reciente es la última. Si no hay nada confiable, lo decimos.",
     "searchLabel": "Buscar productos",
@@ -33,7 +33,8 @@
     "seeRows": "Ver la evidencia",
     "reqProduct": "Pedir que agreguemos este producto",
     "shown": "Mostrando {n}",
-    "noHitPhone": "¿Buscas las bandas de frecuencia de un teléfono? Consulta Kimovil."
+    "noHitPhone": "¿Buscas las bandas de frecuencia de un teléfono? Consulta Kimovil.",
+    "noHitDrone": "Los drones no están incluidos. En EE. UU. los drones DJI tienen su propio registro ante la FAA y reglas de la FCC, así que lo que vale para los dispositivos de mano no se aplica."
   },
   "legend": {
     "title": "Cómo leer las etiquetas. Ninguna dice solo “funciona”: cada una lleva fuentes y una fecha.",
@@ -57,7 +58,8 @@
       "mixed": "Opiniones divididas",
       "no": "Confirmado que no funciona",
       "unknown": "Todavía sin datos confiables",
-      "works_official": "Funciona según fuentes oficiales"
+      "works_official": "Funciona según fuentes oficiales",
+      "works_media": "Funciona según la prensa"
     },
     "latest": "fuente más reciente del {d}",
     "undated": "fuentes sin fecha, consultadas el {d}"
@@ -88,7 +90,7 @@
     "mixed": "dividido"
   },
   "product": {
-    "title": "{name} versión china en EE. UU.: ¿funciona? Cuenta, firmware, voltaje y garantía",
+    "title": "{name} versión china en EE. UU.: ¿funciona?",
     "h1": "{name} versión china en EE. UU.",
     "back": "Todos los productos",
     "priceCn": "Precio en China",
@@ -113,7 +115,8 @@
     "faqTopic": "¿{row}?",
     "undatedSrc": "página sin fecha, consultada el {d}",
     "unknownWhy": "Las fuentes de abajo dan contexto, pero ninguna prueba una unidad de versión china, así que no sacamos conclusiones.",
-    "recheck": "Hay que volver a revisar: la fuente más reciente tiene más de 180 días"
+    "recheck": "Hay que volver a revisar: la fuente más reciente tiene más de 180 días",
+    "buy3c": "Baterías portátiles con el sello 3C"
   },
   "report": {
     "title": "¿Tienes uno?",
@@ -140,7 +143,9 @@
       "evidence": "Evidencia",
       "city": "Estado o ciudad"
     },
-    "city": "Estado o ciudad"
+    "city": "Estado o ciudad",
+    "email": "¿No tienes cuenta de GitHub? Escríbenos por correo",
+    "dateFuture": "La fecha no puede ser posterior a hoy"
   },
   "footer": {
     "checked": "Última revisión completa",
@@ -148,11 +153,12 @@
     "privacy": "Privacidad",
     "data": "Datos y código abiertos",
     "toolbox": "Herramientas para chinos en el extranjero",
-    "follow": "Seguir"
+    "follow": "Seguir",
+    "support": "Apoya este sitio"
   },
   "about": {
     "title": "Método",
-    "desc": "Cómo verificamos: solo fuentes primarias con fecha, etiquetas con número de fuentes y fecha, reportes de lectores. Última revisión completa el {d}.",
+    "desc": "Última revisión completa el {d}. Cómo verificamos: solo fuentes primarias con fecha, etiquetas con número de fuentes y fecha, y reportes de lectores.",
     "intro": "{p} productos, {n} puntos, {s} fuentes citadas. {u} puntos todavía no tienen un registro confiable y la página lo indica.",
     "h1": "Solo fuentes verificables",
     "p1": "Cada punto tiene al menos un enlace que abrimos, con su fecha de publicación y una cita breve. Las fuentes son sitios y páginas de soporte de los fabricantes, la FCC y otras páginas oficiales, publicaciones de dueños en el foro de Bambu Lab y en uscardforum, guías en GitHub escritas por dueños y notas firmadas de medios como IT之家 y PetaPixel.",
@@ -175,7 +181,8 @@
     "analyticsOn": "Las visitas se cuentan con Plausible, que no usa cookies ni registra identidades.",
     "analyticsOff": "La analítica no está activada.",
     "adsOn": "Este sitio muestra anuncios de Google AdSense, y Google puede usar cookies.",
-    "adsOff": "Este sitio no muestra anuncios."
+    "adsOff": "Este sitio no muestra anuncios.",
+    "p3": "El sitio está alojado en Vercel, que guarda registros de acceso estándar, como la dirección IP y la hora. No los leemos ni los exportamos."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -206,7 +213,7 @@
     "none": "No se encontró ninguna fuente confiable, búsqueda del {d}"
   },
   "voltage": {
-    "title": "Electrónicos versión china en EE. UU.: 120 V, enchufes y convertidores de voltaje",
+    "title": "Aparatos chinos en EE. UU.: 120 V, enchufes y convertidores",
     "desc": "Los tomacorrientes de EE. UU. son de 120 V 60 Hz y los de China continental, de 220 V 50 Hz. Cómo leer la etiqueta de especificaciones, cuándo basta un adaptador de enchufe, cuándo necesitas un convertidor elevador y en qué caso está cada producto de este sitio.",
     "h1": "Voltaje y enchufes: primero lee la etiqueta",
     "intro": "En EE. UU., los tomacorrientes de las casas dan 120 V a 60 Hz y usan enchufes tipo A y B. China continental usa 220 V a 50 Hz, con enchufes tipo A, C e I. Que un dispositivo funcione en EE. UU. depende del rango de voltaje que acepta su fuente de poder.",
@@ -223,5 +230,11 @@
     "srcTitle": "Fuentes",
     "srcVde": "Tabla de VDE de voltajes y tipos de enchufe por país",
     "nav": "Voltaje y enchufes"
+  },
+  "og": {
+    "tagline": "¿Un aparato chino en EE. UU.?<br/>Revisado punto por punto",
+    "sub": "Versión china en EE. UU.",
+    "chip": "72 puntos, todos con fecha",
+    "sources": "cada punto con fuente"
   }
 }

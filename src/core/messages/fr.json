@@ -16,8 +16,8 @@
   },
   "disclaimer": "À titre indicatif. Le fabricant et les sources officielles font foi. Ceci n'est ni un conseil d'achat ni un avis juridique.",
   "home": {
-    "title": "Mon gadget version chinoise marchera-t-il aux États-Unis ? DJI, Bambu Lab, Insta360, Xiaomi vérifiés",
-    "desc": "DJI Pocket 4, Bambu Lab P1S ou Insta360 X5 version chinoise : peut-on l'activer, le mettre à jour, le brancher en 110 V et le faire réparer aux États-Unis ? 12 produits, 72 points, chacun avec une date et une source.",
+    "title": "Mon gadget chinois marchera-t-il aux États-Unis ? Point par point",
+    "desc": "DJI Pocket 4, Bambu Lab P1S ou Insta360 X5 version chinoise : peut-on l'activer, le mettre à jour, le brancher en 120 V et le faire réparer aux États-Unis ? 12 produits, 72 points, chacun avec une date et une source.",
     "heroTitle": "Vous rapportez un gadget version chinoise aux États-Unis ? Voyez ce qui marche vraiment",
     "heroSub": "12 produits, 6 vérifications chacun. Chaque point indique combien de sources le confirment et la date de la plus récente. Faute de source fiable, nous le disons.",
     "searchLabel": "Rechercher un produit",
@@ -33,7 +33,8 @@
     "seeRows": "Voir les preuves",
     "reqProduct": "Demander l'ajout de ce produit",
     "shown": "Résultats : {n}",
-    "noHitPhone": "Vous cherchez les bandes de fréquences d'un téléphone ? Consultez Kimovil."
+    "noHitPhone": "Vous cherchez les bandes de fréquences d'un téléphone ? Consultez Kimovil.",
+    "noHitDrone": "Les drones ne sont pas couverts. Aux États-Unis, les drones DJI relèvent d'un enregistrement FAA et de règles FCC à part, donc nos constats sur les appareils de poche ne s'appliquent pas."
   },
   "legend": {
     "title": "Comment lire les étiquettes. Aucune ne dit simplement « fonctionne » : chacune indique ses sources et une date.",
@@ -57,7 +58,8 @@
       "mixed": "Avis partagés",
       "no": "Confirmé : ne fonctionne pas",
       "unknown": "Pas encore de données fiables",
-      "works_official": "Fonctionne selon les sources officielles"
+      "works_official": "Fonctionne selon les sources officielles",
+      "works_media": "Fonctionne selon la presse"
     },
     "latest": "dernière source du {d}",
     "undated": "sources non datées, consultées le {d}"
@@ -88,7 +90,7 @@
     "mixed": "partagé"
   },
   "product": {
-    "title": "{name} version chinoise aux États-Unis : ça marche ? Compte, firmware, tension, garantie",
+    "title": "{name} version chinoise aux États-Unis : ça marche ?",
     "h1": "{name} version chinoise aux États-Unis",
     "back": "Tous les produits",
     "priceCn": "Prix en Chine",
@@ -113,7 +115,8 @@
     "faqTopic": "{row} ?",
     "undatedSrc": "page non datée, consultée le {d}",
     "unknownWhy": "Les sources ci-dessous donnent du contexte, mais aucune ne teste un appareil version chinoise, nous ne tirons donc aucune conclusion.",
-    "recheck": "À revérifier : la source la plus récente date de plus de 180 jours"
+    "recheck": "À revérifier : la source la plus récente date de plus de 180 jours",
+    "buy3c": "Batteries portables avec le marquage 3C"
   },
   "report": {
     "title": "Vous en avez un ?",
@@ -140,7 +143,9 @@
       "evidence": "Preuve",
       "city": "État ou ville"
     },
-    "city": "État ou ville"
+    "city": "État ou ville",
+    "email": "Pas de compte GitHub ? Écrivez-nous par e-mail",
+    "dateFuture": "La date ne peut pas être postérieure à aujourd'hui"
   },
   "footer": {
     "checked": "Dernière revue complète",
@@ -148,11 +153,12 @@
     "privacy": "Confidentialité",
     "data": "Données et code ouverts",
     "toolbox": "Outils pour les Chinois à l'étranger",
-    "follow": "Suivre"
+    "follow": "Suivre",
+    "support": "Soutenir ce site"
   },
   "about": {
     "title": "Méthode",
-    "desc": "Notre méthode : uniquement des sources primaires datées, des étiquettes avec le nombre de sources et la date, des retours de lecteurs. Dernière revue complète le {d}.",
+    "desc": "Dernière revue complète le {d}. Notre méthode : uniquement des sources primaires datées, des étiquettes avec le nombre de sources et la date, et des retours de lecteurs.",
     "intro": "{p} produits, {n} points, {s} sources citées. {u} points n'ont pas encore de trace fiable, et la page le signale.",
     "h1": "Uniquement des sources vérifiables",
     "p1": "Chaque point renvoie à au moins un lien que nous avons ouvert, avec sa date de publication et une courte citation. Les sources sont les sites et pages d'assistance des fabricants, la FCC et d'autres pages officielles, les messages de propriétaires sur le forum Bambu Lab et sur uscardforum, des guides GitHub rédigés par des propriétaires et des articles signés, comme ceux d'IT之家 et de PetaPixel.",
@@ -175,7 +181,8 @@
     "analyticsOn": "Les visites sont comptées avec Plausible, qui n'utilise pas de cookies et n'enregistre aucune identité.",
     "analyticsOff": "Aucune mesure d'audience n'est activée.",
     "adsOn": "Ce site affiche des annonces Google AdSense, et Google peut utiliser des cookies.",
-    "adsOff": "Ce site n'affiche aucune publicité."
+    "adsOff": "Ce site n'affiche aucune publicité.",
+    "p3": "Le site est hébergé par Vercel, qui conserve des journaux de requêtes standard, comme l'adresse IP et l'heure. Nous ne les consultons pas et ne les exportons pas."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -206,7 +213,7 @@
     "none": "Aucune source fiable trouvée, recherche du {d}"
   },
   "voltage": {
-    "title": "Appareils version chinoise aux États-Unis : 120 V, prises et convertisseurs de tension",
+    "title": "Appareils chinois aux États-Unis : 120 V, prises et convertisseurs",
     "desc": "Les prises américaines sont en 120 V 60 Hz, la Chine continentale en 220 V 50 Hz. Comment lire l'étiquette signalétique, quand un adaptateur de prise suffit, quand il faut un convertisseur élévateur, et où se situe chaque produit de ce site.",
     "h1": "Tension et prises : lisez d'abord l'étiquette",
     "intro": "Aux États-Unis, les prises domestiques fournissent du 120 V à 60 Hz, avec des fiches de type A et B. La Chine continentale est en 220 V à 50 Hz, avec des fiches de type A, C et I. Qu'un appareil fonctionne aux États-Unis dépend de la plage de tension acceptée par son alimentation.",
@@ -223,5 +230,11 @@
     "srcTitle": "Sources",
     "srcVde": "Tableau VDE des tensions et des types de prises par pays",
     "nav": "Tension et prises"
+  },
+  "og": {
+    "tagline": "Un appareil chinois aux États-Unis ?<br/>Vérifié point par point",
+    "sub": "Version chinoise aux États-Unis",
+    "chip": "72 points, tous datés",
+    "sources": "chaque point sourcé"
   }
 }

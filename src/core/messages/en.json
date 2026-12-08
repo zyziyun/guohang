@@ -16,8 +16,8 @@
   },
   "disclaimer": "For reference only. The maker and official sources win. Not buying or legal advice.",
   "home": {
-    "title": "Will my China-market gadget work in the US? DJI, Bambu Lab, Insta360, Xiaomi, checked",
-    "desc": "Will a China-market DJI Pocket 4, Bambu Lab P1S or Insta360 X5 activate, update, run on 110V and get serviced in the US? 12 products, 72 rows, each with a date and a source.",
+    "title": "Will my China-market gadget work in the US? Checked row by row",
+    "desc": "Will a China-market DJI Pocket 4, Bambu Lab P1S or Insta360 X5 activate, update, run on 120V and get serviced in the US? 12 products, 72 rows, each with a date and a source.",
     "heroTitle": "Bringing a China-market gadget to the US? See what actually works",
     "heroSub": "12 products, 6 checks each. Every row says how many sources back it and how recent the latest one is. If nothing reliable exists, it says so.",
     "searchLabel": "Search products",
@@ -33,7 +33,8 @@
     "seeRows": "See the evidence",
     "reqProduct": "Ask us to add this product",
     "shown": "{n} shown",
-    "noHitPhone": "Looking for phone bands? Check Kimovil."
+    "noHitPhone": "Looking for phone bands? Check Kimovil.",
+    "noHitDrone": "Drones are not covered. DJI drones in the US fall under separate FAA registration and FCC rules, so handheld findings do not carry over."
   },
   "legend": {
     "title": "How to read the labels. No label is a bare \"works\": each one carries sources and a date.",
@@ -57,7 +58,8 @@
       "mixed": "Mixed reports",
       "no": "Confirmed not working",
       "unknown": "No reliable data yet",
-      "works_official": "Works per official info"
+      "works_official": "Works per official info",
+      "works_media": "Works per media reports"
     },
     "latest": "latest {d}",
     "undated": "source pages are undated, checked {d}"
@@ -88,7 +90,7 @@
     "mixed": "mixed"
   },
   "product": {
-    "title": "Will a China-market {name} work in the US? Account, firmware, power, warranty",
+    "title": "{name} China version in the US: does it work?",
     "h1": "China-market {name} in the US",
     "back": "All products",
     "priceCn": "China price",
@@ -113,7 +115,8 @@
     "faqTopic": "{row}?",
     "undatedSrc": "undated page, checked {d}",
     "unknownWhy": "The sources below give context, but none is a test of a China-market unit, so we draw no conclusion.",
-    "recheck": "Needs a recheck: newest source is over 180 days old"
+    "recheck": "Needs a recheck: newest source is over 180 days old",
+    "buy3c": "Power banks with the 3C mark"
   },
   "report": {
     "title": "Do you own one?",
@@ -140,7 +143,9 @@
       "evidence": "Evidence",
       "city": "State or city"
     },
-    "city": "State or city"
+    "city": "State or city",
+    "email": "No GitHub account? Email us instead",
+    "dateFuture": "The date cannot be later than today"
   },
   "footer": {
     "checked": "Last full review",
@@ -148,11 +153,12 @@
     "privacy": "Privacy",
     "data": "Data and code are open",
     "toolbox": "Toolbox for Chinese abroad",
-    "follow": "Follow"
+    "follow": "Follow",
+    "support": "Support this site"
   },
   "about": {
     "title": "Method",
-    "desc": "How this site checks China-market gadgets: dated primary sources only, labels with source counts and dates, reader data points, last full review {d}.",
+    "desc": "Last full review {d}. How this site checks China-market gadgets: dated primary sources only, labels with source counts and dates, and reader data points.",
     "intro": "{p} products, {n} rows, {s} cited sources. {u} rows have no reliable record yet and say so on the page.",
     "h1": "Only traceable sources",
     "p1": "Every row has at least one link we opened, with its publish date and a short quote. Sources are maker sites and support pages, FCC and other official pages, owner posts on the Bambu Lab forum and uscardforum, owner-written GitHub guides, and bylined news such as IT之家 and PetaPixel.",
@@ -175,7 +181,8 @@
     "analyticsOn": "Visits are counted with Plausible, which uses no cookies and records no identity.",
     "analyticsOff": "Analytics are not turned on.",
     "adsOn": "This site shows Google AdSense ads, and Google may use cookies.",
-    "adsOff": "This site shows no ads."
+    "adsOff": "This site shows no ads.",
+    "p3": "The site is hosted on Vercel, which keeps standard request logs such as IP address and time. We do not read or export them."
   },
   "notFound": {
     "title": "Page not found",
@@ -223,5 +230,11 @@
     "srcTitle": "Sources",
     "srcVde": "VDE table of voltages and plug types by country",
     "nav": "Voltage and plugs"
+  },
+  "og": {
+    "tagline": "China-market gadget in the US?<br/>Checked row by row",
+    "sub": "China-market unit in the US",
+    "chip": "72 rows, each dated",
+    "sources": "every row sourced"
   }
 }

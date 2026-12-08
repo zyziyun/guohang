@@ -1,9 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
-import { m } from '../core/i18n';
-const zh = m('zh').notFound, en = m('en').notFound, fr = m('fr').notFound, es = m('es').notFound;
+import { m, LOCALES } from '../core/i18n';
+const en = m('en').notFound;
 ---
-<Base lang="zh" title={`${zh.title} · ${en.title}`} description={en.body} path="/404/" noindex>
-  <article class="prose"><h1>{zh.title}</h1><p>{zh.body}</p><p lang="en">{en.title}. {en.body}</p><p lang="fr">{fr.title}. {fr.body}</p><p lang="es">{es.title}. {es.body}</p>
-  <p><a class="cta" href="/zh/">{zh.home}</a>　<a class="cta ghost" href="/en/" lang="en">{en.home}</a>　<a class="cta ghost" href="/fr/" lang="fr">Français</a>　<a class="cta ghost" href="/es/" lang="es">Español</a></p></article>
+<Base lang="en" title={`${en.title} · ${m('zh').notFound.title}`} description={en.body} path="/" noindex>
+  <article class="prose nf">
+    {LOCALES.map((l) => {
+      const t = m(l).notFound;
+      return (
+        <section lang={m(l).meta.htmlLang} data-loc={l}>
+          <h1>{t.title}</h1><p>{t.body}</p>
+          <p><a class="cta" href={`/${l}/`}>{t.home ?? m(l).meta.langName}</a></p>
+        </section>
+      );
+    })}
+  </article>
+  <script is:inline>
+    // One static 404 serves every path. Put the visitor's language first and mark the page with it.
+    (function () {
+      var l = (location.pathname.match(/^\/(zh|en|fr|es)\//) || [])[1];
+      if (!l) return;
+      var sec = document.querySelector('.nf [data-loc="' + l + '"]');
+      document.documentElement.lang = sec.getAttribute('lang');
+      sec.parentNode.prepend(sec);
+    })();
+  </script>
 </Base>

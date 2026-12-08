@@ -1,16 +1,16 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
-import { SITE, ANALYTICS, TOOLBOX, SOCIAL } from '../config/site';
-import { m, LOCALES, localePath, clip, type Locale } from '../core/i18n';
+import { SITE, ANALYTICS, TOOLBOX, SOCIAL, ADS, PAYPAL, isPlaceholder } from '../config/site';
+import { m, LOCALES, localePath, clip, fmtDate, type Locale } from '../core/i18n';
 import tokens from '../core/tokens.json';
 
 interface Props { lang: Locale; title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; current?: string; ogImage?: string }
-const { lang, title, description: rawDesc, path, jsonLd = [], noindex = false, current, ogImage = '/og.png' } = Astro.props;
+const { lang, title, description: rawDesc, path, jsonLd = [], noindex = false, current, ogImage } = Astro.props;
 const s = m(lang);
 const description = clip(rawDesc);
 const abs = (l: Locale) => new URL(localePath(l, path), SITE.url).toString();
-const og = new URL(ogImage, SITE.url).toString();
+const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
 ---
 <!doctype html>
 <html lang={s.meta.htmlLang}>
@@ -21,12 +21,13 @@ const og = new URL(ogImage, SITE.url).toString();
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(lang)} />}
   {LOCALES.map((l) => <link rel="alternate" hreflang={m(l).meta.htmlLang} href={abs(l)} />)}
-  <link rel="alternate" hreflang="x-default" href={abs('en')} />
+  <link rel="alternate" hreflang="x-default" href={path === '/' ? new URL('/', SITE.url).toString() : abs('en')} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <meta name="theme-color" content={tokens.color.acc.hex} />
+  <meta name="theme-color" content={tokens.color.acc.hex} media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content={tokens.colorDark.bg.hex} media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={s.siteName} />
   <meta property="og:title" content={title} />
@@ -41,6 +42,7 @@ const og = new URL(ogImage, SITE.url).toString();
   <meta name="twitter:image" content={og} />
   {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   {ANALYTICS.plausibleDomain && <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>}
+  {ADS.enabled && !isPlaceholder(ADS.client) && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>}
 </head>
 <body>
   <a class="skip" href="#main">{s.skip}</a>
@@ -61,8 +63,8 @@ const og = new URL(ogImage, SITE.url).toString();
     <div>
       <h2>{s.siteName}</h2>
       <p class="fp">{s.disclaimer}</p>
-      <p class="fp">{s.footer.checked} {SITE.lastReviewed}</p>
-      <a href={localePath(lang, '/about/')}>{s.footer.about}</a><a href={localePath(lang, '/voltage/')}>{s.nav.voltage}</a><a href={localePath(lang, '/privacy/')}>{s.footer.privacy}</a><a href={SITE.repo} rel="noopener">{s.footer.data}</a>
+      <p class="fp">{s.footer.checked} {fmtDate(SITE.lastReviewed, lang)}</p>
+      <a href={localePath(lang, '/about/')}>{s.footer.about}</a><a href={localePath(lang, '/voltage/')}>{s.nav.voltage}</a><a href={localePath(lang, '/privacy/')}>{s.footer.privacy}</a><a href={SITE.repo} rel="noopener">{s.footer.data}</a>{PAYPAL.enabled && !isPlaceholder(PAYPAL.url) && <a href={PAYPAL.url} rel="noopener">{s.footer.support}</a>}
     </div>
     <div>
       <h2>{s.footer.toolbox}</h2>
