@@ -61,7 +61,8 @@
       "no": "Confirmed not working",
       "unknown": "No reliable data yet",
       "works_official": "Works per official info",
-      "works_media": "Works per secondary sources"
+      "works_media": "Works per secondary sources",
+      "works_inferred": "Likely works, inferred"
     },
     "latest": "latest {d}",
     "undated": "source pages are undated, checked {d}"
@@ -124,8 +125,8 @@
       "global_unit": "Inferred from the FCC grant for the global model. China units have no FCC record of their own, and no official page says the radio is identical."
     },
     "contextSrc": "background, not counted",
-    "metaDesc": "{name} from China in the US, six rows with dated sources. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}.",
-    "metaDescTopic": "{name}, six rows with dated sources. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}."
+    "metaDesc": "{name} from China in the US, checked row by row. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}.",
+    "metaDescTopic": "{name}, checked row by row. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}."
   },
   "report": {
     "title": "Do you own one?",
@@ -208,6 +209,7 @@
       "body": [
         "On 2025-12-22 the FCC released Public Notice DA 25-1086. It added the communications and video equipment named in Section 1709 of the FY2025 NDAA to the Covered List, and DJI is named there. Equipment on the list cannot receive new FCC equipment authorizations.",
         "The Pocket 4 launched on 2026-04-16. DJI says its US authorization is still pending, so neither DJI US nor Best Buy sells it. Models authorized earlier, such as the Pocket 3, are not affected by this action.",
+        "Third-party sellers do list the Pocket 4 on Amazon US, at prices they set themselves. DroneXL saw an Essential Combo at $689 on 2026-07-29 and a Standard Combo at $590 on 2026-12-07, both without manufacturer support.",
         "This site lists facts and primary links only. It does not judge whether bringing one in or importing one is allowed."
       ]
     },
@@ -229,7 +231,7 @@
     "none": "No reliable source found, searched {d}"
   },
   "voltage": {
-    "title": "China-market electronics in the US: 120V, plugs and voltage converters",
+    "title": "China gadgets in the US: 120V, plugs and converters",
     "desc": "US outlets are 120V 60Hz, mainland China is 220V 50Hz. How to read the rating label, and when a plug adapter is enough or you need a converter.",
     "h1": "Voltage and plugs: read the label first",
     "intro": "US household outlets are 120V at 60Hz with type A and B plugs. Mainland China is 220V at 50Hz with type A, C and I plugs. Whether a device works in the US comes down to the voltage range its power supply accepts.",
@@ -250,7 +252,7 @@
   "og": {
     "tagline": "China-market gadget in the US?<br/>Checked row by row",
     "sub": "China-market unit in the US",
-    "chip": "72 rows, each dated",
+    "chip": "72 rows, each with a check date",
     "sources": "every row sourced"
   }
 }

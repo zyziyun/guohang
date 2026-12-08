@@ -61,7 +61,8 @@
       "no": "Confirmé : ne fonctionne pas",
       "unknown": "Pas encore de données fiables",
       "works_official": "Fonctionne selon les sources officielles",
-      "works_media": "Fonctionne selon des sources secondaires"
+      "works_media": "Fonctionne selon des sources secondaires",
+      "works_inferred": "Fonctionne probablement, par déduction"
     },
     "latest": "dernière source du {d}",
     "undated": "sources non datées, consultées le {d}"
@@ -124,8 +125,8 @@
       "global_unit": "Déduit de l'autorisation FCC du modèle international. Les modèles chinois n'ont pas de dossier FCC propre, et aucune page officielle ne dit que la radio est identique."
     },
     "contextSrc": "contexte, non compté",
-    "metaDesc": "{name} version chinoise aux États-Unis, six points avec sources datées. Fonctionne : {w}. Avec manip ou mitigé : {s}. Non : {x}. Sans données : {u}.",
-    "metaDescTopic": "{name}, six points avec sources datées. Fonctionne : {w}. Avec manip ou mitigé : {s}. Non : {x}. Sans données : {u}."
+    "metaDesc": "{name} version chinoise aux États-Unis, vérifié point par point. Fonctionne : {w}. Avec manip ou mitigé : {s}. Non : {x}. Sans données : {u}.",
+    "metaDescTopic": "{name}, vérifié point par point. Fonctionne : {w}. Avec manip ou mitigé : {s}. Non : {x}. Sans données : {u}."
   },
   "report": {
     "title": "Vous en avez un ?",
@@ -208,6 +209,7 @@
       "body": [
         "Le 2025-12-22, la FCC a publié l'avis public DA 25-1086. Il a ajouté à la Covered List les équipements de communication et vidéo visés à la section 1709 de la NDAA pour l'exercice 2025, où DJI est nommément cité. Les équipements de cette liste ne peuvent plus obtenir de nouvelle autorisation d'équipement de la FCC.",
         "Le Pocket 4 est sorti le 2026-04-16. DJI indique que son autorisation américaine est toujours en attente, donc ni DJI US ni Best Buy ne le vendent. Les modèles autorisés auparavant, comme le Pocket 3, ne sont pas concernés par cette mesure.",
+        "Des vendeurs tiers proposent bien le Pocket 4 sur Amazon US, à des prix qu'ils fixent eux-mêmes. DroneXL a relevé un Essential Combo à 689 USD le 2026-07-29 et un Standard Combo à 590 USD le 2026-12-07, sans garantie du fabricant.",
         "Ce site se limite aux faits et aux liens vers les sources primaires. Il ne juge pas si l'on a le droit d'en apporter ou d'en importer un."
       ]
     },
@@ -250,7 +252,7 @@
   "og": {
     "tagline": "Un appareil chinois aux États-Unis ?<br/>Vérifié point par point",
     "sub": "Version chinoise aux États-Unis",
-    "chip": "72 points, tous datés",
+    "chip": "72 points, chacun avec sa date de vérification",
     "sources": "chaque point sourcé"
   }
 }

@@ -61,7 +61,8 @@
       "no": "Confirmado que no funciona",
       "unknown": "Todavía sin datos confiables",
       "works_official": "Funciona según fuentes oficiales",
-      "works_media": "Funciona según fuentes secundarias"
+      "works_media": "Funciona según fuentes secundarias",
+      "works_inferred": "Probablemente funciona, por deducción"
     },
     "latest": "fuente más reciente del {d}",
     "undated": "fuentes sin fecha, consultadas el {d}"
@@ -124,8 +125,8 @@
       "global_unit": "Deducido de la autorización FCC del modelo internacional. Las unidades chinas no tienen registro propio en la FCC, y ninguna página oficial dice que la radio sea idéntica."
     },
     "contextSrc": "contexto, no se cuenta",
-    "metaDesc": "{name} versión china en EE. UU., seis puntos con fuentes fechadas. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}.",
-    "metaDescTopic": "{name}, seis puntos con fuentes fechadas. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}."
+    "metaDesc": "{name} versión china en EE. UU., revisado punto por punto. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}.",
+    "metaDescTopic": "{name}, revisado punto por punto. Funciona: {w}. Con pasos o dividido: {s}. No: {x}. Sin datos: {u}."
   },
   "report": {
     "title": "¿Tienes uno?",
@@ -208,6 +209,7 @@
       "body": [
         "El 2025-12-22 la FCC publicó el aviso público DA 25-1086. Este agregó a la Covered List los equipos de comunicaciones y video señalados en la sección 1709 de la NDAA del año fiscal 2025, donde se nombra a DJI. Los equipos de esa lista no pueden recibir nuevas autorizaciones de equipos de la FCC.",
         "La Pocket 4 salió el 2026-04-16. DJI dice que su autorización en EE. UU. sigue pendiente, así que ni DJI US ni Best Buy la venden. Los modelos autorizados antes, como la Pocket 3, no se ven afectados por esta medida.",
+        "Hay vendedores externos que sí ofrecen la Pocket 4 en Amazon EE. UU., a precios que fijan ellos mismos. DroneXL vio un Essential Combo a 689 USD el 2026-07-29 y un Standard Combo a 590 USD el 2026-12-07, ambos sin soporte del fabricante.",
         "Este sitio solo muestra hechos y enlaces a fuentes primarias. No juzga si está permitido traer o importar una."
       ]
     },
@@ -250,7 +252,7 @@
   "og": {
     "tagline": "¿Un aparato chino en EE. UU.?<br/>Revisado punto por punto",
     "sub": "Versión china en EE. UU.",
-    "chip": "72 puntos, todos con fecha",
+    "chip": "72 puntos, cada uno con fecha de revisión",
     "sources": "cada punto con fuente"
   }
 }

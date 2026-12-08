@@ -1,6 +1,6 @@
 # 国行能用吗 · Will my China-market gadget work in the US?
 
-A static reference site in Chinese, English, French and Spanish. It checks 12 China-market products, six rows each, such as account, app, firmware, power, FCC and US warranty. Every row carries dated sources and a source count.
+A static reference site in Chinese, English, French and Spanish. It checks 12 China-market products, six rows each, such as account, app, firmware, power, FCC and US warranty. Every row shows a source count and a date: the newest dated source, or the day an undated page was checked.
 
 - Data: `research/*.json`, written to the schema in `research/BRIEF.md`. fr and es translations are in `research/i18n/`.
 - `npm run gate` runs the day-1 evidence gate.
