@@ -7,6 +7,7 @@ const c = (k) => tokens[k].hex;
 const data = JSON.parse(readFileSync(root + 'src/core/products.json', 'utf8'));
 const LOCALES = ['zh', 'en', 'fr', 'es'];
 const msg = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(root + `src/core/messages/${l}.json`, 'utf8'))]));
+const nRows = data.products.reduce((k, p) => k + p.rows.length, 0);
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const dot = { works: c('ok'), works_with_steps: c('warn'), mixed: c('warn'), no: c('no'), unknown: c('mute') };
 const glyph = { works: '✓', works_with_steps: '!', mixed: '±', no: '✕', unknown: '?' };
@@ -19,7 +20,8 @@ body{margin:0;width:1200px;height:630px;background:${c('bg')};font-family:var(--
 h1{font-size:60px;line-height:1.12;margin:16px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 h1.long{font-size:46px}
 h1.site{display:block;font-size:56px}
-.en{font-size:30px;color:${c('mute')};font-weight:600}
+.en{font-size:30px;color:${c('mute')};font-weight:600;margin-bottom:24px}
+.k.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-top:auto}
 .r{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;background:${c('bg')};border-radius:16px;padding:10px 14px;min-width:0}
 .r span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -33,7 +35,7 @@ const b = await chromium.launch();
 const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 const siteCard = (l) => {
   const M = msg[l];
-  return shell(`<div class="k">${esc(M.siteName)}</div><h1 class="site">${M.og.tagline.replace(/ ([?!:;])/g, '\u00a0$1')}</h1><div class="row"><span class="p" style="background:${c('no-bg')};color:${c('no')}">DJI Pocket 4 · ${esc(M.card.notSoldUs)}</span><span class="p">Bambu Lab</span><span class="p">Insta360</span><span class="p">${esc(M.og.chip)}</span></div>`);
+  return shell(`<div class="k">${esc(M.siteName)}</div><h1 class="site">${M.og.tagline.replace(/ ([?!:;])/g, '\u00a0$1')}</h1><div class="row"><span class="p" style="background:${c('no-bg')};color:${c('no')}">DJI Pocket 4 · ${esc(M.card.notSoldUs)}</span><span class="p">Bambu Lab</span><span class="p">Insta360</span><span class="p">${esc(M.og.chip.replace('{n}', nRows))}</span></div>`);
 };
 mkdirSync(root + 'public/og', { recursive: true });
 ff = FONTS.zh;
@@ -47,15 +49,13 @@ for (const l of LOCALES) {
   mkdirSync(`${root}public/og/${l}`, { recursive: true });
   for (const p of data.products) {
     const t = p.i18n?.[l];
-    const label = (r) => ((l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : t?.rows?.[r.key]?.label) ?? M.rows[r.key] ?? r.key).replace(/EE\. UU\./g, 'EE.\u00a0UU.');
+    const label = (r) => ((l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : t?.rows?.[r.key]?.label) ?? M.rows[r.key] ?? r.key).replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
     const name = l === 'zh' ? p.name_zh : t?.name ?? p.name_en;
     const rows = p.rows.map((r) => `<div class="r"><span class="i" style="background:${dot[r.status]}">${glyph[r.status]}</span><span class="t">${esc(label(r))}</span></div>`).join('');
-    const S = M.status.short;
-    const sep = l === 'zh' ? '，' : ', ';
     // Labels over 30 characters wrap to two lines instead of ending in an ellipsis.
     // Topic pages such as power banks on flights are not "a China-market unit", so they show their category instead.
     const sub = ['phone', 'powerbank', 'xiaomi'].includes(p.group) ? M.groups[p.group] : M.og.sub;
-    await pg.setContent(shell(`<div class="k">${esc(M.siteName)} · ${esc(S.works)} / ${esc(S.no)} / ${esc(S.unknown)}${sep}${esc(M.og.sources)}</div><h1 class="${name.length > 28 ? 'long' : ''}">${esc(name)}</h1><div class="en">${esc(sub)}</div><div class="rows${p.rows.some((r) => label(r).length > 30) ? ' wrap' : ''}" style="${p.rows.some((r) => label(r).length > 16) ? 'grid-template-columns:repeat(2,1fr)' : ''}">${rows}</div>`));
+    await pg.setContent(shell(`<div class="k one">${esc(M.siteName)} · ${esc(M.og.sources)}</div><h1 class="${name.length > 28 ? 'long' : ''}">${esc(name)}</h1><div class="en">${esc(sub)}</div><div class="rows${p.rows.some((r) => label(r).length > 30) ? ' wrap' : ''}" style="${p.rows.some((r) => label(r).length > 16) ? 'grid-template-columns:repeat(2,1fr)' : ''}">${rows}</div>`));
     await pg.screenshot({ path: `${root}public/og/${l}/${p.slug}.png` });
   }
 }
