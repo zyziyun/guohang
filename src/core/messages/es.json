@@ -59,7 +59,7 @@
       "no": "Confirmado que no funciona",
       "unknown": "Todavía sin datos confiables",
       "works_official": "Funciona según fuentes oficiales",
-      "works_media": "Funciona según la prensa"
+      "works_media": "Funciona según fuentes secundarias"
     },
     "latest": "fuente más reciente del {d}",
     "undated": "fuentes sin fecha, consultadas el {d}"
@@ -208,8 +208,8 @@
     "owner_other": "{n} reportes de usuarios",
     "official_one": "{n} página oficial",
     "official_other": "{n} páginas oficiales",
-    "media_one": "{n} artículo de prensa",
-    "media_other": "{n} artículos de prensa",
+    "media_one": "{n} otra fuente",
+    "media_other": "{n} otras fuentes",
     "none": "No se encontró ninguna fuente confiable, búsqueda del {d}"
   },
   "voltage": {

@@ -5,7 +5,7 @@ const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, 
 export const PAIRS = [
   ['ink', 'card', 4.5], ['ink', 'bg', 4.5], ['mute', 'card', 4.5], ['mute', 'bg', 4.5], ['acc', 'card', 4.5], ['acc-ink', 'acc', 4.5],
   ['acc-strong', 'bg', 4.5], ['ink', 'acc-soft', 4.5], ['acc-ink', 'ink', 4.5], ['ok', 'card', 4.5], ['warn', 'card', 4.5], ['no', 'card', 4.5],
-  ['no', 'no-bg', 4.5], ['warn-strong', 'warn-bg', 4.5], ['ink', 'soft', 3],
+  ['no', 'no-bg', 4.5], ['warn-strong', 'card', 4.5], ['warn-strong', 'warn-bg', 4.5], ['ink', 'soft', 3],
   ['acc-ink', 'ok', 3], ['acc-ink', 'warn', 3], ['acc-ink', 'no', 3], ['acc-ink', 'unk', 3],
 ];
 let bad = 0;

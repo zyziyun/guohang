@@ -59,7 +59,7 @@
       "no": "Confirmed not working",
       "unknown": "No reliable data yet",
       "works_official": "Works per official info",
-      "works_media": "Works per media reports"
+      "works_media": "Works per secondary sources"
     },
     "latest": "latest {d}",
     "undated": "source pages are undated, checked {d}"
@@ -208,8 +208,8 @@
     "owner_other": "{n} owner reports",
     "official_one": "{n} official page",
     "official_other": "{n} official pages",
-    "media_one": "{n} news article",
-    "media_other": "{n} news articles",
+    "media_one": "{n} other source",
+    "media_other": "{n} other sources",
     "none": "No reliable source found, searched {d}"
   },
   "voltage": {

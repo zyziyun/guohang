@@ -59,7 +59,7 @@
       "no": "确认不行",
       "unknown": "没查到",
       "works_official": "官方资料显示可用",
-      "works_media": "媒体报道显示可用"
+      "works_media": "二手资料显示可用"
     },
     "latest": "最近一次 {d}",
     "undated": "来源页面未标日期，{d} 查看"
@@ -208,8 +208,8 @@
     "owner_other": "车主实测 {n} 份",
     "official_one": "官方页面 {n} 个",
     "official_other": "官方页面 {n} 个",
-    "media_one": "媒体报道 {n} 篇",
-    "media_other": "媒体报道 {n} 篇",
+    "media_one": "其他来源 {n} 个",
+    "media_other": "其他来源 {n} 个",
     "none": "没有找到可靠来源，{d} 查找"
   },
   "voltage": {
