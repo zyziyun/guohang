@@ -42,7 +42,7 @@
     "steps": ""
    },
    "firmware": {
-    "summary": "DJI dice que el firmware llega a través de DJI Mimo y que el firmware más reciente de la Pocket 3 es v01.06.10.04, de agosto de 2025. Aun así, no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
+    "summary": "DJI dice que el firmware llega a través de DJI Mimo. Las notas de versión en chino y en inglés indican el mismo firmware v01.06.10.04 el mismo día, el 26 de agosto de 2025, así que no hay un número de firmware aparte para China. Aun así, no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
     "steps": ""
    },
    "power": {
@@ -72,7 +72,7 @@
     "steps": ""
    },
    "firmware": {
-    "summary": "DJI dice que el firmware llega a través de DJI Mimo, pero no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
+    "summary": "DJI dice que el firmware llega a través de DJI Mimo. Las notas de versión en chino y en inglés del 24 de febrero de 2026 indican el mismo firmware V01.03.08.70, así que no hay un número de firmware aparte para China. Aun así, no se encontró ningún reporte de primera mano de una unidad de versión china que se haya actualizado en EE. UU.",
     "steps": ""
    },
    "power": {
@@ -102,7 +102,7 @@
     "steps": ""
    },
    "firmware": {
-    "summary": "DJI dice que el firmware llega a través de DJI Mimo, pero no se encontró ningún reporte de primera mano de una Action 6 de versión china que se haya actualizado en EE. UU.",
+    "summary": "DJI dice que el firmware llega a través de DJI Mimo. Las notas de versión en chino y en inglés del 24 de noviembre de 2026 indican el mismo firmware 01.06.01.37, así que no hay un número de firmware aparte para China. Aun así, no se encontró ningún reporte de primera mano de una Action 6 de versión china que se haya actualizado en EE. UU.",
     "steps": ""
    },
    "power": {
@@ -162,7 +162,7 @@
     "steps": "Activa el modo LAN Only en la impresora y conéctate desde Bambu Studio con el código de acceso, sin iniciar sesión. La impresión en la nube, el monitoreo remoto y la app del teléfono no van a funcionar."
    },
    "firmware": {
-    "summary": "Un usuario en Taiwán revisó una P1S de versión china sin cuenta. Encontró la opción Update Offline en la pantalla, comprobó que los paquetes del sitio chino se pueden descargar desde fuera de China y que las compilaciones china y global de la P1 comparten el mismo hash de compilación. Su reporte no dice que haya completado una actualización por tarjeta SD. En 2024, un usuario de un foro sí actualizó una P1S de versión china por MQTT en LAN.",
+    "summary": "Un usuario en Taiwán probó una P1S de versión china y, sin iniciar sesión, encontró una opción de actualización offline en la pantalla. También comprobó que el paquete offline del sitio chino se descarga sin problemas desde el extranjero y que el firmware chino y el global de la P1 son la misma compilación. Su reporte no muestra una actualización completada. En 2024, otro usuario actualizó una P1S de versión china por MQTT en LAN, y una publicación de foro de octubre de 2025 explica el mismo método MQTT para llegar a 01.07.00.00 y luego usar tarjeta SD para versiones más nuevas.",
     "steps": "Revisa Settings, Firmware en la impresora para ver si aparece Update Offline. Si aparece, descarga el paquete offline de la P1 desde bambulab.cn, déjalo comprimido y sin cambiarle el nombre, y ponlo en la raíz de una microSD en FAT32. Si tienes una versión anterior a 01.09.01.00, primero actualiza a la versión puente 01.09.01.00. Para firmware más antiguo sin esa opción, existe un método de la comunidad por MQTT para lanzar una actualización oficial."
    },
    "power": {

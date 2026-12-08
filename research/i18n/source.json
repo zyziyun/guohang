@@ -45,8 +45,8 @@
     "summary_zh": "Pocket 3 用的就是全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面。账号可以用手机号或邮箱，不必是 +86 号码。没有找到官方说法要求国行机用单独的中国版 App 或微信登录。"
    },
    "firmware": {
-    "summary_en": "DJI says firmware is pushed through DJI Mimo and the latest Pocket 3 firmware is v01.06.10.04 from August 2025, but no first-hand report was found of a China unit updating in the US.",
-    "summary_zh": "官方说明固件通过 Mimo 自动推送，最新固件是 2025 年 8 月的 v01.06.10.04，但没有找到国行机在美国升级的一手记录。"
+    "summary_en": "DJI says firmware is pushed through Mimo. The Chinese and English release notes list the same firmware v01.06.10.04 on the same day, 2025-08-26, so there is no separate China firmware number, but no first-hand report of a China unit updating in the US was found.",
+    "summary_zh": "官方说明固件通过 Mimo 自动推送。大疆中英文发布记录给出同一个固件版本 v01.06.10.04 和同一天 2025 年 8 月 26 日，说明没有单独的国行固件编号，但没有找到国行机在美国升级成功或失败的一手记录。"
    },
    "power": {
     "summary_en": "The Pocket 3 charges over USB-C and DJI lists its 65W PD charger as sold separately, so no wall adapter comes in the box and a US USB-C PD charger is all you need.",
@@ -77,8 +77,8 @@
     "summary_zh": "Osmo 360 用全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面，账号可用邮箱注册。语音控制支持英文和普通话。"
    },
    "firmware": {
-    "summary_en": "DJI says firmware is pushed through DJI Mimo, but no first-hand report was found of a China unit updating in the US.",
-    "summary_zh": "官方说明固件通过 Mimo 自动推送，但没有找到国行机在美国升级的一手记录。"
+    "summary_en": "DJI says firmware is pushed through Mimo. The Chinese and English release notes dated 2026-02-24 list the same firmware V01.03.08.70, so there is no separate China firmware number, but no first-hand report of a China unit updating in the US was found.",
+    "summary_zh": "官方说明固件通过 Mimo 自动推送。大疆中英文发布记录在 2026 年 2 月 24 日给出同一个固件版本 V01.03.08.70，说明没有单独的国行固件编号，但没有找到国行机在美国升级成功或失败的一手记录。"
    },
    "power": {
     "summary_en": "The Osmo 360 charges over USB-C and DJI says any USB-C charger supporting PD 3.0 at 30 W or more can fast charge it, so common US chargers work with no converter.",
@@ -110,8 +110,8 @@
     "summary_zh": "Action 6 用全球统一的 DJI Mimo，美区和国区同一个应用，有英文界面，美区版本说明里有 Action 6 专属功能。语音控制支持英文和普通话。"
    },
    "firmware": {
-    "summary_en": "DJI says firmware is pushed through DJI Mimo, but no first-hand report was found of a China Action 6 updating in the US.",
-    "summary_zh": "官方说明固件通过 Mimo 自动推送，但没有找到国行 Action 6 在美国升级的一手记录。"
+    "summary_en": "DJI says firmware is pushed through Mimo. The Chinese and English release notes dated 2026-11-24 list the same firmware 01.06.01.37, so there is no separate China firmware number, but no first-hand report of a China Action 6 updating in the US was found.",
+    "summary_zh": "官方说明固件通过 Mimo 自动推送。大疆中英文发布记录在 2026 年 11 月 24 日给出同一个固件版本 01.06.01.37，说明没有单独的国行固件编号，但没有找到国行 Action 6 在美国升级成功或失败的一手记录。"
    },
    "power": {
     "summary_en": "The Action 6 charges over USB-C and the China Standard Combo includes only a USB-C PD cable, no wall adapter. DJI says any USB-C charger with PD 3.0 at 30 W or more works, so US chargers are fine.",
@@ -178,9 +178,9 @@
     "summary_zh": "云端功能只能用中国版 Bambu Handy，注册要中国手机号；App 和 Bambu Studio 都能显示英文，但模型社区内容是中文。不绑账号时用 Bambu Studio 局域网模式即可打印。"
    },
    "firmware": {
-    "summary_en": "An owner in Taiwan checked a China P1S with no account and found the Update Offline option on screen, the China site packages downloadable from outside China, and the China and global P1 builds sharing the same build hash; the write-up does not report a completed SD card update. A 2024 forum owner did update a China P1S through LAN MQTT.",
+    "summary_en": "A Taiwan owner tested a China-market P1S and found an offline update option on the screen without logging in, the China-site offline package downloads fine from abroad, and China and global P1 firmware are the same build; his write-up does not show a finished flash. In 2024 another owner updated a China P1S through LAN MQTT, and an October 2025 forum post gives the same MQTT method to reach 01.07.00.00, then SD card for newer versions.",
     "steps_en": "Check Settings, Firmware on the printer for Update Offline. If present, download the P1 offline package from bambulab.cn, keep it zipped and unrenamed, put it on a FAT32 microSD root. Below 01.09.01.00, update to the bridge build 01.09.01.00 first. Older firmware without the option has a community MQTT route to trigger one official update.",
-    "summary_zh": "台湾一位车主在一台国行 P1S 上实测，不登录任何账号，打印机屏幕上就有离线升级选项，中国站离线包在境外也能直接下载，中国站和全球站 P1 固件是同一份构建；他的文档没有写出完整刷完离线包的结果。2024 年另有车主用局域网 MQTT 方式给国行 P1S 升级成功。"
+    "summary_zh": "台湾一位车主在一台国行 P1S 上实测，不登录任何账号，打印机屏幕上就有离线升级选项，中国站离线包在境外也能直接下载，中国站和全球站 P1 固件是同一份构建；他的文档没有写出完整刷完离线包的结果。2024 年另有车主用局域网 MQTT 方式给国行 P1S 升级成功，2025 年 10 月论坛又有人贴出同样的 MQTT 方法，先升到 01.07.00.00 再用 SD 卡升新版。"
    },
    "power": {
     "summary_en": "Bambu's official P1S spec sheet lists 100 to 240 VAC 50/60 Hz, so a China P1S should run on US 120 V; this is an inference. It is the global sheet, no separate China P1S spec page was found, and a China unit's label and plug were not checked.",
@@ -304,7 +304,7 @@
   }
  },
  "xiaomi-home": {
-  "name_en": "Xiaomi Home / Mijia ecosystem (China-market devices)",
+  "name_en": "Xiaomi Home and Mijia, China-market devices",
   "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US, but the Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
   "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
   "rows": {
@@ -381,7 +381,7 @@
   }
  },
  "power-bank-3c": {
-  "name_en": "Power banks on flights in or into China (3C rule)",
+  "name_en": "Power banks on flights in or into China, 3C rule",
   "tldr_en": "Since 2025-06-28, power banks with no 3C mark, an unclear mark, or a recalled batch are banned on China domestic flights, and enforcement was still strict in 2026. US-bought Anker and similar units usually lack 3C and get stopped on domestic legs; direct international flights generally do not check 3C, but the Wh limits and two-per-passenger cap apply.",
   "tldr_zh": "自2025年6月28日起，没有3C标识、标识不清或属于召回批次的充电宝不能带上中国境内航班，2026年仍在严查。美国买的 Anker 等通常没有3C，坐国内航班会被拦；直飞国际航班一般不查3C，但要守 Wh 和每人两块的限制。",
   "rows": {

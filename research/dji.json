@@ -1,925 +1,970 @@
 [
- {
-  "product": "dji-pocket-4",
-  "row": "account",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2026-08-21",
-  "summary_zh": "没有找到国行 Pocket 4 在美国用国际 DJI 账号激活的一手记录。官方只说明设备激活绑定在 DJI 账号上，激活页没有提到区域限制，而且大疆明确表示 Pocket 4 不在美国发售也不提供支持，所以出问题时没有官方兜底。",
-  "summary_en": "No first-hand report was found of a China-market Pocket 4 being activated in the US with an international DJI account. DJI only says activation binds the device to a DJI account and its activation page mentions no region rule, while DJI also says the Pocket 4 was not released in the US and is unsupported there.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-    "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-09-03",
-    "fetched": true,
-    "quote": "Osmo Pocket 4P/Osmo Pocket 4/Osmo Pocket 3 requires activation through the DJI Mimo App."
-   },
-   {
-    "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-    "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-08-27",
-    "fetched": true,
-    "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
-   },
-   {
-    "url": "https://petapixel.com/2026/08/21/you-can-definitely-buy-a-banned-dji-osmo-pocket-4-camera-in-the-us/",
-    "title": "You Can Definitely Buy a 'Banned' DJI Osmo Pocket 4 Camera In the US",
-    "publisher": "petapixel.com",
-    "type": "news",
-    "date": "2026-08-21",
-    "fetched": true,
-    "quote": "DJI does not offer or sell these products through its official U.S. channels"
-   },
-   {
-    "url": "https://www.dpreview.com/forums/threads/buying-a-dji-pocket-4-from-china-and-bringing-it-back-to-usa.4836813/",
-    "title": "Buying a dji Pocket 4 from China and bringing it back to USA",
-    "publisher": "dpreview.com",
-    "type": "forum_dp",
-    "date": "2026-05-20",
-    "fetched": true,
-    "quote": "I was planning to buy a Pocket 4P and bring it back."
-   }
-  ]
- },
- {
-  "product": "dji-pocket-4",
-  "row": "app",
-  "status": "works",
-  "confirm_count": 2,
-  "last_date": "2026-12-01",
-  "summary_zh": "只有一个 DJI Mimo，美区和国区 App Store 是同一个应用，界面有英文，美区版本更新说明写明已支持 Pocket 4。注意海外直播目前 Pocket 4 系列不支持 Facebook 和 YouTube，只能用 RTMP。",
-  "summary_en": "There is a single DJI Mimo app with the same ID in the US and China App Stores, English is included, and the US listing's notes say it supports Osmo Pocket 4. DJI notes that outside mainland China the Pocket 4 series cannot yet livestream to Facebook or YouTube, only RTMP.",
-  "sources": [
-   {
-    "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the US App Store, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "Now supports Osmo Pocket 4"
-   },
-   {
-    "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "简体中文和另外14种"
-   },
-   {
-    "url": "https://support.dji.com/help/content?customId=zh-cn03400006728&spaceId=34&re=CN&lang=zh-CN",
-    "title": "DJI Mimo App 直播操作指南 (page updateTime 2026-10-16, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-10-16",
-    "fetched": true,
-    "quote": "海外地区：Facebook、YouTube、RTMP（Osmo Pocket 4 系列暂不支持 Facebook、YouTube）"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-4",
-  "row": "firmware",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2026-04-16",
-  "summary_zh": "大疆中英文发布记录给出同一个固件版本和同一天的日期，说明没有单独的国行固件编号，但没有找到国行机在美国通过 Mimo 升级成功或失败的一手记录。固件只通过 Mimo 推送升级。",
-  "summary_en": "DJI's Chinese and English release notes list the same firmware version on the same date, so there is no separate China firmware numbering, but no first-hand report was found of a China unit updating in the US. Updates are pushed through DJI Mimo.",
-  "sources": [
-   {
-    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_4/RN/DJI_Osmo_Pocket_4_Release_Notes_en.pdf",
-    "title": "DJI Osmo Pocket 4 Release Notes, English",
-    "publisher": "dl.djicdn.com",
-    "type": "official",
-    "date": "2026-04-16",
-    "fetched": true,
-    "quote": "Firmware Version: v01.01.32.02"
-   },
-   {
-    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_4/RN/DJI_Osmo_Pocket_4_Release_Notes_cn11.pdf",
-    "title": "DJI Osmo Pocket 4 发布记录, 简体中文",
-    "publisher": "dl.djicdn.com",
-    "type": "official",
-    "date": "2026-04-16",
-    "fetched": true,
-    "quote": "固件版本： v01.01.32.02"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-4",
-  "row": "power",
-  "status": "works",
-  "confirm_count": 1,
-  "last_date": "2026-04-16",
-  "summary_zh": "Pocket 4 靠 USB-C 充电，国行标准套装只带一根 USB-C 到 USB-C PD 快充线，没有附带插墙的充电头，用美国本地的 USB-C PD 充电器即可，不需要变压器。",
-  "summary_en": "The Pocket 4 charges over USB-C and the China Standard Combo ships with a USB-C to USB-C PD cable and no wall adapter, so any US USB-C PD charger works and no voltage converter is needed.",
-  "sources": [
-   {
-    "url": "https://www.ithome.com/0/940/047.htm",
-    "title": "大疆 Osmo Pocket 4 云台相机发布：搭 1 英寸传感器、支持智能跟随 7.0，2999 元起",
-    "publisher": "ithome.com",
-    "type": "news",
-    "date": "2026-04-16",
-    "fetched": true,
-    "quote": "USB-C 至 USB-C PD 快充线"
-   }
-  ],
-  "inferred": true
- },
- {
-  "product": "dji-pocket-4",
-  "row": "radio",
-  "status": "no",
-  "confirm_count": 4,
-  "last_date": "2026-08-21",
-  "summary_zh": "这里的“不行”指 FCC 授权和美国渠道，不是说 Wi-Fi 在美国物理上用不了。FCC 在 2025 年 12 月 22 日把 FY2025 NDAA 第 1709 条所列的 DJI 通信和视频设备加入 Covered List，之后新设备不能再拿 FCC 授权。没有找到标准版 Pocket 4 的 FCC 授权，大疆说授权申请仍在等待中，美国官方渠道不卖；Pocket 4P 在 fccid.io 上显示 2025 年 12 月 22 日有授权记录，但大疆同样没在美国发售。",
-  "summary_en": "The \"no\" here is about FCC authorization and US retail, not whether the Wi-Fi physically works in the US. On 2025-12-22 the FCC added the DJI communications and video equipment named in FY2025 NDAA Section 1709 to the Covered List, which blocks new FCC authorizations. No grant was found for the standard Pocket 4 and DJI says its application is still pending and it is not sold through US channels; the Pocket 4P shows a grant dated 2025-12-22 on fccid.io, yet DJI did not release it in the US either.",
-  "sources": [
-   {
-    "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf",
-    "title": "DA 25-1086 Public Notice: UAS, UAS critical components and FY2025 NDAA Section 1709 equipment added to Covered List",
-    "publisher": "fcc.gov",
-    "type": "official",
-    "date": "2025-12-22",
-    "fetched": true,
-    "quote": "once added to the Covered List, “covered” equipment is prohibited from receiving equipment authorizations"
-   },
-   {
-    "url": "https://www.fcc.gov/supplychain/coveredlist",
-    "title": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act (UAS entry dated December 22, 2025, last entry update July 21, 2026; accessed 2026-12-08)",
-    "publisher": "fcc.gov",
-    "type": "official",
-    "date": "2026-07-21",
-    "fetched": true,
-    "quote": "All communications and video surveillance equipment and services listed in Section 1709(a)(1)"
-   },
-   {
-    "url": "https://dronexl.co/2026/04/16/dji-osmo-pocket-4-launches-not-us/",
-    "title": "DJI Osmo Pocket 4 Launches With 4K/240fps And 107GB Storage, But Not For US Buyers",
-    "publisher": "dronexl.co",
-    "type": "news",
-    "date": "2026-04-16",
-    "fetched": true,
-    "quote": "as the application for authorization is still pending"
-   },
-   {
-    "url": "https://fccid.io/2ANDR-PP041",
-    "title": "FCC ID 2ANDR-PP041 Osmo Pocket 4P, fccid.io mirror of FCC record; 2ANDR-OP041 redirects here, no separate Pocket 4 grant shown",
-    "publisher": "fccid.io",
-    "type": "official",
-    "date": "2025-12-22",
-    "fetched": true,
-    "quote": "Date of Grant: 12/22/2025"
-   },
-   {
-    "url": "https://dronexl.co/2025/12/17/dji-osmo-pocket-4-fcc/",
-    "title": "DJI Osmo Pocket 4 FCC Leak Reveals the Hard Numbers",
-    "publisher": "dronexl.co",
-    "type": "news",
-    "date": "2025-12-17",
-    "fetched": true,
-    "quote": "All FCC Part 15 EMC tests passed"
-   },
-   {
-    "url": "https://petapixel.com/2026/08/21/you-can-definitely-buy-a-banned-dji-osmo-pocket-4-camera-in-the-us/",
-    "title": "You Can Definitely Buy a 'Banned' DJI Osmo Pocket 4 Camera In the US",
-    "publisher": "petapixel.com",
-    "type": "news",
-    "date": "2026-08-21",
-    "fetched": true,
-    "quote": "Best Buy is only stocking the Osmo Pocket 3"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-4",
-  "row": "warranty",
-  "status": "no",
-  "confirm_count": 4,
-  "last_date": "2026-08-21",
-  "summary_zh": "大疆没有全球联保，只在购买地区保修。Pocket 4 不在美国发售，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。",
-  "summary_en": "DJI offers no global warranty and only services products in the region of purchase. The Pocket 4 is not sold in the US, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
-  "steps_zh": "买回国内时尽量保留发票，故障时寄回中国大陆的大疆维修中心。",
-  "steps_en": "Keep the China invoice and plan to ship the unit to a DJI service center in mainland China for repairs.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-    "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-05-13",
-    "fetched": true,
-    "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
-   },
-   {
-    "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-    "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
-    "publisher": "djiusa.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "DJIUSA does not provide global warranty"
-   },
-   {
-    "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-    "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
-    "publisher": "repair.dji.com",
-    "type": "official",
-    "date": "2026-10-21",
-    "fetched": true,
-    "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2."
-   },
-   {
-    "url": "https://petapixel.com/2026/08/21/you-can-definitely-buy-a-banned-dji-osmo-pocket-4-camera-in-the-us/",
-    "title": "You Can Definitely Buy a 'Banned' DJI Osmo Pocket 4 Camera In the US",
-    "publisher": "petapixel.com",
-    "type": "news",
-    "date": "2026-08-21",
-    "fetched": true,
-    "quote": "Americans aren’t supposed to have the Osmo Pocket 4 cameras, and they remain entirely unsupported"
-   },
-   {
-    "url": "https://www.dpreview.com/forums/threads/buying-a-dji-pocket-4-from-china-and-bringing-it-back-to-usa.4836813/",
-    "title": "Buying a dji Pocket 4 from China and bringing it back to USA",
-    "publisher": "dpreview.com",
-    "type": "forum_dp",
-    "date": "2026-06-11",
-    "fetched": true,
-    "quote": "it's easier for waranty work if needed"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-3",
-  "row": "account",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2024-05-19",
-  "summary_zh": "没有找到国行 Pocket 3 在美国用国际账号激活的一手记录。大疆论坛客服回复过日版 Pocket 3 可以在美国正常使用，但那是日版不是国行；官方激活页没有提到区域限制。",
-  "summary_en": "No first-hand report was found of a China-market Pocket 3 being activated in the US with an international account. A DJI support reply says a Japan-bought Pocket 3 works normally in the US, but that is a Japan unit, and DJI's activation page mentions no region rule.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-    "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-09-03",
-    "fetched": true,
-    "quote": "Osmo Pocket 4P/Osmo Pocket 4/Osmo Pocket 3 requires activation through the DJI Mimo App."
-   },
-   {
-    "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-    "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-08-27",
-    "fetched": true,
-    "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
-   },
-   {
-    "url": "https://forum.dji.com/thread-312579-1-1.html",
-    "title": "Would a OP3 purchased via Amazon Japan work in the US? (DJI support reply)",
-    "publisher": "forum.dji.com",
-    "type": "forum_dp",
-    "date": "2024-05-19",
-    "fetched": true,
-    "quote": "You can normally use a DJI Osmo Pocket 3 in the United States"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-3",
-  "row": "app",
-  "status": "works",
-  "confirm_count": 2,
-  "last_date": "2026-12-01",
-  "summary_zh": "Pocket 3 用的就是全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面。账号可以用手机号或邮箱，不必是 +86 号码。没有找到官方说法要求国行机用单独的中国版 App 或微信登录。",
-  "summary_en": "The Pocket 3 uses the single global DJI Mimo app, identical in the US and China App Stores, with English. A DJI account can be a phone number or an email. No official source says China units need a separate China-only app or a WeChat login.",
-  "sources": [
-   {
-    "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the US App Store, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "DJI Mimo"
-   },
-   {
-    "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "简体中文和另外14种"
-   },
-   {
-    "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-    "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-08-27",
-    "fetched": true,
-    "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-3",
-  "row": "firmware",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2025-08-26",
-  "summary_zh": "官方说明固件通过 Mimo 自动推送，最新固件是 2025 年 8 月的 v01.06.10.04，但没有找到国行机在美国升级的一手记录。",
-  "summary_en": "DJI says firmware is pushed through DJI Mimo and the latest Pocket 3 firmware is v01.06.10.04 from August 2025, but no first-hand report was found of a China unit updating in the US.",
-  "sources": [
-   {
-    "url": "https://www.dji.com/osmo-pocket-3/faq",
-    "title": "Osmo Pocket 3 FAQ (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "The DJI Mimo app will send firmware push messages automatically."
-   },
-   {
-    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_3/RN/20250826/DJI_Osmo_Pocket_3_Release_Notes_en.pdf",
-    "title": "DJI Osmo Pocket 3 Release Notes",
-    "publisher": "dl.djicdn.com",
-    "type": "official",
-    "date": "2025-08-26",
-    "fetched": true,
-    "quote": "Firmware Version: v01.06.10.04"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-3",
-  "row": "power",
-  "status": "works",
-  "confirm_count": 1,
-  "last_date": "2026-12-08",
-  "summary_zh": "Pocket 3 用 USB-C 充电，大疆官方写明 65W PD 充电器需要另购，盒里不带插墙充电头，所以用美国的 USB-C PD 充电器就行，不涉及电压问题。",
-  "summary_en": "The Pocket 3 charges over USB-C and DJI lists its 65W PD charger as sold separately, so no wall adapter comes in the box and a US USB-C PD charger is all you need.",
-  "sources": [
-   {
-    "url": "https://www.dji.com/osmo-pocket-3/specs",
-    "title": "Osmo Pocket 3 Specs (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "Tested in a laboratory environment with the DJI 65W PD charger (sold separately)."
-   }
-  ]
- },
- {
-  "product": "dji-pocket-3",
-  "row": "radio",
-  "status": "works",
-  "confirm_count": 3,
-  "last_date": "2026-12-08",
-  "summary_zh": "Pocket 3 在 2023 年 10 月 18 日拿到 FCC 授权，早于 Covered List，大疆美国官网商店至今仍在列卖。官方规格写的 Wi-Fi 频段包含 2.4 GHz、5.1 GHz 和 5.8 GHz。国行机和美版机的射频硬件是否完全一样没有官方说明。",
-  "summary_en": "The Pocket 3 received its FCC grant on 2023-10-18, before the Covered List action, and DJI's US store still lists it. DJI's specs list 2.4 GHz, 5.1 GHz and 5.8 GHz Wi-Fi bands; DJI does not say whether China units differ in radio hardware.",
-  "sources": [
-   {
-    "url": "https://fccid.io/2ANDR-PP1012023",
-    "title": "FCC ID 2ANDR-PP1012023 Osmo Pocket 3, fccid.io mirror of FCC record",
-    "publisher": "fccid.io",
-    "type": "official",
-    "date": "2023-10-18",
-    "fetched": true,
-    "quote": "Date of Grant: 10/18/2023"
-   },
-   {
-    "url": "https://us.store.dji.com/search?q=osmo",
-    "title": "DJI US Store search results for osmo (accessed 2026-12-08)",
-    "publisher": "us.store.dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "Osmo Pocket 3 Standard Combo USD $439"
-   },
-   {
-    "url": "https://www.dji.com/osmo-pocket-3/specs",
-    "title": "Osmo Pocket 3 Specs (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
-   },
-   {
-    "url": "https://www.fcc.gov/supplychain/coveredlist",
-    "title": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act (UAS entry dated December 22, 2025, last entry update July 21, 2026; accessed 2026-12-08)",
-    "publisher": "fcc.gov",
-    "type": "official",
-    "date": "2026-07-21",
-    "fetched": true,
-    "quote": "All communications and video surveillance equipment and services listed in Section 1709(a)(1)"
-   }
-  ]
- },
- {
-  "product": "dji-pocket-3",
-  "row": "warranty",
-  "status": "mixed",
-  "confirm_count": 4,
-  "last_date": "2026-12-08",
-  "summary_zh": "大疆只在购买地区保修，美国维修中心不给国行机免费保修，跨区只能付费维修。例外是 DJI Care 随心换的国际保修：Pocket 3 在名单里，条件是随心换和机器在同一地区购买，也就是在国内一起买随心换。",
-  "summary_en": "DJI only provides warranty in the region of purchase, so a US service center will not repair a China unit for free and cross-region repair is paid. The exception is DJI Care Refresh International Warranty Service, which lists the Pocket 3 and requires the plan and the product to be bought in the same region, which means buying the China plan together with the China unit.",
-  "steps_zh": "在国内购机时同时购买 DJI Care 随心换，故障后先联系大疆客服确认是否属于国际保修范围，再按指引送修。",
-  "steps_en": "Buy China DJI Care Refresh together with the unit, then contact DJI Support to confirm international service eligibility before sending it in.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-    "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-05-13",
-    "fetched": true,
-    "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
-   },
-   {
-    "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-    "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-05-13",
-    "fetched": true,
-    "quote": "DJI 大疆会根据当地的库存情况酌情处理，且只提供付费服务"
-   },
-   {
-    "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-    "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
-    "publisher": "djiusa.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "DJIUSA does not provide global warranty"
-   },
-   {
-    "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-    "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
-    "publisher": "repair.dji.com",
-    "type": "official",
-    "date": "2026-10-21",
-    "fetched": true,
-    "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2."
-   },
-   {
-    "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-    "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
-    "publisher": "repair.dji.com",
-    "type": "official",
-    "date": "2026-10-21",
-    "fetched": true,
-    "quote": "must be purchased in the same country or region."
-   },
-   {
-    "url": "https://news.mydrivers.com/1/1048/1048318.htm",
-    "title": "大疆新旗舰不卖了！美国用户望洋兴叹 (快科技 reprint of 新浪科技)",
-    "publisher": "news.mydrivers.com",
-    "type": "news",
-    "date": "2025-05-19",
-    "fetched": true,
-    "quote": "因为一旦出现炸机或者故障，大疆美国将无法提供保修服务。"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-360",
-  "row": "account",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2026-12-08",
-  "summary_zh": "没有找到国行 Osmo 360 在美国用国际账号激活的一手记录。官方激活说明只要求首次使用时通过 Mimo 激活，没有提到区域限制。",
-  "summary_en": "No first-hand report was found of a China-market Osmo 360 being activated in the US with an international account. DJI only says it must be activated in DJI Mimo on first use and mentions no region rule.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-    "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-09-03",
-    "fetched": true,
-    "quote": "needs to be activated via DJI Mimo when it is used for the first time"
-   },
-   {
-    "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-    "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-08-27",
-    "fetched": true,
-    "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-360",
-  "row": "app",
-  "status": "works",
-  "confirm_count": 2,
-  "last_date": "2026-12-01",
-  "summary_zh": "Osmo 360 用全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面，账号可用邮箱注册。语音控制支持英文和普通话。",
-  "summary_en": "The Osmo 360 uses the single global DJI Mimo app, identical in the US and China App Stores, with English, and accounts can use an email. Voice control supports English and Mandarin.",
-  "sources": [
-   {
-    "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the US App Store, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "DJI Mimo"
-   },
-   {
-    "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "简体中文和另外14种"
-   },
-   {
-    "url": "https://www.dji.com/360/faq",
-    "title": "Osmo 360 FAQ (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "Osmo 360 supports voice commands in English and Mandarin Chinese."
-   }
-  ]
- },
- {
-  "product": "dji-osmo-360",
-  "row": "firmware",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2026-12-08",
-  "summary_zh": "官方说明固件通过 Mimo 自动推送，但没有找到国行机在美国升级的一手记录。",
-  "summary_en": "DJI says firmware is pushed through DJI Mimo, but no first-hand report was found of a China unit updating in the US.",
-  "sources": [
-   {
-    "url": "https://www.dji.com/360/faq",
-    "title": "Osmo 360 FAQ (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "The DJI Mimo App will send firmware push messages automatically."
-   }
-  ]
- },
- {
-  "product": "dji-osmo-360",
-  "row": "power",
-  "status": "works",
-  "confirm_count": 1,
-  "last_date": "2026-12-08",
-  "summary_zh": "Osmo 360 用 USB-C 充电，官方说用支持 PD 3.0、30W 以上的 USB-C 充电器即可快充，美国常见充电器都能用，不需要变压器。",
-  "summary_en": "The Osmo 360 charges over USB-C and DJI says any USB-C charger supporting PD 3.0 at 30 W or more can fast charge it, so common US chargers work with no converter.",
-  "sources": [
-   {
-    "url": "https://www.dji.com/360/faq",
-    "title": "Osmo 360 FAQ (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "You can use a USB-C charger that supports the standard PD 3.0 protocol"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-360",
-  "row": "radio",
-  "status": "works",
-  "confirm_count": 3,
-  "last_date": "2026-12-08",
-  "summary_zh": "Osmo 360 在 2024 年 10 月 18 日拿到 FCC 授权，早于 Covered List。2025 年发布时大疆没有在美国官方渠道开卖，但 2026 年 12 月大疆美国商店已列出这款产品，标准套装 549.99 美元，当前缺货。第二代 Osmo 360 II 是另一个 FCC ID，不在本页范围。",
-  "summary_en": "The Osmo 360 got its FCC grant on 2024-10-18, before the Covered List action. DJI skipped an official US launch in 2025, but by December 2026 DJI's US store lists it at USD 549.99 for the Standard Combo, currently sold out. The Osmo 360 II is a separate FCC ID and not covered here.",
-  "sources": [
-   {
-    "url": "https://fccid.io/2ANDR-OQ0012024",
-    "title": "FCC ID 2ANDR-OQ0012024 DJI Osmo 360, fccid.io mirror of FCC record",
-    "publisher": "fccid.io",
-    "type": "official",
-    "date": "2024-10-18",
-    "fetched": true,
-    "quote": "Date of Grant: 10/18/2024"
-   },
-   {
-    "url": "https://us.store.dji.com/search?q=osmo",
-    "title": "DJI US Store search results for osmo (accessed 2026-12-08)",
-    "publisher": "us.store.dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "Osmo 360 Standard Combo USD $549.99"
-   },
-   {
-    "url": "https://dronexl.co/2025/07/31/dji-osmo-360-launch-no-us-sale-yet/",
-    "title": "DJI Osmo 360 Launch Shocks: 8K Video, But No U.S. Sale Yet",
-    "publisher": "dronexl.co",
-    "type": "news",
-    "date": "2025-07-31",
-    "fetched": true,
-    "quote": "it will not be available immediately for sale in the U.S."
-   },
-   {
-    "url": "https://www.dji.com/360/specs",
-    "title": "Osmo 360 Specs (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-360",
-  "row": "warranty",
-  "status": "mixed",
-  "confirm_count": 3,
-  "last_date": "2026-12-08",
-  "summary_zh": "标准保修只在购买地区有效，国行机在美国维修中心只能付费修。Osmo 360 在 DJI Care 随心换国际保修名单里，如果在国内和机器一起买了随心换，经大疆客服确认后可以在全球提供随心换服务的官方维修中心送修。",
-  "summary_en": "Standard warranty only applies in the region of purchase, so a China unit gets paid repair at US centers. The Osmo 360 is on the DJI Care Refresh international list, so a China unit with a China Care Refresh plan bought together can be serviced at global DJI centers after DJI Support confirms eligibility.",
-  "steps_zh": "国内购机时一起买 DJI Care 随心换，出问题先找大疆客服确认国际保修。",
-  "steps_en": "Buy China DJI Care Refresh with the unit and contact DJI Support first to confirm international service.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-    "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-05-13",
-    "fetched": true,
-    "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
-   },
-   {
-    "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-    "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
-    "publisher": "djiusa.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "DJIUSA does not provide global warranty"
-   },
-   {
-    "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-    "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
-    "publisher": "repair.dji.com",
-    "type": "official",
-    "date": "2026-10-21",
-    "fetched": true,
-    "quote": "Osmo 360 Series: Osmo 360."
-   },
-   {
-    "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-    "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
-    "publisher": "repair.dji.com",
-    "type": "official",
-    "date": "2026-10-21",
-    "fetched": true,
-    "quote": "must be purchased in the same country or region."
-   }
-  ]
- },
- {
-  "product": "dji-osmo-action",
-  "row": "account",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2024-06-14",
-  "summary_zh": "没有找到国行 Action 6 在美国激活的一手记录。大疆社区有一位 Action 4 用户出国后 Mimo 连不上，重装国区和美区 Mimo 都不行，最后关闭手机数据网络就恢复了，说明问题出在手机网络而不是锁区，但那是 Action 4 不是 Action 6。",
-  "summary_en": "No first-hand report was found of a China-market Action 6 being activated in the US. On DJI's Chinese forum an Action 4 owner abroad could not connect in Mimo until turning off cellular data, which points to a phone network issue rather than a region lock, but that is an Action 4, not an Action 6.",
-  "steps_zh": "如果 Mimo 连不上相机，先关闭手机的蜂窝数据，只保留 Wi-Fi 和蓝牙再连接。",
-  "steps_en": "If Mimo cannot connect to the camera, turn off cellular data on the phone and keep only Wi-Fi and Bluetooth on.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
-    "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-09-03",
-    "fetched": true,
-    "quote": "you need to connect to the DJI Mimo app for activation before use"
-   },
-   {
-    "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
-    "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-08-27",
-    "fetched": true,
-    "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
-   },
-   {
-    "url": "https://bbs.dji.com/pro/detail?tid=396176",
-    "title": "ios无法通过mimo传输action4 上的照片视频了 (Osmo Action 4 owner abroad, replies dated 2024-06-12 to 2024-06-14)",
-    "publisher": "bbs.dji.com",
-    "type": "forum_dp",
-    "date": "2024-06-14",
-    "fetched": true,
-    "quote": "连接时需要关闭数据网络，就可以正常使用了"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-action",
-  "row": "app",
-  "status": "works",
-  "confirm_count": 2,
-  "last_date": "2026-12-01",
-  "summary_zh": "Action 6 用全球统一的 DJI Mimo，美区和国区同一个应用，有英文界面，美区版本说明里有 Action 6 专属功能。语音控制支持英文和普通话。",
-  "summary_en": "The Action 6 uses the single global DJI Mimo app, identical in the US and China App Stores, with English, and the US listing names Action 6 features. Voice control supports English and Mandarin.",
-  "sources": [
-   {
-    "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the US App Store, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "(Supported device: Osmo Action 6)"
-   },
-   {
-    "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
-    "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
-    "publisher": "apps.apple.com",
-    "type": "official",
-    "date": "2026-12-01",
-    "fetched": true,
-    "quote": "简体中文和另外14种"
-   },
-   {
-    "url": "https://www.dji.com/osmo-action-6/faq",
-    "title": "Osmo Action 6 FAQ (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "Osmo Action 6 supports Voice Control in English and Mandarin Chinese."
-   }
-  ]
- },
- {
-  "product": "dji-osmo-action",
-  "row": "firmware",
-  "status": "unknown",
-  "confirm_count": 0,
-  "last_date": "2026-12-08",
-  "summary_zh": "官方说明固件通过 Mimo 自动推送，但没有找到国行 Action 6 在美国升级的一手记录。",
-  "summary_en": "DJI says firmware is pushed through DJI Mimo, but no first-hand report was found of a China Action 6 updating in the US.",
-  "sources": [
-   {
-    "url": "https://www.dji.com/osmo-action-6/faq",
-    "title": "Osmo Action 6 FAQ (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "The DJI Mimo app will send firmware push messages automatically. Follow the prompts"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-action",
-  "row": "power",
-  "status": "works",
-  "confirm_count": 2,
-  "last_date": "2025-11-13",
-  "summary_zh": "Action 6 用 USB-C 充电，国行标准套装只带一根 USB-C PD 快充线，不带充电头。官方说用支持 PD 3.0、30W 以上的 USB-C 充电器即可，美国充电器直接能用。",
-  "summary_en": "The Action 6 charges over USB-C and the China Standard Combo includes only a USB-C PD cable, no wall adapter. DJI says any USB-C charger with PD 3.0 at 30 W or more works, so US chargers are fine.",
-  "sources": [
-   {
-    "url": "https://www.dji.com/osmo-action-6/faq",
-    "title": "Osmo Action 6 FAQ (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "You can use a USB-C charger that supports the standard PD 3.0 protocol"
-   },
-   {
-    "url": "https://www.ithome.com/0/897/273.htm",
-    "title": "2998 元起：大疆 Osmo Action 6 运动相机发布，首搭 f/2.0-4.0 可变光圈、1/1.1 英寸方形传感器",
-    "publisher": "ithome.com",
-    "type": "news",
-    "date": "2025-11-13",
-    "fetched": true,
-    "quote": "2998 元"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-action",
-  "row": "radio",
-  "status": "works",
-  "confirm_count": 3,
-  "last_date": "2026-12-08",
-  "summary_zh": "Action 6 的 FCC 记录 2ANDR-AC00624 显示授权日期 2024 年 12 月 2 日，早于 Covered List。2025 年 11 月发布时大疆说不经美国官方渠道销售，但 2026 年 12 月大疆美国商店已列出 Action 6，标准套装 436 美元。",
-  "summary_en": "FCC record 2ANDR-AC00624 for the Action 6 shows a grant dated 2024-12-02, before the Covered List action. DJI said at the November 2025 launch it would not sell through official US channels, but by December 2026 DJI's US store lists the Action 6 Standard Combo at USD 436.",
-  "sources": [
-   {
-    "url": "https://fccid.io/2ANDR-AC00624",
-    "title": "FCC ID 2ANDR-AC00624 Osmo Action 6, fccid.io mirror of FCC record",
-    "publisher": "fccid.io",
-    "type": "official",
-    "date": "2024-12-02",
-    "fetched": true,
-    "quote": "Date of Grant: 12/02/2024"
-   },
-   {
-    "url": "https://us.store.dji.com/search?q=osmo",
-    "title": "DJI US Store search results for osmo (accessed 2026-12-08)",
-    "publisher": "us.store.dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "Osmo Action 6 Standard Combo USD $436"
-   },
-   {
-    "url": "https://dronedj.com/2025/11/18/dji-osmo-action-6-us/",
-    "title": "DJI's new Osmo Action 6 goes global, but not in the US",
-    "publisher": "dronedj.com",
-    "type": "news",
-    "date": "2025-11-18",
-    "fetched": true,
-    "quote": "will not be sold through official US channels at launch"
-   },
-   {
-    "url": "https://www.dji.com/osmo-action-6/specs",
-    "title": "Osmo Action 6 Specs (undated, accessed 2026-12-08)",
-    "publisher": "dji.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
-   }
-  ]
- },
- {
-  "product": "dji-osmo-action",
-  "row": "warranty",
-  "status": "mixed",
-  "confirm_count": 3,
-  "last_date": "2026-12-08",
-  "summary_zh": "标准保修只在购买地区有效，国行机在美国只能付费维修。Action 6 在 DJI Care 随心换国际保修名单里，在国内和机器一起买随心换，经客服确认后可以在全球官方维修中心送修。",
-  "summary_en": "Standard warranty only applies in the region of purchase, so a China unit gets paid repair in the US. The Action 6 is on the DJI Care Refresh international list, so a China unit with a China plan bought together can be serviced at global DJI centers once DJI Support confirms eligibility.",
-  "steps_zh": "国内购机时一起买 DJI Care 随心换，国行价 1 年版 189 元，2 年版 299 元，出问题先联系大疆客服。",
-  "steps_en": "Buy China DJI Care Refresh with the unit, priced at 189 CNY for 1 year or 299 CNY for 2 years at launch, and contact DJI Support first.",
-  "sources": [
-   {
-    "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
-    "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
-    "publisher": "support.dji.com",
-    "type": "official",
-    "date": "2026-05-13",
-    "fetched": true,
-    "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
-   },
-   {
-    "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-    "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
-    "publisher": "djiusa.com",
-    "type": "official",
-    "date": "2026-12-08",
-    "fetched": true,
-    "quote": "DJIUSA does not provide global warranty"
-   },
-   {
-    "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-    "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
-    "publisher": "repair.dji.com",
-    "type": "official",
-    "date": "2026-10-21",
-    "fetched": true,
-    "quote": "Osmo Action Series: Osmo Action 6, Osmo Action 5 Pro"
-   },
-   {
-    "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
-    "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
-    "publisher": "repair.dji.com",
-    "type": "official",
-    "date": "2026-10-21",
-    "fetched": true,
-    "quote": "must be purchased in the same country or region."
-   }
-  ]
- }
+  {
+    "product": "dji-pocket-4",
+    "row": "account",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2026-08-21",
+    "summary_zh": "没有找到国行 Pocket 4 在美国用国际 DJI 账号激活的一手记录。官方只说明设备激活绑定在 DJI 账号上，激活页没有提到区域限制，而且大疆明确表示 Pocket 4 不在美国发售也不提供支持，所以出问题时没有官方兜底。",
+    "summary_en": "No first-hand report was found of a China-market Pocket 4 being activated in the US with an international DJI account. DJI only says activation binds the device to a DJI account and its activation page mentions no region rule, while DJI also says the Pocket 4 was not released in the US and is unsupported there.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-09-03",
+        "fetched": true,
+        "quote": "Osmo Pocket 4P/Osmo Pocket 4/Osmo Pocket 3 requires activation through the DJI Mimo App."
+      },
+      {
+        "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-08-27",
+        "fetched": true,
+        "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
+      },
+      {
+        "url": "https://petapixel.com/2026/08/21/you-can-definitely-buy-a-banned-dji-osmo-pocket-4-camera-in-the-us/",
+        "title": "You Can Definitely Buy a 'Banned' DJI Osmo Pocket 4 Camera In the US",
+        "publisher": "petapixel.com",
+        "type": "news",
+        "date": "2026-08-21",
+        "fetched": true,
+        "quote": "DJI does not offer or sell these products through its official U.S. channels"
+      },
+      {
+        "url": "https://www.dpreview.com/forums/threads/buying-a-dji-pocket-4-from-china-and-bringing-it-back-to-usa.4836813/",
+        "title": "Buying a dji Pocket 4 from China and bringing it back to USA",
+        "publisher": "dpreview.com",
+        "type": "forum_dp",
+        "date": "2026-05-20",
+        "fetched": true,
+        "quote": "I was planning to buy a Pocket 4P and bring it back."
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-4",
+    "row": "app",
+    "status": "works",
+    "confirm_count": 2,
+    "last_date": "2026-12-01",
+    "summary_zh": "只有一个 DJI Mimo，美区和国区 App Store 是同一个应用，界面有英文，美区版本更新说明写明已支持 Pocket 4。注意海外直播目前 Pocket 4 系列不支持 Facebook 和 YouTube，只能用 RTMP。",
+    "summary_en": "There is a single DJI Mimo app with the same ID in the US and China App Stores, English is included, and the US listing's notes say it supports Osmo Pocket 4. DJI notes that outside mainland China the Pocket 4 series cannot yet livestream to Facebook or YouTube, only RTMP.",
+    "sources": [
+      {
+        "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the US App Store, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "Now supports Osmo Pocket 4"
+      },
+      {
+        "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "简体中文和另外14种"
+      },
+      {
+        "url": "https://support.dji.com/help/content?customId=zh-cn03400006728&spaceId=34&re=CN&lang=zh-CN",
+        "title": "DJI Mimo App 直播操作指南 (page updateTime 2026-10-16, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-10-16",
+        "fetched": true,
+        "quote": "海外地区：Facebook、YouTube、RTMP（Osmo Pocket 4 系列暂不支持 Facebook、YouTube）"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-4",
+    "row": "firmware",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2026-04-16",
+    "summary_zh": "大疆中英文发布记录给出同一个固件版本和同一天的日期，说明没有单独的国行固件编号，但没有找到国行机在美国通过 Mimo 升级成功或失败的一手记录。固件只通过 Mimo 推送升级。",
+    "summary_en": "DJI's Chinese and English release notes list the same firmware version on the same date, so there is no separate China firmware numbering, but no first-hand report was found of a China unit updating in the US. Updates are pushed through DJI Mimo.",
+    "sources": [
+      {
+        "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_4/RN/DJI_Osmo_Pocket_4_Release_Notes_en.pdf",
+        "title": "DJI Osmo Pocket 4 Release Notes, English",
+        "publisher": "dl.djicdn.com",
+        "type": "official",
+        "date": "2026-04-16",
+        "fetched": true,
+        "quote": "Firmware Version: v01.01.32.02"
+      },
+      {
+        "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_4/RN/DJI_Osmo_Pocket_4_Release_Notes_cn11.pdf",
+        "title": "DJI Osmo Pocket 4 发布记录, 简体中文",
+        "publisher": "dl.djicdn.com",
+        "type": "official",
+        "date": "2026-04-16",
+        "fetched": true,
+        "quote": "固件版本： v01.01.32.02"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-4",
+    "row": "power",
+    "status": "works",
+    "confirm_count": 1,
+    "last_date": "2026-04-16",
+    "summary_zh": "Pocket 4 靠 USB-C 充电，国行标准套装只带一根 USB-C 到 USB-C PD 快充线，没有附带插墙的充电头，用美国本地的 USB-C PD 充电器即可，不需要变压器。",
+    "summary_en": "The Pocket 4 charges over USB-C and the China Standard Combo ships with a USB-C to USB-C PD cable and no wall adapter, so any US USB-C PD charger works and no voltage converter is needed.",
+    "sources": [
+      {
+        "url": "https://www.ithome.com/0/940/047.htm",
+        "title": "大疆 Osmo Pocket 4 云台相机发布：搭 1 英寸传感器、支持智能跟随 7.0，2999 元起",
+        "publisher": "ithome.com",
+        "type": "news",
+        "date": "2026-04-16",
+        "fetched": true,
+        "quote": "USB-C 至 USB-C PD 快充线"
+      }
+    ],
+    "inferred": true
+  },
+  {
+    "product": "dji-pocket-4",
+    "row": "radio",
+    "status": "no",
+    "confirm_count": 4,
+    "last_date": "2026-08-21",
+    "summary_zh": "这里的“不行”指 FCC 授权和美国渠道，不是说 Wi-Fi 在美国物理上用不了。FCC 在 2025 年 12 月 22 日把 FY2025 NDAA 第 1709 条所列的 DJI 通信和视频设备加入 Covered List，之后新设备不能再拿 FCC 授权。没有找到标准版 Pocket 4 的 FCC 授权，大疆说授权申请仍在等待中，美国官方渠道不卖；Pocket 4P 在 fccid.io 上显示 2025 年 12 月 22 日有授权记录，但大疆同样没在美国发售。",
+    "summary_en": "The \"no\" here is about FCC authorization and US retail, not whether the Wi-Fi physically works in the US. On 2025-12-22 the FCC added the DJI communications and video equipment named in FY2025 NDAA Section 1709 to the Covered List, which blocks new FCC authorizations. No grant was found for the standard Pocket 4 and DJI says its application is still pending and it is not sold through US channels; the Pocket 4P shows a grant dated 2025-12-22 on fccid.io, yet DJI did not release it in the US either.",
+    "sources": [
+      {
+        "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf",
+        "title": "DA 25-1086 Public Notice: UAS, UAS critical components and FY2025 NDAA Section 1709 equipment added to Covered List",
+        "publisher": "fcc.gov",
+        "type": "official",
+        "date": "2025-12-22",
+        "fetched": true,
+        "quote": "once added to the Covered List, “covered” equipment is prohibited from receiving equipment authorizations"
+      },
+      {
+        "url": "https://www.fcc.gov/supplychain/coveredlist",
+        "title": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act (UAS entry dated December 22, 2025, last entry update July 21, 2026; accessed 2026-12-08)",
+        "publisher": "fcc.gov",
+        "type": "official",
+        "date": "2026-07-21",
+        "fetched": true,
+        "quote": "All communications and video surveillance equipment and services listed in Section 1709(a)(1)"
+      },
+      {
+        "url": "https://dronexl.co/2026/04/16/dji-osmo-pocket-4-launches-not-us/",
+        "title": "DJI Osmo Pocket 4 Launches With 4K/240fps And 107GB Storage, But Not For US Buyers",
+        "publisher": "dronexl.co",
+        "type": "news",
+        "date": "2026-04-16",
+        "fetched": true,
+        "quote": "as the application for authorization is still pending"
+      },
+      {
+        "url": "https://fccid.io/2ANDR-PP041",
+        "title": "FCC ID 2ANDR-PP041 Osmo Pocket 4P, fccid.io mirror of FCC record; 2ANDR-OP041 redirects here, no separate Pocket 4 grant shown",
+        "publisher": "fccid.io",
+        "type": "official",
+        "date": "2025-12-22",
+        "fetched": true,
+        "quote": "Date of Grant: 12/22/2025"
+      },
+      {
+        "url": "https://dronexl.co/2025/12/17/dji-osmo-pocket-4-fcc/",
+        "title": "DJI Osmo Pocket 4 FCC Leak Reveals the Hard Numbers",
+        "publisher": "dronexl.co",
+        "type": "news",
+        "date": "2025-12-17",
+        "fetched": true,
+        "quote": "All FCC Part 15 EMC tests passed"
+      },
+      {
+        "url": "https://petapixel.com/2026/08/21/you-can-definitely-buy-a-banned-dji-osmo-pocket-4-camera-in-the-us/",
+        "title": "You Can Definitely Buy a 'Banned' DJI Osmo Pocket 4 Camera In the US",
+        "publisher": "petapixel.com",
+        "type": "news",
+        "date": "2026-08-21",
+        "fetched": true,
+        "quote": "Best Buy is only stocking the Osmo Pocket 3"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-4",
+    "row": "warranty",
+    "status": "no",
+    "confirm_count": 4,
+    "last_date": "2026-08-21",
+    "summary_zh": "大疆没有全球联保，只在购买地区保修。Pocket 4 不在美国发售，PetaPixel 转述大疆的立场是美国用户完全得不到支持，DJI Care 随心换国际保修名单里也没有 Pocket 4，只能寄回国内维修。",
+    "summary_en": "DJI offers no global warranty and only services products in the region of purchase. The Pocket 4 is not sold in the US, PetaPixel reports US owners are entirely unsupported, and the Pocket 4 is not on the DJI Care Refresh international service list, so repairs mean sending it back to China.",
+    "steps_zh": "买回国内时尽量保留发票，故障时寄回中国大陆的大疆维修中心。",
+    "steps_en": "Keep the China invoice and plan to ship the unit to a DJI service center in mainland China for repairs.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-05-13",
+        "fetched": true,
+        "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
+      },
+      {
+        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
+        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "publisher": "djiusa.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "DJIUSA does not provide global warranty"
+      },
+      {
+        "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
+        "publisher": "repair.dji.com",
+        "type": "official",
+        "date": "2026-10-21",
+        "fetched": true,
+        "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2."
+      },
+      {
+        "url": "https://petapixel.com/2026/08/21/you-can-definitely-buy-a-banned-dji-osmo-pocket-4-camera-in-the-us/",
+        "title": "You Can Definitely Buy a 'Banned' DJI Osmo Pocket 4 Camera In the US",
+        "publisher": "petapixel.com",
+        "type": "news",
+        "date": "2026-08-21",
+        "fetched": true,
+        "quote": "Americans aren’t supposed to have the Osmo Pocket 4 cameras, and they remain entirely unsupported"
+      },
+      {
+        "url": "https://www.dpreview.com/forums/threads/buying-a-dji-pocket-4-from-china-and-bringing-it-back-to-usa.4836813/",
+        "title": "Buying a dji Pocket 4 from China and bringing it back to USA",
+        "publisher": "dpreview.com",
+        "type": "forum_dp",
+        "date": "2026-06-11",
+        "fetched": true,
+        "quote": "it's easier for waranty work if needed"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-3",
+    "row": "account",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2024-05-19",
+    "summary_zh": "没有找到国行 Pocket 3 在美国用国际账号激活的一手记录。大疆论坛客服回复过日版 Pocket 3 可以在美国正常使用，但那是日版不是国行；官方激活页没有提到区域限制。",
+    "summary_en": "No first-hand report was found of a China-market Pocket 3 being activated in the US with an international account. A DJI support reply says a Japan-bought Pocket 3 works normally in the US, but that is a Japan unit, and DJI's activation page mentions no region rule.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-09-03",
+        "fetched": true,
+        "quote": "Osmo Pocket 4P/Osmo Pocket 4/Osmo Pocket 3 requires activation through the DJI Mimo App."
+      },
+      {
+        "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-08-27",
+        "fetched": true,
+        "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
+      },
+      {
+        "url": "https://forum.dji.com/thread-312579-1-1.html",
+        "title": "Would a OP3 purchased via Amazon Japan work in the US? (DJI support reply)",
+        "publisher": "forum.dji.com",
+        "type": "forum_dp",
+        "date": "2024-05-19",
+        "fetched": true,
+        "quote": "You can normally use a DJI Osmo Pocket 3 in the United States"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-3",
+    "row": "app",
+    "status": "works",
+    "confirm_count": 2,
+    "last_date": "2026-12-01",
+    "summary_zh": "Pocket 3 用的就是全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面。账号可以用手机号或邮箱，不必是 +86 号码。没有找到官方说法要求国行机用单独的中国版 App 或微信登录。",
+    "summary_en": "The Pocket 3 uses the single global DJI Mimo app, identical in the US and China App Stores, with English. A DJI account can be a phone number or an email. No official source says China units need a separate China-only app or a WeChat login.",
+    "sources": [
+      {
+        "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the US App Store, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "DJI Mimo"
+      },
+      {
+        "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "简体中文和另外14种"
+      },
+      {
+        "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-08-27",
+        "fetched": true,
+        "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-3",
+    "row": "firmware",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2025-08-26",
+    "summary_zh": "官方说明固件通过 Mimo 自动推送。大疆中英文发布记录给出同一个固件版本 v01.06.10.04 和同一天 2025 年 8 月 26 日，说明没有单独的国行固件编号，但没有找到国行机在美国升级成功或失败的一手记录。",
+    "summary_en": "DJI says firmware is pushed through Mimo. The Chinese and English release notes list the same firmware v01.06.10.04 on the same day, 2025-08-26, so there is no separate China firmware number, but no first-hand report of a China unit updating in the US was found.",
+    "sources": [
+      {
+        "url": "https://www.dji.com/osmo-pocket-3/faq",
+        "title": "Osmo Pocket 3 FAQ (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "The DJI Mimo app will send firmware push messages automatically."
+      },
+      {
+        "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_3/RN/20250826/DJI_Osmo_Pocket_3_Release_Notes_en.pdf",
+        "title": "DJI Osmo Pocket 3 Release Notes",
+        "publisher": "dl.djicdn.com",
+        "type": "official",
+        "date": "2025-08-26",
+        "fetched": true,
+        "quote": "Firmware Version: v01.06.10.04"
+      },
+      {
+        "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Pocket_3/RN/20250826/DJI_Osmo_Pocket_3_Release_Notes_cn.pdf",
+        "title": "DJI Osmo Pocket 3 发布记录 (Chinese release notes, 2025.08.26)",
+        "publisher": "dl.djicdn.com",
+        "type": "official",
+        "date": "2025-08-26",
+        "fetched": true,
+        "quote": "发布日期： 2025.08.26 固件版本： v01.06.10.04"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-3",
+    "row": "power",
+    "status": "works",
+    "confirm_count": 1,
+    "last_date": "2026-12-08",
+    "summary_zh": "Pocket 3 用 USB-C 充电，大疆官方写明 65W PD 充电器需要另购，盒里不带插墙充电头，所以用美国的 USB-C PD 充电器就行，不涉及电压问题。",
+    "summary_en": "The Pocket 3 charges over USB-C and DJI lists its 65W PD charger as sold separately, so no wall adapter comes in the box and a US USB-C PD charger is all you need.",
+    "sources": [
+      {
+        "url": "https://www.dji.com/osmo-pocket-3/specs",
+        "title": "Osmo Pocket 3 Specs (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Tested in a laboratory environment with the DJI 65W PD charger (sold separately)."
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-3",
+    "row": "radio",
+    "status": "works",
+    "confirm_count": 3,
+    "last_date": "2026-12-08",
+    "summary_zh": "Pocket 3 在 2023 年 10 月 18 日拿到 FCC 授权，早于 Covered List，大疆美国官网商店至今仍在列卖。官方规格写的 Wi-Fi 频段包含 2.4 GHz、5.1 GHz 和 5.8 GHz。国行机和美版机的射频硬件是否完全一样没有官方说明。",
+    "summary_en": "The Pocket 3 received its FCC grant on 2023-10-18, before the Covered List action, and DJI's US store still lists it. DJI's specs list 2.4 GHz, 5.1 GHz and 5.8 GHz Wi-Fi bands; DJI does not say whether China units differ in radio hardware.",
+    "sources": [
+      {
+        "url": "https://fccid.io/2ANDR-PP1012023",
+        "title": "FCC ID 2ANDR-PP1012023 Osmo Pocket 3, fccid.io mirror of FCC record",
+        "publisher": "fccid.io",
+        "type": "official",
+        "date": "2023-10-18",
+        "fetched": true,
+        "quote": "Date of Grant: 10/18/2023"
+      },
+      {
+        "url": "https://us.store.dji.com/search?q=osmo",
+        "title": "DJI US Store search results for osmo (accessed 2026-12-08)",
+        "publisher": "us.store.dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Osmo Pocket 3 Standard Combo USD $439"
+      },
+      {
+        "url": "https://www.dji.com/osmo-pocket-3/specs",
+        "title": "Osmo Pocket 3 Specs (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
+      },
+      {
+        "url": "https://www.fcc.gov/supplychain/coveredlist",
+        "title": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act (UAS entry dated December 22, 2025, last entry update July 21, 2026; accessed 2026-12-08)",
+        "publisher": "fcc.gov",
+        "type": "official",
+        "date": "2026-07-21",
+        "fetched": true,
+        "quote": "All communications and video surveillance equipment and services listed in Section 1709(a)(1)"
+      }
+    ]
+  },
+  {
+    "product": "dji-pocket-3",
+    "row": "warranty",
+    "status": "mixed",
+    "confirm_count": 4,
+    "last_date": "2026-12-08",
+    "summary_zh": "大疆只在购买地区保修，美国维修中心不给国行机免费保修，跨区只能付费维修。例外是 DJI Care 随心换的国际保修：Pocket 3 在名单里，条件是随心换和机器在同一地区购买，也就是在国内一起买随心换。",
+    "summary_en": "DJI only provides warranty in the region of purchase, so a US service center will not repair a China unit for free and cross-region repair is paid. The exception is DJI Care Refresh International Warranty Service, which lists the Pocket 3 and requires the plan and the product to be bought in the same region, which means buying the China plan together with the China unit.",
+    "steps_zh": "在国内购机时同时购买 DJI Care 随心换，故障后先联系大疆客服确认是否属于国际保修范围，再按指引送修。",
+    "steps_en": "Buy China DJI Care Refresh together with the unit, then contact DJI Support to confirm international service eligibility before sending it in.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-05-13",
+        "fetched": true,
+        "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
+      },
+      {
+        "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-05-13",
+        "fetched": true,
+        "quote": "DJI 大疆会根据当地的库存情况酌情处理，且只提供付费服务"
+      },
+      {
+        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
+        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "publisher": "djiusa.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "DJIUSA does not provide global warranty"
+      },
+      {
+        "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
+        "publisher": "repair.dji.com",
+        "type": "official",
+        "date": "2026-10-21",
+        "fetched": true,
+        "quote": "Osmo Pocket Series: Osmo Pocket 3, DJI Pocket 2."
+      },
+      {
+        "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
+        "publisher": "repair.dji.com",
+        "type": "official",
+        "date": "2026-10-21",
+        "fetched": true,
+        "quote": "must be purchased in the same country or region."
+      },
+      {
+        "url": "https://news.mydrivers.com/1/1048/1048318.htm",
+        "title": "大疆新旗舰不卖了！美国用户望洋兴叹 (快科技 reprint of 新浪科技)",
+        "publisher": "news.mydrivers.com",
+        "type": "news",
+        "date": "2025-05-19",
+        "fetched": true,
+        "quote": "因为一旦出现炸机或者故障，大疆美国将无法提供保修服务。"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-360",
+    "row": "account",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2026-12-08",
+    "summary_zh": "没有找到国行 Osmo 360 在美国用国际账号激活的一手记录。官方激活说明只要求首次使用时通过 Mimo 激活，没有提到区域限制。",
+    "summary_en": "No first-hand report was found of a China-market Osmo 360 being activated in the US with an international account. DJI only says it must be activated in DJI Mimo on first use and mentions no region rule.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-09-03",
+        "fetched": true,
+        "quote": "needs to be activated via DJI Mimo when it is used for the first time"
+      },
+      {
+        "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-08-27",
+        "fetched": true,
+        "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-360",
+    "row": "app",
+    "status": "works",
+    "confirm_count": 2,
+    "last_date": "2026-12-01",
+    "summary_zh": "Osmo 360 用全球统一的 DJI Mimo，美区和国区是同一个应用，有英文界面，账号可用邮箱注册。语音控制支持英文和普通话。",
+    "summary_en": "The Osmo 360 uses the single global DJI Mimo app, identical in the US and China App Stores, with English, and accounts can use an email. Voice control supports English and Mandarin.",
+    "sources": [
+      {
+        "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the US App Store, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "DJI Mimo"
+      },
+      {
+        "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "简体中文和另外14种"
+      },
+      {
+        "url": "https://www.dji.com/360/faq",
+        "title": "Osmo 360 FAQ (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Osmo 360 supports voice commands in English and Mandarin Chinese."
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-360",
+    "row": "firmware",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2026-12-08",
+    "summary_zh": "官方说明固件通过 Mimo 自动推送。大疆中英文发布记录在 2026 年 2 月 24 日给出同一个固件版本 V01.03.08.70，说明没有单独的国行固件编号，但没有找到国行机在美国升级成功或失败的一手记录。",
+    "summary_en": "DJI says firmware is pushed through Mimo. The Chinese and English release notes dated 2026-02-24 list the same firmware V01.03.08.70, so there is no separate China firmware number, but no first-hand report of a China unit updating in the US was found.",
+    "sources": [
+      {
+        "url": "https://www.dji.com/360/faq",
+        "title": "Osmo 360 FAQ (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "The DJI Mimo App will send firmware push messages automatically."
+      },
+      {
+        "url": "https://dl.djicdn.com/downloads/Osmo_360/20260224/DJI_Osmo_360_Release_Notes_en.pdf",
+        "title": "DJI Osmo 360 Release Notes (2026.2.24)",
+        "publisher": "dl.djicdn.com",
+        "type": "official",
+        "date": "2026-02-24",
+        "fetched": true,
+        "quote": "Date: 2026.2.24 Firmware Version: V01.03.08.70"
+      },
+      {
+        "url": "https://dl.djicdn.com/downloads/Osmo_360/20260224/DJI_Osmo_360_Release_Notes_cn.pdf",
+        "title": "DJI Osmo 360 发布记录 (Chinese release notes, 2026.2.24)",
+        "publisher": "dl.djicdn.com",
+        "type": "official",
+        "date": "2026-02-24",
+        "fetched": true,
+        "quote": "发布日期： 2026.2.24 固件版本： V01.03.08.70"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-360",
+    "row": "power",
+    "status": "works",
+    "confirm_count": 1,
+    "last_date": "2026-12-08",
+    "summary_zh": "Osmo 360 用 USB-C 充电，官方说用支持 PD 3.0、30W 以上的 USB-C 充电器即可快充，美国常见充电器都能用，不需要变压器。",
+    "summary_en": "The Osmo 360 charges over USB-C and DJI says any USB-C charger supporting PD 3.0 at 30 W or more can fast charge it, so common US chargers work with no converter.",
+    "sources": [
+      {
+        "url": "https://www.dji.com/360/faq",
+        "title": "Osmo 360 FAQ (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "You can use a USB-C charger that supports the standard PD 3.0 protocol"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-360",
+    "row": "radio",
+    "status": "works",
+    "confirm_count": 3,
+    "last_date": "2026-12-08",
+    "summary_zh": "Osmo 360 在 2024 年 10 月 18 日拿到 FCC 授权，早于 Covered List。2025 年发布时大疆没有在美国官方渠道开卖，但 2026 年 12 月大疆美国商店已列出这款产品，标准套装 549.99 美元，当前缺货。第二代 Osmo 360 II 是另一个 FCC ID，不在本页范围。",
+    "summary_en": "The Osmo 360 got its FCC grant on 2024-10-18, before the Covered List action. DJI skipped an official US launch in 2025, but by December 2026 DJI's US store lists it at USD 549.99 for the Standard Combo, currently sold out. The Osmo 360 II is a separate FCC ID and not covered here.",
+    "sources": [
+      {
+        "url": "https://fccid.io/2ANDR-OQ0012024",
+        "title": "FCC ID 2ANDR-OQ0012024 DJI Osmo 360, fccid.io mirror of FCC record",
+        "publisher": "fccid.io",
+        "type": "official",
+        "date": "2024-10-18",
+        "fetched": true,
+        "quote": "Date of Grant: 10/18/2024"
+      },
+      {
+        "url": "https://us.store.dji.com/search?q=osmo",
+        "title": "DJI US Store search results for osmo (accessed 2026-12-08)",
+        "publisher": "us.store.dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Osmo 360 Standard Combo USD $549.99"
+      },
+      {
+        "url": "https://dronexl.co/2025/07/31/dji-osmo-360-launch-no-us-sale-yet/",
+        "title": "DJI Osmo 360 Launch Shocks: 8K Video, But No U.S. Sale Yet",
+        "publisher": "dronexl.co",
+        "type": "news",
+        "date": "2025-07-31",
+        "fetched": true,
+        "quote": "it will not be available immediately for sale in the U.S."
+      },
+      {
+        "url": "https://www.dji.com/360/specs",
+        "title": "Osmo 360 Specs (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-360",
+    "row": "warranty",
+    "status": "mixed",
+    "confirm_count": 3,
+    "last_date": "2026-12-08",
+    "summary_zh": "标准保修只在购买地区有效，国行机在美国维修中心只能付费修。Osmo 360 在 DJI Care 随心换国际保修名单里，如果在国内和机器一起买了随心换，经大疆客服确认后可以在全球提供随心换服务的官方维修中心送修。",
+    "summary_en": "Standard warranty only applies in the region of purchase, so a China unit gets paid repair at US centers. The Osmo 360 is on the DJI Care Refresh international list, so a China unit with a China Care Refresh plan bought together can be serviced at global DJI centers after DJI Support confirms eligibility.",
+    "steps_zh": "国内购机时一起买 DJI Care 随心换，出问题先找大疆客服确认国际保修。",
+    "steps_en": "Buy China DJI Care Refresh with the unit and contact DJI Support first to confirm international service.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-05-13",
+        "fetched": true,
+        "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
+      },
+      {
+        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
+        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "publisher": "djiusa.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "DJIUSA does not provide global warranty"
+      },
+      {
+        "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
+        "publisher": "repair.dji.com",
+        "type": "official",
+        "date": "2026-10-21",
+        "fetched": true,
+        "quote": "Osmo 360 Series: Osmo 360."
+      },
+      {
+        "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
+        "publisher": "repair.dji.com",
+        "type": "official",
+        "date": "2026-10-21",
+        "fetched": true,
+        "quote": "must be purchased in the same country or region."
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-action",
+    "row": "account",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2024-06-14",
+    "summary_zh": "没有找到国行 Action 6 在美国激活的一手记录。大疆社区有一位 Action 4 用户出国后 Mimo 连不上，重装国区和美区 Mimo 都不行，最后关闭手机数据网络就恢复了，说明问题出在手机网络而不是锁区，但那是 Action 4 不是 Action 6。",
+    "summary_en": "No first-hand report was found of a China-market Action 6 being activated in the US. On DJI's Chinese forum an Action 4 owner abroad could not connect in Mimo until turning off cellular data, which points to a phone network issue rather than a region lock, but that is an Action 4, not an Action 6.",
+    "steps_zh": "如果 Mimo 连不上相机，先关闭手机的蜂窝数据，只保留 Wi-Fi 和蓝牙再连接。",
+    "steps_en": "If Mimo cannot connect to the camera, turn off cellular data on the phone and keep only Wi-Fi and Bluetooth on.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=en-us03400006759&spaceId=34&re=US&lang=en",
+        "title": "Activating Your Handheld Products, US region page (page updateTime 2026-09-03, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-09-03",
+        "fetched": true,
+        "quote": "you need to connect to the DJI Mimo app for activation before use"
+      },
+      {
+        "url": "https://support.dji.com/help/content?customId=01700043676&spaceId=17&re=HK&lang=zh-TW&documentType=&paperDocType=ARTICLE",
+        "title": "DJI Mimo App V2.2.8 - V2.7.2 设备管理功能说明 (page updateTime 2026-08-27, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-08-27",
+        "fetched": true,
+        "quote": "设备激活绑定是与 DJI 大疆账号绑定，而手机号/邮箱是账号的展示形式"
+      },
+      {
+        "url": "https://bbs.dji.com/pro/detail?tid=396176",
+        "title": "ios无法通过mimo传输action4 上的照片视频了 (Osmo Action 4 owner abroad, replies dated 2024-06-12 to 2024-06-14)",
+        "publisher": "bbs.dji.com",
+        "type": "forum_dp",
+        "date": "2024-06-14",
+        "fetched": true,
+        "quote": "连接时需要关闭数据网络，就可以正常使用了"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-action",
+    "row": "app",
+    "status": "works",
+    "confirm_count": 2,
+    "last_date": "2026-12-01",
+    "summary_zh": "Action 6 用全球统一的 DJI Mimo，美区和国区同一个应用，有英文界面，美区版本说明里有 Action 6 专属功能。语音控制支持英文和普通话。",
+    "summary_en": "The Action 6 uses the single global DJI Mimo app, identical in the US and China App Stores, with English, and the US listing names Action 6 features. Voice control supports English and Mandarin.",
+    "sources": [
+      {
+        "url": "https://apps.apple.com/us/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the US App Store, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "(Supported device: Osmo Action 6)"
+      },
+      {
+        "url": "https://apps.apple.com/cn/app/dji-mimo/id1431720653",
+        "title": "DJI Mimo on the China App Store, same app ID 1431720653, version 2.13.1",
+        "publisher": "apps.apple.com",
+        "type": "official",
+        "date": "2026-12-01",
+        "fetched": true,
+        "quote": "简体中文和另外14种"
+      },
+      {
+        "url": "https://www.dji.com/osmo-action-6/faq",
+        "title": "Osmo Action 6 FAQ (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Osmo Action 6 supports Voice Control in English and Mandarin Chinese."
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-action",
+    "row": "firmware",
+    "status": "unknown",
+    "confirm_count": 0,
+    "last_date": "2026-12-08",
+    "summary_zh": "官方说明固件通过 Mimo 自动推送。大疆中英文发布记录在 2026 年 11 月 24 日给出同一个固件版本 01.06.01.37，说明没有单独的国行固件编号，但没有找到国行 Action 6 在美国升级成功或失败的一手记录。",
+    "summary_en": "DJI says firmware is pushed through Mimo. The Chinese and English release notes dated 2026-11-24 list the same firmware 01.06.01.37, so there is no separate China firmware number, but no first-hand report of a China Action 6 updating in the US was found.",
+    "sources": [
+      {
+        "url": "https://www.dji.com/osmo-action-6/faq",
+        "title": "Osmo Action 6 FAQ (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "The DJI Mimo app will send firmware push messages automatically. Follow the prompts"
+      },
+      {
+        "url": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-action-6/RN/20261124/DJI_Osmo_Action_6_Release_Notes_en.pdf",
+        "title": "DJI Osmo Action 6 Release Notes (2026.11.24)",
+        "publisher": "terra-1-g.djicdn.com (DJI CDN)",
+        "type": "official",
+        "date": "2026-11-24",
+        "fetched": true,
+        "quote": "Date: 2026.11.24 Firmware Version: 01.06.01.37"
+      },
+      {
+        "url": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-action-6/RN/20261124/DJI_Osmo_Action_6_Release_Notes_cn.pdf",
+        "title": "DJI Osmo Action 6 发布记录 (Chinese release notes, 2026.11.24)",
+        "publisher": "terra-1-g.djicdn.com (DJI CDN)",
+        "type": "official",
+        "date": "2026-11-24",
+        "fetched": true,
+        "quote": "DJI Osmo Action 6 2026.11.24 01.06.01.37"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-action",
+    "row": "power",
+    "status": "works",
+    "confirm_count": 2,
+    "last_date": "2025-11-13",
+    "summary_zh": "Action 6 用 USB-C 充电，国行标准套装只带一根 USB-C PD 快充线，不带充电头。官方说用支持 PD 3.0、30W 以上的 USB-C 充电器即可，美国充电器直接能用。",
+    "summary_en": "The Action 6 charges over USB-C and the China Standard Combo includes only a USB-C PD cable, no wall adapter. DJI says any USB-C charger with PD 3.0 at 30 W or more works, so US chargers are fine.",
+    "sources": [
+      {
+        "url": "https://www.dji.com/osmo-action-6/faq",
+        "title": "Osmo Action 6 FAQ (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "You can use a USB-C charger that supports the standard PD 3.0 protocol"
+      },
+      {
+        "url": "https://www.ithome.com/0/897/273.htm",
+        "title": "2998 元起：大疆 Osmo Action 6 运动相机发布，首搭 f/2.0-4.0 可变光圈、1/1.1 英寸方形传感器",
+        "publisher": "ithome.com",
+        "type": "news",
+        "date": "2025-11-13",
+        "fetched": true,
+        "quote": "2998 元"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-action",
+    "row": "radio",
+    "status": "works",
+    "confirm_count": 3,
+    "last_date": "2026-12-08",
+    "summary_zh": "Action 6 的 FCC 记录 2ANDR-AC00624 显示授权日期 2024 年 12 月 2 日，早于 Covered List。2025 年 11 月发布时大疆说不经美国官方渠道销售，但 2026 年 12 月大疆美国商店已列出 Action 6，标准套装 436 美元。",
+    "summary_en": "FCC record 2ANDR-AC00624 for the Action 6 shows a grant dated 2024-12-02, before the Covered List action. DJI said at the November 2025 launch it would not sell through official US channels, but by December 2026 DJI's US store lists the Action 6 Standard Combo at USD 436.",
+    "sources": [
+      {
+        "url": "https://fccid.io/2ANDR-AC00624",
+        "title": "FCC ID 2ANDR-AC00624 Osmo Action 6, fccid.io mirror of FCC record",
+        "publisher": "fccid.io",
+        "type": "official",
+        "date": "2024-12-02",
+        "fetched": true,
+        "quote": "Date of Grant: 12/02/2024"
+      },
+      {
+        "url": "https://us.store.dji.com/search?q=osmo",
+        "title": "DJI US Store search results for osmo (accessed 2026-12-08)",
+        "publisher": "us.store.dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "Osmo Action 6 Standard Combo USD $436"
+      },
+      {
+        "url": "https://dronedj.com/2025/11/18/dji-osmo-action-6-us/",
+        "title": "DJI's new Osmo Action 6 goes global, but not in the US",
+        "publisher": "dronedj.com",
+        "type": "news",
+        "date": "2025-11-18",
+        "fetched": true,
+        "quote": "will not be sold through official US channels at launch"
+      },
+      {
+        "url": "https://www.dji.com/osmo-action-6/specs",
+        "title": "Osmo Action 6 Specs (undated, accessed 2026-12-08)",
+        "publisher": "dji.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "2.400-2.4835 GHz, 5.150-5.250 GHz, 5.725-5.850 GHz"
+      }
+    ]
+  },
+  {
+    "product": "dji-osmo-action",
+    "row": "warranty",
+    "status": "mixed",
+    "confirm_count": 3,
+    "last_date": "2026-12-08",
+    "summary_zh": "标准保修只在购买地区有效，国行机在美国只能付费维修。Action 6 在 DJI Care 随心换国际保修名单里，在国内和机器一起买随心换，经客服确认后可以在全球官方维修中心送修。",
+    "summary_en": "Standard warranty only applies in the region of purchase, so a China unit gets paid repair in the US. The Action 6 is on the DJI Care Refresh international list, so a China unit with a China plan bought together can be serviced at global DJI centers once DJI Support confirms eligibility.",
+    "steps_zh": "国内购机时一起买 DJI Care 随心换，国行价 1 年版 189 元，2 年版 299 元，出问题先联系大疆客服。",
+    "steps_en": "Buy China DJI Care Refresh with the unit, priced at 189 CNY for 1 year or 299 CNY for 2 years at launch, and contact DJI Support first.",
+    "sources": [
+      {
+        "url": "https://support.dji.com/help/content?customId=zh-cn03400011082&spaceId=34&re=CN&lang=zh-CN&documentType=artical&paperDocType=paper",
+        "title": "保修政策介绍 (page updateTime 2026-05-13, accessed 2026-12-08)",
+        "publisher": "support.dji.com",
+        "type": "official",
+        "date": "2026-05-13",
+        "fetched": true,
+        "quote": "产品不支持全球联保，只能在 DJI 大疆创新指定的 DJI 大疆区域维修中心进行保修服务"
+      },
+      {
+        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
+        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "publisher": "djiusa.com",
+        "type": "official",
+        "date": "2026-12-08",
+        "fetched": true,
+        "quote": "DJIUSA does not provide global warranty"
+      },
+      {
+        "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
+        "publisher": "repair.dji.com",
+        "type": "official",
+        "date": "2026-10-21",
+        "fetched": true,
+        "quote": "Osmo Action Series: Osmo Action 6, Osmo Action 5 Pro"
+      },
+      {
+        "url": "https://repair.dji.com/help/content?customId=01700012176&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17",
+        "title": "About DJI Care Refresh International Warranty Service (page updateTime 2026-10-21, accessed 2026-12-08)",
+        "publisher": "repair.dji.com",
+        "type": "official",
+        "date": "2026-10-21",
+        "fetched": true,
+        "quote": "must be purchased in the same country or region."
+      }
+    ]
+  }
 ]
