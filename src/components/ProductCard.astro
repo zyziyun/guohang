@@ -1,6 +1,6 @@
 ---
 import { tally, productPath, nbName, searchKeywords, type Product } from '../core/evidence';
-import { m, fmtDate, type Locale } from '../core/i18n';
+import { m, fmtDate, noOrphan, type Locale } from '../core/i18n';
 const { p, lang, anchor } = Astro.props as { p: Product; lang: Locale; anchor?: string };
 const s = m(lang);
 const c = tally(p);
@@ -9,7 +9,7 @@ const notUs = p.rows.some((r) => r.key === 'radio' && r.status === 'no');
 const keywords = searchKeywords(p);
 ---
 <a class="pcard" id={anchor} href={productPath(p.slug, lang)} data-search={keywords} data-near={p.near_aliases.join(' ')}>
-  <span class="grp">{groups[p.group]}</span>
+  <span class="grp">{noOrphan(groups[p.group])}</span>
   <b>{nbName(p, lang)}</b>
   {notUs && <span class="flag">{s.card.notSoldUs}</span>}
   <div class="counts">

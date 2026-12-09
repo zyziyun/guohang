@@ -5,6 +5,7 @@
   --ink:#1c2024; /* slate-12 */
   --mute:#60646c; /* slate-11 */
   --soft:#d9d9e0; /* slate-6 */
+  --line:#80838d; /* slate-10 */
   --acc:#008573; /* teal-11 */
   --acc-ink:#ffffff; /* white */
   --acc-soft:#e0f8f3; /* teal-3 */
@@ -27,6 +28,7 @@
   --ink:#edeef0; /* slate-12 dark */
   --mute:#b0b4ba; /* slate-11 dark */
   --soft:#363a3f; /* slate-6 dark */
+  --line:#777b84; /* slate-10 dark */
   --acc:#0bd8b6; /* teal-11 dark */
   --acc-ink:#111113; /* slate-1 dark */
   --acc-soft:#0d2d2a; /* teal-3 dark */

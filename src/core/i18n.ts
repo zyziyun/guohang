@@ -10,9 +10,12 @@ export { LOCALES, DEFAULT_LOCALE, isLocale, pickLocale, acceptedTags, type Local
 export type Messages = typeof en;
 
 const RAW: Record<Locale, Messages> = { zh, en, fr: fr as Messages, es: es as Messages };
-/** Every message string goes through nb once, so headings, labels and prose share one set of line-break rules. */
+/**
+ * Every message string goes through nb once, so headings, labels and prose share one set of line-break rules.
+ * Chinese strings also get zhWords, so short UI text set to keep-all breaks only between words, never inside 日期 or 失败.
+ */
 const deepNb = <T,>(v: T, l: Locale): T =>
-  (typeof v === 'string' ? nb(v, l) : Array.isArray(v) ? v.map((x) => deepNb(x, l)) : v && typeof v === 'object'
+  (typeof v === 'string' ? zhWords(nb(v, l), l) : Array.isArray(v) ? v.map((x) => deepNb(x, l)) : v && typeof v === 'object'
     ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepNb(x, l)])) : v) as T;
 const ALL = {} as Record<Locale, Messages>;
 export const m = (l: Locale): Messages => (ALL[l] ??= deepNb(RAW[l], l));
@@ -48,7 +51,7 @@ const TIME = 'minutes?|hours?|days?|minutos|horas|días|heures|jours';
 /** Words a count stays with, so "12 products" or "{n} sources" never split. Ordinary words after a number are left free. */
 const COUNT = 'sources?|pages?|rows|products|cited|owner|official|other|shown|reports?|fuentes?|puntos|productos|reportes?|páginas?|otras?|points|produits|témoignages?|autres?';
 /** Short names that read wrong when split. Each one is under 14 characters, so a tie never forces a word apart. */
-const PHRASES = ['Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA'];
+const PHRASES = ['Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA', 'Bambu Lab', 'Section 1709'];
 /** Capitalized words that start a sentence or a clause, not a model line, so "In 12 days" stays free. */
 const NOT_MODEL = new Set(['VAC', 'VDC', 'V', 'W', 'Wh', 'Hz', 'GHz', 'MHz', 'kHz', 'The', 'Does', 'Do', 'Is', 'Can', 'Will', 'Est', 'Es', 'In', 'On', 'At', 'By', 'For', 'From', 'Since', 'Until', 'After', 'Before', 'And', 'Or', 'Of', 'To', 'Up', 'Only', 'About', 'Over', 'With',
   'Le', 'La', 'Les', 'Un', 'Une', 'De', 'Du', 'Des', 'En', 'Et', 'Sur', 'Dans', 'Avec', 'Depuis', 'Il', 'El', 'Los', 'Las', 'Una', 'Del', 'Con', 'Por', 'Para', 'Desde', 'Hasta', 'Y']);
@@ -104,12 +107,16 @@ export function nb(text: string, l: Locale): string {
 }
 
 /**
- * The last word of a Latin heading moves down with the one before it, so a short word never sits alone on the last line.
- * Only when both words together stay short, so the tie never forces a word to break inside.
+ * The last word of a Latin heading or label moves down with the one before it, so a word never sits alone on the last line.
+ * Only when both words together stay under max characters, so the tie never pushes text past a narrow box.
  */
-export function noOrphan(text: string): string {
-  if (/[一-鿿]/.test(text)) return text;
-  return text.replace(/(^|\s)(\S+) (\S{1,6})$/, (all, sp, a, b) => ((a + b).length <= 13 ? `${sp}${a}\u00a0${b}` : all));
+export function noOrphan(text: string, max = 16): string {
+  if (!text || /[一-鿿]/.test(text)) return text;
+  // Words already tied by nb, such as "Google Play", count as one word, so the whole unbreakable run is measured.
+  const i = text.lastIndexOf(' ');
+  if (i < 0) return text;
+  const j = text.lastIndexOf(' ', i - 1);
+  return text.length - j - 2 < max ? `${text.slice(0, i)}\u00a0${text.slice(i + 1)}` : text;
 }
 
 const ZH_SEG = new Intl.Segmenter('zh', { granularity: 'word' });

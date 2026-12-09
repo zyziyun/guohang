@@ -1,9 +1,9 @@
 ---
 import StatusIcon from './StatusIcon.astro';
-import { m, type Locale } from '../core/i18n';
+import { m, noOrphan, type Locale } from '../core/i18n';
 const { lang } = Astro.props as { lang: Locale };
 const L = m(lang).legend;
 const keys = ['works', 'works_with_steps', 'mixed', 'no', 'unknown'] as const;
 ---
 <div class="legend"><b>{L.title}</b>
-{keys.map((k) => <span><StatusIcon status={k} size="sm" />{L[k]}</span>)}</div>
+{keys.map((k) => <span><StatusIcon status={k} size="sm" />{noOrphan(L[k], 19)}</span>)}</div>

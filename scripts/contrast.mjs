@@ -9,6 +9,17 @@ export const PAIRS = [
   // Source links sit on the grey list items, so they use teal-12; teal-11 there is 4.01:1.
   ['acc-strong', 'bg', 4.5, 'source links in .srclist'],
   ['acc-ink', 'ok', 3], ['acc-ink', 'warn', 3], ['acc-ink', 'no', 3], ['acc-ink', 'unk', 3],
+  // Colors the browser would pick on its own, each replaced by a token and checked here.
+  ['mute', 'bg', 4.5, 'search placeholder on the idle field, ::placeholder'],
+  ['mute', 'card', 4.5, 'search placeholder on the focused field and report form placeholders'],
+  ['ink', 'bg', 4.5, 'typed search text, color set on the input'],
+  ['ink', 'card', 4.5, 'typed text in report form fields'],
+  ['line', 'card', 3, 'search field outline against the hero card'],
+  ['line', 'bg', 3, 'search field outline against the field fill'],
+  ['acc', 'card', 3, 'focused search field outline and focus rings on cards'],
+  ['acc', 'bg', 3, 'focus rings on the grey page'],
+  ['card', 'acc', 3, 'report form field edge on the teal panel'],
+  ['acc-strong', 'card', 4.5, 'jump button text on the hero card'],
 ];
 let bad = 0;
 for (const [mode, set] of [['light', tokens.color], ['dark', tokens.colorDark]]) {

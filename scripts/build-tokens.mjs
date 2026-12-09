@@ -18,6 +18,8 @@ const radix = load(''), radixDark = load('-dark');
 // Semantic roles. Every value is a Radix step; nothing is hand-picked.
 const ROLES = {
   bg: 'slate-3', card: 'white', ink: 'slate-12', mute: 'slate-11', soft: 'slate-6',
+  // Field outlines need 3:1 against the card and the page, which slate-6 does not reach.
+  line: 'slate-10',
   acc: 'teal-11', 'acc-ink': 'white', 'acc-soft': 'teal-3', 'acc-strong': 'teal-12',
   ok: 'green-11', 'ok-bg': 'green-3', warn: 'amber-11', 'warn-bg': 'amber-3', 'warn-strong': 'amber-12',
   no: 'red-11', 'no-bg': 'red-3', unk: 'slate-11', 'unk-bg': 'slate-3',

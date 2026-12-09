@@ -6,7 +6,7 @@ import StatusIcon from '../components/StatusIcon.astro';
 import Legend from '../components/Legend.astro';
 import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, nbName, shortName } from '../core/evidence';
 import { REPORT, SITE } from '../config/site';
-import { m, fmt, localePath, fmtDate, nb, zhWords, type Locale } from '../core/i18n';
+import { m, fmt, localePath, fmtDate, nb, zhWords, noOrphan, type Locale } from '../core/i18n';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
 const groups = s.groups as Record<string, string>;
@@ -43,7 +43,7 @@ const ld = [
     </div>
     <div class="lead-card">
       <p class="eyebrow">{s.home.lead}</p>
-      <h2>{zhWords(fmt(s.home.leadTitle, { name: nbName(lead, lang) }), lang)}</h2>
+      <h2>{zhWords(fmt(s.home.leadTitle, { name: nb(shortName(lead, lang), lang) }), lang)}</h2>
       <p class="why">{s.home.leadWhy}</p>
       <ul class="rowlist">{lead.rows.map((r) => (
         <li><StatusIcon status={r.status} size="sm" /><span class="name">{rowLabel(lead, r, lang)}</span><span class={`v t-${r.status}`}>{shortLabel(r.status, lang)}{r.inferred && <small class="inf">{s.product.inferred}</small>}{r.status !== 'unknown' && r.last_date && <small class="d">{fmtDate(r.last_date, lang)}</small>}</span><small class="evs"><Nw text={evidenceLine(r, lang, SITE.lastReviewed)} /></small></li>
@@ -56,7 +56,7 @@ const ld = [
     </div>
   </section>
   <div class="tabs-wrap"><nav class="tabs" aria-label={s.nav.categories}>
-    {GROUP_ORDER.map((g) => <a class="pill-link" href={`#g-${g}`}>{groups[g]}</a>)}
+    {GROUP_ORDER.map((g) => <a class="pill-link" href={`#g-${g}`}>{noOrphan(groups[g])}</a>)}
   </nav></div>
   <div class="pgrid" id="grid">
     {products.map((p, i, arr) => <ProductCard p={p} lang={lang} anchor={arr.findIndex((x) => x.group === p.group) === i ? `g-${p.group}` : undefined} />)}
