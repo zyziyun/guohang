@@ -5,7 +5,7 @@ export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', '
   'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre', 'ene', 'abr', 'ago', 'dic'];
 
 /** Every unit the no-break rules tie to a number. The e2e check fails when a number and one of these split. */
-export const UNITS = ['VAC', 'VDC', 'V', 'kHz', 'MHz', 'GHz', 'Hz', 'Wh', 'W', 'mAh', 'USD', 'CNY', 'RMB', 'EUR'];
+export const UNITS = ['VAC', 'VDC', 'V', 'kHz', 'MHz', 'GHz', 'Hz', 'Wh', 'W', 'mAh', 'A', 'USD', 'CNY', 'RMB', 'EUR'];
 export const ZH_UNITS = ['伏', '瓦', '赫兹', '毫安时', '美元'];
 
 /**
@@ -157,6 +157,19 @@ export function findSplits({ months, lang, units, zhUnits }: { months: string[];
     const longToken = !/^[\s\u00a0]/.test(rawLast) && (prev.split(/[\s\u00a0]/).at(-1)! + last).length > 30 && !/[\s\u00a0]/.test(last);
     const lone = han ? han.length <= 2 && !/[A-Za-z0-9]/.test(last) : !/[\s\u00a0\u202f]/.test(last) && /[\p{L}\p{N}]/u.test(last) && !VALUE.test(last) && !longToken;
     if (lone) bad.push(`lone last word "${last}" in ${h.tagName.toLowerCase()}.${(h as HTMLElement).className}: ${h.textContent!.slice(0, 60)}`);
+  }
+  // A row name that wraps never leaves a short first line over a long second one, such as "Wh limits / and number allowed".
+  for (const h of document.querySelectorAll('main :is(.rowcard h3 .lbl, .rowlist .name)')) {
+    if (!(h as HTMLElement).offsetParent) continue;
+    r.selectNodeContents(h);
+    const lines: { top: number; l: number; r: number }[] = [];
+    for (const x of r.getClientRects()) {
+      if (x.width <= 0) continue;
+      const mid = x.top + x.height / 2, line = lines.find((y) => Math.abs(y.top - mid) <= 4);
+      if (line) { line.l = Math.min(line.l, x.left); line.r = Math.max(line.r, x.right); } else lines.push({ top: mid, l: x.left, r: x.right });
+    }
+    lines.sort((a, b) => a.top - b.top);
+    if (lines.length >= 2 && lines[0].r - lines[0].l < 0.5 * (lines[1].r - lines[1].l)) bad.push(`weak break in row name: ${h.textContent}`);
   }
   // No text runs past its own box, such as a long heading past the card edge.
   // The category tabs wrap: the row is never wider than its box and no tab is cut off at either edge.

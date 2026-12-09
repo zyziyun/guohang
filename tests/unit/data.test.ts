@@ -6,6 +6,7 @@ import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip, nb, plai
 import { searchOutcome, stripVoltage } from '../../src/core/search';
 import W from '../../src/core/search-words.json';
 import { readFileSync, readdirSync } from 'node:fs';
+import { cleanZeroWidth } from '../../scripts/zw.mjs';
 
 const { products: built, errors } = build();
 
@@ -120,7 +121,7 @@ describe('validateCell', () => {
   it('a row can carry its own verdict wording in every locale', () => {
     const p4 = products.find((p) => p.slug === 'dji-pocket-4')!;
     const radio = p4.rows.find((x) => x.key === 'radio')!;
-    expect(verdictLabel(radio, 'en', p4)).toBe('Not FCC-authorized and not sold by DJI in the US');
+    expect(verdictLabel(radio, 'en', p4)).toBe('Not FCC\u2011authorized and not sold by DJI in the US');
     for (const l of LOCALES) expect(verdictLabel(radio, l, p4), l).not.toBe(m(l).status.long.no);
     const pb = products.find((p) => p.slug === 'power-bank-3c')!;
     for (const r of pb.rows.filter((x) => x.status === 'no')) for (const l of LOCALES) expect(verdictLabel(r, l, pb), `${l} ${r.key}`).not.toBe(m(l).status.long.no);
@@ -809,7 +810,8 @@ describe('line-break rules from the v14 review', () => {
     expect(nbx('Xiaomi Home / écosystème Mijia', 'fr')).toBe('Xiaomi Home / écosystème Mijia');
     expect(nbx('官方页面 3 个 · 其他来源 1 个', 'zh')).toContain('个 · 其他');
     expect(evidenceLine({ status: 'works', evidence: { owner: 0, official: 3, media: 1 } }, 'es', '2026-12-08')).toContain(' · ');
-    expect(nbx('FCC ID 2A6J8-PF002A - A1', 'en')).toContain(' ‑ A1');
+    // The short code after the dash stays on the line with the dash and the code before it.
+    expect(nbx('FCC ID 2A6J8-PF002A - A1', 'en')).toContain('2A6J8\u2011PF002A\u00a0\u2011\u00a0A1');
   });
   it('short prefixes and section numbers keep their hyphen or space', () => {
     expect(nbx('par e-mail depuis mi-2025, section 1709', 'fr')).toBe('par e‑mail depuis mi‑2025, section 1709');
@@ -925,5 +927,62 @@ describe('search cases from the v16 review', () => {
     expect(out('pocket 4 transmisión en vivo').phone).toBe(false);
     expect(slugs('dji ban')).toEqual(['dji-pocket-4', 'dji-pocket-3', 'dji-osmo-360', 'dji-osmo-action']);
     expect(out('is it legal to use').show).toHaveLength(products.length);
+  });
+});
+
+describe('fixes from the v16 review', () => {
+  it('every change log entry starts with a row label as the page shows it', () => {
+    for (const p of products) {
+      for (const c of p.changes ?? []) {
+        for (const l of LOCALES) {
+          const text = (c as Record<string, string>)[l];
+          const labels = p.rows.map((r) => plain(rowLabel(p, r, l)));
+          // A page launch entry names no row. Others start with one row label, or several joined by commas.
+          if (/^(Page published|页面上线|Page publiée|Página publicada)/.test(text)) continue;
+          const ok = labels.some((x) => [l === 'fr' ? ' :' : l === 'zh' ? '：' : ':', l === 'zh' ? '、' : ', '].some((sep) => text.startsWith(x + sep)) || (/[?？]$/.test(x) && text.startsWith(x + ' ')));
+          expect(ok, `${p.slug} ${l}: ${text}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('marks the P2S account, app and firmware rows inferred from policy pages, not confirmed', () => {
+    const p = products.find((x) => x.slug === 'bambu-p2s')!;
+    for (const k of ['account', 'app', 'firmware']) {
+      const r = p.rows.find((x) => x.key === k)!;
+      expect(r.inferred, k).toBe(true);
+      expect(r.inferred_basis, k).toBe('spec');
+    }
+  });
+
+  it('cites the IT之家 Care Refresh price article on the Action 6 warranty row', () => {
+    const p = products.find((x) => x.slug === 'dji-osmo-action')!;
+    const r = p.rows.find((x) => x.key === 'warranty')!;
+    expect(r.sources.some((s) => /ithome\.com/.test(s.url) && /189/.test(s.quote ?? ''))).toBe(true);
+  });
+
+  it('writes a space before V and A in Xiaomi Home voltages in every Latin locale', () => {
+    const page = readFileSync('dist/en/p/xiaomi-home/index.html', 'utf8') + readFileSync('dist/fr/p/xiaomi-home/index.html', 'utf8') + readFileSync('dist/es/p/xiaomi-home/index.html', 'utf8');
+    // Quotes stay verbatim, so only the site's own text is checked.
+    const text = page.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<q\b[\s\S]*?<\/q>/g, '').replace(/<[^>]*>/g, ' ');
+    expect(text).not.toMatch(/\d(?:V|A)\b(?!~)/);
+  });
+
+  it('puts narrow no-break spaces inside French guillemets', () => {
+    expect(nb('\u00ab Mi Home \u00bb', 'fr')).toMatch(/^\u00ab\u202fMi[\u00a0 ]Home\u202f\u00bb$/);
+  });
+
+  it('swaps zero-width characters for markup that lays out the same', () => {
+    const html = '<title>国\u2060行</title><p title="a\u200bb">能\u200b用\u2060吗</p><script>"\u200b"</script>';
+    const out = cleanZeroWidth(html);
+    expect(out).toBe('<title>国行</title><p title="ab">能<wbr><span class="nw">用吗</span></p><script>"\u200b"</script>');
+  });
+
+  it('leaves no zero-width character in any built page outside scripts', () => {
+    const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []));
+    for (const f of walk('dist')) {
+      const t = readFileSync(f, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
+      expect(/[\u200b\u2060\u200c\u200d\ufeff]/.test(t), f).toBe(false);
+    }
   });
 });

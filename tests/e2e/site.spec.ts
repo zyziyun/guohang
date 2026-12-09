@@ -376,9 +376,19 @@ test('the break check catches each defect class the judges found', async ({ page
     ${box(12, 'Turn the camera off and on again.', 'div', 'steps')}
     ${box(12, 'Sent by e-mail today', 'p')}
     ${box(14, 'one two three four five six FCC ab&nbsp;cdefghijkl', 'p')}
+    <section class="rowcard"><h3><span class="lbl" style="display:block;width:19ch;font:16px/1.4 monospace">Wh limit and&nbsp;number&nbsp;allowed</span></h3></section>
   </main></body></html>`);
   const bad = (await page.evaluate(findSplits, { months: MONTHS, lang: 'en', units: UNITS, zhUnits: ZH_UNITS })).join('\n');
-  for (const want of ['split "189 CNY"', 'split "1 year"', 'line starts with "·"', 'line starts with "/"', 'orphan "first"', 'lone last word', 'split "e-mail"', 'lone word on line 3 "FCC"']) expect(bad, want).toContain(want);
+  for (const want of ['split "189 CNY"', 'split "1 year"', 'line starts with "·"', 'line starts with "/"', 'orphan "first"', 'lone last word', 'split "e-mail"', 'lone word on line 3 "FCC"', 'weak break in row name']) expect(bad, want).toContain(want);
   await page.setContent(`<html lang="zh-CN"><body><main>${box(9, '或者链接写错了。', 'p')}</main></body></html>`);
   expect((await page.evaluate(findSplits, { months: MONTHS, lang: 'zh', units: UNITS, zhUnits: ZH_UNITS })).join('\n')).toContain('lone last word');
+});
+
+test('copied Chinese text carries no zero-width characters', async ({ page }) => {
+  for (const path of ['/zh/about/', '/zh/', '/zh/p/dji-pocket-4/']) {
+    await page.goto(path);
+    const copied = await page.evaluate(() => { const s = getSelection()!; s.removeAllRanges(); const r = document.createRange(); r.selectNodeContents(document.body); s.addRange(r); const t = s.toString(); s.removeAllRanges(); return t; });
+    expect(copied.length, path).toBeGreaterThan(200);
+    expect(/[\u200b\u2060\u200c\u200d\ufeff]/.test(copied), path).toBe(false);
+  }
 });
