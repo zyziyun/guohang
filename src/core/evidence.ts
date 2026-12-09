@@ -112,9 +112,9 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'> & Partial<Pick<
   const parts: string[] = [];
   for (const k of ['owner', 'official', 'media'] as const) {
     const n = r.evidence[k];
-    // A no-break space ties the count to its word, so "1 | other source" never splits.
-    // The last two words of each part are tied too, so a line never ends on "sources" alone; lines break at the dots.
-    if (n) parts.push(noOrphan(nb(fmt(plural(E, k, n, l), { n }), l).replace(/ (\d)/, '\u00a0$1'), 22));
+    // A short part such as "2 owner reports" is one unit: lines break only at the dots, so "1 | other source" never
+    // splits and a line never ends on "sources" alone. A longer part keeps its count with its word.
+    if (n) { const x = nb(fmt(plural(E, k, n, l), { n }), l).replace(/ (\d)/, '\u00a0$1'); parts.push(x.length <= 22 ? x.replace(/ /g, '\u00a0') : x); }
   }
   if (!parts.length) return nb(fmt(E.none, { d: fmtDate(checkedOn, l) }), l);
   if (r.status === 'unknown') {

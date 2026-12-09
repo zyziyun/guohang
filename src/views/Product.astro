@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nw from '../components/Nw.astro';
+import Steps from '../components/Steps.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProduct, products, counted, verdictLabel, verdictShown, dateLine, saysInferred, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, changeLog, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, noOrphan, tieEnd, type Locale } from '../core/i18n';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, noOrphan, tieEnd, zhGlue, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
 const hasEmail = !isPlaceholder(REPORT.email);
@@ -36,17 +37,17 @@ const R = s.report;
 // Titles and quotes stay verbatim; only their spaces become no-break where a date or unit would split.
 const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
 // A quote or title that ends on a word keeps its last words together; one that ends on a date is left as is, the date is already whole.
-const tieQuote = (q: string, l: Locale) => tieEnd(q, l, 26);
+const tieQuote = (q: string, l: Locale) => zhGlue(tieEnd(q, l));
 // Separators in a meta line stay at the end of the line: a no-break space ties each dot to the part before it.
 const DOT = '\u00a0· ';
-// A short publisher and its date stay on one line, so a source line never ends on the date alone; a long pair may break after the dot.
-// In Chinese the date is one word, so it stays with the dot, and a domain may break after its dots instead.
-const metaDot = (x: (typeof p.rows)[number]['sources'][number]) => (lang === 'zh' && x.date ? '\u00a0·\u00a0' : DOT);
+// A source meta line is a row of fields: publisher, date, and notes. Each field wraps as a whole, and the dot after a
+// field ends its line, so a narrow phone shows the date on the next line instead of splitting a domain at its dots.
 const pub = (x: (typeof p.rows)[number]['sources'][number]) => nb(x.publisher, lang).split(/(?<=\.)(?=[a-z])/i);
 // The list label counts cited sources and background links apart, the same way the evidence line and the site counts do.
 const srcSummary = (r: (typeof p.rows)[number]) => {
   const own = counted(r).length, bg = r.sources.length - own;
-  const part = (k: string, n: number) => noOrphan(fmt(plural(P as Record<string, string>, k, n, lang), { n }), 22);
+  // Each part is short and reads as one unit, "1 background link", so it never splits; the line may break after the dot.
+  const part = (k: string, n: number) => fmt(plural(P as Record<string, string>, k, n, lang), { n }).replace(/ /g, '\u00a0');
   return [own && part('sources', own), bg && part('background', bg)].filter(Boolean).join(DOT);
 };
 ---
@@ -91,12 +92,12 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
           <p><Nw text={tx.summary} /></p>
           {r.status === 'unknown' && r.sources.length > 0 && <p class="why-unk">{P.unknownWhy}</p>}
           {r.inferred && r.inferred_basis && <p class="inf-note">{(P.inferredNotes as Record<string, string>)[r.inferred_basis]}</p>}
-          {tx.steps && <details class="steps-d" open><summary>{P.steps}</summary><div class="steps"><Nw text={tx.steps} /></div></details>}
+          {tx.steps && <details class="steps-d" open><summary>{P.steps}</summary><div class="steps"><Steps text={tx.steps} /></div></details>}
           {r.sources.length > 0 && (
             <details class="src"><summary>{srcSummary(r)}</summary>
               <ol class="srclist">{r.sources.map((x) => (
                 <li><a href={x.url} rel="nofollow noopener" lang={srcLang(x.title) === 'zh' && lang !== 'zh' ? 'zh-CN' : undefined}><Nw text={tieQuote(zhWords(nb(x.title, srcLang(x.title)), srcLang(x.title)), srcLang(x.title))} /></a>
-                  <span class="m">{pub(x).map((part, i) => (i ? <><wbr />{part}</> : part))}{metaDot(x)}<Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && `${DOT}${P.notFetched}`}{x.context && `${DOT}${P.contextSrc}`}</span>
+                  <span class="m"><span>{pub(x).map((part, i) => (i ? <><wbr />{part}</> : part))}</span><span><Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} /></span>{!x.fetched && <span>{P.notFetched}</span>}{x.context && <span>{P.contextSrc}</span>}</span>
                   {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={tieQuote(nb(x.quote, srcLang(x.quote)), srcLang(x.quote))} /></q>}</li>
               ))}</ol>
             </details>

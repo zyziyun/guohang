@@ -14,6 +14,8 @@ export const ZH_UNITS = ['伏', '瓦', '赫兹', '毫安时', '美元'];
  * a heading that ends on one short word, and text that runs past its own box.
  */
 export function findSplits({ months, lang, units, zhUnits }: { months: string[]; lang: string; units: string[]; zhUnits: string[] }) {
+  // A version, a date or a model code (v01.01.32.02, 2023-12-14, P1P,P1S) is a value, not a word, and may sit alone.
+  const VALUE = /^(?:[vV]?[\d.,:/\u2011-]+|(?=.*\d)[A-Z0-9][A-Z0-9,\u2011-]*)[.,;:]?$/;
   const mon = `(?:${months.sort((a, b) => b.length - a.length).join('|')})\\.?`;
   const sp = '[\\s\\u2060]';
   const wj = (u: string) => [...u].join('\\u2060?');
@@ -107,35 +109,53 @@ export function findSplits({ months, lang, units, zhUnits }: { months: string[];
   // A single token longer than 30 characters, such as a firmware file name, may wrap at its own hyphens.
   const lineStarts = /^[/·,.;:!?)»」）。，、！？：；]/;
   const blocks = [...document.querySelectorAll('main p, main li, main q, main .steps, main .sub, main .srclist a, main .srclist .m, main dd, main .changes li, main .vlink a, main .rowreport, main summary, main label, main .verdict .ev, main .verdict .long, main .evs, main .crumb, footer a, footer p')];
+  // The box that lays out a text node: its nearest ancestor that is not inline. A nested block, inline-block or flex item
+  // has its own lines, so each box is checked on its own text only.
+  const formatting = (e: Element | null) => { while (e && /^(inline|contents)$/.test(getComputedStyle(e).display)) e = e.parentElement; return e; };
   for (const h of [...heads, ...blocks]) {
     if (!(h as HTMLElement).offsetParent || h.closest('.visually-hidden, [hidden], select')) continue;
     // Grid and flex boxes lay their children side by side, so their text has no single line order.
     if (/^(grid|flex)$/.test(getComputedStyle(h).display)) continue;
-    const chars: { c: string; top: number | null }[] = [];
+    const chars: { c: string; top: number | null; l?: number; r?: number }[] = [];
     const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
     while (tw.nextNode()) {
       const n = tw.currentNode as Text;
       if (n.parentElement?.closest('.ic, select, option, textarea')) continue;
+      if (formatting(n.parentElement) !== h && !/^(inline-flex|inline-grid)$/.test(getComputedStyle(formatting(n.parentElement)!).display)) continue;
       for (let i = 0; i < n.data.length; i++) {
         if (n.data[i] === '\u2060' || n.data[i] === '\u200b') continue;
         r.setStart(n, i); r.setEnd(n, i + 1);
         const box = [...r.getClientRects()].find((x) => x.width > 0);
-        chars.push({ c: n.data[i], top: box && n.data[i].trim() ? Math.round(box.top + box.height / 2) : null });
+        chars.push({ c: n.data[i], top: box && n.data[i].trim() ? Math.round(box.top + box.height / 2) : null, l: box?.left, r: box?.right });
       }
     }
     for (let i = chars.length - 2; i >= 0; i--) if (chars[i].top === null) chars[i].top = chars[i + 1].top;
     const tops = [...new Set(chars.map((x) => x.top).filter((t) => t !== null))].sort((a, b) => a! - b!);
     if (tops.length < 2) continue;
-    const lineText = (t: number) => chars.filter((x) => x.top !== null && Math.abs(x.top - t) <= 4).map((x) => x.c).join('').trim();
+    const onLine = (t: number) => chars.filter((x) => x.top !== null && Math.abs(x.top - t) <= 4);
+    const lineText = (t: number) => onLine(t).map((x) => x.c).join('').trim();
+    const lineWidth = (t: number) => { const xs = onLine(t).filter((x) => x.c.trim() && x.r !== undefined); return xs.length ? Math.max(...xs.map((x) => x.r!)) - Math.min(...xs.map((x) => x.l!)) : 0; };
     const texts = tops.map((t) => lineText(t!));
+    const widths = tops.map((t) => lineWidth(t!));
     for (const t of texts.slice(1)) if (lineStarts.test(t)) bad.push(`line starts with "${t[0]}": "${t.slice(0, 30)}" in: ${h.textContent!.slice(0, 60)}`);
+    // Every line, not only the last: a line before the last never holds one short word when a line next to it is
+    // twice as wide, nor one or two Chinese characters alone. A value such as a version or a date may stand alone.
+    const left = h.getBoundingClientRect().left + parseFloat(getComputedStyle(h).paddingLeft);
+    for (let i = 0; i < texts.length - 1; i++) {
+      const t = texts[i], hanT = t.replace(/[^一-鿿]/g, '');
+      // A line that starts after a link or badge on the same visual line is not alone.
+      const startsAfter = (onLine(tops[i]!).find((x) => x.c.trim())?.l ?? left) > left + 24;
+      const nbr = Math.max(widths[i - 1] ?? 0, widths[i + 1]);
+      const word = !/[\s\u00a0\u202f]/.test(t) && /\p{L}\p{L}/u.test(t) && !VALUE.test(t) && t.length <= 14;
+      if (!startsAfter && ((hanT && hanT.length <= 2 && !/[A-Za-z0-9]/.test(t) && texts.join('').length >= 6) || (!hanT && word && widths[i] < nbr * 0.5))) bad.push(`lone word on line ${i + 1} "${t}" in ${h.tagName.toLowerCase()}.${(h as HTMLElement).className}: ${h.textContent!.slice(0, 60)}`);
+    }
     if (heads.includes(h) || h.matches('.srclist .m, .verdict .long, .verdict .ev, .evs, .crumb')) continue;
     const last = texts.at(-1)!, prev = texts.at(-2)!;
     const han = last.replace(/[^一-鿿]/g, '');
     // A space before a line belongs to that line, so a last line that does not start with one continues a word.
     const rawLast = chars.filter((x) => x.top !== null && Math.abs(x.top - tops.at(-1)!) <= 4).map((x) => x.c).join('');
     const longToken = !/^[\s\u00a0]/.test(rawLast) && (prev.split(/[\s\u00a0]/).at(-1)! + last).length > 30 && !/[\s\u00a0]/.test(last);
-    const lone = han ? han.length <= 2 && !/[A-Za-z0-9]/.test(last) : !/[\s\u00a0\u202f]/.test(last) && /[\p{L}\p{N}]/u.test(last) && !longToken;
+    const lone = han ? han.length <= 2 && !/[A-Za-z0-9]/.test(last) : !/[\s\u00a0\u202f]/.test(last) && /[\p{L}\p{N}]/u.test(last) && !VALUE.test(last) && !longToken;
     if (lone) bad.push(`lone last word "${last}" in ${h.tagName.toLowerCase()}.${(h as HTMLElement).className}: ${h.textContent!.slice(0, 60)}`);
   }
   // No text runs past its own box, such as a long heading past the card edge.

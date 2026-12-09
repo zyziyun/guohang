@@ -134,7 +134,8 @@ details.src[open] summary::before{content:"－"}
 .srclist li{background:var(--bg);border-radius:12px;padding:12px 14px}
 /* teal-11 is 4.01:1 on the slate-3 list item, so source links use teal-12 there */
 .srclist a{font-weight:700;color:var(--acc-strong)}
-.srclist .m{color:var(--mute);display:block}
+.srclist .m{color:var(--mute);display:flex;flex-wrap:wrap;column-gap:.35em}
+.srclist .m>span:not(:last-child)::after{content:"\00a0·"}
 .srclist q{display:block;color:var(--ink);font-style:normal;margin-top:4px}
 .rowreport{display:inline-flex;min-height:48px;align-items:center;font-size:calc(var(--fs) - 1px);font-weight:700;color:var(--mute)}
 
@@ -227,8 +228,8 @@ details.src[open] summary::before{content:"－"}
 .why-unk{color:var(--mute);font-size:calc(var(--fs) - 1px)}
 
 .brand{min-width:48px;justify-content:flex-start}
-.site-footer a{padding:0 6px;min-width:48px;justify-content:center}
-.site-footer .cols>div>a:first-of-type{padding-left:0}
+/* Footer links carry no side padding, so a wrapped row starts at the same edge as the first one. */
+.site-footer a{padding:0;min-width:48px;justify-content:flex-start}
 
 
 /* The legend sits under the search column on wide screens, so the hero has no dead block beside the lead card. */
@@ -252,6 +253,12 @@ details.src[open] summary::before{content:"－"}
 h1,h2,h3{text-wrap:balance}
 /* No one-word last lines in running text, such as a lone 售。 */
 p,li,.sub,.steps,q{text-wrap:pretty}
+/* The hero subtitle is two or three lines: even lines, so no middle line sits half empty. */
+.hero .sub{text-wrap:balance}
+.steps-ol{margin:0;padding-left:1.25em}
+@media(max-width:400px){.steps{padding:12px}}.steps-ol li+li{margin-top:6px}
+.steps .lks{display:flex;flex-wrap:wrap;gap:0 20px}
+.steps .lks a{display:inline-flex;align-items:center;min-height:48px;color:var(--acc-strong);font-weight:700}
 /* Hero title phrases wrap as units, so 美国 or a clause never splits across lines. */
 .phrase{display:inline-block}
 :lang(zh) .hero h1{line-height:1.4}

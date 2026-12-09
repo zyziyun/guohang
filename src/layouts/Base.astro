@@ -82,6 +82,8 @@ const og = new URL(ogImage ?? `/og/${lang}.png`, SITE.url).toString();
     </div>
   </div></footer>
   <script>
+    import { initTails } from '../scripts/tails';
+    initTails();
     // Esc closes the language menu and returns focus to its button.
     document.addEventListener('keydown', (e) => {
       const d = document.querySelector<HTMLDetailsElement>('details.langs[open]');

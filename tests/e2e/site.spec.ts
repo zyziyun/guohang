@@ -103,7 +103,7 @@ test('lead card is the Pocket 4 and links to it', async ({ page }) => {
   await page.locator('.lead-card .cta').click();
   await expect(page).toHaveURL(/\/zh\/p\/dji-pocket-4\/$/);
   // Chinese headings carry zero-width word breaks and model names a no-break space, so compare the text as typed.
-  const text = (sel: string) => page.locator(sel).evaluate((e) => (e.textContent || '').replace(/\u200b/g, '').replace(/\u00a0/g, ' '));
+  const text = (sel: string) => page.locator(sel).evaluate((e) => (e.textContent || '').replace(/[\u200b\u2060]/g, '').replace(/\u00a0/g, ' '));
   expect(await text('.note h2')).toContain('为什么大疆不在美国卖');
   expect(await text('h1')).toBe('国行大疆 Osmo Pocket 4 在美国能用吗');
 });
@@ -317,7 +317,7 @@ const BREAK_WIDTHS = [320, 360, 375, 768, 1280, 1440];
 const ALL_PAGES = [...PAGES, '/privacy/', '/404/'];
 for (const l of LOCALES) for (const part of [0, 1, 2, 3]) {
   const pages = ALL_PAGES.filter((_, i) => i % 4 === part);
-  test(`no sideways scroll, overflow, mid-word breaks, split units, ranges, models, IDs or dates, or one word alone on the last line of a heading, label, badge or button in ${l}, pages ${part + 1} of 4, at ${BREAK_WIDTHS.join(', ')}px`, async ({ page }) => {
+  test(`no sideways scroll, overflow, mid-word breaks, split units, ranges, models, IDs or dates, or one word alone on any line in ${l}, pages ${part + 1} of 4, at ${BREAK_WIDTHS.join(', ')}px`, async ({ page }) => {
     test.setTimeout(300_000);
     // The shared not-found page, which lists all four languages, is checked once, with the en pages.
     for (const path of [...pages, ...(l === 'en' && part === 0 ? ['/404.html'] : [])]) {
@@ -326,6 +326,8 @@ for (const l of LOCALES) for (const part of [0, 1, 2, 3]) {
       await page.locator('details.src').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
       for (const w of BREAK_WIDTHS) {
         await page.setViewportSize({ width: w, height: 900 });
+        // The page rechecks its line ends after a resize; measure once it has.
+        await page.waitForFunction((x) => document.documentElement.dataset.tails === String(x), w);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `scroll /${l}${path} at ${w}px`).toBeLessThanOrEqual(0);
         expect(await page.evaluate(findSplits, { months: MONTHS, lang: l, units: UNITS, zhUnits: ZH_UNITS }), `/${l}${path} at ${w}px`).toEqual([]);
       }
@@ -373,9 +375,10 @@ test('the break check catches each defect class the judges found', async ({ page
     ${box(14, 'Voltage and plugs: read the label first', 'h2')}
     ${box(12, 'Turn the camera off and on again.', 'div', 'steps')}
     ${box(12, 'Sent by e-mail today', 'p')}
+    ${box(14, 'one two three four five six FCC ab&nbsp;cdefghijkl', 'p')}
   </main></body></html>`);
   const bad = (await page.evaluate(findSplits, { months: MONTHS, lang: 'en', units: UNITS, zhUnits: ZH_UNITS })).join('\n');
-  for (const want of ['split "189 CNY"', 'split "1 year"', 'line starts with "·"', 'line starts with "/"', 'orphan "first"', 'lone last word', 'split "e-mail"']) expect(bad, want).toContain(want);
+  for (const want of ['split "189 CNY"', 'split "1 year"', 'line starts with "·"', 'line starts with "/"', 'orphan "first"', 'lone last word', 'split "e-mail"', 'lone word on line 3 "FCC"']) expect(bad, want).toContain(want);
   await page.setContent(`<html lang="zh-CN"><body><main>${box(9, '或者链接写错了。', 'p')}</main></body></html>`);
   expect((await page.evaluate(findSplits, { months: MONTHS, lang: 'zh', units: UNITS, zhUnits: ZH_UNITS })).join('\n')).toContain('lone last word');
 });

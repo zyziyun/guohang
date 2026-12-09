@@ -1,0 +1,19 @@
+---
+/**
+ * Workaround steps. Text written as "1. … 2. …" renders as a numbered list, one step per line.
+ * A link written as [text](https://…) renders under its step as a full-size link with that text, so no raw URL
+ * wraps in the middle and every link is a 48 px tap target.
+ */
+import Nw from './Nw.astro';
+import { tieEnd } from '../core/i18n';
+interface Props { text: string }
+const { text } = Astro.props;
+const LINK = /\s*\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+const split = (t: string, tie = true) => { const x = t.replace(LINK, '').trim().replace(/[；;]$/, ''); return { text: tie ? tieEnd(x, 'en') : x, links: [...t.matchAll(LINK)].map((k) => ({ label: k[1], url: k[2] })) }; };
+const numbered = /^1[.、]\s?/.test(text) && /(?:^|[\s；;])2[.、]/.test(text);
+// Each step keeps its own last words together, as a paragraph does.
+const items = numbered ? text.split(/(?:^|(?<=[\s ；;]))\d[.、][\s ]?/).map((x) => x.trim()).filter(Boolean).map((x) => split(x)) : [split(text, false)];
+---
+{numbered ? (
+  <ol class="steps-ol">{items.map((it) => <li><Nw text={it.text} />{it.links.length > 0 && <span class="lks">{it.links.map((k) => <a href={k.url} rel="noopener">{k.label}</a>)}</span>}</li>)}</ol>
+) : items.map((it) => <><Nw text={it.text} />{it.links.length > 0 && <span class="lks">{it.links.map((k) => <a href={k.url} rel="noopener">{k.label}</a>)}</span>}</>)}

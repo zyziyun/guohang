@@ -15,7 +15,7 @@ const RAW: Record<Locale, Messages> = { zh, en, fr: fr as Messages, es: es as Me
  * Chinese strings also get zhWords, so short UI text set to keep-all breaks only between words, never inside 日期 or 失败.
  */
 const deepNb = <T,>(v: T, l: Locale): T =>
-  (typeof v === 'string' ? sentenceTail(zhWords(nb(v, l), l), l) : Array.isArray(v) ? v.map((x) => deepNb(x, l)) : v && typeof v === 'object'
+  (typeof v === 'string' ? (l === 'zh' ? zhGlue(sentenceTail(zhWords(nb(v, l), l), l)) : sentenceTail(nb(v, l), l)) : Array.isArray(v) ? v.map((x) => deepNb(x, l)) : v && typeof v === 'object'
     ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepNb(x, l)])) : v) as T;
 const ALL = {} as Record<Locale, Messages>;
 export const m = (l: Locale): Messages => (ALL[l] ??= deepNb(RAW[l], l));
@@ -53,10 +53,12 @@ const DURATION = 'years?|months?|weeks?|days?|hours?|minutes?|ans?|années?|mois
 /** Words a count stays with, so "12 products" or "{n} sources" never split. Ordinary words after a number are left free. */
 const COUNT = 'sources?|pages?|rows|products|cited|owner|official|other|shown|reports?|fuentes?|puntos|productos|reportes?|páginas?|otras?|points|produits|témoignages?|autres?';
 /** Short names that read wrong when split. Each one is under 14 characters, so a tie never forces a word apart. */
-const PHRASES = ['Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA', 'Bambu Lab', 'Section 1709', 'section 1709', 'sección 1709'];
+const PHRASES = ['FCC ID', 'DJI Mimo', 'Xiaomi Home', 'Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA', 'Bambu Lab', 'Section 1709', 'section 1709', 'sección 1709'];
 /** Capitalized words that start a sentence or a clause, not a model line, so "In 12 days" stays free. */
-const NOT_MODEL = new Set(['VAC', 'VDC', 'V', 'W', 'Wh', 'Hz', 'GHz', 'MHz', 'kHz', 'The', 'Does', 'Do', 'Is', 'Can', 'Will', 'Est', 'Es', 'In', 'On', 'At', 'By', 'For', 'From', 'Since', 'Until', 'After', 'Before', 'And', 'Or', 'Of', 'To', 'Up', 'Only', 'About', 'Over', 'With',
+const NOT_MODEL = new Set(['ID', 'VAC', 'VDC', 'V', 'W', 'Wh', 'Hz', 'GHz', 'MHz', 'kHz', 'The', 'Does', 'Do', 'Is', 'Can', 'Will', 'Est', 'Es', 'In', 'On', 'At', 'By', 'For', 'From', 'Since', 'Until', 'After', 'Before', 'And', 'Or', 'Of', 'To', 'Up', 'Only', 'About', 'Over', 'With',
   'Le', 'La', 'Les', 'Un', 'Une', 'De', 'Du', 'Des', 'En', 'Et', 'Sur', 'Dans', 'Avec', 'Depuis', 'Il', 'El', 'Los', 'Las', 'Una', 'Del', 'Con', 'Por', 'Para', 'Desde', 'Hasta', 'Y']);
+/** Chinese words that read wrong when body text breaks inside them. */
+const ZH_WORDS_RE = /大疆|小米|米家|拓竹|影石|国行|充电宝|充电|保修|固件|售后|美版/g;
 const tieSpaces = (x: string) => x.replace(/ /g, '\u00a0');
 const tieDash = (d: string) => (d === '-' ? '\u2011' : '\u2060–\u2060');
 
@@ -90,11 +92,17 @@ export function nb(text: string, l: Locale): string {
   t = t.replace(/(\d[A-Za-z]*) (?=(?:Pro|Max|Ultra|mini|Mini|Plus|Lite|Combo|SE)\b)/g, '$1\u00a0');
   t = t.replace(/\b(Pro|Ultra|Plus) (?=(?:Max|Plus|Ultra|Combo)\b)/g, '$1\u00a0');
   // Standards, document numbers and amounts: "PD 3.0", "DA 25-1086", "USD 549.99".
-  t = t.replace(/(?<!\d[ \u00a0])\b(?!(?:VAC|VDC|GHz|MHz|kHz|Wh|mAh)\b)([A-Z]{2,4}) (?=\d)/g, '$1\u00a0');
+  t = t.replace(/(?<!\d[ \u00a0])\b(?!(?:VAC|VDC|GHz|MHz|kHz|Wh|mAh|ID)\b)([A-Z]{2,4}) (?=\d)/g, '$1\u00a0');
   t = t.replace(/(\b[A-Z]{2,4}\u00a0\d+)-(?=\d)/g, '$1\u2011');
   // FCC IDs such as 2A6J8-PF003D: the grantee code and the product code stay together.
   t = t.replace(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)([A-Z0-9]{3,6})-(?=[A-Z0-9]{2,}\b)/g, '$1\u2011');
+  // An ellipsis that marks cut text stays with the word before it, so no line starts with "…".
+  t = t.replace(/ (…|\[…\])(?= )/g, '\u00a0$1');
+  // A short two-part compound keeps its hyphen: "first-party", "China-market", "après-vente", "lui-même".
+  t = t.replace(/(?<![\p{L}\p{N}_.\/\u2011-])(\p{L}{2,8})-(\p{Ll}{3,8})(?![\p{L}\p{N}_.\/\u2011-])/gu, (all, a, b) => (a.length + b.length < 14 ? `${a}\u2011${b}` : all));
   if (l === 'zh') {
+    // "手机号/邮箱" never breaks after the slash.
+    t = t.replace(/(?<=[一-鿿])\/(?=[一-鿿])/g, '/\u2060');
     // A Chinese brand keeps its model number: "小米 17 Pro Max", "一加 13".
     t = t.replace(/(小米|红米|一加|华为|荣耀|大疆|拓竹|影石|苹果|三星|魅族|努比亚) (?=\d)/g, '$1\u00a0');
     // Written ranges: "100 到 240 伏", "10 到 20 分钟", "100 到160Wh".
@@ -110,6 +118,8 @@ export function nb(text: string, l: Locale): string {
     t = t.replace(/([一-鿿]) (?=(?:\d{4}-\d{2}-\d{2}|\{d\})$)/g, '$1\u00a0');
     return t;
   }
+  // "2 de ellos", "Action 6 de": a number keeps the short "de" after it, so no line starts with "de" after a lone number.
+  if (l === 'es' || l === 'fr') t = t.replace(/(\d) (?=de )/g, '$1\u00a0');
   t = t.replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
   t = t.replace(RE_DAY_MONTH, tieSpaces).replace(RE_MONTH_YEAR, tieSpaces);
   // A duration stays with its number: "1 year", "2 ans", "1 año".
@@ -128,6 +138,9 @@ export function nb(text: string, l: Locale): string {
  */
 export function noOrphan(text: string, max = 16): string {
   if (!text || /[一-鿿]/.test(text)) return text;
+  // A long tied tail cannot fit after the word before it and leaves that word alone one line up, so only short tails are tied.
+  // Longer endings are left to text-wrap: pretty and balance.
+  max = Math.min(max, TIE_MAX);
   // Words already tied by nb, such as "Google Play", count as one word, so the whole unbreakable run is measured.
   const i = text.lastIndexOf(' ');
   if (i < 0) return text;
@@ -146,6 +159,9 @@ export function noOrphan(text: string, max = 16): string {
   const head = j === sl && sl > sp ? `${text.slice(0, sl + 1)}\u200b${text.slice(sl + 1, i)}` : text.slice(0, i);
   return `${head}\u00a0${text.slice(i + 1)}`;
 }
+
+/** The longest run of the last two words that is ever tied, in characters. */
+export const TIE_MAX = 14;
 
 const ZH_SEG = new Intl.Segmenter('zh', { granularity: 'word' });
 const HAN = /^[一-鿿]+$/;
@@ -184,7 +200,7 @@ const ZH_TAIL_PUNCT = /[，、：；]/;
  * The last few Chinese words of a sentence move down together, so a line never holds only 错了。 or 保修。 alone.
  * Whole words are taken from the end until at least min characters, at most max, then joined with word joiners.
  */
-export function zhTail(text: string, min = 4, max = 8): string {
+export function zhTail(text: string, min = 3, max = 5): string {
   if (!text) return text;
   const m = text.match(/([一-鿿\u200b\u2060，、：；]*[一-鿿])([^一-鿿]*)$/);
   if (!m || /[A-Za-z0-9]/.test(m[2])) return text;
@@ -296,13 +312,16 @@ export function fmtMoney(n: number, currency: 'CNY' | 'USD', l: Locale): string 
 
 /** A Chinese sentence keeps its last words together; short labels are left to zhWords. */
 const sentenceTail = (t: string, l: Locale) => (l === 'zh' ? (/[。！？]$/.test(t) && t.length >= 12 ? zhTail(t) : t)
-  : /[.!?]$/.test(t) && t.length >= 40 && !t.includes('<') ? noOrphan(t, 24) : t);
+  : /[.!?]$/.test(t) && t.length >= 40 && !t.includes('<') ? noOrphan(t) : t);
 
 /**
  * Running text as a reader sees it: dates in the reader's style, then the no-break rules, and the last words tied,
  * so a paragraph, a step or a quote never ends on one word or on two Chinese characters alone.
  */
-export const prose = (text: string, l: Locale, max = 28) => tieEnd(nb(localizeDates(text, l), l), l, max);
+export const prose = (text: string, l: Locale, max = TIE_MAX) => zhGlue(tieEnd(nb(localizeDates(text, l), l), l, max));
+
+/** Brand and product words in Chinese body text never break inside, such as 大疆 or 充电宝. Body text breaks between any two characters. */
+export const zhGlue = (text: string) => (text && /[一-鿿]/.test(text) ? text.replace(ZH_WORDS_RE, (w) => [...w].join('\u2060')) : text);
 
 /** The end of a paragraph as one unit: the last two Latin words up to max characters, or the last Chinese words. */
 export function tieEnd(text: string, _l: Locale, max = 24): string {
