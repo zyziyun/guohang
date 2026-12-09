@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getProduct, products, counted, verdictLabel, verdictShown, dateLine, saysInferred, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, noOrphan, type Locale } from '../core/i18n';
+import { getProduct, products, counted, verdictLabel, verdictShown, dateLine, saysInferred, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, changeLog, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, noOrphan, tieEnd, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
 const hasEmail = !isPlaceholder(REPORT.email);
@@ -35,17 +35,23 @@ const groups = s.groups as Record<string, string>;
 const R = s.report;
 // Titles and quotes stay verbatim; only their spaces become no-break where a date or unit would split.
 const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
-// A quote that ends on a word keeps its last two words together; one that ends on a date is left as is, the date is already whole.
-const tieQuote = (q: string) => (/\p{L}[^\s\u00a0]*$/u.test(q) ? noOrphan(q, 20) : q);
+// A quote or title that ends on a word keeps its last words together; one that ends on a date is left as is, the date is already whole.
+const tieQuote = (q: string, l: Locale) => tieEnd(q, l, 26);
+// Separators in a meta line stay at the end of the line: a no-break space ties each dot to the part before it.
+const DOT = '\u00a0· ';
+// A short publisher and its date stay on one line, so a source line never ends on the date alone; a long pair may break after the dot.
+// In Chinese the date is one word, so it stays with the dot, and a domain may break after its dots instead.
+const metaDot = (x: (typeof p.rows)[number]['sources'][number]) => (lang === 'zh' && x.date ? '\u00a0·\u00a0' : DOT);
+const pub = (x: (typeof p.rows)[number]['sources'][number]) => nb(x.publisher, lang).split(/(?<=\.)(?=[a-z])/i);
 // The list label counts cited sources and background links apart, the same way the evidence line and the site counts do.
 const srcSummary = (r: (typeof p.rows)[number]) => {
   const own = counted(r).length, bg = r.sources.length - own;
   const part = (k: string, n: number) => noOrphan(fmt(plural(P as Record<string, string>, k, n, lang), { n }), 22);
-  return [own && part('sources', own), bg && part('background', bg)].filter(Boolean).join(' · ');
+  return [own && part('sources', own), bg && part('background', bg)].filter(Boolean).join(DOT);
 };
 ---
 <Base lang={lang} title={productTitle(p, lang)} description={desc} path={`/p/${slug}/`} jsonLd={ld} ogImage={`/og/${lang}/${slug}.png`}>
-  <p class="crumb"><a href={localePath(lang, '/')}>← {P.back}</a> · {groups[p.group]}</p>
+  <p class="crumb"><a href={localePath(lang, '/')}>← {P.back}</a>{DOT}{groups[p.group]}</p>
   <div class="phead">
     <div>
       <h1>{productH1(p, lang)}</h1>
@@ -53,7 +59,7 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
     </div>
     <dl class="facts">
       {p.cn_price && <div><dt>{P.priceCn}</dt><dd><a href={p.cn_price.url} rel="nofollow noopener">{fmtMoney(p.cn_price.amount, 'CNY', lang)}</a></dd></div>}
-      {p.us_price && <div><dt>{P.priceUs}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{fmtMoney(p.us_price.amount, 'USD', lang)}{p.us_price.sale ? ', ' + fmt(P.sale, { p: fmtMoney(p.us_price.sale, 'USD', lang) }) : ''}</a></dd></div>}
+      {p.us_price && <div><dt>{P.priceUs}</dt><dd><a href={p.us_price.url} rel="nofollow noopener">{fmtMoney(p.us_price.amount, 'USD', lang)}{p.us_price.sale ? (lang === 'zh' ? '，' : ', ') + fmt(P.sale, { p: fmtMoney(p.us_price.sale, 'USD', lang) }) : ''}</a></dd></div>}
       {p.launch_date && <div><dt>{P.launched}</dt><dd class="nw">{fmtDate(p.launch_date, lang)}</dd></div>}
       <div><dt>{P.newest}</dt><dd class="nw">{fmtDate(p.newest_source, lang)}</dd></div>
       <div><dt>{P.checked}</dt><dd class="nw">{fmtDate(SITE.lastReviewed, lang)}</dd></div>
@@ -64,7 +70,7 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
     <section class="note">
       <h2>{zhWords(note.title, lang)}</h2>
       {note.body.map((para) => <p><Nw text={prose(para, lang)} /></p>)}
-      <ul>{NOTES[slug].links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> · <span class="nw">{fmtDate(l.date, lang)}</span></li>)}</ul>
+      <ul>{NOTES[slug].links.map((l) => <li><span class="nw">{fmtDate(l.date, lang)}</span>{DOT}<a href={l.url} rel="noopener">{noOrphan(l.label, 20)}</a></li>)}</ul>
     </section>
   )}
 
@@ -89,17 +95,20 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
           {r.sources.length > 0 && (
             <details class="src"><summary>{srcSummary(r)}</summary>
               <ol class="srclist">{r.sources.map((x) => (
-                <li><a href={x.url} rel="nofollow noopener" lang={srcLang(x.title) === 'zh' && lang !== 'zh' ? 'zh-CN' : undefined}><Nw text={zhWords(nb(x.title, srcLang(x.title)), srcLang(x.title))} /></a>
-                  <span class="m">{nb(x.publisher, lang)} · <Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && ` · ${P.notFetched}`}{x.context && ` · ${P.contextSrc}`}</span>
-                  {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={tieQuote(nb(x.quote, srcLang(x.quote)))} /></q>}</li>
+                <li><a href={x.url} rel="nofollow noopener" lang={srcLang(x.title) === 'zh' && lang !== 'zh' ? 'zh-CN' : undefined}><Nw text={tieQuote(zhWords(nb(x.title, srcLang(x.title)), srcLang(x.title)), srcLang(x.title))} /></a>
+                  <span class="m">{pub(x).map((part, i) => (i ? <><wbr />{part}</> : part))}{metaDot(x)}<Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && `${DOT}${P.notFetched}`}{x.context && `${DOT}${P.contextSrc}`}</span>
+                  {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={tieQuote(nb(x.quote, srcLang(x.quote)), srcLang(x.quote))} /></q>}</li>
               ))}</ol>
             </details>
           )}
-          <a class="rowreport" href={reportUrl(REPORT.issueUrl, p, lang, r.key)} rel="noopener">{P.reportRow} →</a>
+          <a class="rowreport" href={reportUrl(REPORT.issueUrl, p, lang, r.key)} rel="noopener">{noOrphan(P.reportRow)}{'\u00a0→'}</a>
         </div>
       </section>
     ); })}
   </div>
+
+  <section class="changes" aria-labelledby="chg-h"><h2 id="chg-h">{zhWords(noOrphan(P.changes, 22), lang)}</h2>
+    <ul>{changeLog(p, lang).map((c) => <li><span class="d">{c.date}</span> <Nw text={c.text} /></li>)}</ul></section>
 
   {showConverter && <p class="ad-slot"><a href={AFFILIATE.voltageConverter.url} rel="sponsored noopener">{P.stepDown}</a></p>}
   {show3c && <p class="ad-slot"><a href={AFFILIATE.powerBank3c.url} rel="sponsored noopener">{P.buy3c}</a></p>}

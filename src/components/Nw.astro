@@ -1,11 +1,12 @@
 ---
 /**
- * Renders text with every ISO date kept on one line, so 2026-12-01 never splits at a hyphen, and with break points
+ * Renders text with every ISO date kept on one line, so 2026-12-01 never splits at a hyphen, together with a short
+ * Chinese word tied to it such as 最新, and with break points
  * after "/" and "." inside URLs, so a long link wraps between its parts instead of inside a word.
  * <wbr> adds no character, so a copied URL stays exact.
  */
 interface Props { text?: string | null | false }
-const parts = (Astro.props.text || '').split(/(\d{4}-\d{2}(?:-\d{2})?|(?:https?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s，。；、)）]*[^\s，。；、)）.,;:])/i);
+const parts = (Astro.props.text || '').split(/((?:[一-鿿]{1,4}\u00a0)?\d{4}-\d{2}(?:-\d{2})?|(?:https?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s，。；、)）]*[^\s，。；、)）.,;:])/i);
 const url = (t: string) => t.split(/(?<=[/.])/);
 ---
-{parts.map((t, i) => (i % 2 === 0 ? t : /^\d{4}-/.test(t) ? <span class="nw">{t}</span> : url(t).map((x, j) => (j ? <><wbr />{x}</> : x))))}
+{parts.map((t, i) => (i % 2 === 0 ? t : /^(?:[一-鿿]{1,4}\u00a0)?\d{4}-\d{2}/.test(t) ? <span class="nw">{t}</span> : url(t).map((x, j) => (j ? <><wbr />{x}</> : x))))}

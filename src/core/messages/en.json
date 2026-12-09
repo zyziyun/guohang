@@ -134,7 +134,8 @@
     },
     "contextSrc": "background, not counted",
     "metaDesc": "{name} from China in the US, checked row by row. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}.",
-    "metaDescTopic": "{name}, checked row by row. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}."
+    "metaDescTopic": "{name}, checked row by row. Works: {w}. Steps or mixed: {s}. Does not work: {x}. No data yet: {u}.",
+    "changes": "What changed on this page"
   },
   "report": {
     "title": "Do you own one?",
@@ -262,7 +263,7 @@
   "og": {
     "tagline": "China-market gadget in the US?<br/>Checked row by row",
     "sub": "China-market unit in the US",
-    "chip": "{n} rows, each with a check date",
+    "chip": "{n} rows, each with a date",
     "sources": "each row sourced or marked no data"
   }
 }

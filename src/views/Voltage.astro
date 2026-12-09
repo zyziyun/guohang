@@ -33,6 +33,6 @@ const ld = [{
         <p><Nw text={rowText(p, r, lang).summary} /></p></li>
     ))}</ul>
     <h2>{zhWords(noOrphan(V.srcTitle), lang)}</h2>
-    <ul>{SOURCES.map((x) => <li><a href={x.url} rel="noopener">{x.label}</a> · {x.note}</li>)}</ul>
+    <ul>{SOURCES.map((x) => <li><span class="nw">{x.note}</span>{'\u00a0· '}<a href={x.url} rel="noopener">{noOrphan(x.label, 20)}</a></li>)}</ul>
   </article>
 </Base>

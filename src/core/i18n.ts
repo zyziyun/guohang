@@ -15,7 +15,7 @@ const RAW: Record<Locale, Messages> = { zh, en, fr: fr as Messages, es: es as Me
  * Chinese strings also get zhWords, so short UI text set to keep-all breaks only between words, never inside 日期 or 失败.
  */
 const deepNb = <T,>(v: T, l: Locale): T =>
-  (typeof v === 'string' ? zhWords(nb(v, l), l) : Array.isArray(v) ? v.map((x) => deepNb(x, l)) : v && typeof v === 'object'
+  (typeof v === 'string' ? sentenceTail(zhWords(nb(v, l), l), l) : Array.isArray(v) ? v.map((x) => deepNb(x, l)) : v && typeof v === 'object'
     ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepNb(x, l)])) : v) as T;
 const ALL = {} as Record<Locale, Messages>;
 export const m = (l: Locale): Messages => (ALL[l] ??= deepNb(RAW[l], l));
@@ -44,14 +44,16 @@ const RE_DAY_MONTH = new RegExp(`(?<![\\p{L}\\d])\\d{1,2}(?:er)?${S}+(?:de${S}+)
 const RE_MONTH_YEAR = new RegExp(`(?<![\\p{L}])${MON}${S}+(?:\\d{1,2},?${S}+)?(?:de${S}+)?\\d{4}(?!\\d)`, 'gu');
 // Longer units first, so 美元, 毫安时 and 赫兹 are tied as a whole.
 const ZH_UNIT = '毫安时|赫兹|美元|小时|分钟|余张|年|月|日|号|个|份|条|项|款|天|周|伏|瓦|元|次|位|万|亿|张|块|台';
-const UNIT = '(?:VAC|VDC|V~?|kHz|MHz|GHz|Hz|Wh|kW|W|mAh|mm|GB|TB|USD|EUR)';
+const UNIT = '(?:VAC|VDC|V~?|kHz|MHz|GHz|Hz|Wh|kW|W|mAh|mm|GB|TB|USD|EUR|CNY|RMB|HKD)';
 const NUM = '\\d+(?:[.,]\\d+)*';
 /** Time words a written range keeps: "10 to 20 minutes". */
 const TIME = 'minutes?|hours?|days?|minutos|horas|días|heures|jours';
+/** Durations a number stays with: "1 year", "2 ans", "1 año", "48 hours", "12 mois". */
+const DURATION = 'years?|months?|weeks?|days?|hours?|minutes?|ans?|années?|mois|semaines?|jours?|heures?|años?|mes(?:es)?|semanas?|días?|horas?|minutos?';
 /** Words a count stays with, so "12 products" or "{n} sources" never split. Ordinary words after a number are left free. */
 const COUNT = 'sources?|pages?|rows|products|cited|owner|official|other|shown|reports?|fuentes?|puntos|productos|reportes?|páginas?|otras?|points|produits|témoignages?|autres?';
 /** Short names that read wrong when split. Each one is under 14 characters, so a tie never forces a word apart. */
-const PHRASES = ['Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA', 'Bambu Lab', 'Section 1709'];
+const PHRASES = ['Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA', 'Bambu Lab', 'Section 1709', 'section 1709', 'sección 1709'];
 /** Capitalized words that start a sentence or a clause, not a model line, so "In 12 days" stays free. */
 const NOT_MODEL = new Set(['VAC', 'VDC', 'V', 'W', 'Wh', 'Hz', 'GHz', 'MHz', 'kHz', 'The', 'Does', 'Do', 'Is', 'Can', 'Will', 'Est', 'Es', 'In', 'On', 'At', 'By', 'For', 'From', 'Since', 'Until', 'After', 'Before', 'And', 'Or', 'Of', 'To', 'Up', 'Only', 'About', 'Over', 'With',
   'Le', 'La', 'Les', 'Un', 'Une', 'De', 'Du', 'Des', 'En', 'Et', 'Sur', 'Dans', 'Avec', 'Depuis', 'Il', 'El', 'Los', 'Las', 'Una', 'Del', 'Con', 'Por', 'Para', 'Desde', 'Hasta', 'Y']);
@@ -71,6 +73,12 @@ export function nb(text: string, l: Locale): string {
   if (!text) return text;
   let t = text;
   for (const ph of PHRASES) t = t.split(ph).join(ph.replace(/ /g, '\u00a0').replace(/-/g, '\u2011'));
+  // A separator never starts a line: "Xiaomi Home / écosystème Mijia" and "page · checked" keep it at the end of the line.
+  t = t.replace(/ ([/·])(?= )/g, '\u00a0$1');
+  // A spaced dash or bar stays with the word before it and lets no break in after it: "PF002A - A1", "v1.14.21 | 2026-11-12".
+  t = t.replace(/ - /g, '\u00a0\u2011 ').replace(/ \| /g, '\u00a0|\u2060 ');
+  // A short prefix or a word before a number keeps its hyphen: "e-mail" and "mi-2025" never break after the hyphen.
+  t = t.replace(/(?<![\p{L}\d-])(\p{Ll}{1,2})-(?=\p{Ll}{2})/gu, '$1\u2011').replace(/(?<![\p{L}\d-])(\p{Ll}{1,4})-(?=\d)/gu, '$1\u2011');
   // Ranges keep their dash and unit on one line: 100-240V~, 100–240 VAC, 5.150-5.250 GHz, 100 to 240 V.
   t = t.replace(new RegExp(`(${NUM})( ?)([-–])( ?)(${NUM})( ?)(?=${UNIT}(?![A-Za-z]))`, 'g'), (_, a, s1, d, s2, b, s3) => a + tieSpaces(s1) + tieDash(d) + tieSpaces(s2) + b + tieSpaces(s3));
   t = t.replace(new RegExp(`(${NUM}) (to|à|a) (${NUM})( ?)(?=(?:${UNIT}|${TIME})(?![A-Za-z]))`, 'g'), (_, a, w, b, sp) => `${a}\u00a0${w}\u00a0${b}${tieSpaces(sp)}`);
@@ -104,11 +112,13 @@ export function nb(text: string, l: Locale): string {
   }
   t = t.replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
   t = t.replace(RE_DAY_MONTH, tieSpaces).replace(RE_MONTH_YEAR, tieSpaces);
+  // A duration stays with its number: "1 year", "2 ans", "1 año".
+  t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${DURATION})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
   // A count, or a count placeholder such as {n}, stays with its noun.
   t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${COUNT})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
   if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f')
     // An inverted verb keeps its pronoun: "s'applique-t-il" and "vérifient-ils" never break at a hyphen.
-    .replace(/(\p{L})-(?:t-)?(?=(?:il|elle|on|ils|elles|je|tu|nous|vous)(?![\p{L}]))/gu, (all) => all.replace(/-/g, '\u2011'));
+    .replace(/(\p{L})-(?:t-)?(?=(?:il|elle|on|ils|elles|je|tu|nous|vous|le|la|les|lui|leur|moi|toi|en|y)(?![\p{L}]))/gu, (all) => all.replace(/-/g, '\u2011'));
   return t;
 }
 
@@ -121,8 +131,20 @@ export function noOrphan(text: string, max = 16): string {
   // Words already tied by nb, such as "Google Play", count as one word, so the whole unbreakable run is measured.
   const i = text.lastIndexOf(' ');
   if (i < 0) return text;
-  const j = text.lastIndexOf(' ', i - 1);
-  return text.length - j - 2 < max ? `${text.slice(0, i)}\u00a0${text.slice(i + 1)}` : text;
+  // A last word after a dash or a bar, as in "PF001S - P1P,P1S", takes the word before the dash along too.
+  if (!/[\p{L}\p{N}]/u.test(text.slice(text.lastIndexOf(' ', i - 1) + 1, i))) {
+    const k = text.lastIndexOf(' ', i - 1);
+    const j = text.lastIndexOf(' ', k - 1);
+    if (k > 0 && text.length - j - 1 <= max) return `${text.slice(0, k)}\u00a0${text.slice(k + 1, i)}\u00a0${text.slice(i + 1)}`;
+    return text;
+  }
+  // The run that moves down starts after the last space, or after a hyphen inside a long word, where the line may also break.
+  // After a slash inside a long word, such as XiaoMi/ha_xiaomi_home, a zero-width space adds that break.
+  const sp = text.lastIndexOf(' ', i - 1), hy = text.lastIndexOf('-', i - 1), sl = text.lastIndexOf('/', i - 1);
+  const j = Math.max(sp, hy, sl);
+  if (text.length - j - 2 >= max) return text;
+  const head = j === sl && sl > sp ? `${text.slice(0, sl + 1)}\u200b${text.slice(sl + 1, i)}` : text.slice(0, i);
+  return `${head}\u00a0${text.slice(i + 1)}`;
 }
 
 const ZH_SEG = new Intl.Segmenter('zh', { granularity: 'word' });
@@ -149,7 +171,45 @@ export function zhWords(text: string, l: Locale): string {
   if (lastHan > 0 && chunks[lastHan].length <= 2 && chunks.slice(lastHan + 1).every((c) => !/[一-鿿A-Za-z0-9]/.test(c)) && HAN.test(chunks[lastHan - 1].slice(-1))) {
     chunks.splice(lastHan - 1, 2, chunks[lastHan - 1] + chunks[lastHan]);
   }
-  return chunks.reduce((out, c) => (out && HAN.test(out.slice(-1)) && HAN.test(c[0]) ? out + '\u200b' + c : out + c), '');
+  const out = chunks.reduce((o, c) => (o && HAN.test(o.slice(-1)) && HAN.test(c[0]) ? o + '\u200b' + c : o + c), '');
+  // Phrases the word splitter cuts in two, such as 最近 | 一次 or 查 | 不到, stay whole.
+  return ZH_KEEP.reduce((o, [re, w]) => o.replace(re, w), out);
+}
+
+/** Chinese phrases that read wrong when split across lines. */
+const ZH_KEEP = ['最近一次', '查看', '查找', '哪天', '查不到', '没查到', '写错', '链接', '保修', '国行机', '需复查'].map((w) => [new RegExp([...w].join('\u200b?'), 'g'), w] as const);
+
+const ZH_TAIL_PUNCT = /[，、：；]/;
+/**
+ * The last few Chinese words of a sentence move down together, so a line never holds only 错了。 or 保修。 alone.
+ * Whole words are taken from the end until at least min characters, at most max, then joined with word joiners.
+ */
+export function zhTail(text: string, min = 4, max = 8): string {
+  if (!text) return text;
+  const m = text.match(/([一-鿿\u200b\u2060，、：；]*[一-鿿])([^一-鿿]*)$/);
+  if (!m || /[A-Za-z0-9]/.test(m[2])) return text;
+  const run = m[1].replace(/^[，、：；\u200b\u2060]+/, '');
+  const flat = run.replace(/[\u200b\u2060]/g, '');
+  const segs = [...ZH_SEG.segment(flat)].map((x) => x.segment);
+  let tail = '', han = 0;
+  for (let i = segs.length - 1; i >= 0; i--) {
+    const n = [...segs[i]].filter((c) => HAN.test(c)).length;
+    if (han >= min || (han && han + n > max)) break;
+    tail = segs[i] + tail; han += n;
+  }
+  // The segmenter can cut a word such as 链接 in two: a cut inside a phrase that must stay whole moves to its start.
+  let cut = flat.length - tail.length;
+  for (const [, w] of ZH_KEEP) for (let a = flat.indexOf(w); a >= 0; a = flat.indexOf(w, a + 1)) if (a < cut && cut < a + w.length) cut = a;
+  tail = flat.slice(cut);
+  if (ZH_TAIL_PUNCT.test(tail[0])) tail = tail.slice(1);
+  if (tail.length < 2) return text;
+  // Count the tail back in the original run, which may hold zero-width spaces, and replace it with the joined form.
+  let k = m[1].length, left = tail.length;
+  while (left > 0 && k > 0) { k--; if (!/[\u200b\u2060]/.test(m[1][k])) left--; }
+  let head = text.slice(0, text.length - m[0].length) + m[1].slice(0, k);
+  // A short tail after a Latin word, as in "FCC 授权。", keeps that word: the space before it becomes no-break.
+  if (han < min && k === 0) head = head.replace(/ $/, '\u00a0');
+  return head + [...tail].join('\u2060') + m[2];
 }
 
 /** Undoes nb: the text as typed, for meta tags, JSON-LD, search keywords and issue text. */
@@ -234,5 +294,30 @@ export function fmtMoney(n: number, currency: 'CNY' | 'USD', l: Locale): string 
   return new Intl.NumberFormat(DATE_LOCALE[l], { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 }
 
-/** Running text as a reader sees it: dates in the reader's style, then the no-break rules. */
-export const prose = (text: string, l: Locale) => nb(localizeDates(text, l), l);
+/** A Chinese sentence keeps its last words together; short labels are left to zhWords. */
+const sentenceTail = (t: string, l: Locale) => (l === 'zh' ? (/[。！？]$/.test(t) && t.length >= 12 ? zhTail(t) : t)
+  : /[.!?]$/.test(t) && t.length >= 40 && !t.includes('<') ? noOrphan(t, 24) : t);
+
+/**
+ * Running text as a reader sees it: dates in the reader's style, then the no-break rules, and the last words tied,
+ * so a paragraph, a step or a quote never ends on one word or on two Chinese characters alone.
+ */
+export const prose = (text: string, l: Locale, max = 28) => tieEnd(nb(localizeDates(text, l), l), l, max);
+
+/** The end of a paragraph as one unit: the last two Latin words up to max characters, or the last Chinese words. */
+export function tieEnd(text: string, _l: Locale, max = 24): string {
+  if (!text) return text;
+  if (/[一-鿿][^一-鿿A-Za-z0-9]*$/.test(text)) return zhTail(text);
+  // A short last word keeps its own hyphen, so "call-functionality" never leaves "functionality" alone.
+  let t = text.replace(/(?<=^|[\s\u00a0])([^\s\u00a0-]{1,16})-([^\s\u00a0-]{1,16})$/, '$1\u2011$2');
+  if (!/[一-鿿]/.test(t)) return noOrphan(t, max);
+  // A number or word written right after Chinese, as in 证书编号为2026100914004173, keeps the two characters before it.
+  const glued = t.match(/([一-鿿])([一-鿿])([A-Za-z0-9][^\s\u00a0一-鿿]*)$/);
+  if (glued && glued[3].length <= max) return t.slice(0, glued.index) + glued[1] + '\u2060' + glued[2] + '\u2060' + glued[3];
+  // Mixed text that ends in Latin, as in "暂不支持 Facebook、YouTube）": the last word keeps the two characters before it.
+  const i = t.lastIndexOf(' ');
+  if (i < 2 || t.length - i > max) return t;
+  const before = t.slice(0, i);
+  const tied = /[一-鿿]{2}$/.test(before) ? before.slice(0, -2) + before.at(-2) + '\u2060' + before.at(-1) : before;
+  return tied + '\u00a0' + t.slice(i + 1).replace(/、(?=[A-Za-z])/g, '、\u2060');
+}

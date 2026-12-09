@@ -134,7 +134,8 @@
     },
     "contextSrc": "contexto, no se cuenta",
     "metaDesc": "{name} versión china en EE. UU., revisado punto por punto. Funciona: {w}. Con pasos u opiniones divididas: {s}. No: {x}. Sin datos: {u}.",
-    "metaDescTopic": "{name}, revisado punto por punto. Funciona: {w}. Con pasos u opiniones divididas: {s}. No: {x}. Sin datos: {u}."
+    "metaDescTopic": "{name}, revisado punto por punto. Funciona: {w}. Con pasos u opiniones divididas: {s}. No: {x}. Sin datos: {u}.",
+    "changes": "Qué cambió en esta página"
   },
   "report": {
     "title": "¿Tienes uno?",
@@ -262,7 +263,7 @@
   "og": {
     "tagline": "¿Un aparato chino en EE. UU.?<br/>Revisado punto por punto",
     "sub": "Versión china en EE. UU.",
-    "chip": "{n} puntos, cada uno con fecha de revisión",
+    "chip": "{n} puntos, cada uno con su fecha",
     "sources": "cada punto con fuente o marcado sin datos"
   }
 }

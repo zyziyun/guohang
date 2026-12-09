@@ -134,7 +134,8 @@
     },
     "contextSrc": "contexte, non compté",
     "metaDesc": "{name} version chinoise aux États-Unis, vérifié point par point. Fonctionne : {w}. Avec une astuce ou avis partagés : {s}. Non : {x}. Sans données : {u}.",
-    "metaDescTopic": "{name}, vérifié point par point. Fonctionne : {w}. Avec une astuce ou avis partagés : {s}. Non : {x}. Sans données : {u}."
+    "metaDescTopic": "{name}, vérifié point par point. Fonctionne : {w}. Avec une astuce ou avis partagés : {s}. Non : {x}. Sans données : {u}.",
+    "changes": "Ce qui a changé sur cette page"
   },
   "report": {
     "title": "Vous en avez un ?",
@@ -262,7 +263,7 @@
   "og": {
     "tagline": "Un appareil chinois aux États-Unis ?<br/>Vérifié point par point",
     "sub": "Version chinoise aux États-Unis",
-    "chip": "{n} points, chacun avec sa date de vérification",
+    "chip": "{n} points, chacun avec sa date",
     "sources": "chaque point sourcé ou marqué sans données"
   }
 }

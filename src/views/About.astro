@@ -23,13 +23,13 @@ const vars = { p: C.products, n: C.rows, s: C.sources, u: C.unknown };
     <h1>{zhWords(noOrphan(A.title), lang)}</h1>
     <p>{nb(fmt(A.intro, vars), lang)}</p>
     <div class="cols"><div>
-      <h2>{zhWords(noOrphan(A.h1, 18), lang)}</h2><p>{p1}</p><p>{A.p2}</p>
-      <h2>{zhWords(noOrphan(A.h2, 18), lang)}</h2><p>{p3}</p>
+      <h2>{zhWords(noOrphan(A.h1, 22), lang)}</h2><p>{p1}</p><p>{A.p2}</p>
+      <h2>{zhWords(noOrphan(A.h2, 22), lang)}</h2><p>{p3}</p>
     </div><div>
-      <h2>{zhWords(noOrphan(A.h3, 18), lang)}</h2><p>{A.p4}</p>
-      <h2>{zhWords(noOrphan(A.h4, 18), lang)}</h2><p>{fmt(A.p5, { d: fmtDate(SITE.lastReviewed, lang) })}</p>
-      <p><a href={REPORT.issueUrl.replace('/new', '')}>{A.allReports}</a> · <a href={SITE.repo}>{A.dataCode}</a></p>
-      <h2>{zhWords(noOrphan(A.h5, 18), lang)}</h2><p>{s.disclaimer}</p>
+      <h2>{zhWords(noOrphan(A.h3, 22), lang)}</h2><p>{A.p4}</p>
+      <h2>{zhWords(noOrphan(A.h4, 22), lang)}</h2><p>{fmt(A.p5, { d: fmtDate(SITE.lastReviewed, lang) })}</p>
+      <p class="links"><a href={REPORT.issueUrl.replace('/new', '')}>{noOrphan(A.allReports)}</a><a href={SITE.repo}>{noOrphan(A.dataCode)}</a></p>
+      <h2>{zhWords(noOrphan(A.h5, 22), lang)}</h2><p>{s.disclaimer}</p>
     </div></div>
     <Legend lang={lang} />
   </article>

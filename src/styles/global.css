@@ -109,6 +109,12 @@ h1{font-size:48px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
 .note{background:var(--card);border-left:6px solid var(--no);border-radius:14px;padding:20px 24px;margin:24px 0}
 .note h2{font-size:22px;margin:0 0 6px}
 .note p{margin:.4em 0}
+/* The change log: dated lines of what changed on the page, newest first. */
+.changes{background:var(--card);border-radius:14px;padding:20px 24px;margin:24px 0}
+.changes h2{font-size:22px;margin:0 0 8px}
+.changes ul{margin:0;padding-left:1.2em}
+.changes li{margin:.35em 0}
+.changes .d{font-weight:700;color:var(--mute);margin-right:4px}
 
 .rows{display:grid;gap:16px;margin-top:28px}
 .rowcard{background:var(--card);border-radius:var(--r);padding:24px 26px;display:grid;grid-template-columns:280px 300px minmax(0,1fr);gap:28px;align-items:start}
@@ -257,8 +263,10 @@ p,li,.sub,.steps,q{text-wrap:pretty}
 /* Chinese headings break only at spaces, punctuation and the word breaks zhWords() adds, so 美国 or 失效 never split. */
 :lang(zh) :is(h1, h2, h3){word-break:keep-all}
 .nw, .d, .card .date{white-space:nowrap}
+/* Two links side by side with a gap instead of a separator, so no dot can start a line. */
+.prose p.links{display:flex;flex-wrap:wrap;gap:0 28px}
 /* Short Chinese UI text carries word breaks from zhWords(), so it breaks only between words, never inside 日期, 失败 or 查找. */
-:lang(zh) :is(.legend, .evs, .srclist .m, .srclist a, .prose li a, .verdict, .vmeta, .grp, .pcard b, .counts, .pcard .date, .tabs, .quick, .stats, .tag-inf, .facts, .crumb, .why, .eyebrow, .near-note, .jump, summary, .rowreport, .lbl, .site-footer h2, .report label, .vlist b){word-break:keep-all}
+:lang(zh) :is(.hero .sub, .legend, .evs, .srclist .m, .srclist a, .prose li a, .verdict, .vmeta, .grp, .pcard b, .counts, .pcard .date, .tabs, .quick, .stats, .tag-inf, .facts, .crumb, .why, .eyebrow, .near-note, .jump, summary, .rowreport, .lbl, .site-footer h2, .report label, .vlist b){word-break:keep-all}
 /* Labels wrap in even lines, and never leave one word alone where a tie could not. */
 :is(.legend > span, .verdict .short, .rowcard h3 .lbl, .rowlist .name, .pcard .grp, .pcard b, .tabs a, .vlist b){text-wrap:balance}
 @media(max-width:400px){.rowcard h3{font-size:20px}}
