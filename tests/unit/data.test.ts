@@ -259,7 +259,7 @@ describe('i18n core', () => {
     expect(nb('电源 100 到 240 伏，220 伏 50 赫兹，10 到 20 分钟，100 到160Wh', 'zh')).toBe('电源 100\u00a0到\u00a0240\u00a0伏，220\u00a0伏 50\u00a0赫\u2060兹，10\u00a0到\u00a020\u00a0分\u2060钟，100\u00a0到\u2060160Wh');
     expect(nb('近9000张、600余张', 'zh')).toBe('近9000\u2060张、600\u2060余\u2060张');
     expect(nb('小米17 Pro Max 和 17 Ultra，A1 mini', 'zh')).toBe('小米17\u00a0Pro\u00a0Max 和 17\u00a0Ultra，A1\u00a0mini');
-    expect(nb('PD 3.0, USD 549.99, FCC ID 2A6J8-PF003D, 2AWWH-CINSAAHA, T-Mobile', 'en')).toBe('PD\u00a03.0, USD\u00a0549.99, FCC ID\u00a02A6J8\u2011PF003D, 2AWWH\u2011CINSAAHA, T\u2011Mobile');
+    expect(nb('PD 3.0, USD 549.99, FCC ID 2A6J8-PF003D, 2AWWH-CINSAAHA, T-Mobile', 'en')).toBe('PD\u00a03.0, USD\u00a0549.99, FCC\u00a0ID 2A6J8\u2011PF003D, 2AWWH\u2011CINSAAHA, T\u2011Mobile');
     // A number is never tied to an ordinary word, so a date or a version never pulls the next word along.
     expect(nb('24 de noviembre de 2026 indican el mismo firmware', 'es')).toBe('24\u00a0de\u00a0noviembre\u00a0de\u00a02026 indican el mismo firmware');
     expect(nb('September 2026 warranty, 11.6.602.4004 warns, Osmo 360 utilise', 'fr')).toBe('September\u00a02026 warranty, 11.6.602.4004 warns, Osmo\u00a0360 utilise');
@@ -739,7 +739,7 @@ describe('natural queries in 4 languages', () => {
     return [s, flags];
   };
   it(`${QUERIES.queries.length} reviewed queries keep their outcome`, () => {
-    expect(QUERIES.queries.length).toBeGreaterThanOrEqual(300);
+    expect(QUERIES.queries.length).toBeGreaterThanOrEqual(600);
     for (const [l, q, s, f] of QUERIES.queries) expect(shown(q), `${l}: ${q}`).toEqual([s, f]);
   });
   it('appliance questions go to the voltage link, never to the phone page', () => {
@@ -759,6 +759,43 @@ describe('natural queries in 4 languages', () => {
   it('"volte" is a phone word, not a voltage word', () => {
     expect(shown('volte chinese phone at&t')).toEqual(['cn-phone-us', 'phone']);
   });
+  it('zh purchase phrasing and 一样吗 are filler', () => {
+    for (const q of ['国内买的pocket4', '国内买的 pocket 4 美国能用吗', '从国内带回来的pocket4', '带回来的pocket 4', '回国买的pocket4', '淘宝买的pocket4', 'pocket4 国行和美版一样吗', 'pocket4 到底一样不一样'])
+      expect(shown(q), q).toEqual(['dji-pocket-4', '']);
+    expect(shown('从国内带回来的h2d')).toEqual(['bambu-h2d', '']);
+    expect(shown('国行和美版一样吗')).toEqual(['ALL', '']);
+  });
+  it('lamps, air conditioners, hair dryers and kettles go to the voltage link in 4 languages, never to the phone page', () => {
+    for (const q of ['小米台灯 110v', '米家台灯美国能用吗', '小米空调', '格力空调美国', '戴森吹风机国行', '小米电水壶美国能用吗', '电水壶 110v', '热水壶',
+      'xiaomi lamp 110v', 'desk lamp from china', 'air conditioner from china', 'chinese hair dryer in us', 'chinese kettle',
+      'lampe chinoise', 'climatiseur chinois', 'sèche-cheveux chinois 220 v', 'bouilloire chinoise',
+      'lámpara china', 'aire acondicionado chino', 'secador de pelo chino 220 v', 'hervidor chino']) {
+      const o = searchOutcome(q, cards, phone);
+      expect(o.volt, q).toBe(true);
+      expect(o.show, q).not.toContain(phone);
+      expect(o.phone, q).toBe(false);
+      expect(o.request, q).toBe(false);
+    }
+  });
+  it('a charger word keeps a power bank on its own page', () => {
+    expect(shown('充电宝')).toEqual(['power-bank-3c', '']);
+    expect(shown('pocket 4 充电器')).toEqual(['dji-pocket-4', 'volt']);
+  });
+  it('cámara de acción ranks the action cameras, and banco de energía and banque d\'énergie are power banks', () => {
+    expect(shown('cámara de acción')).toEqual(['dji-osmo-action', '']);
+    expect(shown('cámara de acción dji china')).toEqual(['dji-osmo-action', '']);
+    for (const q of ['banco de energía', 'banco de energía chino en avión', "banque d'énergie", "banque d'énergie chinoise en avion", 'power bank'])
+      expect(shown(q), q).toEqual(['power-bank-3c', '']);
+  });
+  it('a model with fcc or a charging word is a full match in every locale', () => {
+    for (const q of ['pocket 4 fcc', 'pocket 4 fcc id', 'pocket 4 charging', 'pocket 4 charge', 'pocket 4 充电', 'pocket 4 recharge', 'pocket 4 recharger', 'pocket 4 carga', 'pocket 4 cargar']) {
+      // "recharger" also holds the voltage word "charger", so it may add the voltage hint, but the Pocket 4 stays a full match.
+      expect(shown(q)[0], q).toBe('dji-pocket-4');
+      expect(searchOutcome(q, cards, phone).near, q).toBe(false);
+    }
+    expect(shown('x5 充电')).toEqual(['insta360-x5', '']);
+    expect(shown('fcc')).toEqual(['ALL', '']);
+  });
 });
 
 import { tieEnd, zhTail } from '../../src/core/i18n';
@@ -769,7 +806,7 @@ describe('line-break rules from the v14 review', () => {
     expect(nbx('189 CNY por 1 año o 2 años', 'es')).toBe('189 CNY por 1 año o 2 años');
   });
   it('keeps a separator at the end of a line in every locale', () => {
-    expect(nbx('Xiaomi Home / écosystème Mijia', 'fr')).toBe('Xiaomi Home / écosystème Mijia');
+    expect(nbx('Xiaomi Home / écosystème Mijia', 'fr')).toBe('Xiaomi Home / écosystème Mijia');
     expect(nbx('官方页面 3 个 · 其他来源 1 个', 'zh')).toContain('个 · 其他');
     expect(evidenceLine({ status: 'works', evidence: { owner: 0, official: 3, media: 1 } }, 'es', '2026-12-08')).toContain(' · ');
     expect(nbx('FCC ID 2A6J8-PF002A - A1', 'en')).toContain(' ‑ A1');
@@ -781,10 +818,40 @@ describe('line-break rules from the v14 review', () => {
   });
   it('the end of a paragraph, a step or a quote moves down as one unit', () => {
     expect(tieEnd('Contact DJI Support first.', 'en')).toBe('Contact DJI Support first.');
-    expect(tieEnd('new messages automatically.', 'en')).toBe('new messages automatically.');
-    expect(tieEnd('which disabled my call-functionality', 'en')).toBe('which disabled my call‑functionality');
+    expect(tieEnd('new messages automatically.', 'en')).toBe('new messages automatically.');
+    expect(tieEnd('which disabled my call-functionality', 'en')).toBe('which disabled my call\u2011functionality');
+    // A tail longer than TIE_MAX is left to text-wrap and the page's own line check, so it never pushes a word up alone.
+    expect(tieEnd('Equipment on the list cannot receive new FCC equipment authorizations.', 'en')).not.toMatch(/\u00a0/);
     expect(zhTail('可能是产品还没收录，或者链接写错了。')).toBe('可能是产品还没收录，或者链⁠接⁠写⁠错⁠了。');
     expect(zhTail('依据是国际版的 FCC 授权。')).toBe('依据是国际版的 FCC 授⁠权。');
     expect(zhWords('最近一次是哪天。查不到就写没查到', 'zh')).not.toMatch(/最近​一次|哪​天|查​不到/);
+  });});
+
+import { zhGlue, TIE_MAX } from '../../src/core/i18n';
+describe('line-break rules from the v15 review', () => {
+  it('FCC ID stays together and ID is never read as a model code', () => {
+    expect(nbx('Look up FCC ID 2A6J8-PF002A first', 'en')).toContain('FCC\u00a0ID');
+    expect(nbx('Look up FCC ID 2A6J8-PF002A first', 'en')).not.toContain('ID\u00a02A6J8');
+  });
+  it('an ellipsis stays with the word before it', () => {
+    expect(nbx('the README says … and more', 'en')).toContain('says\u00a0…');
+    expect(nbx('le texte dit [...] ensuite', 'fr')).not.toMatch(/^ \[/);
+  });
+  it('short compounds keep a no-break hyphen, a language tag does not', () => {
+    expect(nbx('a push-button here', 'en')).toContain('push\u2011button');
+    expect(nbx('zh-CN', 'en')).toBe('zh-CN');
+    expect(nbx('a very-longcompoundword here', 'en')).not.toContain('\u2011');
+  });
+  it('zh brand and topic words are glued, and a slash between Han characters breaks only after it', () => {
+    expect(zhGlue('大疆充电宝保修')).toBe('大\u2060疆充\u2060电\u2060宝保\u2060修');
+    expect(nbx('国行/美版', 'zh')).toBe('国行/\u2060美版');
+  });
+  it('a number before "de" stays with it in es and fr', () => {
+    expect(nbx('el 14 de marzo', 'es')).toContain('14\u00a0de');
+    expect(nbx('plus de 3 de ces', 'fr')).toContain('3\u00a0de');
+  });
+  it('a tied ending is never longer than TIE_MAX', () => {
+    expect(TIE_MAX).toBe(14);
+    expect(noOrphan('one two three four five six seven', 40)).not.toMatch(/\u00a0\S{15,}$/);
   });
 });
