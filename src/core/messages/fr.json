@@ -42,7 +42,7 @@
     "title": "Comment lire les étiquettes. Aucune ne dit simplement « fonctionne » : chaque point indique son nombre de sources et une date.",
     "works": "Fonctionne : avec le nombre de sources et la date la plus récente",
     "works_with_steps": "Contournement : fonctionne en suivant des étapes",
-    "mixed": "Partagé : les retours se contredisent",
+    "mixed": "Avis partagés : les retours se contredisent",
     "no": "Non : les preuves indiquent que ça ne marche pas",
     "unknown": "Pas de données : rien de fiable, nous ne devinons pas"
   },
@@ -50,7 +50,7 @@
     "short": {
       "works": "Fonctionne",
       "works_with_steps": "Contournement",
-      "mixed": "Partagé",
+      "mixed": "Avis partagés",
       "no": "Non",
       "unknown": "Pas de données"
     },
@@ -92,7 +92,7 @@
     "unknown": "pas de données",
     "newest": "Source la plus récente",
     "notSoldUs": "Pas de vente officielle aux États-Unis",
-    "mixed": "partagé"
+    "mixed": "avis partagés"
   },
   "product": {
     "title": "{name} version chinoise aux États-Unis : ça marche ?",
@@ -176,7 +176,7 @@
     "p1": "Chaque point affiche une date : celle de la source la plus récente, ou le jour où nous avons consulté une page non datée. Un point sans aucune source affiche le jour de notre recherche. Sur {n} points, {dated} citent au moins une source datée et {undated} ne reposent que sur des pages sans date, ce que leur étiquette indique. {noneLine} Chaque source est un lien que nous avons ouvert, avec une courte citation. Les sources sont les sites et pages d'assistance des fabricants, la FCC et d'autres pages officielles, les messages de propriétaires sur le forum Bambu Lab et sur uscardforum, des guides GitHub rédigés par des propriétaires et des articles signés, comme ceux d'IT之家 et de PetaPixel.",
     "p2": "Aucun guide d'achat rédigé par une IA. Les premiers résultats pour « Pocket 3 version chinoise aux États-Unis » se contredisent et ne citent rien, donc aucun n'est utilisé.",
     "h2": "Jamais un simple « fonctionne »",
-    "p3": "Un « fonctionne » erroné peut coûter des centaines de dollars. Chaque verdict indique un nombre de sources et la date la plus récente. Les verdicts déduits des caractéristiques officielles, sans test par un propriétaire, sont marqués « Déduit ».",
+    "p3": "Un « fonctionne » erroné peut coûter des centaines de dollars. Chaque verdict indique un nombre de sources et la date la plus récente. {i} verdicts ne reposent sur aucun test de propriétaire et sont marqués « Déduit » : {spec} s'appuient sur les caractéristiques officielles, {global} sur l'autorisation FCC du modèle international et {media} sur des articles de presse. La base de chaque déduction est indiquée sous le point concerné.",
     "h3": "Ce que ce site ne fait pas",
     "p4": "Il ne dit pas si l'on a le droit d'apporter ou d'importer un appareil. Il se limite aux faits et aux liens de la FCC. Les drones sont exclus, car avec des règles américaines comme Remote ID, une erreur coûte plus que de l'argent. Les bandes des téléphones ne sont pas reprises ici : nous renvoyons vers Kimovil.",
     "h4": "Comment les points sont mis à jour",

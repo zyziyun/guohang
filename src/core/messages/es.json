@@ -41,22 +41,22 @@
   "legend": {
     "title": "Cómo leer las etiquetas. Ninguna dice solo “funciona”: cada punto indica su número de fuentes y una fecha.",
     "works": "Funciona: con número de fuentes y fecha más reciente",
-    "works_with_steps": "Con truco: funciona si sigues unos pasos",
-    "mixed": "Dividido: hay reportes en ambos sentidos",
+    "works_with_steps": "Con pasos: funciona si sigues las instrucciones",
+    "mixed": "Opiniones divididas: hay reportes en ambos sentidos",
     "no": "No: la evidencia indica que no funciona",
     "unknown": "Sin datos: no hay nada confiable y no adivinamos"
   },
   "status": {
     "short": {
       "works": "Funciona",
-      "works_with_steps": "Con truco",
-      "mixed": "Dividido",
+      "works_with_steps": "Con pasos",
+      "mixed": "Opiniones divididas",
       "no": "No",
       "unknown": "Sin datos"
     },
     "long": {
       "works": "Funciona",
-      "works_with_steps": "Funciona con un truco",
+      "works_with_steps": "Funciona siguiendo unos pasos",
       "mixed": "Opiniones divididas",
       "no": "Confirmado que no funciona",
       "unknown": "Todavía sin datos confiables",
@@ -87,12 +87,12 @@
   },
   "card": {
     "works": "funciona",
-    "steps": "con truco",
+    "steps": "con pasos",
     "no": "no",
     "unknown": "sin datos",
     "newest": "Fuente más reciente",
     "notSoldUs": "Sin venta oficial en EE. UU.",
-    "mixed": "dividido"
+    "mixed": "opiniones divididas"
   },
   "product": {
     "title": "{name} versión china en EE. UU.: ¿funciona?",
@@ -127,8 +127,8 @@
       "global_unit": "Deducido de la autorización FCC del modelo internacional. Las unidades chinas no tienen registro propio en la FCC, y ninguna página oficial dice que la radio sea idéntica."
     },
     "contextSrc": "contexto, no se cuenta",
-    "metaDesc": "{name} versión china en EE. UU., revisado punto por punto. Funciona: {w}. Con truco u opiniones divididas: {s}. No: {x}. Sin datos: {u}.",
-    "metaDescTopic": "{name}, revisado punto por punto. Funciona: {w}. Con truco u opiniones divididas: {s}. No: {x}. Sin datos: {u}."
+    "metaDesc": "{name} versión china en EE. UU., revisado punto por punto. Funciona: {w}. Con pasos u opiniones divididas: {s}. No: {x}. Sin datos: {u}.",
+    "metaDescTopic": "{name}, revisado punto por punto. Funciona: {w}. Con pasos u opiniones divididas: {s}. No: {x}. Sin datos: {u}."
   },
   "report": {
     "title": "¿Tienes uno?",
@@ -137,7 +137,7 @@
     "row": "Qué punto",
     "result": "Resultado",
     "rWorks": "Funciona",
-    "rWorkaround": "Funciona con un truco",
+    "rWorkaround": "Funciona siguiendo unos pasos",
     "rNo": "No funciona",
     "date": "Fecha de la prueba",
     "version": "Versión del firmware o de la app",
@@ -176,7 +176,7 @@
     "p1": "Cada punto muestra una fecha: la de la fuente más reciente, o el día en que revisamos una página sin fecha. Un punto sin ninguna fuente muestra el día de nuestra búsqueda. De {n} puntos, {dated} citan al menos una fuente con fecha y {undated} se apoyan solo en páginas sin fecha, y su etiqueta lo indica. {noneLine} Cada fuente es un enlace que abrimos, con una cita breve. Las fuentes son sitios y páginas de soporte de los fabricantes, la FCC y otras páginas oficiales, publicaciones de dueños en el foro de Bambu Lab y en uscardforum, guías en GitHub escritas por dueños y notas firmadas de medios como IT之家 y PetaPixel.",
     "p2": "Nada de guías de compra escritas por IA. Los primeros resultados de “Pocket 3 versión china en EE. UU.” se contradicen y no citan nada, así que no usamos ninguno.",
     "h2": "Nunca un “funciona” a secas",
-    "p3": "Un “funciona” equivocado le puede costar a alguien cientos de dólares. Cada veredicto lleva un número de fuentes y la fecha más reciente. Los veredictos deducidos de especificaciones oficiales, sin prueba de un dueño, se marcan como “Deducido”.",
+    "p3": "Un “funciona” equivocado le puede costar a alguien cientos de dólares. Cada veredicto lleva un número de fuentes y la fecha más reciente. {i} veredictos no tienen prueba de un dueño y se marcan como “Deducido”: {spec} se basan en especificaciones oficiales, {global} en la autorización FCC del modelo internacional y {media} en notas de prensa. La base de cada deducción aparece debajo del punto.",
     "h3": "Lo que este sitio no hace",
     "p4": "No dice si está permitido traer o importar un dispositivo. Solo muestra hechos y enlaces de la FCC. Los drones quedan fuera, porque con reglas de EE. UU. como Remote ID un error cuesta más que dinero. No repetimos las bandas de los teléfonos; enlazamos a Kimovil.",
     "h4": "Cómo se actualizan los puntos",

@@ -20,6 +20,10 @@ const undated = rows.filter((r) => !r.last_date && r.checked).length;
 const none = rows.length - dated - undated;
 const unknown = rows.filter((r) => r.status === 'unknown').length;
 const p1 = nb(fmt(A.p1, { n: rows.length, dated, undated, noneLine: fmt(plural(A as unknown as Record<string, string>, 'none', none, lang), { none, u: unknown }) }), lang);
+// The inferred line counts each basis from the data, so it says what the verdicts really rest on.
+const inf = rows.filter((r) => r.inferred);
+const basis = (b: string) => inf.filter((r) => r.inferred_basis === b).length;
+const p3 = nb(fmt(A.p3, { i: inf.length, spec: basis('spec'), global: basis('global_unit'), media: basis('media') }), lang);
 const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: unknown };
 ---
 <Base lang={lang} title={`${A.title} | ${s.siteName}`} description={desc} path="/about/" current="about" jsonLd={ld}>
@@ -28,7 +32,7 @@ const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) =
     <p>{nb(fmt(A.intro, vars), lang)}</p>
     <div class="cols"><div>
       <h2>{zhWords(A.h1, lang)}</h2><p>{p1}</p><p>{A.p2}</p>
-      <h2>{zhWords(A.h2, lang)}</h2><p>{A.p3}</p>
+      <h2>{zhWords(A.h2, lang)}</h2><p>{p3}</p>
     </div><div>
       <h2>{zhWords(A.h3, lang)}</h2><p>{A.p4}</p>
       <h2>{zhWords(A.h4, lang)}</h2><p>{fmt(A.p5, { d: fmtDate(SITE.lastReviewed, lang) })}</p>
