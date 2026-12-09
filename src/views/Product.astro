@@ -35,6 +35,8 @@ const groups = s.groups as Record<string, string>;
 const R = s.report;
 // Titles and quotes stay verbatim; only their spaces become no-break where a date or unit would split.
 const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
+// A quote that ends on a word keeps its last two words together; one that ends on a date is left as is, the date is already whole.
+const tieQuote = (q: string) => (/\p{L}[^\s\u00a0]*$/u.test(q) ? noOrphan(q, 20) : q);
 // The list label counts cited sources and background links apart, the same way the evidence line and the site counts do.
 const srcSummary = (r: (typeof p.rows)[number]) => {
   const own = counted(r).length, bg = r.sources.length - own;
@@ -89,7 +91,7 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
               <ol class="srclist">{r.sources.map((x) => (
                 <li><a href={x.url} rel="nofollow noopener" lang={srcLang(x.title) === 'zh' && lang !== 'zh' ? 'zh-CN' : undefined}><Nw text={zhWords(nb(x.title, srcLang(x.title)), srcLang(x.title))} /></a>
                   <span class="m">{nb(x.publisher, lang)} · <Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && ` · ${P.notFetched}`}{x.context && ` · ${P.contextSrc}`}</span>
-                  {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={noOrphan(nb(x.quote, srcLang(x.quote)), 20)} /></q>}</li>
+                  {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={tieQuote(nb(x.quote, srcLang(x.quote)))} /></q>}</li>
               ))}</ol>
             </details>
           )}
