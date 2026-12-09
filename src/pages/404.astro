@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { m, LOCALES } from '../core/i18n';
+import { m, LOCALES, noOrphan, zhWords } from '../core/i18n';
 const order = ['en', ...LOCALES.filter((l) => l !== 'en')] as const;
 const en = m('en').notFound;
 ---
@@ -16,7 +16,7 @@ const en = m('en').notFound;
   <article class="prose nf">
     {order.map((l, i) => {
       const t = m(l).notFound;
-      return <section lang={m(l).meta.htmlLang} data-loc={l}>{i === 0 ? <h1>{t.title}</h1> : <h2>{t.title}</h2>}<p>{t.body}</p><p><a class="cta" href={`/${l}/`}>{t.home}</a></p></section>;
+      return <section lang={m(l).meta.htmlLang} data-loc={l}>{i === 0 ? <h1>{zhWords(noOrphan(t.title), l)}</h1> : <h2>{zhWords(noOrphan(t.title), l)}</h2>}<p>{t.body}</p><p><a class="cta" href={`/${l}/`}>{noOrphan(t.home)}</a></p></section>;
     })}
   </article>
 </Base>

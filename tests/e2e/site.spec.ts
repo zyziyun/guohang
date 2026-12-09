@@ -319,9 +319,10 @@ for (const l of LOCALES) for (const part of [0, 1, 2, 3]) {
   const pages = ALL_PAGES.filter((_, i) => i % 4 === part);
   test(`no sideways scroll, overflow, mid-word breaks, split units, ranges, models, IDs or dates, or one word alone on the last line of a heading, label, badge or button in ${l}, pages ${part + 1} of 4, at ${BREAK_WIDTHS.join(', ')}px`, async ({ page }) => {
     test.setTimeout(300_000);
-    for (const path of pages) {
+    // The shared not-found page, which lists all four languages, is checked once, with the en pages.
+    for (const path of [...pages, ...(l === 'en' && part === 0 ? ['/404.html'] : [])]) {
       await page.setViewportSize({ width: 375, height: 900 });
-      await page.goto(`/${l}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(path === '/404.html' ? path : `/${l}${path}`, { waitUntil: 'domcontentloaded' });
       await page.locator('details.src').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
       for (const w of BREAK_WIDTHS) {
         await page.setViewportSize({ width: w, height: 900 });
