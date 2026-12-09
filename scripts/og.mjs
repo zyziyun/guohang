@@ -10,6 +10,13 @@ const LOCALES = ['zh', 'en', 'fr', 'es'];
 const msg = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(root + `src/core/messages/${l}.json`, 'utf8'))]));
 const nRows = siteCounts(data.products).rows;
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// A chip that wraps never leaves one word alone on its second line: the last two words move down together.
+// French puts a no-break space before ? ! : ;, so the mark never starts a line either.
+const tieLast = (t, max = 18) => {
+  const s = t.replace(/ ([?!:;»])/g, '\u00a0$1');
+  const i = s.lastIndexOf(' ');
+  return i > 0 && s.length - s.lastIndexOf(' ', i - 1) - 1 <= max ? s.slice(0, i) + '\u00a0' + s.slice(i + 1) : s;
+};
 const dot = { works: c('ok'), works_with_steps: c('warn'), mixed: c('warn'), depends: c('dep'), no: c('no'), unknown: c('mute') };
 const glyph = { works: '✓', works_with_steps: '!', mixed: '±', depends: '≈', no: '✕', unknown: '?' };
 const FONTS = { zh: "'PingFang SC','Noto Sans SC',sans-serif", other: "system-ui,-apple-system,'Helvetica Neue',sans-serif" };
@@ -26,12 +33,24 @@ h1.site{display:block;font-size:56px}
 .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-top:auto}
 .r{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;background:${c('bg')};border-radius:16px;padding:10px 14px;min-width:0}
 .r span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.rows.wrap .r span.t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:21px;line-height:1.2}
+.rows.wrap .r span.t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:21px;line-height:1.2;text-wrap:balance}
 .rows.wrap .r{padding:8px 14px}
 .i{width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
 .p{white-space:nowrap;border-radius:999px;padding:10px 22px;background:${c('bg')};color:${c('mute')};font-size:26px;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto}
 </style></head><body><div class="c">${inner}</div></body></html>`;
+// Every chip and title on a card is checked for a last line that holds one word alone, or one or two Chinese characters.
+const lone = [];
+const loneWords = () => [...document.querySelectorAll('h1, .r span.t, .p')].flatMap((e) => {
+  const r = document.createRange(); const tops = new Map();
+  const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) { const n = tw.currentNode; for (let i = 0; i < n.data.length; i++) { r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getClientRects()[0]; if (b) { const t = Math.round(b.top); tops.set(t, (tops.get(t) || '') + n.data[i]); } } }
+  const lines = [...tops.keys()].sort((a, b) => a - b).map((t) => tops.get(t).trim());
+  if (lines.length < 2) return [];
+  const last = lines.at(-1);
+  const han = last.replace(/[^一-鿿]/g, '');
+  return (han ? han.length <= 2 && !/[A-Za-z0-9]/.test(last) : !/[\s\u00a0]/.test(last)) ? [`"${last}" in "${e.textContent}"`] : [];
+});
 const b = await chromium.launch();
 const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 const siteCard = (l) => {
@@ -46,17 +65,19 @@ for (const l of LOCALES) {
   const M = msg[l];
   ff = l === 'zh' ? FONTS.zh : FONTS.other;
   await pg.setContent(siteCard(l));
+  for (const w of await pg.evaluate(loneWords)) lone.push(`${l} site card: ${w}`);
   await pg.screenshot({ path: `${root}public/og/${l}.png` });
   mkdirSync(`${root}public/og/${l}`, { recursive: true });
   for (const p of data.products) {
     const t = p.i18n?.[l];
     const label = (r) => ((l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : t?.rows?.[r.key]?.label) ?? M.rows[r.key] ?? r.key).replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
     const name = l === 'zh' ? p.name_zh : t?.name ?? p.name_en;
-    const rows = p.rows.map((r) => `<div class="r"><span class="i" style="background:${dot[r.status]}">${glyph[r.status]}</span><span class="t">${esc(label(r))}</span></div>`).join('');
+    const rows = p.rows.map((r) => `<div class="r"><span class="i" style="background:${dot[r.status]}">${glyph[r.status]}</span><span class="t">${esc(l === 'zh' ? label(r) : tieLast(label(r)))}</span></div>`).join('');
     // Labels over 30 characters wrap to two lines instead of ending in an ellipsis.
     // Topic pages such as power banks on flights are not "a China-market unit", so they show their category instead.
     const sub = ['phone', 'powerbank', 'xiaomi'].includes(p.group) ? M.groups[p.group] : M.og.sub;
-    await pg.setContent(shell(`<div class="k one">${esc(M.siteName)} · ${esc(M.og.sources)}</div><h1 class="${name.length > 28 ? 'long' : ''}">${esc(name)}</h1><div class="en">${esc(sub)}</div><div class="rows${p.rows.some((r) => label(r).length > 30) ? ' wrap' : ''}" style="${p.rows.some((r) => label(r).length > 16) ? 'grid-template-columns:repeat(2,1fr)' : ''}">${rows}</div>`));
+    await pg.setContent(shell(`<div class="k one">${esc(M.siteName)} · ${esc(M.og.sources)}</div><h1 class="${name.length > 28 ? 'long' : ''}">${esc(l === 'zh' ? name : tieLast(name.replace(/États-Unis/g, 'États\u2011Unis'), 24))}</h1><div class="en">${esc(sub)}</div><div class="rows${p.rows.some((r) => label(r).length > 30) ? ' wrap' : ''}" style="${p.rows.some((r) => label(r).length > 16) ? 'grid-template-columns:repeat(2,1fr)' : ''}">${rows}</div>`));
+    for (const w of await pg.evaluate(loneWords)) lone.push(`${l}/${p.slug}: ${w}`);
     await pg.screenshot({ path: `${root}public/og/${l}/${p.slug}.png` });
   }
 }
@@ -76,4 +97,5 @@ head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
 head.writeUInt8(32, 6); head.writeUInt8(32, 7); head.writeUInt8(0, 8); head.writeUInt8(0, 9);
 head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
 writeFileSync(root + 'public/favicon.ico', Buffer.concat([head, png]));
+if (lone.length) { console.error(`og: a line holds one word alone on ${lone.length} cards\n${lone.join('\n')}`); process.exitCode = 1; }
 console.log(`og: ${LOCALES.length + 1} site cards + ${data.products.length * LOCALES.length} product cards, icons written`);
