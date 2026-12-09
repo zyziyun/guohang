@@ -1,6 +1,6 @@
-// Weekly freshness check. Reports policy rows whose newest dated source is older than
-// MAX_DAYS and source links that no longer resolve. Writes a markdown report to stdout
-// and exits 1 when anything needs a human, so CI can open an issue.
+// Weekly freshness check. Reports policy rows whose newest dated source is older than MAX_DAYS, links that are
+// gone (404 or 410), server errors, and links this runner could not reach, each in its own list.
+// Writes a markdown report to stdout and exits 1 when a row is stale or a link is dead, so CI can open an issue.
 import { readFileSync } from 'node:fs';
 
 // Same threshold and spec rows as the 需复查 badge on the site.
@@ -23,22 +23,60 @@ for (const p of products) {
   }
 }
 
-const broken = [];
+// Dead means the server answered that the page is gone: HTTP 404 or 410. A network error is not proof of that,
+// so it is retried with backoff and then reported apart as unreachable: DNS, connect, reset or timeout.
+const dead = [];
+const serverErr = [];
+const unreachable = [];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const BACKOFF = [0, 2000, 6000];
+async function probe(url) {
+  let last;
+  for (const wait of BACKOFF) {
+    if (wait) await sleep(wait);
+    try {
+      const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'Mozilla/5.0 guohang-freshness' } });
+      // 401/403/429 usually mean bot blocking, not a dead page.
+      if (res.status === 404 || res.status === 410) return { kind: 'dead', detail: String(res.status) };
+      if (res.status >= 500) { last = { kind: 'server', detail: String(res.status) }; continue; }
+      return { kind: 'ok' };
+    } catch (e) {
+      const code = e.cause?.code || e.cause?.name || e.name;
+      // A host this runner cannot resolve will not resolve on a retry either.
+      if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') return { kind: 'unreachable', detail: `DNS ${code}` };
+      last = { kind: 'unreachable', detail: code };
+    }
+  }
+  return last;
+}
 if (checkLinks) {
   const list = [...urls.entries()];
   for (let i = 0; i < list.length; i += 8) {
     await Promise.all(list.slice(i, i + 8).map(async ([url, where]) => {
-      try {
-        const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'Mozilla/5.0 guohang-freshness' } });
-        // 401/403/429 usually mean bot blocking, not a dead page.
-        if (res.status === 404 || res.status === 410 || res.status >= 500) broken.push(`- ${where}: ${res.status} ${url}`);
-      } catch (e) { broken.push(`- ${where}: ${e.name} ${url}`); }
+      const r = await probe(url);
+      const line = `- ${where}: ${r.detail} ${url}`;
+      if (r.kind === 'dead') dead.push(line);
+      else if (r.kind === 'server') serverErr.push(line);
+      else if (r.kind === 'unreachable') unreachable.push({ line, host: new URL(url).hostname });
     }));
   }
 }
+// A host whose every link is unreachable is listed once, as a host this runner cannot reach, not as dead links.
+const byHost = new Map();
+for (const [url] of urls) { const h = new URL(url).hostname; byHost.set(h, (byHost.get(h) || 0) + 1); }
+const failHosts = new Map();
+for (const u of unreachable) failHosts.set(u.host, (failHosts.get(u.host) || 0) + 1);
+const wholeHosts = [...failHosts].filter(([h, n]) => n === byHost.get(h)).map(([h, n]) => `- ${h}: ${n === 1 ? 'its one link is' : `all ${n} links are`} unreachable from this runner`);
+const looseLinks = unreachable.filter((u) => failHosts.get(u.host) !== byHost.get(u.host)).map((u) => u.line);
 
 const out = [`# Freshness report ${today.toISOString().slice(0, 10)}`, '',
-  `Policy rows older than ${MAX_DAYS} days: ${stale.length}`, ...stale, '',
-  checkLinks ? `Dead or failing links out of ${urls.size}: ${broken.length}` : 'Link check skipped', ...broken, ''];
+  `Policy rows older than ${MAX_DAYS} days: ${stale.length}`, ...stale, ''];
+if (checkLinks) out.push(
+  `Links checked: ${urls.size}. Network errors were retried ${BACKOFF.length - 1} times with backoff.`, '',
+  `Dead links, HTTP 404 or 410: ${dead.length}`, ...dead, '',
+  `Server errors after retries, HTTP 5xx: ${serverErr.length}`, ...serverErr, '',
+  `Unreachable from this runner, not counted as dead: ${unreachable.length}`, ...wholeHosts, ...looseLinks, '');
+else out.push('Link check skipped', '');
 console.log(out.join('\n'));
-process.exit(stale.length || broken.length ? 1 : 0);
+// Only what needs a human fails the run: a stale policy row or a page that is gone.
+process.exit(stale.length || dead.length ? 1 : 0);
