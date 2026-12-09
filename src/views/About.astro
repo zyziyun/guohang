@@ -1,30 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import Legend from '../components/Legend.astro';
-import { products } from '../core/evidence';
+import { SITE_COUNTS as C } from '../core/evidence';
 import { m, fmt, plural, nb, fmtDate, localePath, zhWords, type Locale } from '../core/i18n';
 import { SITE, REPORT } from '../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
 const A = s.about;
-const rows = products.flatMap((p) => p.rows);
 const desc = fmt(A.desc, { d: fmtDate(SITE.lastReviewed, lang) });
 const ld = [{
   '@context': 'https://schema.org', '@type': 'AboutPage', name: A.title, description: desc, inLanguage: s.meta.htmlLang,
   dateModified: SITE.lastReviewed, url: new URL(localePath(lang, '/about/'), SITE.url).toString(),
   isPartOf: { '@type': 'WebSite', name: s.siteName, url: new URL(localePath(lang, '/'), SITE.url).toString() },
 }];
-// The counts in the method text come from the data, so they cannot drift from it.
-const dated = rows.filter((r) => r.last_date).length;
-const undated = rows.filter((r) => !r.last_date && r.checked).length;
-const none = rows.length - dated - undated;
-const unknown = rows.filter((r) => r.status === 'unknown').length;
-const p1 = nb(fmt(A.p1, { n: rows.length, dated, undated, noneLine: fmt(plural(A as unknown as Record<string, string>, 'none', none, lang), { none, u: unknown }) }), lang);
-// The inferred line counts each basis from the data, so it says what the verdicts really rest on.
-const inf = rows.filter((r) => r.inferred);
-const basis = (b: string) => inf.filter((r) => r.inferred_basis === b).length;
-const p3 = nb(fmt(A.p3, { i: inf.length, spec: basis('spec'), global: basis('global_unit'), media: basis('media') }), lang);
-const vars = { p: products.length, n: rows.length, s: new Set(rows.flatMap((r) => r.sources.map((x) => x.url))).size, u: unknown };
+// The counts in the method text come from core, with the same definition as the home stats and the OG cards.
+const p1 = nb(fmt(A.p1, { n: C.rows, dated: C.dated, undated: C.undated, noneLine: fmt(plural(A as unknown as Record<string, string>, 'none', C.none, lang), { none: C.none, u: C.unknown }) }), lang);
+const p3 = nb(fmt(A.p3, { i: C.inferred, spec: C.spec, global: C.global, media: C.media }), lang);
+const vars = { p: C.products, n: C.rows, s: C.sources, u: C.unknown };
 ---
 <Base lang={lang} title={`${A.title} | ${s.siteName}`} description={desc} path="/about/" current="about" jsonLd={ld}>
   <article class="prose">

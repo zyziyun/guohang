@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { counted } from '../src/core/counts.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rdir = join(root, 'research');
@@ -13,7 +14,7 @@ export const PRODUCT_ORDER = [
   ['insta360-x5', 'insta360'], ['xiaomi-home', 'xiaomi'], ['cn-phone-us', 'phone'], ['power-bank-3c', 'powerbank'],
 ];
 export const DEVICE_ROWS = ['account', 'app', 'firmware', 'power', 'radio', 'warranty'];
-export const STATUSES = ['works', 'works_with_steps', 'mixed', 'no', 'unknown'];
+export const STATUSES = ['works', 'works_with_steps', 'mixed', 'depends', 'no', 'unknown'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const BANNED = /alibaba\.com|reboot-hub|hardreset\.info/i;
 
@@ -117,7 +118,9 @@ export function build() {
     if (!m) { errors.push(`${slug}: no meta`); return null; }
     const rows = cells.filter((c) => c.product === slug).map((c) => {
       const sources = dedupeSources((c.sources || []).map(normalizeSource));
-      const dated = sources.map((x) => x.date).filter(Boolean).sort();
+      // Dates come from counted sources only, so a background link never sets a row's date.
+      const own = counted({ sources });
+      const dated = own.map((x) => x.date).filter(Boolean).sort();
       return {
       key: c.row,
       label_zh: c.row_label_zh ?? null,
@@ -128,7 +131,7 @@ export function build() {
       status: c.status,
       evidence: evidence(sources),
       last_date: dated.at(-1) ?? null,
-      checked: sources.some((x) => x.accessed) ? ACCESS_DATE : null,
+      checked: own.some((x) => x.accessed) ? ACCESS_DATE : null,
       inferred: !!c.inferred, inferred_basis: c.inferred ? c.inferred_basis : null,
       summary_zh: c.summary_zh, summary_en: c.summary_en,
       steps_zh: c.steps_zh ?? '', steps_en: c.steps_en ?? '',
@@ -152,7 +155,7 @@ export function build() {
       }
       i18n[l] = { name: t.name || m.name_en, tldr: t.tldr, rows: t.rows };
     }
-    const dates = rows.flatMap((r) => r.sources.map((s) => s.date)).filter(Boolean).sort();
+    const dates = rows.flatMap((r) => counted(r).map((s) => s.date)).filter(Boolean).sort();
     return {
       slug, group, brand: m.brand, name_zh: m.name_zh, name_en: m.name_en,
       launch_date: m.launch_date ?? null,

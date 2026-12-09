@@ -9,8 +9,9 @@ const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'research');
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function isSourced(cell) {
+  // A background source, flagged context, is shown on the page but backs nothing, so it does not make a cell sourced.
   return (cell.sources || []).some(
-    (s) => s.url && /^https?:\/\//.test(s.url) && DATE.test(s.date || '') && s.fetched !== false,
+    (s) => !s.context && s.url && /^https?:\/\//.test(s.url) && DATE.test(s.date || '') && s.fetched !== false,
   );
 }
 

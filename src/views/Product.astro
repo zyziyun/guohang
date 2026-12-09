@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getProduct, products, verdictLabel, verdictShown, dateLine, saysInferred, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
+import { getProduct, products, counted, verdictLabel, verdictShown, dateLine, saysInferred, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
 import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
@@ -35,6 +35,12 @@ const groups = s.groups as Record<string, string>;
 const R = s.report;
 // Titles and quotes stay verbatim; only their spaces become no-break where a date or unit would split.
 const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
+// The list label counts cited sources and background links apart, the same way the evidence line and the site counts do.
+const srcSummary = (r: (typeof p.rows)[number]) => {
+  const own = counted(r).length, bg = r.sources.length - own;
+  const part = (k: string, n: number) => fmt(plural(P as Record<string, string>, k, n, lang), { n });
+  return [own && part('sources', own), bg && part('background', bg)].filter(Boolean).join(' · ');
+};
 ---
 <Base lang={lang} title={productTitle(p, lang)} description={desc} path={`/p/${slug}/`} jsonLd={ld} ogImage={`/og/${lang}/${slug}.png`}>
   <p class="crumb"><a href={localePath(lang, '/')}>← {P.back}</a> · {groups[p.group]}</p>
@@ -79,7 +85,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
           {r.inferred && r.inferred_basis && <p class="inf-note">{(P.inferredNotes as Record<string, string>)[r.inferred_basis]}</p>}
           {tx.steps && <details class="steps-d" open><summary>{P.steps}</summary><div class="steps"><Nw text={tx.steps} /></div></details>}
           {r.sources.length > 0 && (
-            <details class="src"><summary>{fmt(plural(P as Record<string, string>, 'sources', r.sources.length, lang), { n: r.sources.length })}</summary>
+            <details class="src"><summary>{srcSummary(r)}</summary>
               <ol class="srclist">{r.sources.map((x) => (
                 <li><a href={x.url} rel="nofollow noopener" lang={srcLang(x.title) === 'zh' && lang !== 'zh' ? 'zh-CN' : undefined}><Nw text={zhWords(nb(x.title, srcLang(x.title)), srcLang(x.title))} /></a>
                   <span class="m">{nb(x.publisher, lang)} · <Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && ` · ${P.notFetched}`}{x.context && ` · ${P.contextSrc}`}</span>

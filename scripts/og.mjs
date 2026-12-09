@@ -1,16 +1,17 @@
 // Renders public/og.png, public/og/<lang>.png, one public/og/<lang>/<slug>.png per product and locale, favicon.ico source PNGs and apple-touch-icon.
 import { chromium } from '@playwright/test';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { siteCounts } from '../src/core/counts.js';
 const root = new URL('..', import.meta.url).pathname;
 const tokens = JSON.parse(readFileSync(root + 'src/core/tokens.json', 'utf8')).color;
 const c = (k) => tokens[k].hex;
 const data = JSON.parse(readFileSync(root + 'src/core/products.json', 'utf8'));
 const LOCALES = ['zh', 'en', 'fr', 'es'];
 const msg = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(root + `src/core/messages/${l}.json`, 'utf8'))]));
-const nRows = data.products.reduce((k, p) => k + p.rows.length, 0);
+const nRows = siteCounts(data.products).rows;
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const dot = { works: c('ok'), works_with_steps: c('warn'), mixed: c('warn'), no: c('no'), unknown: c('mute') };
-const glyph = { works: '✓', works_with_steps: '!', mixed: '±', no: '✕', unknown: '?' };
+const dot = { works: c('ok'), works_with_steps: c('warn'), mixed: c('warn'), depends: c('dep'), no: c('no'), unknown: c('mute') };
+const glyph = { works: '✓', works_with_steps: '!', mixed: '±', depends: '≈', no: '✕', unknown: '?' };
 const FONTS = { zh: "'PingFang SC','Noto Sans SC',sans-serif", other: "system-ui,-apple-system,'Helvetica Neue',sans-serif" };
 let ff = FONTS.zh;
 const shell = (inner) => `<!doctype html><html><head><meta charset="utf-8"><style>:root{--ff:${ff}}

@@ -5,8 +5,8 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { LOCALES, m, fmt, plain } from '../core/i18n';
 import { SITE } from '../config/site';
-import { products } from '../core/evidence';
-const desc = plain(fmt(m('en').home.desc, { p: products.length, n: products.reduce((k, p) => k + p.rows.length, 0) }));
+import { SITE_COUNTS as C } from '../core/evidence';
+const desc = plain(fmt(m('en').home.desc, { p: C.products, n: C.rows }));
 ---
 <!doctype html>
 <html lang="en">

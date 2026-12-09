@@ -4,17 +4,15 @@ import ProductCard from '../components/ProductCard.astro';
 import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import Legend from '../components/Legend.astro';
-import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, nbName, shortName } from '../core/evidence';
+import { products, GROUP_ORDER, getProduct, rowLabel, shortLabel, evidenceLine, productPath, pName, nbName, shortName, SITE_COUNTS as C } from '../core/evidence';
 import { REPORT, SITE } from '../config/site';
 import { m, fmt, localePath, fmtDate, nb, zhWords, noOrphan, type Locale } from '../core/i18n';
 const { lang } = Astro.props as { lang: Locale };
 const s = m(lang);
 const groups = s.groups as Record<string, string>;
 const lead = getProduct('dji-pocket-4')!;
-const allRows = products.flatMap((p) => p.rows);
-const nSrc = new Set(allRows.flatMap((r) => r.sources.map((x) => x.url))).size;
 const quick = ['dji-pocket-4', 'bambu-p1s', 'insta360-x5', 'xiaomi-home', 'power-bank-3c'].map((x) => getProduct(x)!);
-const counts = { p: products.length, n: allRows.length };
+const counts = { p: C.products, n: C.rows };
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: new URL(`/${lang}/`, SITE.url).toString(), inLanguage: s.meta.htmlLang },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: pName(p, lang), url: new URL(productPath(p.slug, lang), SITE.url).toString() })) },
@@ -36,9 +34,9 @@ const ld = [
       <p class="no-hit" id="nohit"><span class="vo-hint" hidden><a href={localePath(lang, '/voltage/')}>{s.home.noHitVoltage} →</a></span> <span class="nh-msg">{s.home.noHit} <a href={localePath(lang, '/about/')}>{s.nav.method} →</a></span> <span class="dr-hint" hidden>{s.home.noHitDrone} <a href="https://www.faa.gov/uas" rel="noopener">FAA →</a></span> <span class="ph-hint" hidden>{s.home.noHitPhone} <a href="https://www.kimovil.com/en/frequency-checker" rel="noopener">Kimovil →</a></span> <a class="req" href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
       <div class="quick"><span class="lbl">{s.home.popular}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{shortName(q, lang)}</a>)}</div>
       <div class="stats">
-        <div><b>{allRows.length}</b><span>{s.home.statRows}</span></div>
-        <div><b>{nSrc}</b><span>{s.home.statSources}</span></div>
-        <div><b>{allRows.filter((r) => r.status === 'unknown').length}</b><span>{s.home.statUnknown}</span></div>
+        <div><b>{C.rows}</b><span>{s.home.statRows}</span></div>
+        <div><b>{C.sources}</b><span>{s.home.statSources}</span></div>
+        <div><b>{C.unknown}</b><span>{s.home.statUnknown}</span></div>
       </div>
     </div>
     <div class="lead-card">

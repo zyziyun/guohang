@@ -4,8 +4,12 @@ import { m, fmt, plural, localePath, fmtDate, prose, nb, noOrphan, zhWords, plai
 import { reportText, issueUrl } from './report';
 export { reportText, issueUrl, mailUrl, type ReportFields } from './report';
 import RULES from './rules.json';
+import { siteCounts } from './counts.js';
+export { counted } from './counts.js';
+/** Every count the site prints, with one definition of a cited source: background links never count. */
+export const SITE_COUNTS = siteCounts(data.products as unknown as Product[]);
 
-export type Status = 'works' | 'works_with_steps' | 'mixed' | 'no' | 'unknown';
+export type Status = 'works' | 'works_with_steps' | 'mixed' | 'depends' | 'no' | 'unknown';
 export type Source = { url: string; title: string; publisher: string; type: string; date: string | null; accessed: string | null; fetched: boolean; quote: string; owner_report?: boolean; context?: boolean };
 export type Evidence = { owner: number; official: number; media: number };
 export type Row = {
@@ -169,7 +173,7 @@ export function needsRecheck(r: Pick<Row, 'key' | 'status' | 'last_date'>, today
 export const shortLabel = (s: Status, l: Locale) => m(l).status.short[s];
 
 export function tally(p: Product) {
-  const t: Record<Status, number> = { works: 0, works_with_steps: 0, mixed: 0, no: 0, unknown: 0 };
+  const t: Record<Status, number> = { works: 0, works_with_steps: 0, mixed: 0, depends: 0, no: 0, unknown: 0 };
   for (const r of p.rows) t[r.status]++;
   return t;
 }
