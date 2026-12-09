@@ -96,13 +96,19 @@ export function nb(text: string, l: Locale): string {
     // A unit of two or more characters, such as 美元 or 赫兹, never breaks inside.
     t = t.replace(new RegExp(`(\\d[\\u00a0\\u2060])(${ZH_UNIT})`, 'g'), (_, d, u) => d + [...u].join('\u2060'));
     t = t.replace(/(年|月)( ?)(?=\d)/g, (_, w, sp) => w + (sp ? '\u00a0' : '\u2060'));
+    // A date and the one short verb after it stay on one line: "2026-12-08 查看" never leaves 查看 alone.
+    t = t.replace(/(\d{4}-\d{2}-\d{2}|\{d\}) (?=[一-鿿]{1,2}$)/g, '$1\u00a0');
+    // "最近一次 2026-09-03" keeps its date with the word before it, so the date never sits alone.
+    t = t.replace(/([一-鿿]) (?=(?:\d{4}-\d{2}-\d{2}|\{d\})$)/g, '$1\u00a0');
     return t;
   }
   t = t.replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
   t = t.replace(RE_DAY_MONTH, tieSpaces).replace(RE_MONTH_YEAR, tieSpaces);
   // A count, or a count placeholder such as {n}, stays with its noun.
   t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${COUNT})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
-  if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f');
+  if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f')
+    // An inverted verb keeps its pronoun: "s'applique-t-il" and "vérifient-ils" never break at a hyphen.
+    .replace(/(\p{L})-(?:t-)?(?=(?:il|elle|on|ils|elles|je|tu|nous|vous)(?![\p{L}]))/gu, (all) => all.replace(/-/g, '\u2011'));
   return t;
 }
 
@@ -137,6 +143,11 @@ export function zhWords(text: string, l: Locale): string {
     const last = single && (i === segs.length - 1 || !HAN.test(segs[i + 1][0]));
     if (prev !== undefined && HAN.test(prev.slice(-1)) && HAN.test(s[0]) && ((single && prevSingle) || last)) chunks[chunks.length - 1] += s;
     else chunks.push(s);
+  }
+  // A last word of one or two characters, such as 日期 before the final 。, stays with the word before it.
+  const lastHan = chunks.findLastIndex((c) => HAN.test(c));
+  if (lastHan > 0 && chunks[lastHan].length <= 2 && chunks.slice(lastHan + 1).every((c) => !/[一-鿿A-Za-z0-9]/.test(c)) && HAN.test(chunks[lastHan - 1].slice(-1))) {
+    chunks.splice(lastHan - 1, 2, chunks[lastHan - 1] + chunks[lastHan]);
   }
   return chunks.reduce((out, c) => (out && HAN.test(out.slice(-1)) && HAN.test(c[0]) ? out + '\u200b' + c : out + c), '');
 }

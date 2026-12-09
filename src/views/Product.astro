@@ -4,7 +4,7 @@ import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProduct, products, counted, verdictLabel, verdictShown, dateLine, saysInferred, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
-import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, type Locale } from '../core/i18n';
+import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, noOrphan, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
 const hasEmail = !isPlaceholder(REPORT.email);
@@ -38,7 +38,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
 // The list label counts cited sources and background links apart, the same way the evidence line and the site counts do.
 const srcSummary = (r: (typeof p.rows)[number]) => {
   const own = counted(r).length, bg = r.sources.length - own;
-  const part = (k: string, n: number) => fmt(plural(P as Record<string, string>, k, n, lang), { n });
+  const part = (k: string, n: number) => noOrphan(fmt(plural(P as Record<string, string>, k, n, lang), { n }), 22);
   return [own && part('sources', own), bg && part('background', bg)].filter(Boolean).join(' · ');
 };
 ---
@@ -77,7 +77,7 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
           {r.status !== 'unknown' && <span class="long"><Nw text={dateLine(r, lang)} /></span>}
           <span class="ev"><Nw text={evidenceLine(r, lang, SITE.lastReviewed)} /></span>
           {r.inferred && !saysInferred(verdictLabel(r, lang, p), lang) && <span class="tag-inf">{P.inferred}</span>}
-          {needsRecheck(r, SITE.lastReviewed) && <span class="tag-inf tag-re">{P.recheck}</span>}
+          {needsRecheck(r, SITE.lastReviewed) && <span class="tag-inf tag-re">{noOrphan(P.recheck)}</span>}
         </div>
         <div class="evidence">
           <p><Nw text={tx.summary} /></p>
@@ -106,14 +106,14 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
   <section class="report" id="report" aria-labelledby="rep-h">
     <div><h2 id="rep-h">{zhWords(R.title, lang)}</h2><p>{R.body}</p><p class="rp"><small>{R.privacy}</small></p></div>
     <form id="dp" data-base={REPORT.issueUrl} data-email={hasEmail ? REPORT.email : ''} data-slug={p.slug} data-name={name} data-labels={JSON.stringify(Object.fromEntries(Object.entries(R.issue).map(([k, v]) => [k, plain(v)])))} data-future={R.dateFuture}>
-      <label>{R.row}<select name="row">{p.rows.map((r) => <option value={r.key}>{rowLabel(p, r, lang)}</option>)}</select></label>
-      <label>{R.result}<select name="result"><option value="works">{R.rWorks}</option><option value="workaround">{R.rWorkaround}</option><option value="no">{R.rNo}</option></select></label>
-      <label>{R.date}<input name="date" type="date" required /></label>
-      <label>{R.version}<input name="version" placeholder={R.versionPh} /></label>
-      <label class="full">{R.city}<input name="city" autocomplete="address-level1" /></label>
-      <label class="full">{R.notes}<textarea name="notes" required></textarea></label>
-      <label class="full">{R.link}<input name="link" type="url" placeholder="https://" /></label>
-      <div class="full"><button class="cta" type="submit" value="gh">{R.cta}</button>{hasEmail && <button class="cta ghost" type="submit" value="mail">{R.email}</button>}</div>
+      <label>{noOrphan(R.row, 20)}<select name="row">{p.rows.map((r) => <option value={r.key}>{rowLabel(p, r, lang)}</option>)}</select></label>
+      <label>{noOrphan(R.result, 20)}<select name="result"><option value="works">{R.rWorks}</option><option value="workaround">{R.rWorkaround}</option><option value="no">{R.rNo}</option></select></label>
+      <label>{noOrphan(R.date, 20)}<input name="date" type="date" required /></label>
+      <label>{noOrphan(R.version, 20)}<input name="version" placeholder={R.versionPh} /></label>
+      <label class="full">{noOrphan(R.city, 20)}<input name="city" autocomplete="address-level1" /></label>
+      <label class="full">{noOrphan(R.notes, 20)}<textarea name="notes" required></textarea></label>
+      <label class="full">{noOrphan(R.link, 20)}<input name="link" type="url" placeholder="https://" /></label>
+      <div class="full"><button class="cta" type="submit" value="gh">{noOrphan(R.cta)}</button>{hasEmail && <button class="cta ghost" type="submit" value="mail">{noOrphan(R.email)}</button>}</div>
     </form>
     <noscript><a class="cta ghost" href={reportUrl(REPORT.issueUrl, p, lang)}>{R.cta}</a></noscript>
   </section>

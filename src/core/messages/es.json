@@ -178,7 +178,7 @@
     "title": "Método",
     "desc": "Última revisión completa el {d}. Cómo verificamos: fuentes enlazadas y citadas, etiquetas con número de fuentes y fecha, y reportes de lectores.",
     "intro": "{p} productos, {n} puntos, {s} fuentes citadas. {u} puntos todavía no tienen un registro confiable y la página lo indica.",
-    "h1": "Solo fuentes verificables",
+    "h1": "Solo fuentes que puedes rastrear",
     "p1": "Cada punto muestra una fecha: la de la fuente más reciente, o el día en que revisamos una página sin fecha. Un punto sin ninguna fuente muestra el día de nuestra búsqueda. De {n} puntos, {dated} citan al menos una fuente con fecha y {undated} se apoyan solo en páginas sin fecha, y su etiqueta lo indica. {noneLine} Cada fuente es un enlace que abrimos, con una cita breve. Las fuentes son sitios y páginas de soporte de los fabricantes, la FCC y otras páginas oficiales, publicaciones de dueños en el foro de Bambu Lab y en uscardforum, guías en GitHub escritas por dueños y notas firmadas de medios como IT之家 y PetaPixel.",
     "p2": "Nada de guías de compra escritas por IA. Los primeros resultados de “Pocket 3 versión china en EE. UU.” se contradicen y no citan nada, así que no usamos ninguno.",
     "h2": "Nunca un “funciona” a secas",

@@ -4830,7 +4830,7 @@
     {
      "key": "gms",
      "label_zh": "谷歌服务",
-     "label_en": "Google Play services",
+     "label_en": "Google services",
      "status_label_zh": null,
      "status_label_en": null,
      "status": "works_with_steps",
@@ -5843,7 +5843,7 @@
       "intl_flights": {
        "summary": "La note de la CAAC et celles d'Air China et de China Eastern limitent la règle 3C aux vols intérieurs, et aucune page officielle ne l'étend aux vols internationaux. Selon un reportage de CCTV de juillet 2026, les batteries externes achetées à l'étranger qui respectent les limites en Wh passent sur les vols internationaux, mais tout vol intérieur ou toute correspondance intérieure entraîne le contrôle 3C strict.",
        "steps": "Sur un vol international direct, une batterie externe sans 3C qui respecte les limites de Wh et de nombre est acceptée. Si le voyage comporte un tronçon intérieur, emportez un modèle 3C.",
-       "label": "Le 3C s'applique-t-il aux vols internationaux ?"
+       "label": "Les vols internationaux vérifient-ils le 3C ?"
       },
       "cnca_lookup": {
        "summary": "Recherchez le numéro de certificat sur la plateforme CNCA cx.cnca.cn, ou sur la page de recherche de certificats CCC de la CQC par numéro, usine ou nom de produit, et vérifiez si le statut est valide, suspendu ou révoqué. Depuis le 2026-03-01, les batteries externes nouvellement certifiées portent à côté du marquage CCC un QR code de traçabilité qui affiche le numéro et le statut du certificat. cx.cnca.cn a renvoyé une erreur depuis une connexion américaine, et l'application mobile de la CQC n'a pas été vérifiée.",
@@ -5882,7 +5882,7 @@
       "intl_flights": {
        "summary": "El aviso de la CAAC y los avisos de Air China y China Eastern limitan la norma 3C a los vuelos domésticos, y ninguna página oficial la extiende a los vuelos internacionales. Un reporte de CCTV de julio de 2026 dice que las baterías portátiles compradas en el extranjero que cumplen los límites de Wh pasan en vuelos internacionales, pero cualquier tramo doméstico o conexión doméstica pasa por la revisión estricta de 3C.",
        "steps": "En un vuelo internacional directo se acepta una batería portátil sin 3C que cumpla los límites de Wh y de cantidad. Si el viaje tiene algún tramo doméstico, lleva una unidad con 3C.",
-       "label": "¿La norma 3C se aplica a vuelos internacionales?"
+       "label": "¿Los vuelos internacionales revisan el 3C?"
       },
       "cnca_lookup": {
        "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",

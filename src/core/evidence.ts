@@ -110,7 +110,8 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'> & Partial<Pick<
   for (const k of ['owner', 'official', 'media'] as const) {
     const n = r.evidence[k];
     // A no-break space ties the count to its word, so "1 | other source" never splits.
-    if (n) parts.push(nb(fmt(plural(E, k, n, l), { n }), l).replace(/ (\d)/, '\u00a0$1'));
+    // The last two words of each part are tied too, so a line never ends on "sources" alone; lines break at the dots.
+    if (n) parts.push(noOrphan(nb(fmt(plural(E, k, n, l), { n }), l).replace(/ (\d)/, '\u00a0$1'), 22));
   }
   if (!parts.length) return nb(fmt(E.none, { d: fmtDate(checkedOn, l) }), l);
   if (r.status === 'unknown') {

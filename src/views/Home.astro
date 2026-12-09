@@ -34,9 +34,9 @@ const ld = [
       <p class="no-hit" id="nohit"><span class="vo-hint" hidden><a href={localePath(lang, '/voltage/')}>{s.home.noHitVoltage} →</a></span> <span class="nh-msg">{s.home.noHit} <a href={localePath(lang, '/about/')}>{s.nav.method} →</a></span> <span class="dr-hint" hidden>{s.home.noHitDrone} <a href="https://www.faa.gov/uas" rel="noopener">FAA →</a></span> <span class="ph-hint" hidden>{s.home.noHitPhone} <a href="https://www.kimovil.com/en/frequency-checker" rel="noopener">Kimovil →</a></span> <a class="req" href={`${REPORT.issueUrl}?title=${encodeURIComponent('[request] ')}&labels=product-request`} rel="noopener">{s.home.reqProduct} →</a></p>
       <div class="quick"><span class="lbl">{s.home.popular}</span>{quick.map((q) => <a href={productPath(q.slug, lang)}>{shortName(q, lang)}</a>)}</div>
       <div class="stats">
-        <div><b>{C.rows}</b><span>{s.home.statRows}</span></div>
-        <div><b>{C.sources}</b><span>{s.home.statSources}</span></div>
-        <div><b>{C.unknown}</b><span>{s.home.statUnknown}</span></div>
+        <div><b>{C.rows}</b><span>{noOrphan(s.home.statRows)}</span></div>
+        <div><b>{C.sources}</b><span>{noOrphan(s.home.statSources)}</span></div>
+        <div><b>{C.unknown}</b><span>{noOrphan(s.home.statUnknown)}</span></div>
       </div>
     </div>
     <div class="lead-card">

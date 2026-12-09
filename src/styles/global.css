@@ -262,4 +262,6 @@ p,li,.sub{text-wrap:pretty}
 /* Labels wrap in even lines, and never leave one word alone where a tie could not. */
 :is(.legend > span, .verdict .short, .rowcard h3 .lbl, .rowlist .name, .pcard .grp, .pcard b, .tabs a, .vlist b){text-wrap:balance}
 @media(max-width:400px){.rowcard h3{font-size:20px}}
+/* On the narrowest phones the nested hero, lead card and row paddings give the row labels room for two words. */
+@media(max-width:400px){.hero{padding:16px}.lead-card{padding:12px}.rowlist li{padding:10px}}
 .srclist a:lang(zh){word-break:keep-all}

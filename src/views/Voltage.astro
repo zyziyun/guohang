@@ -22,17 +22,17 @@ const ld = [{
     <h1>{zhWords(noOrphan(V.h1), lang)}</h1>
     <p class="sub">{V.intro}</p>
     <div class="cols">
-      <div><h2>{zhWords(V.s1t, lang)}</h2><p>{V.s1}</p><h2>{zhWords(V.s2t, lang)}</h2><p>{V.s2}</p></div>
-      <div><h2>{zhWords(V.s3t, lang)}</h2><p>{V.s3}</p><h2>{zhWords(V.s5t, lang)}</h2><p>{V.s5}</p></div>
+      <div><h2>{zhWords(noOrphan(V.s1t, 18), lang)}</h2><p>{V.s1}</p><h2>{zhWords(noOrphan(V.s2t, 18), lang)}</h2><p>{V.s2}</p></div>
+      <div><h2>{zhWords(noOrphan(V.s3t, 18), lang)}</h2><p>{V.s3}</p><h2>{zhWords(noOrphan(V.s5t, 18), lang)}</h2><p>{V.s5}</p></div>
     </div>
-    <h2>{zhWords(V.s4t, lang)}</h2>
+    <h2>{zhWords(noOrphan(V.s4t, 18), lang)}</h2>
     <p>{V.s4}</p>
     <ul class="vlist">{powerRows.map(({ p, r }) => (
       <li><a href={`${productPath(p.slug, lang)}#power`}><StatusIcon status={r.status} size="sm" /><b>{nbName(p, lang)}</b><span class={`t-${r.status}`}>{r.status === 'unknown' ? shortLabel(r.status, lang) : verdictShown(r, lang, p)}</span>{r.inferred && !saysInferred(verdictLabel(r, lang, p), lang) && <span class="tag-inf">{s.product.inferred}</span>}</a>
         <p class="vmeta">{r.status !== 'unknown' && <span class="long"><Nw text={dateLine(r, lang)} /></span>}<span class="ev"><Nw text={evidenceLine(r, lang, SITE.lastReviewed)} /></span></p>
         <p><Nw text={rowText(p, r, lang).summary} /></p></li>
     ))}</ul>
-    <h2>{zhWords(V.srcTitle, lang)}</h2>
+    <h2>{zhWords(noOrphan(V.srcTitle), lang)}</h2>
     <ul>{SOURCES.map((x) => <li><a href={x.url} rel="noopener">{x.label}</a> · {x.note}</li>)}</ul>
   </article>
 </Base>

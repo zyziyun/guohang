@@ -243,9 +243,9 @@
   "voltage": {
     "title": "Appareils chinois aux États-Unis : 120 V et convertisseurs",
     "desc": "Prises américaines en 120 V 60 Hz, Chine continentale en 220 V 50 Hz. Lire l'étiquette et savoir si un adaptateur suffit ou s'il faut un convertisseur.",
-    "h1": "Tension et prises : lisez d'abord l'étiquette",
+    "h1": "Tension et prises : lisez l'étiquette avant tout",
     "intro": "Aux États-Unis, les prises domestiques fournissent du 120 V à 60 Hz, avec des fiches de type A et B. La Chine continentale est en 220 V à 50 Hz, avec des fiches de type A, C et I. Qu'un appareil fonctionne aux États-Unis dépend de la plage de tension acceptée par son alimentation.",
-    "s1t": "Étape 1 : lisez l'étiquette signalétique",
+    "s1t": "Étape 1 : lisez l'étiquette",
     "s1": "Si l'adaptateur ou l'étiquette de l'appareil indique 100-240V~ 50/60Hz, l'alimentation est universelle et fonctionne aux États-Unis, tout au plus avec un adaptateur de prise. Si elle indique seulement 220V~ ou 220-240V~, ne branchez pas l'appareil sur une prise américaine.",
     "s2t": "Étape 2 : la forme de la fiche",
     "s2": "Une fiche de type A à deux broches plates entre telle quelle dans une prise américaine. La fiche chinoise courante de type I, à trois broches inclinées, n'entre pas et demande un adaptateur. Un adaptateur ne change que la forme, pas la tension : un appareil en 220 V ne fonctionnera toujours pas avec.",

@@ -11,7 +11,7 @@ const keywords = searchKeywords(p);
 <a class="pcard" id={anchor} href={productPath(p.slug, lang)} data-search={keywords} data-near={p.near_aliases.join(' ')}>
   <span class="grp">{noOrphan(groups[p.group])}</span>
   <b>{nbName(p, lang)}</b>
-  {notUs && <span class="flag">{s.card.notSoldUs}</span>}
+  {notUs && <span class="flag">{noOrphan(s.card.notSoldUs)}</span>}
   <div class="counts">
     {/* Only statuses this product actually has, so the line stays short; the strip below shows all six rows. */}
     {c.works > 0 && <span><i class="dot b-works"></i>{s.card.works} {c.works}</span>}

@@ -516,7 +516,7 @@
     "product": "cn-phone-us",
     "row": "gms",
     "row_label_zh": "谷歌服务",
-    "row_label_en": "Google Play services",
+    "row_label_en": "Google services",
     "status": "works_with_steps",
     "confirm_count": 3,
     "last_date": "2026-10-28",

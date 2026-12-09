@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { m, localePath, zhWords, type Locale } from '../core/i18n';
+import { m, localePath, zhWords, noOrphan, type Locale } from '../core/i18n';
 const { lang } = Astro.props as { lang: Locale };
 const t = m(lang).notFound;
 ---
 <Base lang={lang} title={`${t.title} | ${m(lang).siteName}`} description={t.body} path="/" noindex>
-  <article class="prose"><h1>{zhWords(t.title, lang)}</h1><p>{t.body}</p><p><a class="cta" href={localePath(lang, '/')}>{t.home}</a></p></article>
+  <article class="prose"><h1>{zhWords(noOrphan(t.title), lang)}</h1><p>{t.body}</p><p><a class="cta" href={localePath(lang, '/')}>{noOrphan(t.home)}</a></p></article>
 </Base>

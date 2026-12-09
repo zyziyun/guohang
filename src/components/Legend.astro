@@ -5,5 +5,5 @@ const { lang } = Astro.props as { lang: Locale };
 const L = m(lang).legend;
 const keys = ['works', 'works_with_steps', 'mixed', 'depends', 'no', 'unknown'] as const;
 ---
-<div class="legend"><b>{L.title}</b>
+<div class="legend"><b>{noOrphan(L.title)}</b>
 {keys.map((k) => <span><StatusIcon status={k} size="sm" />{noOrphan(L[k], 19)}</span>)}</div>

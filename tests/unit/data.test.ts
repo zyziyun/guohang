@@ -160,7 +160,8 @@ describe('labels', () => {
   });
   it('separates owner reports from official pages', () => {
     const r = { status: 'works' as const, evidence: { owner: 2, official: 1, media: 0 } };
-    expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2\u00a0owner reports · 1\u00a0official page');
+    // Each part keeps its last two words together, so a line breaks only at the dots and never ends on "page" alone.
+    expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2\u00a0owner\u00a0reports · 1\u00a0official\u00a0page');
     // Chinese UI text carries a word break between 官方 and 页面, so keep-all never splits a word.
     expect(evidenceLine(r, 'zh', '2026-12-08')).toContain('官方\u200b页面');
     expect(evidenceLine(r, 'zh', '2026-12-08').replace(/\u200b/g, '')).toBe('用户实测\u00a02\u00a0份 · 官方页面\u00a01\u00a0个');
@@ -224,9 +225,14 @@ describe('i18n core', () => {
     expect(nb('since February 2023, 1320 W', 'en')).toBe('since February\u00a02023, 1320\u00a0W');
     expect(nb('100-240V', 'en')).toBe('100\u2011240V');
     expect(nb('2026 年 2 月和 3月27日', 'zh')).toBe('2026\u00a0年\u00a02\u00a0月和 3\u2060月\u206027\u2060日');
-    expect(prose('FCC 在 2025 年 12 月 22 日发布', 'zh')).toBe('FCC 在 2025-12-22 发布');
+    // A date keeps a short closing verb such as 发布 or 查看 on its line.
+    expect(prose('FCC 在 2025 年 12 月 22 日发布', 'zh')).toBe('FCC 在 2025-12-22\u00a0发布');
     // Message text has already been through nb, and its dates still become ISO.
-    expect(prose(nb('FCC 在 2025 年 12 月 22 日发布', 'zh'), 'zh')).toBe('FCC 在 2025-12-22 发布');
+    expect(prose(nb('FCC 在 2025 年 12 月 22 日发布', 'zh'), 'zh')).toBe('FCC 在 2025-12-22\u00a0发布');
+    expect(nb('来源页面未标日期，{d} 查看', 'zh')).toBe('来源页面未标日期，{d}\u00a0查看');
+    expect(nb('最近一次 {d}', 'zh')).toBe('最近一次\u00a0{d}');
+    expect(nb("Le 3C s'applique-t-il aux vols ?", 'fr')).toBe("Le 3C s'applique\u2011t\u2011il aux vols\u202f?");
+    expect(nb('Les vols vérifient-ils le 3C ?', 'fr')).toContain('vérifient\u2011ils');
   });
   it('ranges, quoted voltages, 美元 and model names never split', () => {
     expect(nb('100-240V~ 50/60Hz 或 220-240V~', 'zh')).toBe('100\u2011240V~ 50/60Hz 或 220\u2011240V~');
@@ -268,7 +274,9 @@ describe('i18n core', () => {
     expect(noOrphan('Does 3C apply to international flights')).toBe('Does 3C apply to international flights');
     expect(noOrphan('Account and cloud')).toBe('Account and\u00a0cloud');
     expect(noOrphan('Bandes cellulaires')).toBe('Bandes cellulaires');
-    expect(zhWords('召回型号与证书失效', 'zh').split('\u200b')).toEqual(['召回', '型号', '与', '证书', '失效']);
+    // A last word of two characters stays with the word before it, so 失效 never sits alone on the last line.
+    expect(zhWords('召回型号与证书失效', 'zh').split('\u200b')).toEqual(['召回', '型号', '与', '证书失效']);
+    expect(zhWords('每一项都写明来源数量和日期。', 'zh').split('\u200b').at(-1)).toBe('和日期。');
     const h = zhWords('国行设备带回美国，哪几项真能用', 'zh');
     expect(h.split('\u200b')).toContain('美国，哪几项');
     expect(h).not.toMatch(/美\u200b国|\u200b[，。？]/);
