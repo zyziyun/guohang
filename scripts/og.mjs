@@ -38,6 +38,8 @@ h1.site{display:block;font-size:56px}
 .i{width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
 .p{white-space:nowrap;border-radius:999px;padding:10px 22px;background:${c('bg')};color:${c('mute')};font-size:26px;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto}
+.inf{flex:none;font-size:18px;font-weight:800;background:${c('warn-bg')};color:${c('warn-strong')};border-radius:999px;padding:3px 10px;margin-left:auto}
+.rows.c2{grid-template-columns:repeat(2,1fr)}
 </style></head><body><div class="c">${inner}</div></body></html>`;
 // Every chip and title on a card is checked for a last line that holds one word alone, or one or two Chinese characters.
 const lone = [];
@@ -51,6 +53,26 @@ const loneWords = () => [...document.querySelectorAll('h1, .r span.t, .p')].flat
   const han = last.replace(/[^一-鿿]/g, '');
   return (han ? han.length <= 2 && !/[A-Za-z0-9]/.test(last) : !/[\s\u00a0]/.test(last)) ? [`"${last}" in "${e.textContent}"`] : [];
 });
+// Text that does not fit: an ellipsis, a line clamp that hides a line, or a box that runs past the card.
+// Widths are measured in the browser, so a Chinese label that is wider than its column counts, whatever its length.
+const clipped = () => {
+  const card = document.querySelector('.c').getBoundingClientRect();
+  return [...document.querySelectorAll('.k, h1, .en, .r, .r span.t, .inf, .p')].flatMap((e) => {
+    const b = e.getBoundingClientRect();
+    // A line clamp hides lines: the box grows when the clamp is lifted. Tall Chinese glyphs alone do not count.
+    let hidden = false;
+    if (getComputedStyle(e).webkitLineClamp !== 'none') {
+      const h = b.height; const st = e.style.cssText;
+      e.style.webkitLineClamp = 'unset'; e.style.display = 'block';
+      hidden = e.getBoundingClientRect().height > h + 2;
+      e.style.cssText = st;
+    }
+    const cut = e.scrollWidth > e.clientWidth + 1 || hidden;
+    const out = b.right > card.right + 0.5 || b.bottom > card.bottom + 0.5 || b.left < card.left - 0.5;
+    return cut || out ? [`"${e.textContent}" ${cut ? 'is cut off' : 'runs past the card'}`] : [];
+  });
+};
+const clips = [];
 const b = await chromium.launch();
 const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 const siteCard = (l) => {
@@ -66,17 +88,24 @@ for (const l of LOCALES) {
   ff = l === 'zh' ? FONTS.zh : FONTS.other;
   await pg.setContent(siteCard(l));
   for (const w of await pg.evaluate(loneWords)) lone.push(`${l} site card: ${w}`);
+  for (const w of await pg.evaluate(clipped)) clips.push(`${l} site card: ${w}`);
   await pg.screenshot({ path: `${root}public/og/${l}.png` });
   mkdirSync(`${root}public/og/${l}`, { recursive: true });
   for (const p of data.products) {
     const t = p.i18n?.[l];
     const label = (r) => ((l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : t?.rows?.[r.key]?.label) ?? M.rows[r.key] ?? r.key).replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
     const name = l === 'zh' ? p.name_zh : t?.name ?? p.name_en;
-    const rows = p.rows.map((r) => `<div class="r"><span class="i" style="background:${dot[r.status]}">${glyph[r.status]}</span><span class="t">${esc(l === 'zh' ? label(r) : tieLast(label(r)))}</span></div>`).join('');
-    // Labels over 30 characters wrap to two lines instead of ending in an ellipsis.
+    // An inferred row carries the same tag as on the site, so a share card never shows a bare check for it.
+    const rows = p.rows.map((r) => `<div class="r"><span class="i" style="background:${dot[r.status]}">${glyph[r.status]}</span><span class="t">${esc(l === 'zh' ? label(r) : tieLast(label(r)))}</span>${r.inferred ? `<span class="inf">${esc(M.product.inferred)}</span>` : ''}</div>`).join('');
     // Topic pages such as power banks on flights are not "a China-market unit", so they show their category instead.
     const sub = ['phone', 'powerbank', 'xiaomi'].includes(p.group) ? M.groups[p.group] : M.og.sub;
-    await pg.setContent(shell(`<div class="k one">${esc(M.siteName)} · ${esc(M.og.sources)}</div><h1 class="${name.length > 28 ? 'long' : ''}">${esc(l === 'zh' ? name : tieLast(name.replace(/États-Unis/g, 'États\u2011Unis'), 24))}</h1><div class="en">${esc(sub)}</div><div class="rows${p.rows.some((r) => label(r).length > 30) ? ' wrap' : ''}" style="${p.rows.some((r) => label(r).length > 16) ? 'grid-template-columns:repeat(2,1fr)' : ''}">${rows}</div>`));
+    // Three columns when every label fits on one line, then two, then two with labels on up to two lines.
+    // The browser measures each label, so the choice follows the real width of the text, not its character count.
+    for (const layout of ['', ' c2', ' c2 wrap']) {
+      await pg.setContent(shell(`<div class="k one">${esc(M.siteName)} · ${esc(M.og.sources)}</div><h1 class="${name.length > 28 ? 'long' : ''}">${esc(l === 'zh' ? name : tieLast(name.replace(/États-Unis/g, 'États\u2011Unis'), 24))}</h1><div class="en">${esc(sub)}</div><div class="rows${layout}">${rows}</div>`));
+      if (!(await pg.evaluate(clipped)).length) break;
+    }
+    for (const w of await pg.evaluate(clipped)) clips.push(`${l}/${p.slug}: ${w}`);
     for (const w of await pg.evaluate(loneWords)) lone.push(`${l}/${p.slug}: ${w}`);
     await pg.screenshot({ path: `${root}public/og/${l}/${p.slug}.png` });
   }
@@ -97,5 +126,6 @@ head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
 head.writeUInt8(32, 6); head.writeUInt8(32, 7); head.writeUInt8(0, 8); head.writeUInt8(0, 9);
 head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
 writeFileSync(root + 'public/favicon.ico', Buffer.concat([head, png]));
+if (clips.length) { console.error(`og: text is cut off on ${clips.length} cards\n${clips.join('\n')}`); process.exitCode = 1; }
 if (lone.length) { console.error(`og: a line holds one word alone on ${lone.length} cards\n${lone.join('\n')}`); process.exitCode = 1; }
 console.log(`og: ${LOCALES.length + 1} site cards + ${data.products.length * LOCALES.length} product cards, icons written`);
