@@ -32,7 +32,7 @@
   },
   "dji-pocket-3": {
     "name": "DJI Osmo Pocket 3",
-    "tldr": "Le Pocket 3 dispose d'une autorisation FCC, est vendu par DJI aux États-Unis, utilise l'application mondiale unique Mimo et se recharge en USB-C. Aucun témoignage direct ne confirme qu'un exemplaire en version chinoise s'active aux États-Unis, et les affirmations sur une version de Mimo réservée à la Chine viennent de guides rédigés par IA. La garantie ne vaut qu'en Chine, sauf si vous avez acheté la formule DJI Care Refresh chinoise avec l'appareil.",
+    "tldr": "Le Pocket 3 dispose d'une autorisation FCC, est vendu par DJI aux États-Unis, utilise l'application mondiale unique Mimo et se recharge en USB-C. Aucun témoignage direct ne confirme qu'un exemplaire en version chinoise s'active aux États-Unis, et les affirmations sur une version de Mimo réservée à la Chine viennent de guides qui ne citent aucune source. La garantie ne vaut qu'en Chine, sauf si vous avez acheté la formule DJI Care Refresh chinoise avec l'appareil.",
     "rows": {
       "account": {
         "summary": "Aucun témoignage direct n'a été trouvé d'un Pocket 3 version chinoise activé aux États-Unis avec un compte international. Une réponse du support DJI indique qu'un Pocket 3 acheté au Japon fonctionne normalement aux États-Unis, mais il s'agit d'un modèle japonais. La page d'activation de DJI ne mentionne aucune règle régionale.",
