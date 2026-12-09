@@ -5,7 +5,7 @@ export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', '
   'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre', 'ene', 'abr', 'ago', 'dic'];
 
 /** Every unit the no-break rules tie to a number. The e2e check fails when a number and one of these split. */
-export const UNITS = ['VAC', 'VDC', 'V', 'kHz', 'MHz', 'GHz', 'Hz', 'Wh', 'W', 'mAh', 'USD'];
+export const UNITS = ['VAC', 'VDC', 'V', 'kHz', 'MHz', 'GHz', 'Hz', 'Wh', 'W', 'mAh', 'USD', 'CNY', 'RMB', 'EUR'];
 export const ZH_UNITS = ['伏', '瓦', '赫兹', '毫安时', '美元'];
 
 /**
@@ -44,6 +44,11 @@ export function findSplits({ months, lang, units, zhUnits }: { months: string[];
     new RegExp(`\\d{4}${sp}*年(?:${sp}*\\d{1,2}${sp}*月(?:${sp}*\\d{1,2}${sp}*日)?)?`, 'g'),
     new RegExp(`\\d{1,2}${sp}*月${sp}*\\d{1,2}${sp}*日`, 'g'),
     /\d+\s(?:sources?|pages?|reports?|fuentes?|páginas?|relatos?|retours?|produits|productos|products|points|puntos|rows)\b/gi,
+    // A duration stays with its number: "1 year", "2 ans", "1 año", "48 hours".
+    /(?<![\p{L}\d.,])\d+\s(?:years?|months?|weeks?|days?|hours?|minutes?|ans?|années?|mois|semaines?|jours?|heures?|años?|meses|mes|semanas?|días?|horas?|minutos?)(?![\p{L}])/gu,
+    // A short prefix keeps its hyphen: "e-mail", "mi-2025".
+    /(?<![\p{L}\d-])\p{Ll}{1,2}[-‑]\p{Ll}{2,}|(?<![\p{L}\d-])\p{Ll}{1,4}[-‑]\d+/gu,
+    /\b[Ss]ecci[oó]n\s\d+|\b[Ss]ection\s\d+/g,
     // A Latin word or number never breaks inside, unless it is longer than the line.
     /[A-Za-zÀ-ÖØ-öø-ÿ0-9]{2,}/g,
     ...(lang === 'fr' ? [/[\p{L}\d»)]\s[?!:;]/gu] : []),
@@ -96,6 +101,42 @@ export function findSplits({ months, lang, units, zhUnits }: { months: string[];
       // A source meta line may end on its date alone; it only gets the Chinese check.
       : !h.matches('.srclist .m') && !/[\s\u00a0\u202f]/.test(last) && prev.length > 0;
     if (orphan || /^[，。？！、；：）]/.test(last)) bad.push(`orphan "${last}" in: ${h.textContent}`);
+  }
+  // Running text: a paragraph, a list item, a step, a quote, a source title or a fact never ends on one word alone, nor on
+  // one or two Chinese characters, and no line in any block starts with "/", "·" or closing punctuation.
+  // A single token longer than 30 characters, such as a firmware file name, may wrap at its own hyphens.
+  const lineStarts = /^[/·,.;:!?)»」）。，、！？：；]/;
+  const blocks = [...document.querySelectorAll('main p, main li, main q, main .steps, main .sub, main .srclist a, main .srclist .m, main dd, main .changes li, main .vlink a, main .rowreport, main summary, main label, main .verdict .ev, main .verdict .long, main .evs, main .crumb, footer a, footer p')];
+  for (const h of [...heads, ...blocks]) {
+    if (!(h as HTMLElement).offsetParent || h.closest('.visually-hidden, [hidden], select')) continue;
+    // Grid and flex boxes lay their children side by side, so their text has no single line order.
+    if (/^(grid|flex)$/.test(getComputedStyle(h).display)) continue;
+    const chars: { c: string; top: number | null }[] = [];
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode as Text;
+      if (n.parentElement?.closest('.ic, select, option, textarea')) continue;
+      for (let i = 0; i < n.data.length; i++) {
+        if (n.data[i] === '\u2060' || n.data[i] === '\u200b') continue;
+        r.setStart(n, i); r.setEnd(n, i + 1);
+        const box = [...r.getClientRects()].find((x) => x.width > 0);
+        chars.push({ c: n.data[i], top: box && n.data[i].trim() ? Math.round(box.top + box.height / 2) : null });
+      }
+    }
+    for (let i = chars.length - 2; i >= 0; i--) if (chars[i].top === null) chars[i].top = chars[i + 1].top;
+    const tops = [...new Set(chars.map((x) => x.top).filter((t) => t !== null))].sort((a, b) => a! - b!);
+    if (tops.length < 2) continue;
+    const lineText = (t: number) => chars.filter((x) => x.top !== null && Math.abs(x.top - t) <= 4).map((x) => x.c).join('').trim();
+    const texts = tops.map((t) => lineText(t!));
+    for (const t of texts.slice(1)) if (lineStarts.test(t)) bad.push(`line starts with "${t[0]}": "${t.slice(0, 30)}" in: ${h.textContent!.slice(0, 60)}`);
+    if (heads.includes(h) || h.matches('.srclist .m, .verdict .long, .verdict .ev, .evs, .crumb')) continue;
+    const last = texts.at(-1)!, prev = texts.at(-2)!;
+    const han = last.replace(/[^一-鿿]/g, '');
+    // A space before a line belongs to that line, so a last line that does not start with one continues a word.
+    const rawLast = chars.filter((x) => x.top !== null && Math.abs(x.top - tops.at(-1)!) <= 4).map((x) => x.c).join('');
+    const longToken = !/^[\s\u00a0]/.test(rawLast) && (prev.split(/[\s\u00a0]/).at(-1)! + last).length > 30 && !/[\s\u00a0]/.test(last);
+    const lone = han ? han.length <= 2 && !/[A-Za-z0-9]/.test(last) : !/[\s\u00a0\u202f]/.test(last) && /[\p{L}\p{N}]/u.test(last) && !longToken;
+    if (lone) bad.push(`lone last word "${last}" in ${h.tagName.toLowerCase()}.${(h as HTMLElement).className}: ${h.textContent!.slice(0, 60)}`);
   }
   // No text runs past its own box, such as a long heading past the card edge.
   // The category tabs wrap: the row is never wider than its box and no tab is cut off at either edge.

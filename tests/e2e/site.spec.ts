@@ -298,7 +298,7 @@ test('Chinese headings keep words whole and dates never split', async ({ page })
   await page.goto('/zh/p/dji-pocket-4/');
   expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).wordBreak)).toBe('keep-all');
   const span = page.locator('.verdict .long .nw').first();
-  await expect(span).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
+  await expect(span).toHaveText(/^(?:[一-鿿]{1,4}[\s\u00a0])?\d{4}-\d{2}-\d{2}$/);
   expect(await span.evaluate((e) => getComputedStyle(e).whiteSpace)).toBe('nowrap');
 });
 
@@ -360,4 +360,22 @@ test('workaround steps start open on phones and have a +/- marker', async ({ pag
   const d = page.locator('details.steps-d').first();
   await expect(d).toHaveAttribute('open', '');
   expect(await d.locator('summary').evaluate((e) => getComputedStyle(e, '::before').content)).toContain('－');
+});
+
+test('the break check catches each defect class the judges found', async ({ page }) => {
+  // Monospace boxes sized in ch put each break exactly where a real defect was: the check must report every one.
+  const box = (w: number, html: string, tag = 'p', cls = '') => `<${tag} class="${cls}" style="width:${w}ch;font:16px/1.4 monospace;margin:0 0 8px">${html}</${tag}>`;
+  await page.setContent(`<html lang="en"><body><main>
+    ${box(10, 'priced 189 CNY for')}
+    ${box(7, 'about 1 year')}
+    <ul style="padding:0">${box(12, 'onlinemanual · undated page', 'li')}</ul>
+    ${box(12, 'Xiaomi Home / écosystème Mijia', 'h2')}
+    ${box(14, 'Voltage and plugs: read the label first', 'h2')}
+    ${box(12, 'Turn the camera off and on again.', 'div', 'steps')}
+    ${box(12, 'Sent by e-mail today', 'p')}
+  </main></body></html>`);
+  const bad = (await page.evaluate(findSplits, { months: MONTHS, lang: 'en', units: UNITS, zhUnits: ZH_UNITS })).join('\n');
+  for (const want of ['split "189 CNY"', 'split "1 year"', 'line starts with "·"', 'line starts with "/"', 'orphan "first"', 'lone last word', 'split "e-mail"']) expect(bad, want).toContain(want);
+  await page.setContent(`<html lang="zh-CN"><body><main>${box(9, '或者链接写错了。', 'p')}</main></body></html>`);
+  expect((await page.evaluate(findSplits, { months: MONTHS, lang: 'zh', units: UNITS, zhUnits: ZH_UNITS })).join('\n')).toContain('lone last word');
 });

@@ -160,11 +160,11 @@ describe('labels', () => {
   });
   it('separates owner reports from official pages', () => {
     const r = { status: 'works' as const, evidence: { owner: 2, official: 1, media: 0 } };
-    // Each part keeps its last two words together, so a line breaks only at the dots and never ends on "page" alone.
-    expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2\u00a0owner\u00a0reports · 1\u00a0official\u00a0page');
+    // Each part keeps its last two words together, so a line breaks only after the dots, never before one, and never ends on "page" alone.
+    expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2\u00a0owner\u00a0reports\u00a0· 1\u00a0official\u00a0page');
     // Chinese UI text carries a word break between 官方 and 页面, so keep-all never splits a word.
     expect(evidenceLine(r, 'zh', '2026-12-08')).toContain('官方\u200b页面');
-    expect(evidenceLine(r, 'zh', '2026-12-08').replace(/\u200b/g, '')).toBe('用户实测\u00a02\u00a0份 · 官方页面\u00a01\u00a0个');
+    expect(evidenceLine(r, 'zh', '2026-12-08').replace(/\u200b/g, '')).toBe('用户实测\u00a02\u00a0份\u00a0· 官方页面\u00a01\u00a0个');
     expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched Dec\u00a08,\u00a02026');
   });
   it('every row shows a date, no-data rows too, so the method copy holds', () => {
@@ -226,9 +226,9 @@ describe('i18n core', () => {
     expect(nb('100-240V', 'en')).toBe('100\u2011240V');
     expect(nb('2026 年 2 月和 3月27日', 'zh')).toBe('2026\u00a0年\u00a02\u00a0月和 3\u2060月\u206027\u2060日');
     // A date keeps a short closing verb such as 发布 or 查看 on its line.
-    expect(prose('FCC 在 2025 年 12 月 22 日发布', 'zh')).toBe('FCC 在 2025-12-22\u00a0发布');
+    expect(prose('FCC 在 2025 年 12 月 22 日发布', 'zh').replace(/\u2060/g, '')).toBe('FCC 在 2025-12-22\u00a0发布');
     // Message text has already been through nb, and its dates still become ISO.
-    expect(prose(nb('FCC 在 2025 年 12 月 22 日发布', 'zh'), 'zh')).toBe('FCC 在 2025-12-22\u00a0发布');
+    expect(prose(nb('FCC 在 2025 年 12 月 22 日发布', 'zh'), 'zh').replace(/\u2060/g, '')).toBe('FCC 在 2025-12-22\u00a0发布');
     expect(nb('来源页面未标日期，{d} 查看', 'zh')).toBe('来源页面未标日期，{d}\u00a0查看');
     expect(nb('最近一次 {d}', 'zh')).toBe('最近一次\u00a0{d}');
     expect(nb("Le 3C s'applique-t-il aux vols ?", 'fr')).toBe("Le 3C s'applique\u2011t\u2011il aux vols\u202f?");
@@ -237,7 +237,7 @@ describe('i18n core', () => {
   it('ranges, quoted voltages, 美元 and model names never split', () => {
     expect(nb('100-240V~ 50/60Hz 或 220-240V~', 'zh')).toBe('100\u2011240V~ 50/60Hz 或 220\u2011240V~');
     expect(nb('Input Voltage: 100–240 VAC, 50/60 Hz', 'en')).toBe('Input Voltage: 100\u2060–\u2060240\u00a0VAC, 50/60\u00a0Hz');
-    expect(nb('100-120 VAC / 200-240 VAC', 'zh')).toBe('100\u2011120\u00a0VAC / 200\u2011240\u00a0VAC');
+    expect(nb('100-120 VAC / 200-240 VAC', 'zh')).toBe('100\u2011120\u00a0VAC\u00a0/ 200\u2011240\u00a0VAC');
     expect(nb('标准套装 590 美元', 'zh')).toBe('标准套装 590\u00a0美\u2060元');
     expect(nb('supports Osmo Pocket 4. DJI', 'en')).toBe('supports Osmo Pocket\u00a04. DJI');
     expect(nb('una Action 4, y', 'es')).toBe('una Action\u00a04, y');
@@ -263,7 +263,7 @@ describe('i18n core', () => {
     // A number is never tied to an ordinary word, so a date or a version never pulls the next word along.
     expect(nb('24 de noviembre de 2026 indican el mismo firmware', 'es')).toBe('24\u00a0de\u00a0noviembre\u00a0de\u00a02026 indican el mismo firmware');
     expect(nb('September 2026 warranty, 11.6.602.4004 warns, Osmo 360 utilise', 'fr')).toBe('September\u00a02026 warranty, 11.6.602.4004 warns, Osmo\u00a0360 utilise');
-    expect(nb('In 12 days the 12 products', 'en')).toBe('In 12 days the 12\u00a0products');
+    expect(nb('In 12 days the 12 products', 'en')).toBe('In 12\u00a0days the 12\u00a0products');
     // ISO dates keep their plain hyphens, so the date component can still find them.
     expect(nb('2026-12-01 and 2025-12-22', 'en')).toBe('2026-12-01 and 2025-12-22');
     // No tied run in any message is long enough to force a word apart at 320px.
@@ -725,5 +725,66 @@ describe('short labels', () => {
     const by = (b: string) => inf.filter((r) => r.inferred_basis === b).length;
     expect(by('spec') + by('global_unit') + by('media')).toBe(inf.length);
     expect(by('spec')).toBeLessThan(inf.length);
+  });
+});
+
+import QUERIES from './queries.json';
+describe('natural queries in 4 languages', () => {
+  const cards = products.map((p) => ({ search: searchKeywords(p), near: p.near_aliases.join(' ') }));
+  const phone = products.findIndex((p) => p.slug === 'cn-phone-us');
+  const shown = (q: string) => {
+    const o = searchOutcome(q, cards, phone);
+    const s = o.show.length === products.length ? 'ALL' : o.show.map((i) => products[i].slug).join(',');
+    const flags = [o.near && 'NEAR', o.volt && 'volt', o.phone && 'phone', o.drone && 'drone', o.notCovered && 'notCovered', o.request && 'REQ'].filter(Boolean).join(',');
+    return [s, flags];
+  };
+  it(`${QUERIES.queries.length} reviewed queries keep their outcome`, () => {
+    expect(QUERIES.queries.length).toBeGreaterThanOrEqual(300);
+    for (const [l, q, s, f] of QUERIES.queries) expect(shown(q), `${l}: ${q}`).toEqual([s, f]);
+  });
+  it('appliance questions go to the voltage link, never to the phone page', () => {
+    for (const q of ['xiaomi rice cooker 110v', 'cuiseur à riz xiaomi', 'arrocera xiaomi', 'xiaomi smart plug us', 'xiaomi kettle']) {
+      const o = searchOutcome(q, cards, phone);
+      expect(o.volt, q).toBe(true);
+      expect(o.show, q).not.toContain(phone);
+      expect(o.request, q).toBe(false);
+    }
+  });
+  it('海外版 is filler, and 灵眸 and 运动相机 name DJI lines', () => {
+    for (const q of ['海外版和国行区别', '海外版']) expect(shown(q), q).toEqual(['ALL', '']);
+    expect(shown('灵眸口袋 4')).toEqual(['dji-pocket-4', '']);
+    expect(shown('灵眸口袋3')).toEqual(['dji-pocket-3', '']);
+    expect(shown('大疆运动相机')).toEqual(['dji-osmo-action', '']);
+  });
+  it('"volte" is a phone word, not a voltage word', () => {
+    expect(shown('volte chinese phone at&t')).toEqual(['cn-phone-us', 'phone']);
+  });
+});
+
+import { tieEnd, zhTail } from '../../src/core/i18n';
+describe('line-break rules from the v14 review', () => {
+  it('ties a number to a currency code and to a duration in every Latin locale', () => {
+    expect(nbx('priced at 189 CNY for 1 year or 299 CNY for 2 years', 'en')).toBe('priced at 189 CNY for 1 year or 299 CNY for 2 years');
+    expect(nbx('189 CNY pour 1 an ou 2 ans', 'fr')).toBe('189 CNY pour 1 an ou 2 ans');
+    expect(nbx('189 CNY por 1 año o 2 años', 'es')).toBe('189 CNY por 1 año o 2 años');
+  });
+  it('keeps a separator at the end of a line in every locale', () => {
+    expect(nbx('Xiaomi Home / écosystème Mijia', 'fr')).toBe('Xiaomi Home / écosystème Mijia');
+    expect(nbx('官方页面 3 个 · 其他来源 1 个', 'zh')).toContain('个 · 其他');
+    expect(evidenceLine({ status: 'works', evidence: { owner: 0, official: 3, media: 1 } }, 'es', '2026-12-08')).toContain(' · ');
+    expect(nbx('FCC ID 2A6J8-PF002A - A1', 'en')).toContain(' ‑ A1');
+  });
+  it('short prefixes and section numbers keep their hyphen or space', () => {
+    expect(nbx('par e-mail depuis mi-2025, section 1709', 'fr')).toBe('par e‑mail depuis mi‑2025, section 1709');
+    expect(nbx('gardez-le compressé', 'fr')).toBe('gardez‑le compressé');
+    expect(nbx('zh-CN', 'en')).toBe('zh-CN');
+  });
+  it('the end of a paragraph, a step or a quote moves down as one unit', () => {
+    expect(tieEnd('Contact DJI Support first.', 'en')).toBe('Contact DJI Support first.');
+    expect(tieEnd('new messages automatically.', 'en')).toBe('new messages automatically.');
+    expect(tieEnd('which disabled my call-functionality', 'en')).toBe('which disabled my call‑functionality');
+    expect(zhTail('可能是产品还没收录，或者链接写错了。')).toBe('可能是产品还没收录，或者链⁠接⁠写⁠错⁠了。');
+    expect(zhTail('依据是国际版的 FCC 授权。')).toBe('依据是国际版的 FCC 授⁠权。');
+    expect(zhWords('最近一次是哪天。查不到就写没查到', 'zh')).not.toMatch(/最近​一次|哪​天|查​不到/);
   });
 });
