@@ -138,7 +138,6 @@ details.src[open] summary::before{content:"－"}
 .srclist .m>span:not(:last-child)::after{content:"\00a0·"}
 .srclist q{display:block;color:var(--ink);font-style:normal;margin-top:4px}
 /* French pages quote with guillemets and a narrow no-break space inside, whatever the language of the quote. */
-html[lang=fr] q{quotes:"\00AB\202F" "\202F\00BB" "\201C" "\201D"}
 .rowreport{display:inline-flex;min-height:48px;align-items:center;font-size:calc(var(--fs) - 1px);font-weight:700;color:var(--mute)}
 
 /* report form */

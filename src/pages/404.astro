@@ -6,10 +6,10 @@ const en = m('en').notFound;
 ---
 <Base lang="en" title={`${en.title} | ${m('en').siteName}`} description={en.body} path="/" noindex>
   <script is:inline>
-    // Cloudflare Pages serves this one file for every missing path. A path under /zh/, /fr/ and so on goes to that
+    // Cloudflare Pages serves this one file for every missing path. A path under /zh/ or /en/ goes to that
     // language's own not-found page, so the header, footer and text all match. The 404 status was already sent.
     (function () {
-      var l = (location.pathname.match(/^\/(zh|en|fr|es)\//) || [])[1];
+      var l = (location.pathname.match(/^\/(zh|en)\//) || [])[1];
       if (l && location.pathname !== '/' + l + '/404/') location.replace('/' + l + '/404/');
     })();
   </script>

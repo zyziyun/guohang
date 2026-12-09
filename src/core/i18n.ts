@@ -2,14 +2,12 @@
 // No DOM or framework imports, so any shell (web, mini program, native) can use it.
 import zh from './messages/zh.json';
 import en from './messages/en.json';
-import fr from './messages/fr.json';
-import es from './messages/es.json';
 
 import type { Locale } from './locale';
 export { LOCALES, DEFAULT_LOCALE, isLocale, pickLocale, acceptedTags, type Locale } from './locale';
 export type Messages = typeof en;
 
-const RAW: Record<Locale, Messages> = { zh, en, fr: fr as Messages, es: es as Messages };
+const RAW: Record<Locale, Messages> = { zh, en };
 /**
  * Every message string goes through nb once, so headings, labels and prose share one set of line-break rules.
  * Chinese strings also get zhWords, so short UI text set to keep-all breaks only between words, never inside 日期 or 失败.
@@ -127,18 +125,11 @@ export function nb(text: string, l: Locale): string {
     t = t.replace(/([一-鿿]) (?=(?:\d{4}-\d{2}-\d{2}|\{d\})$)/g, '$1\u00a0');
     return t;
   }
-  // "2 de ellos", "Action 6 de": a number keeps the short "de" after it, so no line starts with "de" after a lone number.
-  if (l === 'es' || l === 'fr') t = t.replace(/(\d) (?=de )/g, '$1\u00a0');
-  t = t.replace(/EE\. UU\./g, 'EE.\u00a0UU.').replace(/États-Unis/g, 'États\u2011Unis');
   t = t.replace(RE_DAY_MONTH, tieSpaces).replace(RE_MONTH_YEAR, tieSpaces);
   // A duration stays with its number: "1 year", "2 ans", "1 año".
   t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${DURATION})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
   // A count, or a count placeholder such as {n}, stays with its noun.
   t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${COUNT})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
-  // French guillemets take a narrow no-break space inside, whether the text had a space there or not.
-  if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/«[ \u00a0]?/g, '«\u202f').replace(/(?<![\s\u202f])»/g, '\u202f»')
-    // An inverted verb keeps its pronoun: "s'applique-t-il" and "vérifient-ils" never break at a hyphen.
-    .replace(/(\p{L})-(?:t-)?(?=(?:il|elle|on|ils|elles|je|tu|nous|vous|le|la|les|lui|leur|moi|toi|en|y)(?![\p{L}]))/gu, (all) => all.replace(/-/g, '\u2011'));
   return t;
 }
 
@@ -282,7 +273,7 @@ export function clip(input: string, max = 155, l: Locale = 'en'): string {
   return cut.slice(0, i > max * 0.6 ? i : max).replace(/[\s,，、。.;；:：]+$/, '') + '…';
 }
 
-const DATE_LOCALE: Record<Locale, string> = { zh: 'zh-CN', en: 'en-US', fr: 'fr-FR', es: 'es-ES' };
+const DATE_LOCALE: Record<Locale, string> = { zh: 'zh-CN', en: 'en-US' };
 
 /**
  * Dates as each reader writes them: 2025-12-22 in Chinese, which is what Chinese sources print,
@@ -296,8 +287,7 @@ export function fmtDate(iso: string | null | undefined, l: Locale): string {
   const opts: Intl.DateTimeFormatOptions = month ? { year: 'numeric', month: 'long', timeZone: 'UTC' } : { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' };
   // No-break spaces keep "Sep 22, 2026" on one line.
   const out = new Intl.DateTimeFormat(DATE_LOCALE[l], opts).format(d).replace(/\s/g, '\u00a0');
-  // French writes the first day of a month as "1er déc.".
-  return l === 'fr' && day && iso.endsWith('-01') ? out.replace(/^1(?=\u00a0)/, '1er') : out;
+  return out;
 }
 
 export { localToday } from './report';

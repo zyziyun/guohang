@@ -6,7 +6,7 @@ const root = new URL('..', import.meta.url).pathname;
 const tokens = JSON.parse(readFileSync(root + 'src/core/tokens.json', 'utf8')).color;
 const c = (k) => tokens[k].hex;
 const data = JSON.parse(readFileSync(root + 'src/core/products.json', 'utf8'));
-const LOCALES = ['zh', 'en', 'fr', 'es'];
+const LOCALES = ['zh', 'en'];
 const msg = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(root + `src/core/messages/${l}.json`, 'utf8'))]));
 const nRows = siteCounts(data.products).rows;
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');

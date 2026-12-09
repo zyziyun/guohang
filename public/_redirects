@@ -1,1 +1,5 @@
 /sitemap.xml /sitemap-index.xml 308
+/fr/* /en/:splat 301
+/es/* /en/:splat 301
+/fr /en/ 301
+/es /en/ 301

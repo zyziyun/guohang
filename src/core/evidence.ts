@@ -193,9 +193,7 @@ export const productPath = (slug: string, l: Locale) => localePath(l, `/p/${slug
 function faqName(p: Product, r: Row, l: Locale): string {
   const row = rowLabel(p, r, l);
   if (isTopic(p) && /[?？]$/.test(row)) return row;
-  // After a colon, French and Spanish continue in lower case: "… : compte et cloud ?". Acronyms such as FCC stay.
-  const r2 = (l === 'fr' || l === 'es') && !isTopic(p) && /^[A-ZÀ-Ý][a-zà-ÿ]/.test(row) ? row[0].toLowerCase() + row.slice(1) : row;
-  return fmt(isTopic(p) ? m(l).product.faqTopic : m(l).product.faqQ, { name: pName(p, l), row: r2 });
+  return fmt(isTopic(p) ? m(l).product.faqTopic : m(l).product.faqQ, { name: pName(p, l), row });
 }
 
 export function faqJsonLd(p: Product, l: Locale) {

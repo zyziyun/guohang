@@ -109,11 +109,12 @@ export function build() {
   const metas = files.filter((f) => f.endsWith('_meta.json')).flatMap((f) => JSON.parse(readFileSync(join(rdir, f), 'utf8')));
   const errors = cells.flatMap(validateCell);
   const tr = {};
-  for (const l of ['fr', 'es']) {
+  // Translated locales beyond zh and en. The site is zh and en only, so this list is empty.
+  for (const l of []) {
     const f = join(rdir, 'i18n', `${l}.json`);
     try { tr[l] = JSON.parse(readFileSync(f, 'utf8')); } catch { errors.push(`missing translation file research/i18n/${l}.json`); tr[l] = {}; }
   }
-  // What changed on each page, newest first. Every product needs at least one dated entry in all 4 locales.
+  // What changed on each page, newest first. Every product needs at least one dated entry in zh and en.
   const changelog = JSON.parse(readFileSync(join(rdir, 'history', 'changelog.json'), 'utf8'));
   const products = PRODUCT_ORDER.map(([slug, group]) => {
     const m = metas.find((x) => x.slug === slug);
@@ -161,7 +162,7 @@ export function build() {
     if (!changes.length) errors.push(`${slug}: no change log entry`);
     for (const c of changes) {
       if (!DATE.test(c.date || '')) errors.push(`${slug}: change log entry with bad date ${c.date}`);
-      for (const l of ['zh', 'en', 'fr', 'es']) {
+      for (const l of ['zh', 'en']) {
         if (!c[l]) errors.push(`${slug}: change log entry ${c.date} has no ${l} text`);
         else if (/—/.test(c[l])) errors.push(`${slug}: em-dash in change log ${l}`);
       }
@@ -183,18 +184,6 @@ export function build() {
       i18n,
     };
   }).filter(Boolean);
-  // fr/es were translated from research/i18n/source.json. Any English text that changed since then must be re-translated.
-  const snapPath = join(rdir, 'i18n', 'source.json');
-  const snap = JSON.parse(readFileSync(snapPath, 'utf8'));
-  for (const p of products) {
-    const sp = snap[p.slug];
-    if (!sp) { errors.push(`${p.slug}: not in translation snapshot`); continue; }
-    if (sp.tldr_en !== p.tldr_en) errors.push(`${p.slug}/tldr: English changed since translation`);
-    for (const r of p.rows) {
-      const sr = sp.rows?.[r.key] || {};
-      if ((sr.summary_en || '') !== r.summary_en || (sr.steps_en || '') !== (r.steps_en || '')) errors.push(`${p.slug}/${r.key}: English changed since translation`);
-    }
-  }
   return { products, errors };
 }
 

@@ -1,6 +1,6 @@
 // Platform-free locale choice, shared by the Cloudflare root function, the root page and the UI.
 // No message files here, so the edge function stays tiny.
-export const LOCALES = ['zh', 'en', 'fr', 'es'] as const;
+export const LOCALES = ['zh', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
 export const isLocale = (x: string): x is Locale => (LOCALES as readonly string[]).includes(x);
