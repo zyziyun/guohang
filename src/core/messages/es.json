@@ -206,9 +206,9 @@
     "p3": "El sitio está alojado en Cloudflare Pages, que procesa registros de acceso estándar, como la dirección IP y la hora. No los leemos ni los exportamos."
   },
   "notFound": {
-    "title": "Página no encontrada",
+    "title": "No encontramos esta página",
     "body": "Puede que el producto todavía no esté incluido o que el enlace esté mal.",
-    "home": "Volver a todos los productos"
+    "home": "Ver todos los productos"
   },
   "pick": {
     "title": "Elige tu idioma",

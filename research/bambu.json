@@ -1,1082 +1,1082 @@
 [
-  {
-    "product": "bambu-a1",
-    "row": "account",
-    "status": "no",
-    "confirm_count": 3,
-    "last_date": "2026-09-22",
-    "summary_zh": "国行 A1 无法绑定国际版 Bambu 账号，官方保修政策也写明跨区机器可能无法绑定账号和用云服务。有用户靠中国手机卡和中国网络绑定了国内账号，但之后又断开，只剩局域网可用。",
-    "summary_en": "A China-region A1 cannot be bound to a global Bambu account, and Bambu's warranty page says cross-region units may be unable to bind an account. One owner bound it to a China account using a Chinese SIM and Chinese mobile data, later lost that link, and kept using LAN mode.",
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
-    "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "it may result in the inability to bind the account"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/77",
-        "title": "Bambu Lab Region Lock (China), post 77",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2024-08-13",
-        "fetched": true,
-        "quote": "Hello, how about a1 combo? I cannot log in as well."
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/97",
-        "title": "Bambu Lab Region Lock (China), post 97",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-02-02",
-        "fetched": true,
-        "quote": "Inserted a Chinese SIM card to my phone."
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/98",
-        "title": "Bambu Lab Region Lock (China), post 98",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-02-03",
-        "fetched": true,
-        "quote": "Still able to connect to my A1 by LAN."
-      }
-    ]
-  },
-  {
-    "product": "bambu-a1",
-    "row": "app",
-    "status": "works_with_steps",
-    "confirm_count": 4,
-    "last_date": "2026-12-02",
-    "summary_zh": "国行机只能绑定中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区 App Store 搜不到；bambulab.cn 注册页只要手机号和短信验证码，国际版 App 用邮箱账号，两者不互通。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和远程控制。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。",
-    "summary_en": "A China-region unit only binds to the China version of Bambu Handy. That app is a separate China App Store listing that is not on the US App Store, and the bambulab.cn sign-up page asks only for a phone number and SMS code, while the global app uses email accounts. Bambu's warranty page, updated September 2026, says cross-region units may lose cloud printing and remote control. Bambu Studio in LAN mode needs no account and runs in English.",
-    "steps_zh": "日常用 Bambu Studio 局域网模式。确实要用手机 App 的话，需要能收短信的中国手机号、中国区 Apple ID 下载中国版 Bambu Handy，并且绑定时用中国手机流量给打印机开热点；一位用户这样做成功过，但之后又断开。",
-    "steps_en": "Use Bambu Studio in LAN mode day to day. If you need the phone app, one owner made it work with a Chinese SIM that receives SMS, a China Apple ID to get the China Handy app, and a hotspot on Chinese mobile data while binding; the link later dropped.",
-    "sources": [
-      {
-        "url": "https://forum.bambulab.com/t/the-dilemma-of-chinese-users-rewards-farming-suggestions/63584",
-        "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": false,
-        "date": "2024-03-07",
-        "fetched": true,
-        "quote": "can only be bound to the Chinese version of the APP"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/97",
-        "title": "Bambu Lab Region Lock (China), post 97",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-02-02",
-        "fetched": true,
-        "quote": "Download the Chinese version of the Bambu Handy."
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/98",
-        "title": "Bambu Lab Region Lock (China), post 98",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-02-03",
-        "fetched": true,
-        "quote": "Still able to connect to my A1 by LAN."
-      },
-      {
-        "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
-        "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
-        "publisher": "apps.apple.com",
-        "type": "official",
-        "date": "2026-12-02",
-        "fetched": true,
-        "quote": "远程控制Bambu Lab（拓竹）打印机"
-      },
-      {
-        "url": "https://bambulab.cn/zh-cn/sign-up",
-        "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "手机号码* 验证码* 发送验证码"
-      },
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "the inability to use features such as cloud printing, remote control printing"
-      }
-    ]
-  },
-  {
-    "product": "bambu-a1",
-    "row": "firmware",
-    "status": "works_with_steps",
-    "confirm_count": 2,
-    "last_date": "2026-11-09",
-    "summary_zh": "拓竹中国官网公开提供 A1 离线固件包，美国网络可以直接下载，最新是 01.09.00.00。用户报告过用中国账号或局域网 MQTT 方式给国行 A1 升级成功；离线 SD 卡升级在国行 A1 上的一手报告没找到。",
-    "summary_en": "Bambu's China site publishes A1 offline firmware packages, and the download link answered a request from the US on 2026-12-08; the newest is 01.09.00.00. Owners report updating China A1 units through a China account or via LAN MQTT; no first-hand report of an SD card update on a China A1 was found.",
-    "steps_zh": "从 bambulab.cn 固件下载页下载 A1 离线包，不解压不改名，放到 microSD 卡根目录，在打印机屏幕选择离线升级，等 10 到 20 分钟不要断电。屏幕上没有离线升级选项的老固件，需要先用中国账号联网升级一次。",
-    "steps_en": "Download the A1 offline package from bambulab.cn, keep it zipped and unrenamed, copy it to the microSD card root, and choose the offline update on the printer screen; wait 10 to 20 minutes without cutting power. Very old firmware without the offline option first needs one online update.",
-    "sources": [
-      {
-        "url": "https://bambulab.cn/zh-cn/support/firmware-download/a1",
-        "title": "拓竹固件下载 A1 (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-11-09",
-        "fetched": true,
-        "quote": "offline-ota-n2s_v01.09.00.00-20261109085244.zip"
-      },
-      {
-        "url": "https://wiki.bambulab.com/en/general/update-firmware-from-sd-card",
-        "title": "Offline firmware update (undated, accessed 2026-12-08)",
-        "publisher": "wiki.bambulab.com",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "Please refer to Update firmware from microSD card - A1/A2L."
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/87",
-        "title": "Bambu Lab Region Lock (China), post 87",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2024-12-22",
-        "fetched": true,
-        "quote": "A1 with AMS lite, update both, the printer is 01.04.00.00 now"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/98",
-        "title": "Bambu Lab Region Lock (China), post 98",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-02-03",
-        "fetched": true,
-        "quote": "The A1 is updated to the newest firmware"
-      }
-    ]
-  },
-  {
-    "product": "bambu-a1",
-    "row": "power",
-    "status": "works",
-    "confirm_count": 1,
-    "last_date": "2026-12-08",
-    "summary_zh": "拓竹中国官网标注 A1 输入电压 100 到 240 伏 50/60 赫兹，美国 120 伏可以直接用，不需要变压器。国行附带电源线的插头类型没有核实，可能需要换一根美标电源线。",
-    "summary_en": "Bambu's China site lists the A1 input as 100 to 240 VAC 50/60 Hz, so US 120 V works without a transformer. The plug on the China power cord was not verified; you may need a US power cord.",
-    "sources": [
-      {
-        "url": "https://bambulab.cn/zh-cn/a1/tech-specs",
-        "title": "拓竹 A1 技术参数 (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "输入电压: 100-240 VAC, 50/60 Hz"
-      },
-      {
-        "url": "https://bambulab.com/en-us/a1/tech-specs",
-        "title": "Bambu Lab A1 Technical Specifications, US site (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "Input Voltage: 100-240 VAC, 50/60 Hz"
-      }
-    ]
-  },
-  {
-    "product": "bambu-a1",
-    "row": "radio",
-    "status": "works",
-    "confirm_count": 1,
-    "last_date": "2026-02-17",
-    "summary_zh": "A1 在 FCC 有认证，FCC ID 2A6J8-PF002A，美国官网有售。国行 A1 在海外能连家里 Wi-Fi 用局域网模式；国行单台机身是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
-    "summary_en": "The A1 has FCC ID 2A6J8-PF002A and is sold on Bambu's US store. A China A1 abroad joins home Wi-Fi in LAN mode; whether China units carry the FCC label was not verified. The FCC Covered List does not name Bambu Lab or Shenzhen Tuozhu.",
-    "sources": [
-      {
-        "url": "https://fccid.io/2A6J8-PF002A",
-        "title": "FCC ID 2A6J8-PF002A - A1",
-        "publisher": "fccid.io",
-        "type": "third_party",
-        "date": "2026-02-17",
-        "fetched": true,
-        "quote": "Original Equipment 2023-12-14"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/97",
-        "title": "Bambu Lab Region Lock (China), post 97",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-02-02",
-        "fetched": true,
-        "quote": "Connected my A1 to my home Wifi"
-      },
-      {
-        "url": "https://www.fcc.gov/supplychain/coveredlist",
-        "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
-        "publisher": "fcc.gov",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
-        "context": true
-      }
-    ],
-    "inferred": true,
-    "inferred_basis": "global_unit"
-  },
-  {
-    "product": "bambu-a1",
-    "row": "warranty",
-    "status": "no",
-    "confirm_count": 1,
-    "last_date": "2026-09-22",
-    "summary_zh": "拓竹官方保修政策写明不提供跨区售后，跨区维修费用和运费由用户承担，并且只认拓竹或授权经销商的购买凭证。国行 A1 在美国不能走美国保修。",
-    "summary_en": "Bambu's warranty statement says it does not provide cross-regional service, the owner pays repair and shipping, and only receipts from Bambu or authorized distributors count. A China A1 is not covered by US warranty.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
-      }
-    ]
-  },
-  {
-    "product": "bambu-p1s",
-    "row": "account",
-    "status": "no",
-    "confirm_count": 4,
-    "last_date": "2026-09-02",
-    "summary_zh": "国行 P1S 绑定国际账号会报 IOT Error Region Limited。2024 年起还加了 IP 检查，有用户用中国手机号和中国版 App 也绑不上。有用户联系拓竹中国客服，得到的答复是用 VPN 也绑不上。",
-    "summary_en": "A China P1S shows IOT Error Region Limited when bound to a global account. Since early 2024 an IP check was added, and an owner with a Chinese number and the China app still could not bind. An owner who contacted Bambu China support was told even a VPN would not allow binding.",
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
-    "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "it may result in the inability to bind the account"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/55",
-        "title": "Bambu Lab Region Lock (China), post 55",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2024-04-19",
-        "fetched": true,
-        "quote": "Newer version also lock IP too"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/p1p-from-china-is-region-limited-wifi-only-works-in-china/41141/18",
-        "title": "P1P from China is region limited, post 18 (P1S owner in China)",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-04-02",
-        "fetched": true,
-        "quote": "you can’t connect/bind to the printer with the global version of the App"
-      },
-      {
-        "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
-        "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
-        "publisher": "github.com",
-        "type": "github",
-        "owner_report": true,
-        "date": "2026-09-02",
-        "fetched": true,
-        "quote": "a global bambulab.com account cannot bind the printer"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/35",
-        "title": "Bambu Lab Region Lock (China), post 35",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2024-01-04",
-        "fetched": true,
-        "quote": "contacting their Chinese support they indicated to me that even a VPN wouldn’t allow"
-      }
-    ]
-  },
-  {
-    "product": "bambu-p1s",
-    "row": "app",
-    "status": "works_with_steps",
-    "confirm_count": 2,
-    "last_date": "2026-09-02",
-    "summary_zh": "云端功能只能用中国版 Bambu Handy，注册要中国手机号；App 和 Bambu Studio 都能显示英文，但模型社区内容是中文。不绑账号时用 Bambu Studio 局域网模式即可打印。",
-    "summary_en": "Cloud features need the China Bambu Handy app with a Chinese phone number; the app and Bambu Studio both show English, but the model store content is Chinese. Without an account, Bambu Studio LAN mode prints fine.",
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
-    "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "sources": [
-      {
-        "url": "https://forum.bambulab.com/t/p1p-from-china-is-region-limited-wifi-only-works-in-china/41141/18",
-        "title": "P1P from China is region limited, post 18",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-04-02",
-        "fetched": true,
-        "quote": "the Chinese version of the App registers via a Chinese phone number"
-      },
-      {
-        "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
-        "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
-        "publisher": "github.com",
-        "type": "github",
-        "owner_report": true,
-        "date": "2026-09-02",
-        "fetched": true,
-        "quote": "a global bambulab.com account cannot bind the printer"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/the-dilemma-of-chinese-users-rewards-farming-suggestions/63584",
-        "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": false,
-        "date": "2024-03-07",
-        "fetched": true,
-        "quote": "can only be bound to the Chinese version of the APP"
-      }
-    ]
-  },
-  {
-    "product": "bambu-p1s",
-    "row": "firmware",
-    "status": "works_with_steps",
-    "confirm_count": 3,
-    "last_date": "2026-09-02",
-    "summary_zh": "台湾一位用户在一台国行 P1S 上实测，不登录任何账号，打印机屏幕上就有离线升级选项，中国站离线包在境外也能直接下载，中国站和全球站 P1 固件是同一份构建；他的文档没有写出完整刷完离线包的结果。2024 年另有用户用局域网 MQTT 方式给国行 P1S 升级成功，2025 年 10 月论坛又有人贴出同样的 MQTT 方法，先升到 01.07.00.00 再用 SD 卡升新版。",
-    "summary_en": "A Taiwan owner tested a China-market P1S and found an offline update option on the screen without logging in, the China-site offline package downloads fine from abroad, and China and global P1 firmware are the same build; his write-up does not show a finished flash. In 2024 another owner updated a China P1S through LAN MQTT, and an October 2025 forum post gives the same MQTT method to reach 01.07.00.00, then SD card for newer versions.",
-    "steps_zh": "先看打印机屏幕 设置 固件 里有没有离线升级。有的话，从 bambulab.cn 下载 P1 离线包，不解压不改名，放进 FAT32 的 microSD 卡根目录。低于 01.09.01.00 要先升到跳板版本 01.09.01.00 再升最新版。没有离线选项的老固件，社区做法是用局域网 MQTT 触发一次官方升级。",
-    "steps_en": "Check Settings, Firmware on the printer for Update Offline. If present, download the P1 offline package from bambulab.cn, keep it zipped and unrenamed, put it on a FAT32 microSD root. Below 01.09.01.00, update to the bridge build 01.09.01.00 first. Older firmware without the option has a community MQTT route to trigger one official update.",
-    "sources": [
-      {
-        "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
-        "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
-        "publisher": "github.com",
-        "type": "github",
-        "owner_report": true,
-        "date": "2026-09-02",
-        "fetched": true,
-        "quote": "中國版與全球版 P1 韌體是同一份檔案"
-      },
-      {
-        "url": "https://bambulab.cn/zh-cn/support/firmware-download/p1",
-        "title": "拓竹固件下载 P1 系列 (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-03-30",
-        "fetched": true,
-        "quote": "offline-ota-p003_v01.10.00.00-20260330090748.zip"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/56",
-        "title": "Bambu Lab Region Lock (China), post 56",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2024-04-19",
-        "fetched": true,
-        "quote": "my P1S now updated to 01.05.02"
-      },
-      {
-        "url": "https://wiki.bambulab.com/en/general/update-firmware-from-sd-card",
-        "title": "Offline firmware update (undated, accessed 2026-12-08)",
-        "publisher": "wiki.bambulab.com",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "you can update its firmware with a microSD card and update package"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/105",
-        "title": "Bambu Lab Region Lock (China), post #105",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": false,
-        "date": "2025-10-12",
-        "fetched": true,
-        "quote": "this is a way that can update your p1s."
-      }
-    ]
-  },
-  {
-    "product": "bambu-p1s",
-    "row": "power",
-    "status": "works_with_steps",
-    "confirm_count": 1,
-    "last_date": "2023-07-13",
-    "summary_zh": "拓竹官方 P1S 规格书标注输入电压 100 到 240 伏 50/60 赫兹，所以推断国行 P1S 在美国 120 伏也能用。这是全球规格书，没找到中国站单独的 P1S 规格页，国行单台铭牌和插头也没有核实。",
-    "summary_en": "Bambu's official P1S spec sheet lists 100 to 240 VAC 50/60 Hz, so a China P1S should run on US 120 V; this is an inference. It is the global sheet, no separate China P1S spec page was found, and a China unit's label and plug were not checked.",
-    "sources": [
-      {
-        "url": "https://store.bblcdn.com/s7/default/9e9c1948dd61491199a52c3f1497b9c7/bambu-lab-P1S-tech-specs.pdf",
-        "title": "Bambu Lab P1S tech specs PDF, linked from US store (PDF modified 2023-07-13)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2023-07-13",
-        "fetched": true,
-        "quote": "Input Voltage 100-240 VAC, 50/60 Hz"
-      }
-    ],
-    "inferred": true,
-    "steps_zh": "买之前让卖家拍铭牌，确认写的是 100 到 240 伏；国行电源线插头如果不是美标，换一根美标电源线。",
-    "steps_en": "Ask the seller for a photo of the rating label showing 100 to 240 V; if the China power cord does not fit US outlets, use a US power cord.",
-    "inferred_basis": "spec"
-  },
-  {
-    "product": "bambu-p1s",
-    "row": "radio",
-    "status": "works",
-    "confirm_count": 2,
-    "last_date": "2026-09-02",
-    "summary_zh": "P1P 和 P1S 共用 FCC ID 2A6J8-PF001S，美国官网在售。国行 P1S 在海外可以连 Wi-Fi 用局域网模式；国行单台是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
-    "summary_en": "P1P and P1S share FCC ID 2A6J8-PF001S, and the P1S is on the US store. China P1S units abroad join Wi-Fi in LAN mode; whether China units carry the FCC label was not verified. The FCC Covered List does not name Bambu Lab.",
-    "sources": [
-      {
-        "url": "https://fccid.io/2A6J8-PF001S",
-        "title": "FCC ID 2A6J8-PF001S - P1P,P1S",
-        "publisher": "fccid.io",
-        "type": "third_party",
-        "date": "2026-02-12",
-        "fetched": true,
-        "quote": "FCC ID 2A6J8-PF001S P1P,P1S"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/32",
-        "title": "Bambu Lab Region Lock (China), post 32",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2024-01-02",
-        "fetched": true,
-        "quote": "I am still able to use the Local LAN option"
-      },
-      {
-        "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
-        "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
-        "publisher": "github.com",
-        "type": "github",
-        "owner_report": true,
-        "date": "2026-09-02",
-        "fetched": true,
-        "quote": "不需帳號、不需雲端、不需退出 LAN-only"
-      },
-      {
-        "url": "https://www.fcc.gov/supplychain/coveredlist",
-        "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
-        "publisher": "fcc.gov",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
-        "context": true
-      }
-    ],
-    "inferred": true,
-    "inferred_basis": "global_unit"
-  },
-  {
-    "product": "bambu-p1s",
-    "row": "warranty",
-    "status": "no",
-    "confirm_count": 1,
-    "last_date": "2026-09-22",
-    "summary_zh": "拓竹官方保修政策写明不提供跨区售后，只认拓竹或授权经销商的购买凭证，国行 P1S 在美国不保修。",
-    "summary_en": "Bambu's warranty statement says no cross-regional service and only Bambu or authorized distributor receipts count, so a China P1S has no US warranty.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
-      }
-    ]
-  },
-  {
-    "product": "bambu-p2s",
-    "row": "account",
-    "status": "no",
-    "confirm_count": 2,
-    "last_date": "2026-09-22",
-    "summary_zh": "官方保修政策说全部拓竹打印机都有严格的区域限制，跨区机器可能无法绑定账号。专门写国行 P2S 的一手资料很少，只找到一个海外开发者为锁区 P2S 做的局域网控制工具。",
-    "summary_en": "Bambu's warranty page says all its printers have strict regional restrictions and cross-region units may not bind an account. First-hand material on a China P2S is thin; the only item found is a GitHub LAN tool built for region-locked Chinese P2S units.",
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
-    "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "The entire range of Bambu Lab's printers has strict regional usage restrictions."
-      },
-      {
-        "url": "https://github.com/sowmiksudo/BambuLab-P2S-Automation",
-        "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
-        "publisher": "github.com",
-        "type": "github",
-        "owner_report": false,
-        "date": "2026-04-19",
-        "fetched": true,
-        "quote": "bypasses the restrictions of region-locked (Chinese variant) firmwares"
-      }
-    ]
-  },
-  {
-    "product": "bambu-p2s",
-    "row": "app",
-    "status": "works_with_steps",
-    "confirm_count": 3,
-    "last_date": "2026-12-02",
-    "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 用户的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。",
-    "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code. Bambu's September 2026 warranty page says cross-region units may lose cloud printing and remote control outside the local network. No first-hand report from a China P2S owner was found; one GitHub tool for region-locked P2S units runs over LAN Only mode with Developer Mode.",
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
-    "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "sources": [
-      {
-        "url": "https://forum.bambulab.com/t/the-dilemma-of-chinese-users-rewards-farming-suggestions/63584",
-        "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": false,
-        "date": "2024-03-07",
-        "fetched": true,
-        "quote": "can only be bound to the Chinese version of the APP"
-      },
-      {
-        "url": "https://github.com/sowmiksudo/BambuLab-P2S-Automation",
-        "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
-        "publisher": "github.com",
-        "type": "github",
-        "owner_report": false,
-        "date": "2026-04-19",
-        "fetched": true,
-        "quote": "Enable LAN Only Mode (Note the IP address and Access Code)."
-      },
-      {
-        "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
-        "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
-        "publisher": "apps.apple.com",
-        "type": "official",
-        "date": "2026-12-02",
-        "fetched": true,
-        "quote": "远程控制Bambu Lab（拓竹）打印机"
-      },
-      {
-        "url": "https://bambulab.cn/zh-cn/sign-up",
-        "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "手机号码* 验证码* 发送验证码"
-      },
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "the inability to use features such as cloud printing, remote control printing"
-      }
-    ]
-  },
-  {
-    "product": "bambu-p2s",
-    "row": "firmware",
-    "status": "works_with_steps",
-    "confirm_count": 1,
-    "last_date": "2026-09-21",
-    "summary_zh": "拓竹中国官网公开提供 P2S 离线固件包，最新 01.03.00.00，美国网络可以直接下载；官方 Wiki 有 P2S 离线升级指南。没找到国行 P2S 在海外离线升级的一手报告。",
-    "summary_en": "Bambu's China site publishes P2S offline packages, newest 01.03.00.00, and the download link answered a request from the US on 2026-12-08; the wiki has a P2S offline update guide. No first-hand report of a China P2S updated abroad was found.",
-    "steps_zh": "从 bambulab.cn 的 P2S 固件页下载离线包，按官方 P2S 离线升级指南用 U 盘升级，不解压不改名，升级时不要断电。",
-    "steps_en": "Download the P2S offline package from bambulab.cn and follow Bambu's P2S offline update guide using a USB drive; keep the file zipped and unrenamed and do not cut power.",
-    "sources": [
-      {
-        "url": "https://bambulab.cn/zh-cn/support/firmware-download/p2s",
-        "title": "拓竹固件下载 P2S",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-10-12",
-        "fetched": true,
-        "quote": "offline-ota-p2s_v01.03.00.00-20260921090417.zip"
-      },
-      {
-        "url": "https://wiki.bambulab.com/en/general/update-firmware-from-sd-card",
-        "title": "Offline firmware update (undated, accessed 2026-12-08)",
-        "publisher": "wiki.bambulab.com",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "Please refer to P2S Offline Firmware Update Guide."
-      }
-    ]
-  },
-  {
-    "product": "bambu-p2s",
-    "row": "power",
-    "status": "no",
-    "confirm_count": 2,
-    "last_date": "2026-12-08",
-    "summary_zh": "P2S 分 100 到 120 伏和 200 到 240 伏两个电压版本，美国卖的是 100 到 120 伏版。中国电网是 220 伏，所以推断国行机是高压版，插美国普通 120 伏插座不能用；这是推断，国行单台铭牌没有亲眼核实。",
-    "summary_en": "The P2S comes in separate 100 to 120 V and 200 to 240 V versions, and the US store sells the 100 to 120 V one. Since China mains is 220 V, we infer a China unit is the high-voltage version and will not run on a normal US 120 V outlet; no China unit label was checked directly.",
-    "steps_zh": "买之前让卖家拍铭牌确认电压。若是 200 到 240 伏版，需要 240 伏电源，普通美国插座不行。",
-    "steps_en": "Ask the seller for a photo of the rating label before buying. A 200 to 240 V unit needs a 240 V supply, which normal US outlets do not provide.",
-    "sources": [
-      {
-        "url": "https://bambulab.cn/zh-cn/p2s/specs",
-        "title": "Bambu Lab P2S 技术参数 (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "电压 100-120 VAC / 200-240 VAC, 50/60 Hz"
-      },
-      {
-        "url": "https://us.store.bambulab.com/products/p2s",
-        "title": "Bambu Lab P2S, US store (undated, accessed 2026-12-08)",
-        "publisher": "us.store.bambulab.com",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "Voltage: 100-120 VAC, 50/60 Hz"
-      }
-    ],
-    "inferred": true,
-    "inferred_basis": "spec"
-  },
-  {
-    "product": "bambu-p2s",
-    "row": "radio",
-    "status": "works_with_steps",
-    "confirm_count": 1,
-    "last_date": "2025-11-18",
-    "summary_zh": "FCC ID 2A6J8-PF004U 在 2025 年 11 月获批，第三方资料把它对应为 P2S，但 FCC 页面本身没写 P2S 名字。P2S 在美国官网有售。国行 P2S 能在海外连 Wi-Fi 用局域网模式，只有一个 GitHub 项目可以佐证，属于推断。FCC Covered List 没有列出拓竹。",
-    "summary_en": "FCC ID 2A6J8-PF004U was granted in November 2025 and third parties map it to the P2S, though the FCC page does not name the P2S. The P2S is on the US store. That a China P2S runs on Wi-Fi in LAN mode abroad rests on a single GitHub project, so treat it as an inference. The FCC Covered List does not name Bambu Lab.",
-    "sources": [
-      {
-        "url": "https://fccid.io/2A6J8-PF004U",
-        "title": "FCC ID 2A6J8-PF004U - 3D Printer with 2.4G Wi-Fi and 5G Wi-Fi",
-        "publisher": "fccid.io",
-        "type": "third_party",
-        "date": "2025-11-18",
-        "fetched": true,
-        "quote": "3D Printer with 2.4G Wi-Fi and 5G Wi-Fi"
-      },
-      {
-        "url": "https://github.com/sowmiksudo/BambuLab-P2S-Automation",
-        "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
-        "publisher": "github.com",
-        "type": "github",
-        "owner_report": false,
-        "date": "2026-04-19",
-        "fetched": true,
-        "quote": "bypasses the restrictions of region-locked (Chinese variant) firmwares"
-      },
-      {
-        "url": "https://www.fcc.gov/supplychain/coveredlist",
-        "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
-        "publisher": "fcc.gov",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
-        "context": true
-      }
-    ],
-    "inferred": true,
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 输入序列号和访问码直连。",
-    "steps_en": "Turn on LAN Only mode on the printer screen and connect from Bambu Studio with the serial number and access code.",
-    "inferred_basis": "global_unit"
-  },
-  {
-    "product": "bambu-p2s",
-    "row": "warranty",
-    "status": "no",
-    "confirm_count": 1,
-    "last_date": "2026-09-22",
-    "summary_zh": "拓竹官方保修政策写明不提供跨区售后，只认拓竹或授权经销商的购买凭证，国行 P2S 在美国不保修。",
-    "summary_en": "Bambu's warranty statement says no cross-regional service and only Bambu or authorized distributor receipts count, so a China P2S has no US warranty.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
-      }
-    ]
-  },
-  {
-    "product": "bambu-h2d",
-    "row": "account",
-    "status": "no",
-    "confirm_count": 3,
-    "last_date": "2025-08-26",
-    "summary_zh": "国行 H2D 无法绑定国际账号。有用户花钱买了中国大陆 VPN 设备，又借了卖家的中国手机号，才绑到中国区账号；普通 VPN 大多只有香港节点不行。",
-    "summary_en": "A China H2D cannot bind to a global account. One owner only got a China account bound by buying a mainland China VPN device and borrowing a seller's Chinese phone number; most VPNs only offer Hong Kong exits, which did not work.",
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
-    "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "it may result in the inability to bind the account"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
-        "title": "Verdict - China Locked H2D vs Global, post 1",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-08-26",
-        "fetched": true,
-        "quote": "I ended up convincing an Alibaba seller to lend me his number"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/h2d-update-url-sniffing/167238/3",
-        "title": "H2D update URL sniffing, post 3",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-05-06",
-        "fetched": true,
-        "quote": "All chinese models are region locked, i cant bind my acc without Chinese number"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/h2d-update-url-sniffing/167238/9",
-        "title": "H2D update URL sniffing, post 9",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-05-20",
-        "fetched": true,
-        "quote": "Most VPN providers only offer servers in Hong Kong, not in Mainland China."
-      }
-    ]
-  },
-  {
-    "product": "bambu-h2d",
-    "row": "app",
-    "status": "works_with_steps",
-    "confirm_count": 5,
-    "last_date": "2026-12-02",
-    "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。用户用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到 2026 年的 H2D 一手记录。",
-    "summary_en": "The phone app needs the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code, so it is impractical abroad. Owners print and laser engrave fine with Bambu Studio in LAN mode. A Chinese user with a region-locked A1 mini says LAN mode can be flaky across several computers. No 2026 first-hand H2D report was found.",
-    "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
-    "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
-    "sources": [
-      {
-        "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
-        "title": "Verdict - China Locked H2D vs Global, post 1",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-08-26",
-        "fetched": true,
-        "quote": "started printing on the H2D using LAN mode"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660/4",
-        "title": "Verdict - China Locked H2D vs Global, post 4",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": false,
-        "date": "2025-08-27",
-        "fetched": true,
-        "quote": "whether or not the LAN mode works on another computer is just a huge “maybe”"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/h2d-full-offline-use/166044",
-        "title": "H2D full offline use, post 1",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-05-02",
-        "fetched": true,
-        "quote": "Bambu Cloud and Handy app doesn’t work obviously"
-      },
-      {
-        "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
-        "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
-        "publisher": "apps.apple.com",
-        "type": "official",
-        "date": "2026-12-02",
-        "fetched": true,
-        "quote": "远程控制Bambu Lab（拓竹）打印机"
-      },
-      {
-        "url": "https://bambulab.cn/zh-cn/sign-up",
-        "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "手机号码* 验证码* 发送验证码"
-      },
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "the inability to use features such as cloud printing, remote control printing"
-      }
-    ]
-  },
-  {
-    "product": "bambu-h2d",
-    "row": "firmware",
-    "status": "mixed",
-    "confirm_count": 3,
-    "last_date": "2026-11-02",
-    "summary_zh": "截至 2025 年 5 月，H2D 还不支持离线升级，国行机卡在出厂固件。2025 年 6 月底起可以用 U 盘离线升级，国行用户确认能升了。拓竹中国官网现在提供 H2D 离线包，最新 01.04.20.00，美国网络可以下载。",
-    "summary_en": "As of May 2025 the H2D had no offline update, so China units were stuck on factory firmware. From late June 2025 USB offline updates worked and China-unit owners confirmed updating. Bambu's China site now lists H2D offline packages, newest 01.04.20.00, reachable from the US.",
-    "steps_zh": "从 bambulab.cn 的 H2D 固件页下载离线包，按官方 H2 系列离线升级指南拷到 U 盘升级，不解压不改名，升级时不要断电。",
-    "steps_en": "Download the H2D offline package from bambulab.cn and follow Bambu's H2 Series offline update guide with a USB drive; keep the file zipped and unrenamed and do not cut power.",
-    "sources": [
-      {
-        "url": "https://forum.bambulab.com/t/h2d-full-offline-use/166044",
-        "title": "H2D full offline use, post 1",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-05-02",
-        "fetched": true,
-        "quote": "Offline update is not supported right now and it is confirmed by the support."
-      },
-      {
-        "url": "https://forum.bambulab.com/t/firmware-version-v01-01-04-00-is-now-available/179353/13",
-        "title": "Firmware version v01.01.04.00 is now available, post 13",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-06-30",
-        "fetched": true,
-        "quote": "Finally I can update"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
-        "title": "Verdict - China Locked H2D vs Global, post 1",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-08-26",
-        "fetched": true,
-        "quote": "they made new updates available via USB after a month"
-      },
-      {
-        "url": "https://bambulab.cn/zh-cn/support/firmware-download/h2d",
-        "title": "拓竹固件下载 H2D (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-11-02",
-        "fetched": true,
-        "quote": "offline-ota-h2d_v01.04.20.00-20261102035517.zip"
-      }
-    ]
-  },
-  {
-    "product": "bambu-h2d",
-    "row": "power",
-    "status": "no",
-    "confirm_count": 3,
-    "last_date": "2026-12-08",
-    "summary_zh": "H2D 分高低电压版本，220 伏时最大功率 2200 瓦，110 伏时 1320 瓦，官方要求按地区电压购买。美国卖的是 100 到 120 伏版，按中国 220 伏电网推断国行是高压版，美国普通插座不能用；这是推断，国行单台铭牌没有亲眼核实。",
-    "summary_en": "The H2D has separate low and high voltage versions, 2200 W at 220 V or 1320 W at 110 V, and Bambu says to buy the version for your region. The US store sells the 100 to 120 V version; we infer a China unit is the 220 V version and will not run on a normal US outlet. No China unit label was checked directly.",
-    "steps_zh": "买之前让卖家拍铭牌确认电压。高压版需要 240 伏电源和足够的功率，普通美国插座不行。",
-    "steps_en": "Ask the seller for a photo of the rating label first. A high-voltage unit needs a 240 V supply with enough capacity, which normal US outlets do not provide.",
-    "sources": [
-      {
-        "url": "https://bambulab.cn/zh-cn/h2d/tech-specs",
-        "title": "拓竹 H2D 技术参数 (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.cn",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "机器分高低电压版本，请根据使用地区购买对应地区的版本"
-      },
-      {
-        "url": "https://bambulab.com/en-us/h2d/tech-specs",
-        "title": "Bambu Lab H2D Technical Specifications, US site (undated, accessed 2026-12-08)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "Please purchase the version corresponding to your region's voltage."
-      },
-      {
-        "url": "https://us.store.bambulab.com/products/h2d",
-        "title": "Bambu Lab H2D, US store (undated, accessed 2026-12-08)",
-        "publisher": "us.store.bambulab.com",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "Voltage Range: 100-120 V"
-      }
-    ],
-    "inferred": true,
-    "inferred_basis": "spec"
-  },
-  {
-    "product": "bambu-h2d",
-    "row": "radio",
-    "status": "works",
-    "confirm_count": 2,
-    "last_date": "2025-08-26",
-    "summary_zh": "H2D 的 FCC ID 是 2A6J8-PF003D，2025 年 3 月获批，美国官网在售。国行 H2D 在海外能连 Wi-Fi 用局域网模式；国行单台是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
-    "summary_en": "The H2D has FCC ID 2A6J8-PF003D, granted March 2025, and is on the US store. China H2D units abroad join Wi-Fi in LAN mode; whether China units carry the FCC label was not verified. The FCC Covered List does not name Bambu Lab.",
-    "sources": [
-      {
-        "url": "https://fccid.io/2A6J8-PF003D",
-        "title": "FCC ID 2A6J8-PF003D - H2D",
-        "publisher": "fccid.io",
-        "type": "third_party",
-        "date": "2025-03-26",
-        "fetched": true,
-        "quote": "FCC ID 2A6J8-PF003D H2D"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
-        "title": "Verdict - China Locked H2D vs Global, post 1",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-08-26",
-        "fetched": true,
-        "quote": "started printing on the H2D using LAN mode"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/h2d-full-offline-use/166044",
-        "title": "H2D full offline use, post 1",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": true,
-        "date": "2025-05-02",
-        "fetched": true,
-        "quote": "Other than that, it’s been perfect"
-      },
-      {
-        "url": "https://www.fcc.gov/supplychain/coveredlist",
-        "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
-        "publisher": "fcc.gov",
-        "type": "official",
-        "date": "2026-12-08",
-        "fetched": true,
-        "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
-        "context": true
-      }
-    ],
-    "inferred": true,
-    "inferred_basis": "global_unit"
-  },
-  {
-    "product": "bambu-h2d",
-    "row": "warranty",
-    "status": "no",
-    "confirm_count": 2,
-    "last_date": "2026-09-22",
-    "summary_zh": "拓竹官方保修政策写明不提供跨区售后，只认拓竹或授权经销商的购买凭证。有中国用户也提到锁区 H2D 没有保修。",
-    "summary_en": "Bambu's warranty statement says no cross-regional service and only Bambu or authorized distributor receipts count. A Chinese user also notes region-locked units get no warranty.",
-    "sources": [
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "Bambu Lab does not support cross-regional service."
-      },
-      {
-        "url": "https://bambulab.com/en/policies/warranty",
-        "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
-        "publisher": "bambulab.com",
-        "type": "official",
-        "date": "2026-09-22",
-        "fetched": true,
-        "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
-      },
-      {
-        "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660/4",
-        "title": "Verdict - China Locked H2D vs Global, post 4",
-        "publisher": "forum.bambulab.com",
-        "type": "forum_dp",
-        "owner_report": false,
-        "date": "2025-08-27",
-        "fetched": true,
-        "quote": "Let alone warranties."
-      }
-    ]
-  }
+ {
+  "product": "bambu-a1",
+  "row": "account",
+  "status": "no",
+  "confirm_count": 3,
+  "last_date": "2026-09-22",
+  "summary_zh": "国行 A1 无法绑定国际版 Bambu 账号，官方保修政策也写明跨区机器可能无法绑定账号和用云服务。有用户靠中国手机卡和中国网络绑定了国内账号，但之后又断开，只剩局域网可用。",
+  "summary_en": "A China-region A1 cannot be bound to a global Bambu account, and Bambu's warranty page says cross-region units may be unable to bind an account. One owner bound it to a China account using a Chinese SIM and Chinese mobile data, later lost that link, and kept using LAN mode.",
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
+  "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "it may result in the inability to bind the account"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/77",
+    "title": "Bambu Lab Region Lock (China), post 77",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2024-08-13",
+    "fetched": true,
+    "quote": "Hello, how about a1 combo? I cannot log in as well."
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/97",
+    "title": "Bambu Lab Region Lock (China), post 97",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-02-02",
+    "fetched": true,
+    "quote": "Inserted a Chinese SIM card to my phone."
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/98",
+    "title": "Bambu Lab Region Lock (China), post 98",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-02-03",
+    "fetched": true,
+    "quote": "Still able to connect to my A1 by LAN."
+   }
+  ]
+ },
+ {
+  "product": "bambu-a1",
+  "row": "app",
+  "status": "works_with_steps",
+  "confirm_count": 4,
+  "last_date": "2026-12-02",
+  "summary_zh": "国行机只能绑定中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区 App Store 搜不到；bambulab.cn 注册页只要手机号和短信验证码，国际版 App 用邮箱账号，两者不互通。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和远程控制。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。",
+  "summary_en": "A China-region unit only binds to the China version of Bambu Handy. That app is a separate China App Store listing that is not on the US App Store, and the bambulab.cn sign-up page asks only for a phone number and SMS code, while the global app uses email accounts. Bambu's warranty page, updated September 2026, says cross-region units may lose cloud printing and remote control. Bambu Studio in LAN mode needs no account and runs in English.",
+  "steps_zh": "日常用 Bambu Studio 局域网模式。确实要用手机 App 的话，需要能收短信的中国手机号、中国区 Apple ID 下载中国版 Bambu Handy，并且绑定时用中国手机流量给打印机开热点；一位用户这样做成功过，但之后又断开。",
+  "steps_en": "Use Bambu Studio in LAN mode day to day. If you need the phone app, one owner made it work with a Chinese SIM that receives SMS, a China Apple ID to get the China Handy app, and a hotspot on Chinese mobile data while binding; the link later dropped.",
+  "sources": [
+   {
+    "url": "https://forum.bambulab.com/t/the-dilemma-of-chinese-users-rewards-farming-suggestions/63584",
+    "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": false,
+    "date": "2024-03-07",
+    "fetched": true,
+    "quote": "can only be bound to the Chinese version of the APP"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/97",
+    "title": "Bambu Lab Region Lock (China), post 97",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-02-02",
+    "fetched": true,
+    "quote": "Download the Chinese version of the Bambu Handy."
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/98",
+    "title": "Bambu Lab Region Lock (China), post 98",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-02-03",
+    "fetched": true,
+    "quote": "Still able to connect to my A1 by LAN."
+   },
+   {
+    "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
+    "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
+    "publisher": "apps.apple.com",
+    "type": "official",
+    "date": "2026-12-02",
+    "fetched": true,
+    "quote": "远程控制Bambu Lab（拓竹）打印机"
+   },
+   {
+    "url": "https://bambulab.cn/zh-cn/sign-up",
+    "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "手机号码* 验证码* 发送验证码"
+   },
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "the inability to use features such as cloud printing, remote control printing"
+   }
+  ]
+ },
+ {
+  "product": "bambu-a1",
+  "row": "firmware",
+  "status": "works_with_steps",
+  "confirm_count": 2,
+  "last_date": "2026-11-09",
+  "summary_zh": "拓竹中国官网公开提供 A1 离线固件包，美国网络可以直接下载，最新是 01.09.00.00。用户报告过用中国账号或局域网 MQTT 方式给国行 A1 升级成功；离线 SD 卡升级在国行 A1 上的一手报告没找到。",
+  "summary_en": "Bambu's China site publishes A1 offline firmware packages, and the download link answered a request from the US on 2026-12-08; the newest is 01.09.00.00. Owners report updating China A1 units through a China account or via LAN MQTT; no first-hand report of an SD card update on a China A1 was found.",
+  "steps_zh": "从 bambulab.cn 固件下载页下载 A1 离线包，不解压不改名，放到 microSD 卡根目录，在打印机屏幕选择离线升级，等 10 到 20 分钟不要断电。屏幕上没有离线升级选项的老固件，需要先用中国账号联网升级一次。",
+  "steps_en": "Download the A1 offline package from bambulab.cn, keep it zipped and unrenamed, copy it to the microSD card root, and choose the offline update on the printer screen; wait 10 to 20 minutes without cutting power. Very old firmware without the offline option first needs one online update.",
+  "sources": [
+   {
+    "url": "https://bambulab.cn/zh-cn/support/firmware-download/a1",
+    "title": "拓竹固件下载 A1 (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-11-09",
+    "fetched": true,
+    "quote": "offline-ota-n2s_v01.09.00.00-20261109085244.zip"
+   },
+   {
+    "url": "https://wiki.bambulab.com/en/general/update-firmware-from-sd-card",
+    "title": "Offline firmware update (undated, accessed 2026-12-08)",
+    "publisher": "wiki.bambulab.com",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "Please refer to Update firmware from microSD card - A1/A2L."
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/87",
+    "title": "Bambu Lab Region Lock (China), post 87",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2024-12-22",
+    "fetched": true,
+    "quote": "A1 with AMS lite, update both, the printer is 01.04.00.00 now"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/98",
+    "title": "Bambu Lab Region Lock (China), post 98",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-02-03",
+    "fetched": true,
+    "quote": "The A1 is updated to the newest firmware"
+   }
+  ]
+ },
+ {
+  "product": "bambu-a1",
+  "row": "power",
+  "status": "works",
+  "confirm_count": 1,
+  "last_date": "2026-12-08",
+  "summary_zh": "拓竹中国官网标注 A1 输入电压 100 到 240 伏 50/60 赫兹，美国 120 伏可以直接用，不需要变压器。国行附带电源线的插头类型没有核实，可能需要换一根美标电源线。",
+  "summary_en": "Bambu's China site lists the A1 input as 100 to 240 VAC 50/60 Hz, so US 120 V works without a transformer. The plug on the China power cord was not verified; you may need a US power cord.",
+  "sources": [
+   {
+    "url": "https://bambulab.cn/zh-cn/a1/tech-specs",
+    "title": "拓竹 A1 技术参数 (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "输入电压: 100-240 VAC, 50/60 Hz"
+   },
+   {
+    "url": "https://bambulab.com/en-us/a1/tech-specs",
+    "title": "Bambu Lab A1 Technical Specifications, US site (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "Input Voltage: 100-240 VAC, 50/60 Hz"
+   }
+  ]
+ },
+ {
+  "product": "bambu-a1",
+  "row": "radio",
+  "status": "works",
+  "confirm_count": 1,
+  "last_date": "2026-02-17",
+  "summary_zh": "A1 在 FCC 有认证，FCC ID 2A6J8-PF002A，美国官网有售。国行 A1 在海外能连家里 Wi-Fi 用局域网模式；国行单台机身是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
+  "summary_en": "The A1 has FCC ID 2A6J8-PF002A and is sold on Bambu's US store. A China A1 abroad joins home Wi-Fi in LAN mode; whether China units carry the FCC label was not verified. The FCC Covered List does not name Bambu Lab or Shenzhen Tuozhu.",
+  "sources": [
+   {
+    "url": "https://fccid.io/2A6J8-PF002A",
+    "title": "FCC ID 2A6J8-PF002A - A1",
+    "publisher": "fccid.io",
+    "type": "third_party",
+    "date": "2026-02-17",
+    "fetched": true,
+    "quote": "Original Equipment 2023-12-14"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/97",
+    "title": "Bambu Lab Region Lock (China), post 97",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-02-02",
+    "fetched": true,
+    "quote": "Connected my A1 to my home Wifi"
+   },
+   {
+    "url": "https://www.fcc.gov/supplychain/coveredlist",
+    "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
+    "publisher": "fcc.gov",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+    "context": true
+   }
+  ],
+  "inferred": true,
+  "inferred_basis": "global_unit"
+ },
+ {
+  "product": "bambu-a1",
+  "row": "warranty",
+  "status": "no",
+  "confirm_count": 1,
+  "last_date": "2026-09-22",
+  "summary_zh": "拓竹官方保修政策写明不提供跨区售后，跨区维修费用和运费由用户承担，并且只认拓竹或授权经销商的购买凭证。国行 A1 在美国不能走美国保修。",
+  "summary_en": "Bambu's warranty statement says it does not provide cross-regional service, the owner pays repair and shipping, and only receipts from Bambu or authorized distributors count. A China A1 is not covered by US warranty.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "Bambu Lab does not support cross-regional service."
+   },
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+   }
+  ]
+ },
+ {
+  "product": "bambu-p1s",
+  "row": "account",
+  "status": "no",
+  "confirm_count": 4,
+  "last_date": "2026-09-02",
+  "summary_zh": "国行 P1S 绑定国际账号会报 IOT Error Region Limited。2024 年起还加了 IP 检查，有用户用中国手机号和中国版 App 也绑不上。有用户联系拓竹中国客服，得到的答复是用 VPN 也绑不上。",
+  "summary_en": "A China P1S shows IOT Error Region Limited when bound to a global account. Since early 2024 an IP check was added, and an owner with a Chinese number and the China app still could not bind. An owner who contacted Bambu China support was told even a VPN would not allow binding.",
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
+  "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "it may result in the inability to bind the account"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/55",
+    "title": "Bambu Lab Region Lock (China), post 55",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2024-04-19",
+    "fetched": true,
+    "quote": "Newer version also lock IP too"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/p1p-from-china-is-region-limited-wifi-only-works-in-china/41141/18",
+    "title": "P1P from China is region limited, post 18 (P1S owner in China)",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-04-02",
+    "fetched": true,
+    "quote": "you can’t connect/bind to the printer with the global version of the App"
+   },
+   {
+    "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
+    "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
+    "publisher": "github.com",
+    "type": "github",
+    "owner_report": true,
+    "date": "2026-09-02",
+    "fetched": true,
+    "quote": "a global bambulab.com account cannot bind the printer"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/35",
+    "title": "Bambu Lab Region Lock (China), post 35",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2024-01-04",
+    "fetched": true,
+    "quote": "contacting their Chinese support they indicated to me that even a VPN wouldn’t allow"
+   }
+  ]
+ },
+ {
+  "product": "bambu-p1s",
+  "row": "app",
+  "status": "works_with_steps",
+  "confirm_count": 2,
+  "last_date": "2026-09-02",
+  "summary_zh": "云端功能只能用中国版 Bambu Handy，注册要中国手机号；App 和 Bambu Studio 都能显示英文，但模型社区内容是中文。不绑账号时用 Bambu Studio 局域网模式即可打印。",
+  "summary_en": "Cloud features need the China Bambu Handy app with a Chinese phone number; the app and Bambu Studio both show English, but the model store content is Chinese. Without an account, Bambu Studio LAN mode prints fine.",
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
+  "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
+  "sources": [
+   {
+    "url": "https://forum.bambulab.com/t/p1p-from-china-is-region-limited-wifi-only-works-in-china/41141/18",
+    "title": "P1P from China is region limited, post 18",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-04-02",
+    "fetched": true,
+    "quote": "the Chinese version of the App registers via a Chinese phone number"
+   },
+   {
+    "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
+    "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
+    "publisher": "github.com",
+    "type": "github",
+    "owner_report": true,
+    "date": "2026-09-02",
+    "fetched": true,
+    "quote": "a global bambulab.com account cannot bind the printer"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/the-dilemma-of-chinese-users-rewards-farming-suggestions/63584",
+    "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": false,
+    "date": "2024-03-07",
+    "fetched": true,
+    "quote": "can only be bound to the Chinese version of the APP"
+   }
+  ]
+ },
+ {
+  "product": "bambu-p1s",
+  "row": "firmware",
+  "status": "works_with_steps",
+  "confirm_count": 3,
+  "last_date": "2026-09-02",
+  "summary_zh": "台湾一位用户在一台国行 P1S 上实测，不登录任何账号，打印机屏幕上就有离线升级选项，中国站离线包在境外也能直接下载，中国站和全球站 P1 固件是同一份构建；他的文档没有写出完整刷完离线包的结果。2024 年另有用户用局域网 MQTT 方式给国行 P1S 升级成功，2025 年 10 月论坛又有人贴出同样的 MQTT 方法，先升到 01.07.00.00 再用 SD 卡升新版。",
+  "summary_en": "A Taiwan owner tested a China-market P1S and found an offline update option on the screen without logging in, the China-site offline package downloads fine from abroad, and China and global P1 firmware are the same build; his write-up does not show a finished flash. In 2024 another owner updated a China P1S through LAN MQTT, and an October 2025 forum post gives the same MQTT method to reach 01.07.00.00, then SD card for newer versions.",
+  "steps_zh": "先看打印机屏幕 设置 固件 里有没有离线升级。有的话，从 bambulab.cn 下载 P1 离线包，不解压不改名，放进 FAT32 的 microSD 卡根目录。低于 01.09.01.00 要先升到跳板版本 01.09.01.00 再升最新版。没有离线选项的老固件，社区做法是用局域网 MQTT 触发一次官方升级。",
+  "steps_en": "Check Settings, Firmware on the printer for Update Offline. If present, download the P1 offline package from bambulab.cn, keep it zipped and unrenamed, put it on a FAT32 microSD root. Below 01.09.01.00, update to the bridge build 01.09.01.00 first. Older firmware without the option has a community MQTT route to trigger one official update.",
+  "sources": [
+   {
+    "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
+    "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
+    "publisher": "github.com",
+    "type": "github",
+    "owner_report": true,
+    "date": "2026-09-02",
+    "fetched": true,
+    "quote": "中國版與全球版 P1 韌體是同一份檔案"
+   },
+   {
+    "url": "https://bambulab.cn/zh-cn/support/firmware-download/p1",
+    "title": "拓竹固件下载 P1 系列 (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-03-30",
+    "fetched": true,
+    "quote": "offline-ota-p003_v01.10.00.00-20260330090748.zip"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/56",
+    "title": "Bambu Lab Region Lock (China), post 56",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2024-04-19",
+    "fetched": true,
+    "quote": "my P1S now updated to 01.05.02"
+   },
+   {
+    "url": "https://wiki.bambulab.com/en/general/update-firmware-from-sd-card",
+    "title": "Offline firmware update (undated, accessed 2026-12-08)",
+    "publisher": "wiki.bambulab.com",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "you can update its firmware with a microSD card and update package"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/105",
+    "title": "Bambu Lab Region Lock (China), post #105",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": false,
+    "date": "2025-10-12",
+    "fetched": true,
+    "quote": "this is a way that can update your p1s."
+   }
+  ]
+ },
+ {
+  "product": "bambu-p1s",
+  "row": "power",
+  "status": "works_with_steps",
+  "confirm_count": 1,
+  "last_date": "2023-07-13",
+  "summary_zh": "拓竹官方 P1S 规格书标注输入电压 100 到 240 伏 50/60 赫兹，所以推断国行 P1S 在美国 120 伏也能用。这是全球规格书，没找到中国站单独的 P1S 规格页，国行单台铭牌和插头也没有核实。",
+  "summary_en": "Bambu's official P1S spec sheet lists 100 to 240 VAC 50/60 Hz, so a China P1S should run on US 120 V; this is an inference. It is the global sheet, no separate China P1S spec page was found, and a China unit's label and plug were not checked.",
+  "sources": [
+   {
+    "url": "https://store.bblcdn.com/s7/default/9e9c1948dd61491199a52c3f1497b9c7/bambu-lab-P1S-tech-specs.pdf",
+    "title": "Bambu Lab P1S tech specs PDF, linked from US store (PDF modified 2023-07-13)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2023-07-13",
+    "fetched": true,
+    "quote": "Input Voltage 100-240 VAC, 50/60 Hz"
+   }
+  ],
+  "inferred": true,
+  "steps_zh": "买之前让卖家拍铭牌，确认写的是 100 到 240 伏；国行电源线插头如果不是美标，换一根美标电源线。",
+  "steps_en": "Ask the seller for a photo of the rating label showing 100 to 240 V; if the China power cord does not fit US outlets, use a US power cord.",
+  "inferred_basis": "spec"
+ },
+ {
+  "product": "bambu-p1s",
+  "row": "radio",
+  "status": "works",
+  "confirm_count": 2,
+  "last_date": "2026-09-02",
+  "summary_zh": "P1P 和 P1S 共用 FCC ID 2A6J8-PF001S，美国官网在售。国行 P1S 在海外可以连 Wi-Fi 用局域网模式；国行单台是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
+  "summary_en": "P1P and P1S share FCC ID 2A6J8-PF001S, and the P1S is on the US store. China P1S units abroad join Wi-Fi in LAN mode; whether China units carry the FCC label was not verified. The FCC Covered List does not name Bambu Lab.",
+  "sources": [
+   {
+    "url": "https://fccid.io/2A6J8-PF001S",
+    "title": "FCC ID 2A6J8-PF001S - P1P,P1S",
+    "publisher": "fccid.io",
+    "type": "third_party",
+    "date": "2026-02-12",
+    "fetched": true,
+    "quote": "FCC ID 2A6J8-PF001S P1P,P1S"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/bambu-lab-region-lock-china/6602/32",
+    "title": "Bambu Lab Region Lock (China), post 32",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2024-01-02",
+    "fetched": true,
+    "quote": "I am still able to use the Local LAN option"
+   },
+   {
+    "url": "https://github.com/blackjw1212/bambu-p1-offline-update-outside-china",
+    "title": "bambu-p1-offline-update-outside-china README (repo created 2026-09-02)",
+    "publisher": "github.com",
+    "type": "github",
+    "owner_report": true,
+    "date": "2026-09-02",
+    "fetched": true,
+    "quote": "不需帳號、不需雲端、不需退出 LAN-only"
+   },
+   {
+    "url": "https://www.fcc.gov/supplychain/coveredlist",
+    "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
+    "publisher": "fcc.gov",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+    "context": true
+   }
+  ],
+  "inferred": true,
+  "inferred_basis": "global_unit"
+ },
+ {
+  "product": "bambu-p1s",
+  "row": "warranty",
+  "status": "no",
+  "confirm_count": 1,
+  "last_date": "2026-09-22",
+  "summary_zh": "拓竹官方保修政策写明不提供跨区售后，只认拓竹或授权经销商的购买凭证，国行 P1S 在美国不保修。",
+  "summary_en": "Bambu's warranty statement says no cross-regional service and only Bambu or authorized distributor receipts count, so a China P1S has no US warranty.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "Bambu Lab does not support cross-regional service."
+   },
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+   }
+  ]
+ },
+ {
+  "product": "bambu-p2s",
+  "row": "account",
+  "status": "no",
+  "confirm_count": 2,
+  "last_date": "2026-09-22",
+  "summary_zh": "官方保修政策说全部拓竹打印机都有严格的区域限制，跨区机器可能无法绑定账号。专门写国行 P2S 的一手资料很少，只找到一个海外开发者为锁区 P2S 做的局域网控制工具。",
+  "summary_en": "Bambu's warranty page says all its printers have strict regional restrictions and cross-region units may not bind an account. First-hand material on a China P2S is thin; the only item found is a GitHub LAN tool built for region-locked Chinese P2S units.",
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
+  "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "The entire range of Bambu Lab's printers has strict regional usage restrictions."
+   },
+   {
+    "url": "https://github.com/sowmiksudo/BambuLab-P2S-Automation",
+    "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
+    "publisher": "github.com",
+    "type": "github",
+    "owner_report": false,
+    "date": "2026-04-19",
+    "fetched": true,
+    "quote": "bypasses the restrictions of region-locked (Chinese variant) firmwares"
+   }
+  ]
+ },
+ {
+  "product": "bambu-p2s",
+  "row": "app",
+  "status": "works_with_steps",
+  "confirm_count": 3,
+  "last_date": "2026-12-02",
+  "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 用户的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。",
+  "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code. Bambu's September 2026 warranty page says cross-region units may lose cloud printing and remote control outside the local network. No first-hand report from a China P2S owner was found; one GitHub tool for region-locked P2S units runs over LAN Only mode with Developer Mode.",
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
+  "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
+  "sources": [
+   {
+    "url": "https://forum.bambulab.com/t/the-dilemma-of-chinese-users-rewards-farming-suggestions/63584",
+    "title": "The dilemma of Chinese users, rewards farming, suggestions (post 1, all China-region models)",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": false,
+    "date": "2024-03-07",
+    "fetched": true,
+    "quote": "can only be bound to the Chinese version of the APP"
+   },
+   {
+    "url": "https://github.com/sowmiksudo/BambuLab-P2S-Automation",
+    "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
+    "publisher": "github.com",
+    "type": "github",
+    "owner_report": false,
+    "date": "2026-04-19",
+    "fetched": true,
+    "quote": "Enable LAN Only Mode (Note the IP address and Access Code)."
+   },
+   {
+    "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
+    "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
+    "publisher": "apps.apple.com",
+    "type": "official",
+    "date": "2026-12-02",
+    "fetched": true,
+    "quote": "远程控制Bambu Lab（拓竹）打印机"
+   },
+   {
+    "url": "https://bambulab.cn/zh-cn/sign-up",
+    "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "手机号码* 验证码* 发送验证码"
+   },
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "the inability to use features such as cloud printing, remote control printing"
+   }
+  ]
+ },
+ {
+  "product": "bambu-p2s",
+  "row": "firmware",
+  "status": "works_with_steps",
+  "confirm_count": 1,
+  "last_date": "2026-09-21",
+  "summary_zh": "拓竹中国官网公开提供 P2S 离线固件包，最新 01.03.00.00，美国网络可以直接下载；官方 Wiki 有 P2S 离线升级指南。没找到国行 P2S 在海外离线升级的一手报告。",
+  "summary_en": "Bambu's China site publishes P2S offline packages, newest 01.03.00.00, and the download link answered a request from the US on 2026-12-08; the wiki has a P2S offline update guide. No first-hand report of a China P2S updated abroad was found.",
+  "steps_zh": "从 bambulab.cn 的 P2S 固件页下载离线包，按官方 P2S 离线升级指南用 U 盘升级，不解压不改名，升级时不要断电。",
+  "steps_en": "Download the P2S offline package from bambulab.cn and follow Bambu's P2S offline update guide using a USB drive; keep the file zipped and unrenamed and do not cut power.",
+  "sources": [
+   {
+    "url": "https://bambulab.cn/zh-cn/support/firmware-download/p2s",
+    "title": "拓竹固件下载 P2S",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-10-12",
+    "fetched": true,
+    "quote": "offline-ota-p2s_v01.03.00.00-20260921090417.zip"
+   },
+   {
+    "url": "https://wiki.bambulab.com/en/general/update-firmware-from-sd-card",
+    "title": "Offline firmware update (undated, accessed 2026-12-08)",
+    "publisher": "wiki.bambulab.com",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "Please refer to P2S Offline Firmware Update Guide."
+   }
+  ]
+ },
+ {
+  "product": "bambu-p2s",
+  "row": "power",
+  "status": "no",
+  "confirm_count": 2,
+  "last_date": "2026-12-08",
+  "summary_zh": "P2S 分 100 到 120 伏和 200 到 240 伏两个电压版本，美国卖的是 100 到 120 伏版。中国电网是 220 伏，所以推断国行机是高压版，插美国普通 120 伏插座不能用；这是推断，国行单台铭牌没有亲眼核实。",
+  "summary_en": "The P2S comes in separate 100 to 120 V and 200 to 240 V versions, and the US store sells the 100 to 120 V one. Since China mains is 220 V, we infer a China unit is the high-voltage version and will not run on a normal US 120 V outlet; no China unit label was checked directly.",
+  "steps_zh": "买之前让卖家拍铭牌确认电压。若是 200 到 240 伏版，需要 240 伏电源，普通美国插座不行。",
+  "steps_en": "Ask the seller for a photo of the rating label before buying. A 200 to 240 V unit needs a 240 V supply, which normal US outlets do not provide.",
+  "sources": [
+   {
+    "url": "https://bambulab.cn/zh-cn/p2s/specs",
+    "title": "Bambu Lab P2S 技术参数 (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "电压 100-120 VAC / 200-240 VAC, 50/60 Hz"
+   },
+   {
+    "url": "https://us.store.bambulab.com/products/p2s",
+    "title": "Bambu Lab P2S, US store (undated, accessed 2026-12-08)",
+    "publisher": "us.store.bambulab.com",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "Voltage: 100-120 VAC, 50/60 Hz"
+   }
+  ],
+  "inferred": true,
+  "inferred_basis": "spec"
+ },
+ {
+  "product": "bambu-p2s",
+  "row": "radio",
+  "status": "works_with_steps",
+  "confirm_count": 1,
+  "last_date": "2025-11-18",
+  "summary_zh": "FCC ID 2A6J8-PF004U 在 2025 年 11 月获批，第三方资料把它对应为 P2S，但 FCC 页面本身没写 P2S 名字。P2S 在美国官网有售。国行 P2S 能在海外连 Wi-Fi 用局域网模式，只有一个 GitHub 项目可以佐证，属于推断。FCC Covered List 没有列出拓竹。",
+  "summary_en": "FCC ID 2A6J8-PF004U was granted in November 2025 and third parties map it to the P2S, though the FCC page does not name the P2S. The P2S is on the US store. That a China P2S runs on Wi-Fi in LAN mode abroad rests on a single GitHub project, so treat it as an inference. The FCC Covered List does not name Bambu Lab.",
+  "sources": [
+   {
+    "url": "https://fccid.io/2A6J8-PF004U",
+    "title": "FCC ID 2A6J8-PF004U - 3D Printer with 2.4G Wi-Fi and 5G Wi-Fi",
+    "publisher": "fccid.io",
+    "type": "third_party",
+    "date": "2025-11-18",
+    "fetched": true,
+    "quote": "3D Printer with 2.4G Wi-Fi and 5G Wi-Fi"
+   },
+   {
+    "url": "https://github.com/sowmiksudo/BambuLab-P2S-Automation",
+    "title": "BambuLab-P2S-Automation README (repo created 2026-04-19)",
+    "publisher": "github.com",
+    "type": "github",
+    "owner_report": false,
+    "date": "2026-04-19",
+    "fetched": true,
+    "quote": "bypasses the restrictions of region-locked (Chinese variant) firmwares"
+   },
+   {
+    "url": "https://www.fcc.gov/supplychain/coveredlist",
+    "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
+    "publisher": "fcc.gov",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+    "context": true
+   }
+  ],
+  "inferred": true,
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 输入序列号和访问码直连。",
+  "steps_en": "Turn on LAN Only mode on the printer screen and connect from Bambu Studio with the serial number and access code.",
+  "inferred_basis": "global_unit"
+ },
+ {
+  "product": "bambu-p2s",
+  "row": "warranty",
+  "status": "no",
+  "confirm_count": 1,
+  "last_date": "2026-09-22",
+  "summary_zh": "拓竹官方保修政策写明不提供跨区售后，只认拓竹或授权经销商的购买凭证，国行 P2S 在美国不保修。",
+  "summary_en": "Bambu's warranty statement says no cross-regional service and only Bambu or authorized distributor receipts count, so a China P2S has no US warranty.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "Bambu Lab does not support cross-regional service."
+   },
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+   }
+  ]
+ },
+ {
+  "product": "bambu-h2d",
+  "row": "account",
+  "status": "no",
+  "confirm_count": 3,
+  "last_date": "2025-08-26",
+  "summary_zh": "国行 H2D 无法绑定国际账号。有用户花钱买了中国大陆 VPN 设备，又借了卖家的中国手机号，才绑到中国区账号；普通 VPN 大多只有香港节点不行。",
+  "summary_en": "A China H2D cannot bind to a global account. One owner only got a China account bound by buying a mainland China VPN device and borrowing a seller's Chinese phone number; most VPNs only offer Hong Kong exits, which did not work.",
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
+  "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "it may result in the inability to bind the account"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
+    "title": "Verdict - China Locked H2D vs Global, post 1",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-08-26",
+    "fetched": true,
+    "quote": "I ended up convincing an Alibaba seller to lend me his number"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/h2d-update-url-sniffing/167238/3",
+    "title": "H2D update URL sniffing, post 3",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-05-06",
+    "fetched": true,
+    "quote": "All chinese models are region locked, i cant bind my acc without Chinese number"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/h2d-update-url-sniffing/167238/9",
+    "title": "H2D update URL sniffing, post 9",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-05-20",
+    "fetched": true,
+    "quote": "Most VPN providers only offer servers in Hong Kong, not in Mainland China."
+   }
+  ]
+ },
+ {
+  "product": "bambu-h2d",
+  "row": "app",
+  "status": "works_with_steps",
+  "confirm_count": 5,
+  "last_date": "2026-12-02",
+  "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。用户用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到 2026 年的 H2D 一手记录。",
+  "summary_en": "The phone app needs the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code, so it is impractical abroad. Owners print and laser engrave fine with Bambu Studio in LAN mode. A Chinese user with a region-locked A1 mini says LAN mode can be flaky across several computers. No 2026 first-hand H2D report was found.",
+  "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
+  "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
+  "sources": [
+   {
+    "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
+    "title": "Verdict - China Locked H2D vs Global, post 1",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-08-26",
+    "fetched": true,
+    "quote": "started printing on the H2D using LAN mode"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660/4",
+    "title": "Verdict - China Locked H2D vs Global, post 4",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": false,
+    "date": "2025-08-27",
+    "fetched": true,
+    "quote": "whether or not the LAN mode works on another computer is just a huge “maybe”"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/h2d-full-offline-use/166044",
+    "title": "H2D full offline use, post 1",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-05-02",
+    "fetched": true,
+    "quote": "Bambu Cloud and Handy app doesn’t work obviously"
+   },
+   {
+    "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
+    "title": "Bambu Handy on the China App Store (app ID 1625038842, version 4.6.0 released 2026-12-02; the same ID returns 404 on the US App Store, where the global Handy is ID 1625671285)",
+    "publisher": "apps.apple.com",
+    "type": "official",
+    "date": "2026-12-02",
+    "fetched": true,
+    "quote": "远程控制Bambu Lab（拓竹）打印机"
+   },
+   {
+    "url": "https://bambulab.cn/zh-cn/sign-up",
+    "title": "注册 | Bambu Lab CN (undated, accessed 2026-12-08; the form shows only phone number and SMS code fields, with no country code choice)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "手机号码* 验证码* 发送验证码"
+   },
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "the inability to use features such as cloud printing, remote control printing"
+   }
+  ]
+ },
+ {
+  "product": "bambu-h2d",
+  "row": "firmware",
+  "status": "works_with_steps",
+  "confirm_count": 3,
+  "last_date": "2026-11-02",
+  "summary_zh": "截至 2025 年 5 月，H2D 还不支持离线升级，国行机卡在出厂固件。2025 年 6 月底起可以用 U 盘离线升级，国行用户确认能升了。拓竹中国官网现在提供 H2D 离线包，最新 01.04.20.00，美国网络可以下载。",
+  "summary_en": "As of May 2025 the H2D had no offline update, so China units were stuck on factory firmware. From late June 2025 USB offline updates worked and China-unit owners confirmed updating. Bambu's China site now lists H2D offline packages, newest 01.04.20.00, reachable from the US.",
+  "steps_zh": "从 bambulab.cn 的 H2D 固件页下载离线包，按官方 H2 系列离线升级指南拷到 U 盘升级，不解压不改名，升级时不要断电。",
+  "steps_en": "Download the H2D offline package from bambulab.cn and follow Bambu's H2 Series offline update guide with a USB drive; keep the file zipped and unrenamed and do not cut power.",
+  "sources": [
+   {
+    "url": "https://forum.bambulab.com/t/h2d-full-offline-use/166044",
+    "title": "H2D full offline use, post 1",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-05-02",
+    "fetched": true,
+    "quote": "Offline update is not supported right now and it is confirmed by the support."
+   },
+   {
+    "url": "https://forum.bambulab.com/t/firmware-version-v01-01-04-00-is-now-available/179353/13",
+    "title": "Firmware version v01.01.04.00 is now available, post 13",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-06-30",
+    "fetched": true,
+    "quote": "Finally I can update"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
+    "title": "Verdict - China Locked H2D vs Global, post 1",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-08-26",
+    "fetched": true,
+    "quote": "they made new updates available via USB after a month"
+   },
+   {
+    "url": "https://bambulab.cn/zh-cn/support/firmware-download/h2d",
+    "title": "拓竹固件下载 H2D (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-11-02",
+    "fetched": true,
+    "quote": "offline-ota-h2d_v01.04.20.00-20261102035517.zip"
+   }
+  ]
+ },
+ {
+  "product": "bambu-h2d",
+  "row": "power",
+  "status": "no",
+  "confirm_count": 3,
+  "last_date": "2026-12-08",
+  "summary_zh": "H2D 分高低电压版本，220 伏时最大功率 2200 瓦，110 伏时 1320 瓦，官方要求按地区电压购买。美国卖的是 100 到 120 伏版，按中国 220 伏电网推断国行是高压版，美国普通插座不能用；这是推断，国行单台铭牌没有亲眼核实。",
+  "summary_en": "The H2D has separate low and high voltage versions, 2200 W at 220 V or 1320 W at 110 V, and Bambu says to buy the version for your region. The US store sells the 100 to 120 V version; we infer a China unit is the 220 V version and will not run on a normal US outlet. No China unit label was checked directly.",
+  "steps_zh": "买之前让卖家拍铭牌确认电压。高压版需要 240 伏电源和足够的功率，普通美国插座不行。",
+  "steps_en": "Ask the seller for a photo of the rating label first. A high-voltage unit needs a 240 V supply with enough capacity, which normal US outlets do not provide.",
+  "sources": [
+   {
+    "url": "https://bambulab.cn/zh-cn/h2d/tech-specs",
+    "title": "拓竹 H2D 技术参数 (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.cn",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "机器分高低电压版本，请根据使用地区购买对应地区的版本"
+   },
+   {
+    "url": "https://bambulab.com/en-us/h2d/tech-specs",
+    "title": "Bambu Lab H2D Technical Specifications, US site (undated, accessed 2026-12-08)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "Please purchase the version corresponding to your region's voltage."
+   },
+   {
+    "url": "https://us.store.bambulab.com/products/h2d",
+    "title": "Bambu Lab H2D, US store (undated, accessed 2026-12-08)",
+    "publisher": "us.store.bambulab.com",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "Voltage Range: 100-120 V"
+   }
+  ],
+  "inferred": true,
+  "inferred_basis": "spec"
+ },
+ {
+  "product": "bambu-h2d",
+  "row": "radio",
+  "status": "works",
+  "confirm_count": 2,
+  "last_date": "2025-08-26",
+  "summary_zh": "H2D 的 FCC ID 是 2A6J8-PF003D，2025 年 3 月获批，美国官网在售。国行 H2D 在海外能连 Wi-Fi 用局域网模式；国行单台是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
+  "summary_en": "The H2D has FCC ID 2A6J8-PF003D, granted March 2025, and is on the US store. China H2D units abroad join Wi-Fi in LAN mode; whether China units carry the FCC label was not verified. The FCC Covered List does not name Bambu Lab.",
+  "sources": [
+   {
+    "url": "https://fccid.io/2A6J8-PF003D",
+    "title": "FCC ID 2A6J8-PF003D - H2D",
+    "publisher": "fccid.io",
+    "type": "third_party",
+    "date": "2025-03-26",
+    "fetched": true,
+    "quote": "FCC ID 2A6J8-PF003D H2D"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660",
+    "title": "Verdict - China Locked H2D vs Global, post 1",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-08-26",
+    "fetched": true,
+    "quote": "started printing on the H2D using LAN mode"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/h2d-full-offline-use/166044",
+    "title": "H2D full offline use, post 1",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": true,
+    "date": "2025-05-02",
+    "fetched": true,
+    "quote": "Other than that, it’s been perfect"
+   },
+   {
+    "url": "https://www.fcc.gov/supplychain/coveredlist",
+    "title": "FCC Covered List (page lists entries through December 2, 2026; accessed 2026-12-08)",
+    "publisher": "fcc.gov",
+    "type": "official",
+    "date": "2026-12-08",
+    "fetched": true,
+    "quote": "List of Equipment and Services Covered By Section 2 of The Secure Networks Act",
+    "context": true
+   }
+  ],
+  "inferred": true,
+  "inferred_basis": "global_unit"
+ },
+ {
+  "product": "bambu-h2d",
+  "row": "warranty",
+  "status": "no",
+  "confirm_count": 2,
+  "last_date": "2026-09-22",
+  "summary_zh": "拓竹官方保修政策写明不提供跨区售后，只认拓竹或授权经销商的购买凭证。有中国用户也提到锁区 H2D 没有保修。",
+  "summary_en": "Bambu's warranty statement says no cross-regional service and only Bambu or authorized distributor receipts count. A Chinese user also notes region-locked units get no warranty.",
+  "sources": [
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "Bambu Lab does not support cross-regional service."
+   },
+   {
+    "url": "https://bambulab.com/en/policies/warranty",
+    "title": "Warranty Statement (Last Updated: September 22nd, 2026)",
+    "publisher": "bambulab.com",
+    "type": "official",
+    "date": "2026-09-22",
+    "fetched": true,
+    "quote": "only purchase receipts issued by Bambu Lab or distributors authorized by Bambu Lab"
+   },
+   {
+    "url": "https://forum.bambulab.com/t/verdict-china-locked-h2d-vs-global/191660/4",
+    "title": "Verdict - China Locked H2D vs Global, post 4",
+    "publisher": "forum.bambulab.com",
+    "type": "forum_dp",
+    "owner_report": false,
+    "date": "2025-08-27",
+    "fetched": true,
+    "quote": "Let alone warranties."
+   }
+  ]
+ }
 ]

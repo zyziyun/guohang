@@ -367,7 +367,7 @@
       },
       "cnca_lookup": {
         "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",
-        "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre https://cx.cnca.cn/CertECloud/index/index/page o https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do e ingrésalo. 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas con código QR se pueden escanear directamente.",
+        "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre la búsqueda de certificados de la CNCA o de CQC e ingresa el número. [Consulta CNCA](https://cx.cnca.cn/CertECloud/index/index/page) [Consulta CQC](https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do) 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas traen un código QR para escanear.",
         "label": "Cómo verificar un certificado 3C"
       },
       "us_bought": {

@@ -367,7 +367,7 @@
       },
       "cnca_lookup": {
         "summary": "Recherchez le numéro de certificat sur la plateforme CNCA cx.cnca.cn, ou sur la page de recherche de certificats CCC de la CQC par numéro, usine ou nom de produit, et vérifiez si le statut est valide, suspendu ou révoqué. Depuis le 2026-03-01, les batteries externes nouvellement certifiées portent à côté du marquage CCC un QR code de traçabilité qui affiche le numéro et le statut du certificat. cx.cnca.cn a renvoyé une erreur depuis une connexion américaine, et l'application mobile de la CQC n'a pas été vérifiée.",
-        "steps": "1. Trouvez le numéro de certificat sur le boîtier ou l'emballage. 2. Ouvrez https://cx.cnca.cn/CertECloud/index/index/page ou https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do et saisissez-le. 3. Vérifiez le modèle, l'usine et la validité du statut. 4. Les appareils récents dotés d'un QR code peuvent être scannés directement.",
+        "steps": "1. Trouvez le numéro de certificat sur le boîtier ou l'emballage. 2. Ouvrez la recherche de certificats du CNCA ou de CQC et saisissez le numéro. [Recherche CNCA](https://cx.cnca.cn/CertECloud/index/index/page) [Recherche CQC](https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do) 3. Vérifiez le modèle, l'usine et la validité du statut. 4. Sur les appareils récents, il suffit de scanner le QR code.",
         "label": "Comment vérifier un certificat 3C"
       },
       "us_bought": {

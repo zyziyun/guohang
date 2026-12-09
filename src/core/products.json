@@ -33,7 +33,14 @@
     "dji",
     "mimo",
     "随心换",
-    "care refresh"
+    "care refresh",
+    "云台",
+    "gimbal",
+    "vlog",
+    "cardan",
+    "cardán",
+    "estabilizador",
+    "stabilisateur"
    ],
    "near_aliases": [],
    "brand_prefixes": [
@@ -408,7 +415,7 @@
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
        "title": "DJIUSA After Sales Service Policies, Part II General Terms",
-       "publisher": "djiusa.com, authorized reseller",
+       "publisher": "djiusa.com, an authorized DJI reseller",
        "type": "third_party",
        "owner_report": false,
        "context": false,
@@ -601,7 +608,14 @@
     "dji",
     "mimo",
     "随心换",
-    "care refresh"
+    "care refresh",
+    "云台",
+    "gimbal",
+    "vlog",
+    "cardan",
+    "cardán",
+    "estabilizador",
+    "stabilisateur"
    ],
    "near_aliases": [],
    "brand_prefixes": [
@@ -928,7 +942,7 @@
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
        "title": "DJIUSA After Sales Service Policies, Part II General Terms",
-       "publisher": "djiusa.com, authorized reseller",
+       "publisher": "djiusa.com, an authorized DJI reseller",
        "type": "third_party",
        "owner_report": false,
        "context": false,
@@ -967,10 +981,10 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Warranty row changed from mixed reports to no: paid repair, unless Care Refresh was bought in China.",
-     "zh": "保修一项从说法不一改为不行：付费维修，除非在国内一起买了随心换。",
-     "fr": "Ligne garantie passée de avis partagés à non : réparation payante, sauf Care Refresh acheté en Chine.",
-     "es": "Fila de garantía cambiada de opiniones divididas a no: reparación de pago, salvo Care Refresh comprado en China."
+     "en": "Warranty row changed from “Mixed reports” to “No”: paid repair, unless Care Refresh was bought in China.",
+     "zh": "保修一项从“有人成功也有人失败”改为“不行”：付费维修，除非在国内一起买了随心换。",
+     "fr": "Ligne garantie passée d’« avis partagés » à « non » : réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Fila de garantía cambiada de «opiniones divididas» a «no»: reparación de pago, salvo Care Refresh comprado en China."
     },
     {
      "date": "2026-12-08",
@@ -1407,7 +1421,7 @@
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
        "title": "DJIUSA After Sales Service Policies, Part II General Terms",
-       "publisher": "djiusa.com, authorized reseller",
+       "publisher": "djiusa.com, an authorized DJI reseller",
        "type": "third_party",
        "owner_report": false,
        "context": false,
@@ -1434,10 +1448,10 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Warranty row changed from mixed reports to no: paid repair, unless Care Refresh was bought in China.",
-     "zh": "保修一项从说法不一改为不行：付费维修，除非在国内一起买了随心换。",
-     "fr": "Ligne garantie passée de avis partagés à non : réparation payante, sauf Care Refresh acheté en Chine.",
-     "es": "Fila de garantía cambiada de opiniones divididas a no: reparación de pago, salvo Care Refresh comprado en China."
+     "en": "Warranty row changed from “Mixed reports” to “No”: paid repair, unless Care Refresh was bought in China.",
+     "zh": "保修一项从“有人成功也有人失败”改为“不行”：付费维修，除非在国内一起买了随心换。",
+     "fr": "Ligne garantie passée d’« avis partagés » à « non » : réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Fila de garantía cambiada de «opiniones divididas» a «no»: reparación de pago, salvo Care Refresh comprado en China."
     },
     {
      "date": "2026-12-08",
@@ -1904,7 +1918,7 @@
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
        "title": "DJIUSA After Sales Service Policies, Part II General Terms",
-       "publisher": "djiusa.com, authorized reseller",
+       "publisher": "djiusa.com, an authorized DJI reseller",
        "type": "third_party",
        "owner_report": false,
        "context": false,
@@ -1931,10 +1945,10 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Warranty row changed from mixed reports to no: paid repair, unless Care Refresh was bought in China.",
-     "zh": "保修一项从说法不一改为不行：付费维修，除非在国内一起买了随心换。",
-     "fr": "Ligne garantie passée de avis partagés à non : réparation payante, sauf Care Refresh acheté en Chine.",
-     "es": "Fila de garantía cambiada de opiniones divididas a no: reparación de pago, salvo Care Refresh comprado en China."
+     "en": "Warranty row changed from “Mixed reports” to “No”: paid repair, unless Care Refresh was bought in China.",
+     "zh": "保修一项从“有人成功也有人失败”改为“不行”：付费维修，除非在国内一起买了随心换。",
+     "fr": "Ligne garantie passée d’« avis partagés » à « non » : réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Fila de garantía cambiada de «opiniones divididas» a «no»: reparación de pago, salvo Care Refresh comprado en China."
     },
     {
      "date": "2026-12-08",
@@ -3684,7 +3698,7 @@
      "label_en": null,
      "status_label_zh": null,
      "status_label_en": null,
-     "status": "mixed",
+     "status": "works_with_steps",
      "evidence": {
       "owner": 3,
       "official": 1,
@@ -3928,6 +3942,13 @@
     }
    ],
    "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Firmware row changed from “Mixed reports” to “Works with a workaround”. Offline updates were missing in May 2025, but USB updates have worked since late June 2025, and bambulab.cn posted package 01.04.20.00 on November 2, 2026. No report of a failed update since then was found.",
+     "zh": "固件一项从“有人成功也有人失败”改为“能用但要折腾”。2025 年 5 月还没有离线升级，但 2025 年 6 月底起 U 盘离线升级一直能用，拓竹中国官网 2026-11-02 发布了 01.04.20.00 离线包，之后没找到升级失败的报告。",
+     "fr": "Ligne firmware passée d’« avis partagés » à « fonctionne avec un contournement ». La mise à jour hors ligne manquait en mai 2025, mais la mise à jour par USB fonctionne depuis fin juin 2025, et bambulab.cn a publié le paquet 01.04.20.00 le 2 novembre 2026. Aucun échec de mise à jour signalé depuis.",
+     "es": "Fila de firmware cambiada de «opiniones divididas» a «funciona siguiendo unos pasos». En mayo de 2025 no había actualización sin conexión, pero la actualización por USB funciona desde finales de junio de 2025, y bambulab.cn publicó el paquete 01.04.20.00 el 2 de noviembre de 2026. No se encontró ningún fallo de actualización desde entonces."
+    },
     {
      "date": "2026-12-08",
      "en": "Firmware row reworded: no offline update in May 2025, USB offline updates from late June 2025.",
@@ -4569,7 +4590,7 @@
       },
       {
        "url": "https://github.com/xiaomi/ha_xiaomi_home",
-       "title": "XiaoMi/ha_xiaomi_home README",
+       "title": "ha_xiaomi_home README on GitHub",
        "publisher": "github.com/XiaoMi",
        "type": "github",
        "owner_report": false,
@@ -4838,10 +4859,10 @@
     },
     {
      "date": "2026-12-08",
-     "en": "Power row changed from mixed reports to depends on the device.",
-     "zh": "电压一项从说法不一改为看设备。",
-     "fr": "Ligne tension passée de avis partagés à variable selon l'appareil.",
-     "es": "Fila de voltaje cambiada de opiniones divididas a depende del equipo."
+     "en": "Power row changed from “Mixed reports” to “Depends on the device”.",
+     "zh": "电压一项从“有人成功也有人失败”改为“要看具体设备”。",
+     "fr": "Ligne tension passée d’« avis partagés » à « dépend de l’appareil ».",
+     "es": "Fila de voltaje cambiada de «opiniones divididas» a «depende del equipo»."
     },
     {
      "date": "2026-12-08",
@@ -5743,7 +5764,10 @@
     "règle",
     "regla",
     "intérieur",
-    "nacional"
+    "nacional",
+    "doméstico",
+    "domésticos",
+    "vuelos"
    ],
    "near_aliases": [],
    "brand_prefixes": [],
@@ -6086,8 +6110,8 @@
      "inferred_basis": null,
      "summary_zh": "可在认监委全国认证认可信息公共服务平台 cx.cnca.cn 输入证书编号查询，也可在中国质量认证中心 CQC 信息查询平台的 CCC 证书查询页按证书编号、生产厂或产品名称查，看状态是有效、暂停还是撤销。2026 年 3 月 1 日起新获证充电宝要在 3C 标志右侧加追溯二维码，扫码可看证书编号和状态。cx.cnca.cn 从美国访问返回错误未能打开，CQC 手机 App 未核实。",
      "summary_en": "Look up the certificate number on the CNCA platform cx.cnca.cn, or on the CQC CCC certificate query page by number, factory or product name, and check whether the status is valid, suspended or revoked. From 2026-03-01 newly certified power banks carry a traceability QR code next to the CCC mark that shows certificate number and status. cx.cnca.cn returned an error from a US connection, and the CQC mobile app was not verified.",
-     "steps_zh": "1. 从机身或包装找 3C 证书编号；2. 打开 https://cx.cnca.cn/CertECloud/index/index/page 或 https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do 输入编号；3. 核对型号、生产厂和状态是否有效；4. 新款有二维码的直接扫码。",
-     "steps_en": "1. Find the certificate number on the casing or box. 2. Open https://cx.cnca.cn/CertECloud/index/index/page or https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do and enter it. 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
+     "steps_zh": "1. 从机身或包装找 3C 证书编号；2. 打开认监委或 CQC 的证书查询页，输入编号 [认监委查询](https://cx.cnca.cn/CertECloud/index/index/page) [CQC 查询](https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do)；3. 核对型号、生产厂和状态是否有效；4. 新款有二维码的直接扫码。",
+     "steps_en": "1. Find the certificate number on the casing or box. 2. Open the CNCA or CQC certificate lookup and enter the number. [CNCA lookup](https://cx.cnca.cn/CertECloud/index/index/page) [CQC lookup](https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do) 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
      "sources": [
       {
        "url": "https://ics-resources.xiaomi.com/ics-resources/articles/685e58f6e4d3337d23177d19.html",
@@ -6270,7 +6294,7 @@
       },
       "cnca_lookup": {
        "summary": "Recherchez le numéro de certificat sur la plateforme CNCA cx.cnca.cn, ou sur la page de recherche de certificats CCC de la CQC par numéro, usine ou nom de produit, et vérifiez si le statut est valide, suspendu ou révoqué. Depuis le 2026-03-01, les batteries externes nouvellement certifiées portent à côté du marquage CCC un QR code de traçabilité qui affiche le numéro et le statut du certificat. cx.cnca.cn a renvoyé une erreur depuis une connexion américaine, et l'application mobile de la CQC n'a pas été vérifiée.",
-       "steps": "1. Trouvez le numéro de certificat sur le boîtier ou l'emballage. 2. Ouvrez https://cx.cnca.cn/CertECloud/index/index/page ou https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do et saisissez-le. 3. Vérifiez le modèle, l'usine et la validité du statut. 4. Les appareils récents dotés d'un QR code peuvent être scannés directement.",
+       "steps": "1. Trouvez le numéro de certificat sur le boîtier ou l'emballage. 2. Ouvrez la recherche de certificats du CNCA ou de CQC et saisissez le numéro. [Recherche CNCA](https://cx.cnca.cn/CertECloud/index/index/page) [Recherche CQC](https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do) 3. Vérifiez le modèle, l'usine et la validité du statut. 4. Sur les appareils récents, il suffit de scanner le QR code.",
        "label": "Comment vérifier un certificat 3C"
       },
       "us_bought": {
@@ -6309,7 +6333,7 @@
       },
       "cnca_lookup": {
        "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",
-       "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre https://cx.cnca.cn/CertECloud/index/index/page o https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do e ingrésalo. 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas con código QR se pueden escanear directamente.",
+       "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre la búsqueda de certificados de la CNCA o de CQC e ingresa el número. [Consulta CNCA](https://cx.cnca.cn/CertECloud/index/index/page) [Consulta CQC](https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do) 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas traen un código QR para escanear.",
        "label": "Cómo verificar un certificado 3C"
       },
       "us_bought": {
