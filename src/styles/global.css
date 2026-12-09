@@ -245,7 +245,7 @@ details.src[open] summary::before{content:"－"}
 [hidden]{display:none!important}
 h1,h2,h3{text-wrap:balance}
 /* No one-word last lines in running text, such as a lone 售。 */
-p,li,.sub{text-wrap:pretty}
+p,li,.sub,.steps,q{text-wrap:pretty}
 /* Hero title phrases wrap as units, so 美国 or a clause never splits across lines. */
 .phrase{display:inline-block}
 :lang(zh) .hero h1{line-height:1.4}

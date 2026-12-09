@@ -89,7 +89,7 @@ const srcSummary = (r: (typeof p.rows)[number]) => {
               <ol class="srclist">{r.sources.map((x) => (
                 <li><a href={x.url} rel="nofollow noopener" lang={srcLang(x.title) === 'zh' && lang !== 'zh' ? 'zh-CN' : undefined}><Nw text={zhWords(nb(x.title, srcLang(x.title)), srcLang(x.title))} /></a>
                   <span class="m">{nb(x.publisher, lang)} · <Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && ` · ${P.notFetched}`}{x.context && ` · ${P.contextSrc}`}</span>
-                  {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={nb(x.quote, srcLang(x.quote))} /></q>}</li>
+                  {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={noOrphan(nb(x.quote, srcLang(x.quote)), 20)} /></q>}</li>
               ))}</ol>
             </details>
           )}
