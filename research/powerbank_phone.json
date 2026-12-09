@@ -248,8 +248,8 @@
     "last_date": "2025-12-22",
     "summary_zh": "可在认监委全国认证认可信息公共服务平台 cx.cnca.cn 输入证书编号查询，也可在中国质量认证中心 CQC 信息查询平台的 CCC 证书查询页按证书编号、生产厂或产品名称查，看状态是有效、暂停还是撤销。2026 年 3 月 1 日起新获证充电宝要在 3C 标志右侧加追溯二维码，扫码可看证书编号和状态。cx.cnca.cn 从美国访问返回错误未能打开，CQC 手机 App 未核实。",
     "summary_en": "Look up the certificate number on the CNCA platform cx.cnca.cn, or on the CQC CCC certificate query page by number, factory or product name, and check whether the status is valid, suspended or revoked. From 2026-03-01 newly certified power banks carry a traceability QR code next to the CCC mark that shows certificate number and status. cx.cnca.cn returned an error from a US connection, and the CQC mobile app was not verified.",
-    "steps_zh": "1. 从机身或包装找 3C 证书编号；2. 打开 http://cx.cnca.cn/CertECloud/index/index/page 或 https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do 输入编号；3. 核对型号、生产厂和状态是否有效；4. 新款有二维码的直接扫码。",
-    "steps_en": "1. Find the certificate number on the casing or box. 2. Open http://cx.cnca.cn/CertECloud/index/index/page or https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do and enter it. 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
+    "steps_zh": "1. 从机身或包装找 3C 证书编号；2. 打开 https://cx.cnca.cn/CertECloud/index/index/page 或 https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do 输入编号；3. 核对型号、生产厂和状态是否有效；4. 新款有二维码的直接扫码。",
+    "steps_en": "1. Find the certificate number on the casing or box. 2. Open https://cx.cnca.cn/CertECloud/index/index/page or https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do and enter it. 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
     "sources": [
       {
         "url": "https://ics-resources.xiaomi.com/ics-resources/articles/685e58f6e4d3337d23177d19.html",

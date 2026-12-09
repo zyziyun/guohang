@@ -177,7 +177,9 @@
         "fetched": true,
         "quote": "请核对相机国家码，若与当前所在地区不匹配，请调整至一致。"
       }
-    ]
+    ],
+    "inferred": true,
+    "inferred_basis": "global_unit"
   },
   {
     "product": "insta360-x5",
