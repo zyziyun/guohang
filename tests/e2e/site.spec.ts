@@ -385,3 +385,54 @@ test('copied Chinese text carries no zero-width characters', async ({ page }) =>
     expect(/[\u200b\u2060\u200c\u200d\ufeff]/.test(copied), path).toBe(false);
   }
 });
+
+test.describe('X follow card', () => {
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    test(`hidden on load, shown after reading the rows, stays dismissed at ${w}px`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.clock.install();
+      await page.goto('/zh/p/dji-pocket-4/');
+      const card = page.locator('#xcard');
+      await expect(card).toBeHidden();
+      // Reaching the change log alone is not enough before 6 s on the page.
+      await page.locator('.changes').scrollIntoViewIfNeeded();
+      await page.clock.runFor(2000);
+      await expect(card).toBeHidden();
+      await page.clock.runFor(5000);
+      await expect(card).toBeVisible();
+      const follow = card.locator('a.xc-follow');
+      await expect(follow).toHaveAttribute('href', 'https://x.com/Wendy_YunZi');
+      await expect(follow).toHaveAttribute('target', '_blank');
+      await expect(follow).toHaveAttribute('rel', /noopener/);
+      await expect(card.locator('img')).toHaveAttribute('src', '/x-avatar-160.jpg');
+      // Keyboard: focus the close button, Esc dismisses, and it stays gone on the next visit.
+      await card.locator('.xc-close').focus();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#xcard')).toHaveCount(0);
+      expect(await page.evaluate(() => localStorage.getItem('xcard:dismissed'))).toBe('1');
+      await page.goto('/en/p/bambu-p1s/');
+      await page.locator('.changes').scrollIntoViewIfNeeded();
+      await page.clock.runFor(8000);
+      await expect(page.locator('#xcard')).toHaveCount(0);
+    });
+  }
+  test('not shown on a page without a device result', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('#xcard')).toHaveCount(0);
+  });
+  test('clicking Follow counts as dismissed, and the close button works', async ({ page, context }) => {
+    await page.clock.install();
+    await page.goto('/en/p/dji-pocket-4/');
+    await page.locator('.changes').scrollIntoViewIfNeeded();
+    await page.clock.runFor(7000);
+    const [popup] = await Promise.all([context.waitForEvent('page'), page.locator('#xcard a.xc-follow').click()]);
+    await popup.close();
+    expect(await page.evaluate(() => localStorage.getItem('xcard:dismissed'))).toBe('1');
+    await page.evaluate(() => localStorage.removeItem('xcard:dismissed'));
+    await page.reload();
+    await page.locator('.changes').scrollIntoViewIfNeeded();
+    await page.clock.runFor(7000);
+    await page.locator('#xcard .xc-close').click();
+    await expect(page.locator('#xcard')).toHaveCount(0);
+  });
+});
