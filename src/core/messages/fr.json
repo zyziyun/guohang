@@ -77,7 +77,7 @@
     "app": "Appli et numéro +86",
     "firmware": "Mises à jour du firmware",
     "power": "Tension et prise",
-    "radio": "FCC et vente aux États-Unis",
+    "radio": "FCC et vente aux États-Unis",
     "warranty": "Garantie aux États-Unis"
   },
   "groups": {
@@ -128,7 +128,7 @@
     "recheck": "À revérifier : la source la plus récente date de plus de 180 jours",
     "buy3c": "Batteries externes avec le marquage 3C",
     "inferredNotes": {
-      "spec": "Déduit des caractéristiques et manuels officiels. Personne n'a signalé avoir testé un modèle chinois.",
+      "spec": "Déduit des caractéristiques, manuels et pages de règles officiels. Personne n'a signalé avoir testé un modèle chinois.",
       "media": "Déduit d'un article de presse sur le contenu de la boîte. Il n'y a ni page officielle ni test d'un modèle chinois par un propriétaire.",
       "global_unit": "Déduit de l'autorisation FCC du modèle international. Les modèles chinois n'ont pas de dossier FCC propre, et aucune page officielle ne dit que la radio est identique."
     },
@@ -183,7 +183,7 @@
     "p1": "Chaque point affiche une date : celle de la source la plus récente, ou le jour où nous avons consulté une page non datée. Un point sans aucune source affiche le jour de notre recherche. Sur {n} points, {dated} citent au moins une source datée et {undated} ne reposent que sur des pages sans date, ce que leur étiquette indique. {noneLine} Chaque source est un lien que nous avons ouvert, avec une courte citation. Les sources sont les sites et pages d'assistance des fabricants, la FCC et d'autres pages officielles, les messages de propriétaires sur le forum Bambu Lab et sur uscardforum, des guides GitHub rédigés par des propriétaires et des articles signés, comme ceux d'IT之家 et de PetaPixel.",
     "p2": "Aucun guide d'achat rédigé par une IA. Les premiers résultats pour « Pocket 3 version chinoise aux États-Unis » se contredisent et ne citent rien, donc aucun n'est utilisé.",
     "h2": "Jamais un simple « fonctionne »",
-    "p3": "Un « fonctionne » erroné peut coûter des centaines de dollars. Chaque verdict indique un nombre de sources et la date la plus récente. {i} verdicts ne reposent sur aucun test de propriétaire et sont marqués « Déduit » : {spec} s'appuient sur les caractéristiques officielles, {global} sur l'autorisation FCC du modèle international et {media} sur des articles de presse. La base de chaque déduction est indiquée sous le point concerné.",
+    "p3": "Un « fonctionne » erroné peut coûter des centaines de dollars. Chaque verdict indique un nombre de sources et la date la plus récente. {i} verdicts ne reposent sur aucun test de propriétaire et sont marqués « Déduit » : {spec} s'appuient sur les caractéristiques et règles officielles, {global} sur l'autorisation FCC du modèle international et {media} sur des articles de presse. La base de chaque déduction est indiquée sous le point concerné.",
     "h3": "Ce que ce site ne fait pas",
     "p4": "Il ne dit pas si l'on a le droit d'apporter ou d'importer un appareil. Il se limite aux faits et aux liens de la FCC. Les drones sont exclus, car avec des règles américaines comme Remote ID, une erreur coûte plus que de l'argent. Les bandes des téléphones ne sont pas reprises ici : nous renvoyons vers Kimovil.",
     "h4": "Comment les points sont mis à jour",
@@ -244,7 +244,7 @@
   "voltage": {
     "title": "Appareils chinois aux États-Unis : 120 V et convertisseurs",
     "desc": "Prises américaines en 120 V 60 Hz, Chine continentale en 220 V 50 Hz. Lire l'étiquette et savoir si un adaptateur suffit ou s'il faut un convertisseur.",
-    "h1": "Tension et prises : lisez l'étiquette avant tout",
+    "h1": "Tension et prises : lisez bien l'étiquette",
     "intro": "Aux États-Unis, les prises domestiques fournissent du 120 V à 60 Hz, avec des fiches de type A et B. La Chine continentale est en 220 V à 50 Hz, avec des fiches de type A, C et I. Qu'un appareil fonctionne aux États-Unis dépend de la plage de tension acceptée par son alimentation.",
     "s1t": "Étape 1 : lisez l'étiquette",
     "s1": "Si l'adaptateur ou l'étiquette de l'appareil indique 100-240V~ 50/60Hz, l'alimentation est universelle et fonctionne aux États-Unis, tout au plus avec un adaptateur de prise. Si elle indique seulement 220V~ ou 220-240V~, ne branchez pas l'appareil sur une prise américaine.",

@@ -77,7 +77,7 @@
     "app": "App y número +86",
     "firmware": "Actualizaciones de firmware",
     "power": "Voltaje y enchufe",
-    "radio": "FCC y venta en EE. UU.",
+    "radio": "FCC y venta en EE. UU.",
     "warranty": "Garantía en EE. UU."
   },
   "groups": {
@@ -128,7 +128,7 @@
     "recheck": "Hay que volver a revisar: la fuente más reciente tiene más de 180 días",
     "buy3c": "Baterías portátiles con el sello 3C",
     "inferredNotes": {
-      "spec": "Deducido de las especificaciones y manuales oficiales. Nadie ha reportado probar una unidad china.",
+      "spec": "Deducido de las especificaciones, manuales y páginas de políticas oficiales. Nadie ha reportado probar una unidad china.",
       "media": "Deducido de una nota de prensa sobre el contenido de la caja. No hay página oficial ni prueba de un usuario con una unidad china.",
       "global_unit": "Deducido de la autorización FCC del modelo internacional. Las unidades chinas no tienen registro propio en la FCC, y ninguna página oficial dice que la radio sea idéntica."
     },
@@ -183,7 +183,7 @@
     "p1": "Cada punto muestra una fecha: la de la fuente más reciente, o el día en que revisamos una página sin fecha. Un punto sin ninguna fuente muestra el día de nuestra búsqueda. De {n} puntos, {dated} citan al menos una fuente con fecha y {undated} se apoyan solo en páginas sin fecha, y su etiqueta lo indica. {noneLine} Cada fuente es un enlace que abrimos, con una cita breve. Las fuentes son sitios y páginas de soporte de los fabricantes, la FCC y otras páginas oficiales, publicaciones de dueños en el foro de Bambu Lab y en uscardforum, guías en GitHub escritas por dueños y notas firmadas de medios como IT之家 y PetaPixel.",
     "p2": "Nada de guías de compra escritas por IA. Los primeros resultados de “Pocket 3 versión china en EE. UU.” se contradicen y no citan nada, así que no usamos ninguno.",
     "h2": "Nunca un “funciona” a secas",
-    "p3": "Un “funciona” equivocado le puede costar a alguien cientos de dólares. Cada veredicto lleva un número de fuentes y la fecha más reciente. {i} veredictos no tienen prueba de un dueño y se marcan como “Deducido”: {spec} se basan en especificaciones oficiales, {global} en la autorización FCC del modelo internacional y {media} en notas de prensa. La base de cada deducción aparece debajo del punto.",
+    "p3": "Un “funciona” equivocado le puede costar a alguien cientos de dólares. Cada veredicto lleva un número de fuentes y la fecha más reciente. {i} veredictos no tienen prueba de un dueño y se marcan como “Deducido”: {spec} se basan en especificaciones y políticas oficiales, {global} en la autorización FCC del modelo internacional y {media} en notas de prensa. La base de cada deducción aparece debajo del punto.",
     "h3": "Lo que este sitio no hace",
     "p4": "No dice si está permitido traer o importar un dispositivo. Solo muestra hechos y enlaces de la FCC. Los drones quedan fuera, porque con reglas de EE. UU. como Remote ID un error cuesta más que dinero. No repetimos las bandas de los teléfonos; enlazamos a Kimovil.",
     "h4": "Cómo se actualizan los puntos",
@@ -244,7 +244,7 @@
   "voltage": {
     "title": "Aparatos chinos en EE. UU.: 120 V, enchufes y convertidores",
     "desc": "Enchufes de EE. UU. a 120 V 60 Hz, China continental a 220 V 50 Hz. Cómo leer la etiqueta y cuándo basta un adaptador o hace falta un convertidor.",
-    "h1": "Voltaje y enchufes: primero lee la etiqueta",
+    "h1": "Voltaje y enchufes: lee la etiqueta",
     "intro": "En EE. UU., los tomacorrientes de las casas dan 120 V a 60 Hz y usan enchufes tipo A y B. China continental usa 220 V a 50 Hz, con enchufes tipo A, C e I. Que un dispositivo funcione en EE. UU. depende del rango de voltaje que acepta su fuente de poder.",
     "s1t": "Paso 1: lee la etiqueta de especificaciones",
     "s1": "Si el adaptador o la etiqueta del dispositivo dice 100-240V~ 50/60Hz, es una fuente universal y funciona en EE. UU., como mucho con un adaptador de enchufe. Si solo dice 220V~ o 220-240V~, no lo conectes a un tomacorriente de EE. UU.",

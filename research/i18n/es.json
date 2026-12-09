@@ -260,7 +260,7 @@
         "steps": "Actualiza en la app en Me, Device Settings, Firmware Version, o descarga Insta360X5FW.bin desde insta360.com y cópialo a la cámara por USB en modo de transferencia de archivos."
       },
       "power": {
-        "summary": "La X5 se carga por USB-C, e Insta360 la prueba con un cargador PD de 9V 3A. Cualquier cargador USB-C PD de EE. UU. funciona, sin necesidad de transformador.",
+        "summary": "La X5 se carga por USB-C, e Insta360 la prueba con un cargador PD de 9 V 3 A. Cualquier cargador USB-C PD de EE. UU. funciona, sin necesidad de transformador.",
         "steps": ""
       },
       "radio": {
@@ -275,7 +275,7 @@
   },
   "xiaomi-home": {
     "name": "Xiaomi Home y Mijia, dispositivos de versión china",
-    "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU. Pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
+    "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU. Pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220 V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
     "rows": {
       "account": {
         "summary": "Los dispositivos Mijia de versión china solo se vinculan al servidor de China continental, y la solución habitual en el extranjero es configurar la región de la app en China continental. Desde el 2026-06-29, la versión 11.6.602.4004 de Google Play advierte que las futuras versiones fuera de China continental dejarán de dar servicio en China continental, sin fecha definida. Se reporta que la app de iOS no está afectada.",
@@ -290,8 +290,8 @@
         "steps": ""
       },
       "power": {
-        "summary": "Depende del dispositivo. mi.com indica 220V para el Air Purifier MAX y la estufa de inducción, y la página de la estufa prohíbe otros voltajes. La base de la aspiradora robot está especificada para 100 a 240V, y la cámara usa 5V 1A.",
-        "steps": "Revisa la etiqueta o las especificaciones en mi.com. Los equipos de 100 a 240V solo necesitan un adaptador de enchufe, mientras que los electrodomésticos solo de 220V no deben conectarse directo a un tomacorriente de 120V en EE. UU."
+        "summary": "Depende del dispositivo. mi.com indica 220 V para el Air Purifier MAX y la estufa de inducción, y la página de la estufa prohíbe otros voltajes. La base de la aspiradora robot está especificada para 100 a 240 V, y la cámara usa 5 V 1 A.",
+        "steps": "Revisa la etiqueta o las especificaciones en mi.com. Los equipos de 100 a 240 V solo necesitan un adaptador de enchufe, mientras que los electrodomésticos solo de 220 V no deben conectarse directo a un tomacorriente de 120 V en EE. UU."
       },
       "radio": {
         "summary": "El estado ante la FCC hay que revisarlo modelo por modelo, y no hay una respuesta única para toda la línea Mijia. Xiaomi no aparecía en la Covered List de la FCC al revisarla el 2026-12-08. No se encontró ninguna fuente de primera mano sobre cómo se comporta el Wi-Fi de las unidades de versión china en EE. UU.",
@@ -335,7 +335,7 @@
       "warranty": {
         "summary": "Xiaomi no vende teléfonos en EE. UU., y su garantía internacional solo cubre los modelos de la lista comprados y activados en los mercados de la Tabla 1, que no incluyen ni China continental ni EE. UU. OnePlus indica que las unidades de versión china solo reciben servicio en China continental, y en julio de 2026 OnePlus dejó de lanzar productos en Norteamérica. Su sitio de EE. UU. quedó solo para dar soporte a los dispositivos existentes.",
         "steps": "Usa el servicio oficial en un viaje de regreso a China o un taller de reparación independiente en EE. UU., y guarda la factura.",
-        "label": "Garantía y reparación en EE. UU."
+        "label": "Garantía y\u00a0reparación en EE. UU."
       }
     }
   },
@@ -363,7 +363,7 @@
       "intl_flights": {
         "summary": "El aviso de la CAAC y los avisos de Air China y China Eastern limitan la norma 3C a los vuelos domésticos, y ninguna página oficial la extiende a los vuelos internacionales. Un reporte de CCTV de julio de 2026 dice que las baterías portátiles compradas en el extranjero que cumplen los límites de Wh pasan en vuelos internacionales, pero cualquier tramo doméstico o conexión doméstica pasa por la revisión estricta de 3C.",
         "steps": "En un vuelo internacional directo se acepta una batería portátil sin 3C que cumpla los límites de Wh y de cantidad. Si el viaje tiene algún tramo doméstico, lleva una unidad con 3C.",
-        "label": "¿Los vuelos internacionales revisan el 3C?"
+        "label": "¿Piden el 3C en vuelos al extranjero?"
       },
       "cnca_lookup": {
         "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",

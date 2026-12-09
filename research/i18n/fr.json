@@ -260,7 +260,7 @@
         "steps": "Mettez à jour dans l'application via Me, Device Settings, Firmware Version, ou téléchargez Insta360X5FW.bin sur insta360.com et copiez-le sur la caméra par USB en mode transfert de fichiers."
       },
       "power": {
-        "summary": "La X5 se recharge en USB-C et Insta360 la teste avec un chargeur PD 9V 3A. N'importe quel chargeur USB-C PD américain convient, sans transformateur.",
+        "summary": "La X5 se recharge en USB-C et Insta360 la teste avec un chargeur PD 9 V 3 A. N'importe quel chargeur USB-C PD américain convient, sans transformateur.",
         "steps": ""
       },
       "radio": {
@@ -274,8 +274,8 @@
     }
   },
   "xiaomi-home": {
-    "name": "Xiaomi Home / écosystème Mijia, appareils version chinoise",
-    "tldr": "Aux États-Unis, les appareils Mijia version chinoise exigent de régler la région de l'application sur Chine continentale. Mais l'application Google Play avertit désormais que les futures versions abandonneront le service pour la Chine continentale, ce qui accroît le risque pour les utilisateurs Android. Vérifiez la tension appareil par appareil, car beaucoup d'appareils électroménagers fonctionnent uniquement en 220V. Aucune réponse fiable n'a été trouvée sur la garantie ni sur les mises à jour de firmware.",
+    "name": "Xiaomi Home / Mijia, appareils version chinoise",
+    "tldr": "Aux États-Unis, les appareils Mijia version chinoise exigent de régler la région de l'application sur Chine continentale. Mais l'application Google Play avertit désormais que les futures versions abandonneront le service pour la Chine continentale, ce qui accroît le risque pour les utilisateurs Android. Vérifiez la tension appareil par appareil, car beaucoup d'appareils électroménagers fonctionnent uniquement en 220 V. Aucune réponse fiable n'a été trouvée sur la garantie ni sur les mises à jour de firmware.",
     "rows": {
       "account": {
         "summary": "Les appareils Mijia version chinoise ne se lient qu'au serveur Chine continentale, et la parade habituelle à l'étranger consiste à régler la région de l'application sur Chine continentale. Depuis le 2026-06-29, la version Google Play 11.6.602.4004 avertit que les futures versions hors Chine continentale abandonneront le service pour la Chine continentale, sans date annoncée. Selon les témoignages, l'application iOS n'est pas concernée.",
@@ -290,8 +290,8 @@
         "steps": ""
       },
       "power": {
-        "summary": "Cela dépend de l'appareil. mi.com indique 220V pour l'Air Purifier MAX et la plaque à induction, et la page de la plaque interdit toute autre tension. La station d'accueil de l'aspirateur robot accepte 100 à 240V, et la caméra fonctionne en 5V 1A.",
-        "steps": "Vérifiez l'étiquette ou les caractéristiques sur mi.com. Les appareils en 100 à 240V n'ont besoin que d'un adaptateur de prise, alors que les appareils uniquement en 220V ne doivent pas être branchés directement sur une prise américaine en 120V."
+        "summary": "Cela dépend de l'appareil. mi.com indique 220 V pour l'Air Purifier MAX et la plaque à induction, et la page de la plaque interdit toute autre tension. La station d'accueil de l'aspirateur robot accepte 100 à 240 V, et la caméra fonctionne en 5 V 1 A.",
+        "steps": "Vérifiez l'étiquette ou les caractéristiques sur mi.com. Les appareils en 100 à 240 V n'ont besoin que d'un adaptateur de prise, alors que les appareils uniquement en 220 V ne doivent pas être branchés directement sur une prise américaine en 120 V."
       },
       "radio": {
         "summary": "Le statut FCC doit être vérifié modèle par modèle, et il n'existe pas de réponse unique pour toute la gamme Mijia. Xiaomi ne figurait pas sur la Covered List de la FCC lors de la vérification du 2026-12-08. Aucune source directe sur le comportement Wi-Fi des exemplaires chinois aux États-Unis n'a été trouvée.",
@@ -304,7 +304,7 @@
     }
   },
   "cn-phone-us": {
-    "name": "Smartphone version chinoise utilisé aux États-Unis",
+    "name": "Téléphone chinois aux États-Unis",
     "tldr": "Les smartphones version chinoise ne fonctionnent pour l'essentiel que sur T-Mobile ou ses MVNO. Les listes blanches d'AT&T et de Verizon les bloquent, et la VoLTE doit être testée téléphone par téléphone. La plupart des marques, sauf Huawei, peuvent faire tourner les services Google. OnePlus a déjà appliqué un verrouillage régional des appels, et il n'existe aucune garantie officielle aux États-Unis. Vérifiez d'abord les bandes sur Kimovil.",
     "rows": {
       "bands": {
@@ -335,7 +335,7 @@
       "warranty": {
         "summary": "Xiaomi ne vend pas de smartphones aux États-Unis, et sa garantie internationale ne couvre que les modèles listés achetés et activés dans les marchés du Tableau 1, qui n'incluent ni la Chine continentale ni les États-Unis. OnePlus déclare que ses exemplaires chinois ne sont pris en charge qu'en Chine continentale, et en juillet 2026 OnePlus a cessé de lancer des produits en Amérique du Nord. Son site américain ne sert plus qu'au support des appareils existants.",
         "steps": "Passez par le service officiel lors d'un séjour en Chine ou par un réparateur indépendant aux États-Unis, et conservez la facture.",
-        "label": "Garantie et réparation aux États-Unis"
+        "label": "Garantie et\u00a0réparation aux États-Unis"
       }
     }
   },

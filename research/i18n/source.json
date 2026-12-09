@@ -235,7 +235,7 @@
  },
  "bambu-h2d": {
   "name_en": "Bambu Lab H2D",
-  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
+  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates have worked since mid 2025. No US warranty.",
   "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外用户局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
   "rows": {
    "account": {
@@ -289,8 +289,8 @@
     "summary_zh": "国际站和中国站 X5 固件下载页列出同一个版本 v1.14.21。手册说明可以通过 App 升级，或者把固件文件拷到相机里离线升级。国行机能否正常升级是根据版本一致推断的，没有在国行机上一手验证过。"
    },
    "power": {
-    "summary_en": "The X5 charges over USB-C, and Insta360 tests it with a 9V 3A PD charger. Any US USB-C PD charger works, with no transformer needed.",
-    "summary_zh": "X5 用 USB-C 充电，官方测试用 9V 3A 的 PD 充电器。任何美国 USB-C PD 充电器都可以用，不需要变压器。"
+    "summary_en": "The X5 charges over USB-C, and Insta360 tests it with a 9 V 3 A PD charger. Any US USB-C PD charger works, with no transformer needed.",
+    "summary_zh": "X5 用 USB-C 充电，官方测试用 9 伏 3 安的 PD 充电器。任何美国 USB-C PD 充电器都可以用，不需要变压器。"
    },
    "radio": {
     "summary_en": "The X5 model CINSAAHA holds FCC ID 2AWWH-CINSAAHA, granted 2025-04-22, and went on US sale the same day. The 2026 ITC order covers only some legacy Ace models, and Insta360 is not on the FCC Covered List. Whether a China unit carries the same model code was not verified, and its country code should be set to the US.",
@@ -305,8 +305,8 @@
  },
  "xiaomi-home": {
   "name_en": "Xiaomi Home and Mijia, China-market devices",
-  "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
-  "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
+  "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220 V only. No reliable answer was found on warranty or firmware updates.",
+  "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220 伏。保修和固件更新没有找到可靠答案。",
   "rows": {
    "account": {
     "summary_en": "China-market Mijia devices bind only to the Mainland China server, and the usual workaround abroad is setting the app region to Mainland China. Since 2026-06-29, Google Play version 11.6.602.4004 warns that future non-mainland versions will drop mainland service, with no date given, and the iOS app is reported as unaffected.",
@@ -323,9 +323,9 @@
     "summary_zh": "没有找到有日期、可信的资料说明国行米家设备在美国选中国大陆地区后能否正常收到固件更新。"
    },
    "power": {
-    "summary_en": "It depends on the device. mi.com lists the Air Purifier MAX and induction cooker at 220V, and the cooker page forbids other voltages. The robot vacuum dock is rated 100 to 240V, and the camera takes 5V 1A.",
-    "steps_en": "Check the label or mi.com specs. Items rated 100 to 240V only need a plug adapter, while 220V-only appliances should not go straight into a US 120V outlet.",
-    "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220V，电磁炉写明禁止用 220V 以外电源。扫地机器人充电座标 100 到 240V，摄像机是 5V 1A 供电。"
+    "summary_en": "It depends on the device. mi.com lists the Air Purifier MAX and induction cooker at 220 V, and the cooker page forbids other voltages. The robot vacuum dock is rated 100 to 240 V, and the camera takes 5 V 1 A.",
+    "steps_en": "Check the label or mi.com specs. Items rated 100 to 240 V only need a plug adapter, while appliances rated 220 V only should not go straight into a US 120 V outlet.",
+    "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220 伏，电磁炉写明禁止用 220 伏以外电源。扫地机器人充电座标 100 到 240 伏，摄像机是 5 伏 1 安供电。"
    },
    "radio": {
     "summary_en": "FCC status has to be checked per model, and there is no single answer for the whole Mijia range. Xiaomi was not named on the FCC Covered List when checked on 2026-12-08. No first-hand source on China-unit Wi-Fi behavior in the US was found.",
@@ -355,7 +355,7 @@
     "summary_zh": "三大运营商都要求先用 IMEI 查兼容性；坛友一致说 AT&T 和 Verizon 有白名单，国行机基本不能直接用，T-Mobile 和多数 MVNO 可以直接用，2026 年的帖子也这么说，有坛友多台国行安卓都在用 T-Mobile。T-Mobile 2G 已关，VoLTE 打不开就只能上网和收短信。2025 年有国行小米 15 Ultra 用 Visible 不能用，2026 年 4 月有坛友的国行手机开不了 Wi-Fi Calling。"
    },
    "gms": {
-    "label_en": "Google Play services",
+    "label_en": "Google services",
     "summary_en": "Forum reports from 2025 and 2026 say China-market Xiaomi, OnePlus, vivo and OPPO can run Google services without flashing, except Huawei. A 2026 owner of a China Xiaomi 17 Ultra uses Google services, though the Google entry is missing from Settings. Android Auto still does not work on China Xiaomi in a 2026 report, a 2026 post says the same for China OnePlus, and it does work on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
     "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
     "summary_zh": "坛友 2025 到 2026 年的报告都说除华为外，国行小米、一加、vivo、OPPO 都能用谷歌套件不用刷机。2026 年有国行小米 17 Ultra 用户在用谷歌服务，只是系统设置里找不到 Google 入口。2026 年仍有报告说国行小米用不了 Android Auto，也有帖子说国行一加用不了，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。"
@@ -398,7 +398,7 @@
     "summary_zh": "召回型号或批次即使有 3C 标识也禁止带上境内航班，航司公告指向市场监管总局缺陷产品召回技术中心查询召回信息；2025 年监管部门已暂停近 9000 张、撤销 600 余张充电宝和锂电池企业 3C 证书。执行上安检主要看 3C 标识和召回型号清单，有机场把型号拿去另一柜台扫码核验，但证书被暂停而实物有标识的情况能否过安检，没有官方说法。"
    },
    "capacity": {
-    "label_en": "Wh limits and number allowed",
+    "label_en": "Wh limits and number allowed",
     "summary_en": "Up to 100Wh needs no approval, 100 to 160Wh needs airline approval, and over 160Wh is banned. Air China in its 2026-08-04 notice and China Eastern allow at most 2 power banks per passenger, ICAO set a 2 per passenger limit from 2026-03-27, and both airlines ban using power banks in flight or storing them in overhead bins.",
     "steps_en": "Read the Wh rating on the label; a 20000mAh unit is usually about 74Wh. Get airline approval for 100 to 160Wh, carry at most two, and keep them under the seat in front.",
     "summary_zh": "100Wh 及以下无需航司批准，100 到 160Wh 需航司批准，超过 160Wh 禁止携带；国航 2026 年 8 月公告和东航页面规定每人最多 2 块。国际民航组织 2026 年 3 月 27 日起限每人最多两个充电宝并禁止机上为充电宝充电，国航和东航也禁止机上用充电宝给设备供电、禁止放行李架。"

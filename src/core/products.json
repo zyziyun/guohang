@@ -478,24 +478,24 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "FCC row reworded: not FCC-authorized and not sold by DJI in the US.",
-     "zh": "FCC 一项的结论改写为：没有 FCC 授权，大疆美国渠道不卖。",
-     "fr": "Ligne FCC reformulée : pas d'autorisation FCC et pas de vente par DJI aux États-Unis.",
-     "es": "Fila FCC reformulada: sin autorización de la FCC y DJI no la vende en EE. UU."
+     "en": "FCC and US sale: verdict reworded to not FCC-authorized and not sold by DJI in the US.",
+     "zh": "FCC 与美国销售：结论改写为没有 FCC 授权，大疆美国渠道不卖。",
+     "fr": "FCC et vente aux États-Unis : verdict reformulé, pas d'autorisation FCC et pas de vente par DJI aux États-Unis.",
+     "es": "FCC y venta en EE. UU.: veredicto reformulado, sin autorización de la FCC y DJI no la vende en EE. UU."
     },
     {
      "date": "2026-12-08",
-     "en": "Added two DroneXL reports on third-party Amazon US listings, dated July 29 and December 7, 2026.",
-     "zh": "加了 DroneXL 的两篇报道，讲亚马逊美国站第三方卖家在卖，日期是 2026-07-29 和 2026-12-07。",
-     "fr": "Ajout de deux articles de DroneXL sur les annonces de vendeurs tiers sur Amazon US, du 29 juillet et du 7 décembre 2026.",
-     "es": "Se añadieron dos artículos de DroneXL sobre anuncios de vendedores externos en Amazon EE. UU., del 29 de julio y del 7 de diciembre de 2026."
+     "en": "US warranty: added a DroneXL report from July 29, 2026 on third-party Amazon US listings. FCC and US sale: added another from December 7, 2026.",
+     "zh": "美国保修：加了 DroneXL 2026-07-29 关于亚马逊美国站第三方卖家的报道。FCC 与美国销售：加了 DroneXL 2026-12-07 的同类报道。",
+     "fr": "Garantie aux États-Unis : ajout d'un article de DroneXL du 29 juillet 2026 sur les vendeurs tiers d'Amazon US. FCC et vente aux États-Unis : ajout d'un autre article, du 7 décembre 2026.",
+     "es": "Garantía en EE. UU.: se añadió un artículo de DroneXL del 29 de julio de 2026 sobre vendedores externos en Amazon EE. UU. FCC y venta en EE. UU.: se añadió otro, del 7 de diciembre de 2026."
     },
     {
      "date": "2026-12-08",
-     "en": "Charging row marked inferred, from an IT之家 report of the box contents.",
-     "zh": "充电一项标为推断，依据是 IT之家 对包装内容的报道。",
-     "fr": "Ligne recharge marquée comme déduite, d'après un article d'IT之家 sur le contenu de la boîte.",
-     "es": "Fila de carga marcada como deducida, a partir de un artículo de IT之家 sobre el contenido de la caja."
+     "en": "Voltage and plug: marked inferred, from an IT之家 report of the box contents.",
+     "zh": "电压与插头：标为推断，依据是 IT之家 对包装内容的报道。",
+     "fr": "Tension et prise : marqué comme déduit, d'après un article d'IT之家 sur le contenu de la boîte.",
+     "es": "Voltaje y enchufe: marcado como deducido, a partir de un artículo de IT之家 sobre el contenido de la caja."
     },
     {
      "date": "2026-12-08",
@@ -981,24 +981,24 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Warranty row changed from “Mixed reports” to “No”: paid repair, unless Care Refresh was bought in China.",
-     "zh": "保修一项从“有人成功也有人失败”改为“不行”：付费维修，除非在国内一起买了随心换。",
-     "fr": "Ligne garantie passée d’« avis partagés » à « non » : réparation payante, sauf Care Refresh acheté en Chine.",
-     "es": "Fila de garantía cambiada de «opiniones divididas» a «no»: reparación de pago, salvo Care Refresh comprado en China."
+     "en": "US warranty: changed from “Mixed reports” to “No”, which means paid repair unless Care Refresh was bought in China.",
+     "zh": "美国保修：从“有人成功也有人失败”改为“不行”，也就是付费维修，除非在国内一起买了随心换。",
+     "fr": "Garantie aux États-Unis : passée d'« Avis partagés » à « Non », c'est-à-dire réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Garantía en EE. UU.: cambiada de «Opiniones divididas» a «No», es decir, reparación de pago, salvo Care Refresh comprado en China."
     },
     {
      "date": "2026-12-08",
-     "en": "FCC row marked inferred, from the FCC grant for the global model.",
-     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
-     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
-     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+     "en": "FCC and US sale: marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 与美国销售：标为推断，依据是国际版的 FCC 授权。",
+     "fr": "FCC et vente aux États-Unis : marqué comme déduit, d'après l'autorisation FCC du modèle international.",
+     "es": "FCC y venta en EE. UU.: marcado como deducido, a partir de la autorización de la FCC del modelo global."
     },
     {
      "date": "2026-12-08",
-     "en": "Firmware row: added DJI's Chinese release notes for v01.06.10.04.",
-     "zh": "固件一项加了大疆 v01.06.10.04 的中文发布说明。",
-     "fr": "Ligne firmware : ajout des notes de version chinoises de DJI pour la v01.06.10.04.",
-     "es": "Fila de firmware: se añadieron las notas de versión en chino de DJI para la v01.06.10.04."
+     "en": "Firmware updates: added DJI's Chinese release notes for v01.06.10.04.",
+     "zh": "固件更新：加了大疆 v01.06.10.04 的中文发布说明。",
+     "fr": "Mises à jour du firmware : ajout des notes de version de DJI, en chinois, pour la v01.06.10.04.",
+     "es": "Actualizaciones de firmware: se añadieron las notas de versión de DJI, en chino, para la v01.06.10.04."
     },
     {
      "date": "2026-12-08",
@@ -1448,24 +1448,24 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Warranty row changed from “Mixed reports” to “No”: paid repair, unless Care Refresh was bought in China.",
-     "zh": "保修一项从“有人成功也有人失败”改为“不行”：付费维修，除非在国内一起买了随心换。",
-     "fr": "Ligne garantie passée d’« avis partagés » à « non » : réparation payante, sauf Care Refresh acheté en Chine.",
-     "es": "Fila de garantía cambiada de «opiniones divididas» a «no»: reparación de pago, salvo Care Refresh comprado en China."
+     "en": "US warranty: changed from “Mixed reports” to “No”, which means paid repair unless Care Refresh was bought in China.",
+     "zh": "美国保修：从“有人成功也有人失败”改为“不行”，也就是付费维修，除非在国内一起买了随心换。",
+     "fr": "Garantie aux États-Unis : passée d'« Avis partagés » à « Non », c'est-à-dire réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Garantía en EE. UU.: cambiada de «Opiniones divididas» a «No», es decir, reparación de pago, salvo Care Refresh comprado en China."
     },
     {
      "date": "2026-12-08",
-     "en": "FCC row marked inferred, from the FCC grant for the global model.",
-     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
-     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
-     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+     "en": "FCC and US sale: marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 与美国销售：标为推断，依据是国际版的 FCC 授权。",
+     "fr": "FCC et vente aux États-Unis : marqué comme déduit, d'après l'autorisation FCC du modèle international.",
+     "es": "FCC y venta en EE. UU.: marcado como deducido, a partir de la autorización de la FCC del modelo global."
     },
     {
      "date": "2026-12-08",
-     "en": "Firmware row: added DJI's Chinese and English release notes dated February 24, 2026.",
-     "zh": "固件一项加了大疆 2026-02-24 的中英文发布说明。",
-     "fr": "Ligne firmware : ajout des notes de version de DJI en chinois et en anglais du 24 février 2026.",
-     "es": "Fila de firmware: se añadieron las notas de versión de DJI en chino e inglés del 24 de febrero de 2026."
+     "en": "Firmware updates: added DJI's Chinese and English release notes dated February 24, 2026.",
+     "zh": "固件更新：加了大疆 2026-02-24 的中英文发布说明。",
+     "fr": "Mises à jour du firmware : ajout des notes de version de DJI, en chinois et en anglais, du 24 février 2026.",
+     "es": "Actualizaciones de firmware: se añadieron las notas de versión de DJI, en chino e inglés, del 24 de febrero de 2026."
     },
     {
      "date": "2026-12-08",
@@ -1892,7 +1892,7 @@
      "evidence": {
       "owner": 0,
       "official": 2,
-      "media": 1
+      "media": 2
      },
      "last_date": "2026-10-21",
      "checked": "2026-12-08",
@@ -1938,6 +1938,18 @@
        "accessed": null,
        "fetched": true,
        "quote": "Osmo Action Series: Osmo Action 6, Osmo Action 5 Pro … must be purchased in the same country or region."
+      },
+      {
+       "url": "https://www.ithome.com/0/897/273.htm",
+       "title": "2998 元起：大疆 Osmo Action 6 运动相机发布，首搭 f/2.0-4.0 可变光圈、1/1.1 英寸方形传感器",
+       "publisher": "ithome.com",
+       "type": "news",
+       "owner_report": false,
+       "context": false,
+       "date": "2025-11-13",
+       "accessed": null,
+       "fetched": true,
+       "quote": "DJI Care 随心换 1 年版：189 元 … DJI Care 随心换 2 年版：299 元"
       }
      ]
     }
@@ -1945,24 +1957,31 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Warranty row changed from “Mixed reports” to “No”: paid repair, unless Care Refresh was bought in China.",
-     "zh": "保修一项从“有人成功也有人失败”改为“不行”：付费维修，除非在国内一起买了随心换。",
-     "fr": "Ligne garantie passée d’« avis partagés » à « non » : réparation payante, sauf Care Refresh acheté en Chine.",
-     "es": "Fila de garantía cambiada de «opiniones divididas» a «no»: reparación de pago, salvo Care Refresh comprado en China."
+     "en": "US warranty: added the IT之家 launch article as the source for the Care Refresh prices of 189 and 299 CNY.",
+     "zh": "美国保修：加了 IT之家 的发布报道，作为随心换 189 元和 299 元价格的来源。",
+     "fr": "Garantie aux États-Unis : ajout de l'article de lancement d'IT之家, source des prix de Care Refresh à 189 et 299 CNY.",
+     "es": "Garantía en EE. UU.: se añadió el artículo de lanzamiento de IT之家 como fuente de los precios de Care Refresh, 189 y 299 CNY."
     },
     {
      "date": "2026-12-08",
-     "en": "FCC row marked inferred, from the FCC grant for the global model.",
-     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
-     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
-     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+     "en": "US warranty: changed from “Mixed reports” to “No”, which means paid repair unless Care Refresh was bought in China.",
+     "zh": "美国保修：从“有人成功也有人失败”改为“不行”，也就是付费维修，除非在国内一起买了随心换。",
+     "fr": "Garantie aux États-Unis : passée d'« Avis partagés » à « Non », c'est-à-dire réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Garantía en EE. UU.: cambiada de «Opiniones divididas» a «No», es decir, reparación de pago, salvo Care Refresh comprado en China."
     },
     {
      "date": "2026-12-08",
-     "en": "Firmware row: added DJI's Chinese and English release notes dated November 24, 2026.",
-     "zh": "固件一项加了大疆 2026-11-24 的中英文发布说明。",
-     "fr": "Ligne firmware : ajout des notes de version de DJI en chinois et en anglais du 24 novembre 2026.",
-     "es": "Fila de firmware: se añadieron las notas de versión de DJI en chino e inglés del 24 de noviembre de 2026."
+     "en": "FCC and US sale: marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 与美国销售：标为推断，依据是国际版的 FCC 授权。",
+     "fr": "FCC et vente aux États-Unis : marqué comme déduit, d'après l'autorisation FCC du modèle international.",
+     "es": "FCC y venta en EE. UU.: marcado como deducido, a partir de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Firmware updates: added DJI's Chinese and English release notes dated November 24, 2026.",
+     "zh": "固件更新：加了大疆 2026-11-24 的中英文发布说明。",
+     "fr": "Mises à jour du firmware : ajout des notes de version de DJI, en chinois et en anglais, du 24 novembre 2026.",
+     "es": "Actualizaciones de firmware: se añadieron las notas de versión de DJI, en chino e inglés, del 24 de noviembre de 2026."
     },
     {
      "date": "2026-12-08",
@@ -2458,17 +2477,17 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "FCC row marked inferred, from the FCC grant for the global model.",
-     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
-     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
-     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+     "en": "FCC and US sale: marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 与美国销售：标为推断，依据是国际版的 FCC 授权。",
+     "fr": "FCC et vente aux États-Unis : marqué comme déduit, d'après l'autorisation FCC du modèle international.",
+     "es": "FCC y venta en EE. UU.: marcado como deducido, a partir de la autorización de la FCC del modelo global."
     },
     {
      "date": "2026-12-08",
-     "en": "App row: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
-     "zh": "App 一项加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
-     "fr": "Ligne appli : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
-     "es": "Fila de app: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
+     "en": "App and +86 number: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
+     "zh": "App 与 +86 手机号：加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
+     "fr": "Appli et numéro +86 : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
+     "es": "App y número +86: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
     },
     {
      "date": "2026-12-08",
@@ -2950,17 +2969,17 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Power row marked inferred from the global spec sheet, and FCC row from the FCC grant for the global model.",
-     "zh": "电压一项标为推断，依据是国际版规格表；FCC 一项也标为推断，依据是国际版的 FCC 授权。",
-     "fr": "Ligne tension marquée comme déduite de la fiche technique internationale, et ligne FCC de l'autorisation FCC du modèle international.",
-     "es": "Fila de voltaje marcada como deducida de la ficha técnica global, y fila FCC de la autorización de la FCC del modelo global."
+     "en": "Voltage and plug: marked inferred from the global spec sheet. FCC and US sale: marked inferred from the FCC grant for the global model.",
+     "zh": "电压与插头：标为推断，依据是国际版规格表。FCC 与美国销售：标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Tension et prise : marqué comme déduit de la fiche technique internationale. FCC et vente aux États-Unis : marqué comme déduit de l'autorisation FCC du modèle international.",
+     "es": "Voltaje y enchufe: marcado como deducido de la ficha técnica global. FCC y venta en EE. UU.: marcado como deducido de la autorización de la FCC del modelo global."
     },
     {
      "date": "2026-12-08",
-     "en": "Firmware row: added an October 12, 2025 forum post on updating over LAN MQTT.",
-     "zh": "固件一项加了 2025-10-12 一篇论坛帖，讲用局域网 MQTT 升级。",
-     "fr": "Ligne firmware : ajout d'un message de forum du 12 octobre 2025 sur la mise à jour par MQTT en réseau local.",
-     "es": "Fila de firmware: se añadió una publicación del foro del 12 de octubre de 2025 sobre la actualización por MQTT en red local."
+     "en": "Firmware updates: added an October 12, 2025 forum post on updating over LAN MQTT.",
+     "zh": "固件更新：加了 2025-10-12 一篇论坛帖，讲用局域网 MQTT 升级。",
+     "fr": "Mises à jour du firmware : ajout d'un message de forum du 12 octobre 2025 sur la mise à jour par MQTT en réseau local.",
+     "es": "Actualizaciones de firmware: se añadió una publicación del foro del 12 de octubre de 2025 sobre la actualización por MQTT en red local."
     },
     {
      "date": "2026-12-08",
@@ -3090,8 +3109,8 @@
      },
      "last_date": "2026-09-22",
      "checked": null,
-     "inferred": false,
-     "inferred_basis": null,
+     "inferred": true,
+     "inferred_basis": "spec",
      "summary_zh": "官方保修政策说全部拓竹打印机都有严格的区域限制，跨区机器可能无法绑定账号。专门写国行 P2S 的一手资料很少，只找到一个海外开发者为锁区 P2S 做的局域网控制工具。",
      "summary_en": "Bambu's warranty page says all its printers have strict regional restrictions and cross-region units may not bind an account. First-hand material on a China P2S is thin; the only item found is a GitHub LAN tool built for region-locked Chinese P2S units.",
      "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
@@ -3137,8 +3156,8 @@
      },
      "last_date": "2026-12-02",
      "checked": "2026-12-08",
-     "inferred": false,
-     "inferred_basis": null,
+     "inferred": true,
+     "inferred_basis": "spec",
      "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 用户的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。",
      "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code. Bambu's September 2026 warranty page says cross-region units may lose cloud printing and remote control outside the local network. No first-hand report from a China P2S owner was found; one GitHub tool for region-locked P2S units runs over LAN Only mode with Developer Mode.",
      "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
@@ -3220,8 +3239,8 @@
      },
      "last_date": "2026-10-12",
      "checked": "2026-12-08",
-     "inferred": false,
-     "inferred_basis": null,
+     "inferred": true,
+     "inferred_basis": "spec",
      "summary_zh": "拓竹中国官网公开提供 P2S 离线固件包，最新 01.03.00.00，美国网络可以直接下载；官方 Wiki 有 P2S 离线升级指南。没找到国行 P2S 在海外离线升级的一手报告。",
      "summary_en": "Bambu's China site publishes P2S offline packages, newest 01.03.00.00, and the download link answered a request from the US on 2026-12-08; the wiki has a P2S offline update guide. No first-hand report of a China P2S updated abroad was found.",
      "steps_zh": "从 bambulab.cn 的 P2S 固件页下载离线包，按官方 P2S 离线升级指南用 U 盘升级，不解压不改名，升级时不要断电。",
@@ -3398,17 +3417,24 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Power row marked inferred from official specs, and FCC row from the FCC grant for the global model.",
-     "zh": "电压一项标为推断，依据是官方规格；FCC 一项也标为推断，依据是国际版的 FCC 授权。",
-     "fr": "Ligne tension marquée comme déduite des fiches officielles, et ligne FCC de l'autorisation FCC du modèle international.",
-     "es": "Fila de voltaje marcada como deducida de las especificaciones oficiales, y fila FCC de la autorización de la FCC del modelo global."
+     "en": "Account and cloud, App and +86 number, Firmware updates: marked inferred from official pages. No first-hand report on a China P2S was found, so the account row no longer reads confirmed.",
+     "zh": "账号与云服务、App 与 +86 手机号、固件更新：标为推断，依据是官方页面。没找到国行 P2S 的一手报告，所以账号一项不再写确认不行。",
+     "fr": "Compte et cloud, Appli et numéro +86, Mises à jour du firmware : marqués comme déduits des pages officielles. Aucun témoignage direct sur une P2S chinoise n'a été trouvé, donc le compte n'est plus indiqué comme confirmé.",
+     "es": "Cuenta y nube, App y número +86, Actualizaciones de firmware: marcadas como deducidas de las páginas oficiales. No se encontró ningún reporte de primera mano sobre una P2S china, así que la cuenta ya no figura como confirmada."
     },
     {
      "date": "2026-12-08",
-     "en": "App row: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
-     "zh": "App 一项加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
-     "fr": "Ligne appli : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
-     "es": "Fila de app: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
+     "en": "Voltage and plug: marked inferred from official specs. FCC and US sale: marked inferred from the FCC grant for the global model.",
+     "zh": "电压与插头：标为推断，依据是官方规格。FCC 与美国销售：标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Tension et prise : marqué comme déduit des fiches officielles. FCC et vente aux États-Unis : marqué comme déduit de l'autorisation FCC du modèle international.",
+     "es": "Voltaje y enchufe: marcado como deducido de las especificaciones oficiales. FCC y venta en EE. UU.: marcado como deducido de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "App and +86 number: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
+     "zh": "App 与 +86 手机号：加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
+     "fr": "Appli et numéro +86 : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
+     "es": "App y número +86: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
     },
     {
      "date": "2026-12-08",
@@ -3503,7 +3529,7 @@
     "date": "2026-12-08"
    },
    "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外用户局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
-   "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
+   "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates have worked since mid 2025. No US warranty.",
    "newest_source": "2026-12-02",
    "aliases": [
     "拓竹",
@@ -3944,31 +3970,31 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Firmware row changed from “Mixed reports” to “Works with a workaround”. Offline updates were missing in May 2025, but USB updates have worked since late June 2025, and bambulab.cn posted package 01.04.20.00 on November 2, 2026. No report of a failed update since then was found.",
-     "zh": "固件一项从“有人成功也有人失败”改为“能用但要折腾”。2025 年 5 月还没有离线升级，但 2025 年 6 月底起 U 盘离线升级一直能用，拓竹中国官网 2026-11-02 发布了 01.04.20.00 离线包，之后没找到升级失败的报告。",
-     "fr": "Ligne firmware passée d’« avis partagés » à « fonctionne avec un contournement ». La mise à jour hors ligne manquait en mai 2025, mais la mise à jour par USB fonctionne depuis fin juin 2025, et bambulab.cn a publié le paquet 01.04.20.00 le 2 novembre 2026. Aucun échec de mise à jour signalé depuis.",
-     "es": "Fila de firmware cambiada de «opiniones divididas» a «funciona siguiendo unos pasos». En mayo de 2025 no había actualización sin conexión, pero la actualización por USB funciona desde finales de junio de 2025, y bambulab.cn publicó el paquete 01.04.20.00 el 2 de noviembre de 2026. No se encontró ningún fallo de actualización desde entonces."
+     "en": "Firmware updates: changed from “Mixed reports” to “Works with a workaround”. Offline updates were missing in May 2025, but USB updates have worked since late June 2025, and bambulab.cn posted package 01.04.20.00 on November 2, 2026. No report of a failed update since then was found.",
+     "zh": "固件更新：从“有人成功也有人失败”改为“能用但要折腾”。2025 年 5 月还没有离线升级，但 2025 年 6 月底起 U 盘离线升级一直能用，拓竹中国官网 2026-11-02 发布了 01.04.20.00 离线包，之后没找到升级失败的报告。",
+     "fr": "Mises à jour du firmware : passées d'« Avis partagés » à « Fonctionne avec un contournement ». La mise à jour hors ligne manquait en mai 2025, mais la mise à jour par USB fonctionne depuis fin juin 2025, et bambulab.cn a publié le paquet 01.04.20.00 le 2 novembre 2026. Aucun échec de mise à jour signalé depuis.",
+     "es": "Actualizaciones de firmware: cambiadas de «Opiniones divididas» a «Funciona siguiendo unos pasos». En mayo de 2025 no había actualización sin conexión, pero la actualización por USB funciona desde finales de junio de 2025, y bambulab.cn publicó el paquete 01.04.20.00 el 2 de noviembre de 2026. No se encontró ningún fallo de actualización desde entonces."
     },
     {
      "date": "2026-12-08",
-     "en": "Firmware row reworded: no offline update in May 2025, USB offline updates from late June 2025.",
-     "zh": "固件一项改写：2025 年 5 月还没有离线升级，6 月底起可以用 U 盘离线升级。",
-     "fr": "Ligne firmware reformulée : pas de mise à jour hors ligne en mai 2025, mises à jour par USB depuis fin juin 2025.",
-     "es": "Fila de firmware reformulada: sin actualización sin conexión en mayo de 2025, actualizaciones por USB desde finales de junio de 2025."
+     "en": "Firmware updates: reworded, no offline update in May 2025, USB offline updates from late June 2025.",
+     "zh": "固件更新：改写为 2025 年 5 月还没有离线升级，6 月底起可以用 U 盘离线升级。",
+     "fr": "Mises à jour du firmware : reformulé, pas de mise à jour hors ligne en mai 2025, mises à jour par USB depuis fin juin 2025.",
+     "es": "Actualizaciones de firmware: reformulado, sin actualización sin conexión en mayo de 2025, actualizaciones por USB desde finales de junio de 2025."
     },
     {
      "date": "2026-12-08",
-     "en": "Power row marked inferred from official specs, and FCC row from the FCC grant for the global model.",
-     "zh": "电压一项标为推断，依据是官方规格；FCC 一项也标为推断，依据是国际版的 FCC 授权。",
-     "fr": "Ligne tension marquée comme déduite des fiches officielles, et ligne FCC de l'autorisation FCC du modèle international.",
-     "es": "Fila de voltaje marcada como deducida de las especificaciones oficiales, y fila FCC de la autorización de la FCC del modelo global."
+     "en": "Voltage and plug: marked inferred from official specs. FCC and US sale: marked inferred from the FCC grant for the global model.",
+     "zh": "电压与插头：标为推断，依据是官方规格。FCC 与美国销售：标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Tension et prise : marqué comme déduit des fiches officielles. FCC et vente aux États-Unis : marqué comme déduit de l'autorisation FCC du modèle international.",
+     "es": "Voltaje y enchufe: marcado como deducido de las especificaciones oficiales. FCC y venta en EE. UU.: marcado como deducido de la autorización de la FCC del modelo global."
     },
     {
      "date": "2026-12-08",
-     "en": "App row: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
-     "zh": "App 一项加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
-     "fr": "Ligne appli : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
-     "es": "Fila de app: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
+     "en": "App and +86 number: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
+     "zh": "App 与 +86 手机号：加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
+     "fr": "Appli et numéro +86 : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
+     "es": "App y número +86: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
     },
     {
      "date": "2026-12-08",
@@ -4236,8 +4262,8 @@
      "checked": "2026-12-08",
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "X5 用 USB-C 充电，官方测试用 9V 3A 的 PD 充电器。任何美国 USB-C PD 充电器都可以用，不需要变压器。",
-     "summary_en": "The X5 charges over USB-C, and Insta360 tests it with a 9V 3A PD charger. Any US USB-C PD charger works, with no transformer needed.",
+     "summary_zh": "X5 用 USB-C 充电，官方测试用 9 伏 3 安的 PD 充电器。任何美国 USB-C PD 充电器都可以用，不需要变压器。",
+     "summary_en": "The X5 charges over USB-C, and Insta360 tests it with a 9 V 3 A PD charger. Any US USB-C PD charger works, with no transformer needed.",
      "steps_zh": "",
      "steps_en": "",
      "sources": [
@@ -4389,17 +4415,17 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "FCC row marked inferred, from the FCC grant for the global model, like the other radio rows.",
-     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权，和其他几个 FCC 项一样。",
-     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international, comme les autres lignes radio.",
-     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global, como las demás filas de radio."
+     "en": "FCC and US sale: marked inferred, from the FCC grant for the global model, like the other FCC rows.",
+     "zh": "FCC 与美国销售：标为推断，依据是国际版的 FCC 授权，和其他几个 FCC 项一样。",
+     "fr": "FCC et vente aux États-Unis : marqué comme déduit, d'après l'autorisation FCC du modèle international, comme les autres lignes FCC.",
+     "es": "FCC y venta en EE. UU.: marcado como deducido, a partir de la autorización de la FCC del modelo global, como las demás filas FCC."
     },
     {
      "date": "2026-12-08",
-     "en": "Account, app and firmware rows marked inferred, from official manuals.",
-     "zh": "账号、App 和固件三项标为推断，依据是官方手册。",
-     "fr": "Lignes compte, appli et firmware marquées comme déduites, d'après les manuels officiels.",
-     "es": "Filas de cuenta, app y firmware marcadas como deducidas, a partir de los manuales oficiales."
+     "en": "Account and cloud, App and +86 number, Firmware updates: marked inferred, from official manuals.",
+     "zh": "账号与云服务、App 与 +86 手机号、固件更新：标为推断，依据是官方手册。",
+     "fr": "Compte et cloud, Appli et numéro +86, Mises à jour du firmware : marqués comme déduits, d'après les manuels officiels.",
+     "es": "Cuenta y nube, App y número +86, Actualizaciones de firmware: marcadas como deducidas, a partir de los manuales oficiales."
     },
     {
      "date": "2026-12-08",
@@ -4427,7 +4453,7 @@
        "steps": "Mettez à jour dans l'application via Me, Device Settings, Firmware Version, ou téléchargez Insta360X5FW.bin sur insta360.com et copiez-le sur la caméra par USB en mode transfert de fichiers."
       },
       "power": {
-       "summary": "La X5 se recharge en USB-C et Insta360 la teste avec un chargeur PD 9V 3A. N'importe quel chargeur USB-C PD américain convient, sans transformateur.",
+       "summary": "La X5 se recharge en USB-C et Insta360 la teste avec un chargeur PD 9 V 3 A. N'importe quel chargeur USB-C PD américain convient, sans transformateur.",
        "steps": ""
       },
       "radio": {
@@ -4457,7 +4483,7 @@
        "steps": "Actualiza en la app en Me, Device Settings, Firmware Version, o descarga Insta360X5FW.bin desde insta360.com y cópialo a la cámara por USB en modo de transferencia de archivos."
       },
       "power": {
-       "summary": "La X5 se carga por USB-C, e Insta360 la prueba con un cargador PD de 9V 3A. Cualquier cargador USB-C PD de EE. UU. funciona, sin necesidad de transformador.",
+       "summary": "La X5 se carga por USB-C, e Insta360 la prueba con un cargador PD de 9 V 3 A. Cualquier cargador USB-C PD de EE. UU. funciona, sin necesidad de transformador.",
        "steps": ""
       },
       "radio": {
@@ -4481,8 +4507,8 @@
    "launch_date": null,
    "cn_price": null,
    "us_price": null,
-   "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220V。保修和固件更新没有找到可靠答案。",
-   "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220V only. No reliable answer was found on warranty or firmware updates.",
+   "tldr_zh": "国行米家设备在美国要把 App 地区设成中国大陆才能用，但谷歌 Play 版米家已提示后续不再支持大陆服务，安卓用户风险上升。电器要逐个看电压，很多大功率电器只支持 220 伏。保修和固件更新没有找到可靠答案。",
+   "tldr_en": "China-market Mijia devices need the app region set to Mainland China in the US. The Google Play app now warns that future versions will drop mainland service, which raises the risk for Android users. Check voltage per device, since many appliances are 220 V only. No reliable answer was found on warranty or firmware updates.",
    "newest_source": "2026-09-28",
    "aliases": [
     "米家",
@@ -4732,10 +4758,10 @@
      "checked": "2026-12-08",
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220V，电磁炉写明禁止用 220V 以外电源。扫地机器人充电座标 100 到 240V，摄像机是 5V 1A 供电。",
-     "summary_en": "It depends on the device. mi.com lists the Air Purifier MAX and induction cooker at 220V, and the cooker page forbids other voltages. The robot vacuum dock is rated 100 to 240V, and the camera takes 5V 1A.",
-     "steps_zh": "先看铭牌或官网参数：写 100 到 240V 的只需转插头，只写 220V 的大功率电器不要在美国 120V 插座上直接用。",
-     "steps_en": "Check the label or mi.com specs. Items rated 100 to 240V only need a plug adapter, while 220V-only appliances should not go straight into a US 120V outlet.",
+     "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220 伏，电磁炉写明禁止用 220 伏以外电源。扫地机器人充电座标 100 到 240 伏，摄像机是 5 伏 1 安供电。",
+     "summary_en": "It depends on the device. mi.com lists the Air Purifier MAX and induction cooker at 220 V, and the cooker page forbids other voltages. The robot vacuum dock is rated 100 to 240 V, and the camera takes 5 V 1 A.",
+     "steps_zh": "先看铭牌或官网参数：写 100 到 240 伏的只需转插头，只写 220 伏的大功率电器不要在美国 120 伏插座上直接用。",
+     "steps_en": "Check the label or mi.com specs. Items rated 100 to 240 V only need a plug adapter, while appliances rated 220 V only should not go straight into a US 120 V outlet.",
      "sources": [
       {
        "url": "https://www.mi.com/airmax/specs",
@@ -4861,17 +4887,17 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "Searched again for an official or first-hand source on firmware updates and on Wi-Fi of China units in the US. None found, so both rows stay at no data.",
-     "zh": "又找了一遍固件升级和国行设备在美国用 Wi-Fi 的官方或一手来源，没找到，两项仍是没查到。",
-     "fr": "Nouvelle recherche d'une source officielle ou de première main sur les mises à jour et le Wi-Fi des appareils chinois aux États-Unis. Rien trouvé, les deux lignes restent sans données.",
-     "es": "Se buscó de nuevo una fuente oficial o de primera mano sobre actualizaciones y Wi-Fi de equipos chinos en EE. UU. No se encontró ninguna, así que las dos filas siguen sin datos."
+     "en": "Firmware updates, FCC and US sale: searched again for an official or first-hand source on firmware updates and on the Wi-Fi of China units in the US. None found, so both rows stay at no data.",
+     "zh": "固件更新、FCC 与美国销售：又找了一遍固件升级和国行设备在美国用 Wi-Fi 的官方或一手来源，没找到，两项仍是没查到。",
+     "fr": "Mises à jour du firmware, FCC et vente aux États-Unis : nouvelle recherche d'une source officielle ou de première main sur les mises à jour et le Wi-Fi des appareils chinois aux États-Unis. Rien trouvé, les deux lignes restent sans données.",
+     "es": "Actualizaciones de firmware, FCC y venta en EE. UU.: se buscó de nuevo una fuente oficial o de primera mano sobre actualizaciones y Wi-Fi de equipos chinos en EE. UU. No se encontró ninguna, así que las dos filas siguen sin datos."
     },
     {
      "date": "2026-12-08",
-     "en": "Power row changed from “Mixed reports” to “Depends on the device”.",
-     "zh": "电压一项从“有人成功也有人失败”改为“要看具体设备”。",
-     "fr": "Ligne tension passée d’« avis partagés » à « dépend de l’appareil ».",
-     "es": "Fila de voltaje cambiada de «opiniones divididas» a «depende del equipo»."
+     "en": "Voltage and plug: changed from “Mixed reports” to “Depends on the device”.",
+     "zh": "电压与插头：从“有人成功也有人失败”改为“要看具体设备”。",
+     "fr": "Tension et prise : passée d'« Avis partagés » à « Dépend de l'appareil ».",
+     "es": "Voltaje y enchufe: cambiada de «Opiniones divididas» a «Depende del equipo»."
     },
     {
      "date": "2026-12-08",
@@ -4883,8 +4909,8 @@
    ],
    "i18n": {
     "fr": {
-     "name": "Xiaomi Home / écosystème Mijia, appareils version chinoise",
-     "tldr": "Aux États-Unis, les appareils Mijia version chinoise exigent de régler la région de l'application sur Chine continentale. Mais l'application Google Play avertit désormais que les futures versions abandonneront le service pour la Chine continentale, ce qui accroît le risque pour les utilisateurs Android. Vérifiez la tension appareil par appareil, car beaucoup d'appareils électroménagers fonctionnent uniquement en 220V. Aucune réponse fiable n'a été trouvée sur la garantie ni sur les mises à jour de firmware.",
+     "name": "Xiaomi Home / Mijia, appareils version chinoise",
+     "tldr": "Aux États-Unis, les appareils Mijia version chinoise exigent de régler la région de l'application sur Chine continentale. Mais l'application Google Play avertit désormais que les futures versions abandonneront le service pour la Chine continentale, ce qui accroît le risque pour les utilisateurs Android. Vérifiez la tension appareil par appareil, car beaucoup d'appareils électroménagers fonctionnent uniquement en 220 V. Aucune réponse fiable n'a été trouvée sur la garantie ni sur les mises à jour de firmware.",
      "rows": {
       "account": {
        "summary": "Les appareils Mijia version chinoise ne se lient qu'au serveur Chine continentale, et la parade habituelle à l'étranger consiste à régler la région de l'application sur Chine continentale. Depuis le 2026-06-29, la version Google Play 11.6.602.4004 avertit que les futures versions hors Chine continentale abandonneront le service pour la Chine continentale, sans date annoncée. Selon les témoignages, l'application iOS n'est pas concernée.",
@@ -4899,8 +4925,8 @@
        "steps": ""
       },
       "power": {
-       "summary": "Cela dépend de l'appareil. mi.com indique 220V pour l'Air Purifier MAX et la plaque à induction, et la page de la plaque interdit toute autre tension. La station d'accueil de l'aspirateur robot accepte 100 à 240V, et la caméra fonctionne en 5V 1A.",
-       "steps": "Vérifiez l'étiquette ou les caractéristiques sur mi.com. Les appareils en 100 à 240V n'ont besoin que d'un adaptateur de prise, alors que les appareils uniquement en 220V ne doivent pas être branchés directement sur une prise américaine en 120V."
+       "summary": "Cela dépend de l'appareil. mi.com indique 220 V pour l'Air Purifier MAX et la plaque à induction, et la page de la plaque interdit toute autre tension. La station d'accueil de l'aspirateur robot accepte 100 à 240 V, et la caméra fonctionne en 5 V 1 A.",
+       "steps": "Vérifiez l'étiquette ou les caractéristiques sur mi.com. Les appareils en 100 à 240 V n'ont besoin que d'un adaptateur de prise, alors que les appareils uniquement en 220 V ne doivent pas être branchés directement sur une prise américaine en 120 V."
       },
       "radio": {
        "summary": "Le statut FCC doit être vérifié modèle par modèle, et il n'existe pas de réponse unique pour toute la gamme Mijia. Xiaomi ne figurait pas sur la Covered List de la FCC lors de la vérification du 2026-12-08. Aucune source directe sur le comportement Wi-Fi des exemplaires chinois aux États-Unis n'a été trouvée.",
@@ -4914,7 +4940,7 @@
     },
     "es": {
      "name": "Xiaomi Home y Mijia, dispositivos de versión china",
-     "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU. Pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
+     "tldr": "Los dispositivos Mijia de versión china necesitan que la región de la app esté en China continental cuando se usan en EE. UU. Pero la app de Google Play ahora advierte que las versiones futuras dejarán de dar servicio en China continental, lo que aumenta el riesgo para quienes usan Android. Revisa el voltaje de cada dispositivo, porque muchos electrodomésticos son solo de 220 V. No se encontró una respuesta confiable sobre la garantía ni sobre las actualizaciones de firmware.",
      "rows": {
       "account": {
        "summary": "Los dispositivos Mijia de versión china solo se vinculan al servidor de China continental, y la solución habitual en el extranjero es configurar la región de la app en China continental. Desde el 2026-06-29, la versión 11.6.602.4004 de Google Play advierte que las futuras versiones fuera de China continental dejarán de dar servicio en China continental, sin fecha definida. Se reporta que la app de iOS no está afectada.",
@@ -4929,8 +4955,8 @@
        "steps": ""
       },
       "power": {
-       "summary": "Depende del dispositivo. mi.com indica 220V para el Air Purifier MAX y la estufa de inducción, y la página de la estufa prohíbe otros voltajes. La base de la aspiradora robot está especificada para 100 a 240V, y la cámara usa 5V 1A.",
-       "steps": "Revisa la etiqueta o las especificaciones en mi.com. Los equipos de 100 a 240V solo necesitan un adaptador de enchufe, mientras que los electrodomésticos solo de 220V no deben conectarse directo a un tomacorriente de 120V en EE. UU."
+       "summary": "Depende del dispositivo. mi.com indica 220 V para el Air Purifier MAX y la estufa de inducción, y la página de la estufa prohíbe otros voltajes. La base de la aspiradora robot está especificada para 100 a 240 V, y la cámara usa 5 V 1 A.",
+       "steps": "Revisa la etiqueta o las especificaciones en mi.com. Los equipos de 100 a 240 V solo necesitan un adaptador de enchufe, mientras que los electrodomésticos solo de 220 V no deben conectarse directo a un tomacorriente de 120 V en EE. UU."
       },
       "radio": {
        "summary": "El estado ante la FCC hay que revisarlo modelo por modelo, y no hay una respuesta única para toda la línea Mijia. Xiaomi no aparecía en la Covered List de la FCC al revisarla el 2026-12-08. No se encontró ninguna fuente de primera mano sobre cómo se comporta el Wi-Fi de las unidades de versión china en EE. UU.",
@@ -5615,17 +5641,17 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "OnePlus lock row: added two 2026 XDA reports, from April and May.",
-     "zh": "一加锁区一项加了 XDA 上 2026 年 4 月和 5 月的两篇报告。",
-     "fr": "Ligne verrouillage OnePlus : ajout de deux témoignages XDA de 2026, d'avril et de mai.",
-     "es": "Fila de bloqueo de OnePlus: se añadieron dos reportes de XDA de 2026, de abril y mayo."
+     "en": "OnePlus China ROM region call lock: added two 2026 XDA reports, from April and May.",
+     "zh": "一加国行区域锁：加了 XDA 上 2026 年 4 月和 5 月的两篇报告。",
+     "fr": "Verrouillage régional des appels sur la ROM chinoise OnePlus : ajout de deux témoignages XDA de 2026, d'avril et de mai.",
+     "es": "Bloqueo de llamadas por región en la ROM china de OnePlus: se añadieron dos reportes de XDA de 2026, de abril y mayo."
     },
     {
      "date": "2026-12-08",
-     "en": "VoLTE, Google services and OnePlus lock rows: added newer forum reports. Account row: added an IT之家 report from July 2026 on real-name bootloader unlock.",
-     "zh": "VoLTE、谷歌服务和一加锁区三项加了更新的论坛报告；账号一项加了 IT之家 2026 年 7 月关于实名解锁 Bootloader 的报道。",
-     "fr": "Lignes VoLTE, services Google et verrouillage OnePlus : ajout de témoignages de forum plus récents. Ligne compte : ajout d'un article d'IT之家 de juillet 2026 sur le déverrouillage du bootloader avec identité réelle.",
-     "es": "Filas de VoLTE, servicios de Google y bloqueo de OnePlus: se añadieron reportes de foro más recientes. Fila de cuenta: se añadió un artículo de IT之家 de julio de 2026 sobre el desbloqueo del bootloader con nombre real."
+     "en": "VoLTE and carrier whitelists, Google services, OnePlus China ROM region call lock: added newer forum reports. +86 number and Chinese accounts: added an IT之家 report from July 2026 on real-name bootloader unlock.",
+     "zh": "VoLTE 与运营商白名单、谷歌服务、一加国行区域锁：加了更新的论坛报告。+86 与中国账号：加了 IT之家 2026 年 7 月关于实名解锁 Bootloader 的报道。",
+     "fr": "VoLTE et listes blanches des opérateurs, Services Google Play, Verrouillage régional des appels sur la ROM chinoise OnePlus : ajout de témoignages de forum plus récents. Numéro +86 et comptes chinois : ajout d'un article d'IT之家 de juillet 2026 sur le déverrouillage du bootloader avec identité réelle.",
+     "es": "VoLTE y listas blancas de operadores, Servicios de Google Play, Bloqueo de llamadas por región en la ROM china de OnePlus: se añadieron reportes de foro más recientes. Número +86 y cuentas chinas: se añadió un artículo de IT之家 de julio de 2026 sobre el desbloqueo del bootloader con nombre real."
     },
     {
      "date": "2026-12-08",
@@ -5637,7 +5663,7 @@
    ],
    "i18n": {
     "fr": {
-     "name": "Smartphone version chinoise utilisé aux États-Unis",
+     "name": "Téléphone chinois aux États-Unis",
      "tldr": "Les smartphones version chinoise ne fonctionnent pour l'essentiel que sur T-Mobile ou ses MVNO. Les listes blanches d'AT&T et de Verizon les bloquent, et la VoLTE doit être testée téléphone par téléphone. La plupart des marques, sauf Huawei, peuvent faire tourner les services Google. OnePlus a déjà appliqué un verrouillage régional des appels, et il n'existe aucune garantie officielle aux États-Unis. Vérifiez d'abord les bandes sur Kimovil.",
      "rows": {
       "bands": {
@@ -5668,7 +5694,7 @@
       "warranty": {
        "summary": "Xiaomi ne vend pas de smartphones aux États-Unis, et sa garantie internationale ne couvre que les modèles listés achetés et activés dans les marchés du Tableau 1, qui n'incluent ni la Chine continentale ni les États-Unis. OnePlus déclare que ses exemplaires chinois ne sont pris en charge qu'en Chine continentale, et en juillet 2026 OnePlus a cessé de lancer des produits en Amérique du Nord. Son site américain ne sert plus qu'au support des appareils existants.",
        "steps": "Passez par le service officiel lors d'un séjour en Chine ou par un réparateur indépendant aux États-Unis, et conservez la facture.",
-       "label": "Garantie et réparation aux États-Unis"
+       "label": "Garantie et réparation aux États-Unis"
       }
      }
     },
@@ -5704,7 +5730,7 @@
       "warranty": {
        "summary": "Xiaomi no vende teléfonos en EE. UU., y su garantía internacional solo cubre los modelos de la lista comprados y activados en los mercados de la Tabla 1, que no incluyen ni China continental ni EE. UU. OnePlus indica que las unidades de versión china solo reciben servicio en China continental, y en julio de 2026 OnePlus dejó de lanzar productos en Norteamérica. Su sitio de EE. UU. quedó solo para dar soporte a los dispositivos existentes.",
        "steps": "Usa el servicio oficial en un viaje de regreso a China o un taller de reparación independiente en EE. UU., y guarda la factura.",
-       "label": "Garantía y reparación en EE. UU."
+       "label": "Garantía y reparación en EE. UU."
       }
      }
     }
@@ -5955,7 +5981,7 @@
     {
      "key": "capacity",
      "label_zh": "容量与数量",
-     "label_en": "Wh limits and number allowed",
+     "label_en": "Wh limits and number allowed",
      "status_label_zh": null,
      "status_label_en": null,
      "status": "works_with_steps",
@@ -6264,24 +6290,24 @@
    "changes": [
     {
      "date": "2026-12-08",
-     "en": "CNCA lookup link moved to the address the CNCA home page now links, which still returns an error from the US.",
-     "zh": "认监委查询链接改成认监委官网现在给的地址，从美国打开仍然报错。",
-     "fr": "Lien de recherche CNCA remplacé par l'adresse indiquée sur le site du CNCA, qui renvoie toujours une erreur depuis les États-Unis.",
-     "es": "El enlace de consulta del CNCA pasa a la dirección que enlaza la web del CNCA, que sigue dando error desde EE. UU."
+     "en": "How to check a 3C certificate: the CNCA lookup link moved to the address the CNCA home page now links, which still returns an error from the US.",
+     "zh": "3C 证书查询：认监委查询链接改成认监委官网现在给的地址，从美国打开仍然报错。",
+     "fr": "Comment vérifier un certificat 3C : le lien de recherche CNCA pointe vers l'adresse indiquée sur le site du CNCA, qui renvoie toujours une erreur depuis les États-Unis.",
+     "es": "Cómo verificar un certificado 3C: el enlace de consulta del CNCA pasa a la dirección que enlaza la web del CNCA, que sigue dando error desde EE. UU."
     },
     {
      "date": "2026-12-08",
-     "en": "International flights row: added China Eastern's notice.",
-     "zh": "国际航班一项加了东航的公告。",
-     "fr": "Ligne vols internationaux : ajout de l'avis de China Eastern.",
-     "es": "Fila de vuelos internacionales: se añadió el aviso de China Eastern."
+     "en": "Do international flights check 3C? Added China Eastern's notice.",
+     "zh": "国际航班是否查 3C：加了东航的公告。",
+     "fr": "Les vols internationaux vérifient-ils le 3C ? Ajout de l'avis de China Eastern.",
+     "es": "¿Piden el 3C en vuelos al extranjero? Se añadió el aviso de China Eastern."
     },
     {
      "date": "2026-12-08",
-     "en": "Domestic rule, recall and US-bought rows got their own verdict wording.",
-     "zh": "国内规定、召回和美国买的三项改用各自的结论措辞。",
-     "fr": "Les lignes règle intérieure, rappels et achat aux États-Unis ont reçu leur propre formulation.",
-     "es": "Las filas de norma nacional, retiradas y compra en EE. UU. tienen ahora su propia redacción."
+     "en": "China domestic flight 3C rule, Recalled models and invalid 3C certificates, US-bought power banks (Anker etc.): each got its own verdict wording.",
+     "zh": "境内航班 3C 规定、召回型号与证书失效、美国买的充电宝：改用各自的结论措辞。",
+     "fr": "Règle 3C sur les vols intérieurs chinois, Modèles rappelés et certificats 3C invalides, Batteries externes achetées aux États-Unis, Anker et autres : chacune a reçu sa propre formulation.",
+     "es": "Norma 3C en vuelos domésticos de China, Modelos retirados y certificados 3C no válidos, Baterías portátiles compradas en EE. UU., como Anker: cada una tiene ahora su propia redacción."
     },
     {
      "date": "2026-12-08",
@@ -6355,7 +6381,7 @@
       "intl_flights": {
        "summary": "El aviso de la CAAC y los avisos de Air China y China Eastern limitan la norma 3C a los vuelos domésticos, y ninguna página oficial la extiende a los vuelos internacionales. Un reporte de CCTV de julio de 2026 dice que las baterías portátiles compradas en el extranjero que cumplen los límites de Wh pasan en vuelos internacionales, pero cualquier tramo doméstico o conexión doméstica pasa por la revisión estricta de 3C.",
        "steps": "En un vuelo internacional directo se acepta una batería portátil sin 3C que cumpla los límites de Wh y de cantidad. Si el viaje tiene algún tramo doméstico, lleva una unidad con 3C.",
-       "label": "¿Los vuelos internacionales revisan el 3C?"
+       "label": "¿Piden el 3C en vuelos al extranjero?"
       },
       "cnca_lookup": {
        "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",

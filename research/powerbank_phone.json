@@ -120,7 +120,7 @@
     "product": "power-bank-3c",
     "row": "capacity",
     "row_label_zh": "容量与数量",
-    "row_label_en": "Wh limits and number allowed",
+    "row_label_en": "Wh\u00a0limits\u00a0and number allowed",
     "status": "works_with_steps",
     "confirm_count": 4,
     "last_date": "2026-08-04",

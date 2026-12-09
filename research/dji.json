@@ -1010,6 +1010,15 @@
         "date": "2026-10-21",
         "fetched": true,
         "quote": "must be purchased in the same country or region."
+      },
+      {
+        "url": "https://www.ithome.com/0/897/273.htm",
+        "title": "2998 元起：大疆 Osmo Action 6 运动相机发布，首搭 f/2.0-4.0 可变光圈、1/1.1 英寸方形传感器",
+        "publisher": "ithome.com",
+        "type": "news",
+        "date": "2025-11-13",
+        "fetched": true,
+        "quote": "DJI Care 随心换 1 年版：189 元 … DJI Care 随心换 2 年版：299 元"
       }
     ],
     "status_label_en": "Paid repair, unless Care Refresh was bought in China",

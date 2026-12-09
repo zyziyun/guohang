@@ -134,7 +134,7 @@
   },
   "launch_date": "2025-03-25",
   "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外用户局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
-  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
+  "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates have worked since mid 2025. No US warranty.",
   "aliases": [
    "拓竹",
    "bambu",

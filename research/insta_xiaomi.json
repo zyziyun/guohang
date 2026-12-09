@@ -104,8 +104,8 @@
     "status": "works",
     "confirm_count": 1,
     "last_date": "2026-12-08",
-    "summary_zh": "X5 用 USB-C 充电，官方测试用 9V 3A 的 PD 充电器。任何美国 USB-C PD 充电器都可以用，不需要变压器。",
-    "summary_en": "The X5 charges over USB-C, and Insta360 tests it with a 9V 3A PD charger. Any US USB-C PD charger works, with no transformer needed.",
+    "summary_zh": "X5 用 USB-C 充电，官方测试用 9 伏 3 安的 PD 充电器。任何美国 USB-C PD 充电器都可以用，不需要变压器。",
+    "summary_en": "The X5 charges over USB-C, and Insta360 tests it with a 9 V 3 A PD charger. Any US USB-C PD charger works, with no transformer needed.",
     "sources": [
       {
         "url": "https://www.insta360.com/specs/x5",
@@ -350,10 +350,10 @@
     "status": "depends",
     "confirm_count": 4,
     "last_date": "2026-12-08",
-    "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220V，电磁炉写明禁止用 220V 以外电源。扫地机器人充电座标 100 到 240V，摄像机是 5V 1A 供电。",
-    "summary_en": "It depends on the device. mi.com lists the Air Purifier MAX and induction cooker at 220V, and the cooker page forbids other voltages. The robot vacuum dock is rated 100 to 240V, and the camera takes 5V 1A.",
-    "steps_zh": "先看铭牌或官网参数：写 100 到 240V 的只需转插头，只写 220V 的大功率电器不要在美国 120V 插座上直接用。",
-    "steps_en": "Check the label or mi.com specs. Items rated 100 to 240V only need a plug adapter, while 220V-only appliances should not go straight into a US 120V outlet.",
+    "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220 伏，电磁炉写明禁止用 220 伏以外电源。扫地机器人充电座标 100 到 240 伏，摄像机是 5 伏 1 安供电。",
+    "summary_en": "It depends on the device. mi.com lists the Air Purifier MAX and induction cooker at 220 V, and the cooker page forbids other voltages. The robot vacuum dock is rated 100 to 240 V, and the camera takes 5 V 1 A.",
+    "steps_zh": "先看铭牌或官网参数：写 100 到 240 伏的只需转插头，只写 220 伏的大功率电器不要在美国 120 伏插座上直接用。",
+    "steps_en": "Check the label or mi.com specs. Items rated 100 to 240 V only need a plug adapter, while appliances rated 220 V only should not go straight into a US 120 V outlet.",
     "sources": [
       {
         "url": "https://www.mi.com/airmax/specs",
