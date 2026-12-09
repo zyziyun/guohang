@@ -18,12 +18,15 @@ export type Row = {
   last_date: string | null; checked: string | null; inferred: boolean; inferred_basis: 'spec' | 'media' | 'global_unit' | null; summary_zh: string; summary_en: string;
   steps_zh: string; steps_en: string; sources: Source[];
 };
+/** One dated line of a product's change log, in every locale. */
+export type Change = { date: string } & Record<Locale, string>;
 export type Price = { amount: number; sale: number | null; note: string; url: string; date: string } | null;
 type Tr = { name: string; tldr: string; rows: Record<string, { summary: string; steps: string; label?: string; status_label?: string }> };
 export type Product = {
   slug: string; group: string; brand: string; name_zh: string; name_en: string; launch_date: string | null;
   cn_price: Price; us_price: Price; tldr_zh: string; tldr_en: string; newest_source: string | null; rows: Row[];
-  aliases: string[]; near_aliases: string[];
+  aliases: string[]; near_aliases: string[]; brand_prefixes: string[];
+  changes: Change[];
   i18n: Partial<Record<Locale, Tr>>;
 };
 
@@ -118,7 +121,8 @@ export function evidenceLine(r: Pick<Row, 'evidence' | 'status'> & Partial<Pick<
     const d = dateNote({ last_date: r.last_date ?? null, checked: r.checked ?? null }, l);
     if (d) parts.push(d);
   }
-  return parts.join(' · ');
+  // The dot ends a line and never starts one: a no-break space ties it to the part before it.
+  return parts.join('\u00a0· ');
 }
 
 /** Pages that are a topic rather than one device read badly in the device title template. */
@@ -127,7 +131,8 @@ export const isTopic = (p: Product) => ['phone', 'powerbank', 'xiaomi'].includes
 export function shortName(p: Product, l: Locale) {
   // Topic pages have no model number to keep, so their chip is the category name.
   if (isTopic(p)) return (m(l).groups as Record<string, string>)[p.group];
-  const brands = [p.brand, '大疆', '拓竹', '影石', 'DJI', 'Bambu Lab', 'Insta360'].filter(Boolean);
+  // The brand words to drop live in each product's meta, so a new brand needs no code change.
+  const brands = p.brand_prefixes ?? [];
   const n = pName(p, l);
   const b = brands.find((x) => n.startsWith(x + ' ') && n.length > x.length + 3);
   return b ? n.slice(b.length + 1) : n;
@@ -178,6 +183,9 @@ export function tally(p: Product) {
   for (const r of p.rows) t[r.status]++;
   return t;
 }
+
+/** The change log as a reader sees it: the date in the reader's style and the text with the line-break rules. */
+export const changeLog = (p: Product, l: Locale) => (p.changes ?? []).map((c) => ({ date: fmtDate(c.date, l), text: prose(c[l], l, 24) }));
 
 export const productPath = (slug: string, l: Locale) => localePath(l, `/p/${slug}/`);
 

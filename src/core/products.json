@@ -20,6 +20,7 @@
    "tldr_en": "DJI does not sell the Pocket 4 through its US channels, because DJI says its FCC authorization is still pending, and it offers no US support. Third-party sellers list it on Amazon US at their own prices. The app is the single global DJI Mimo with English, but no first-hand report confirms a China unit activating or updating in the US. Assume repairs mean shipping it back to China.",
    "newest_source": "2026-12-07",
    "aliases": [
+    "口袋",
     "口袋4",
     "pocket4",
     "口袋相机",
@@ -27,11 +28,18 @@
     "bolsillo",
     "op4",
     "osmo",
+    "灵眸",
     "大疆",
     "dji",
-    "mimo"
+    "mimo",
+    "随心换",
+    "care refresh"
    ],
    "near_aliases": [],
+   "brand_prefixes": [
+    "DJI",
+    "大疆"
+   ],
    "rows": [
     {
      "key": "account",
@@ -460,6 +468,36 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "FCC row reworded: not FCC-authorized and not sold by DJI in the US.",
+     "zh": "FCC 一项的结论改写为：没有 FCC 授权，大疆美国渠道不卖。",
+     "fr": "Ligne FCC reformulée : pas d'autorisation FCC et pas de vente par DJI aux États-Unis.",
+     "es": "Fila FCC reformulada: sin autorización de la FCC y DJI no la vende en EE. UU."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Added two DroneXL reports on third-party Amazon US listings, dated July 29 and December 7, 2026.",
+     "zh": "加了 DroneXL 的两篇报道，讲亚马逊美国站第三方卖家在卖，日期是 2026-07-29 和 2026-12-07。",
+     "fr": "Ajout de deux articles de DroneXL sur les annonces de vendeurs tiers sur Amazon US, du 29 juillet et du 7 décembre 2026.",
+     "es": "Se añadieron dos artículos de DroneXL sobre anuncios de vendedores externos en Amazon EE. UU., del 29 de julio y del 7 de diciembre de 2026."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Charging row marked inferred, from an IT之家 report of the box contents.",
+     "zh": "充电一项标为推断，依据是 IT之家 对包装内容的报道。",
+     "fr": "Ligne recharge marquée comme déduite, d'après un article d'IT之家 sur le contenu de la boîte.",
+     "es": "Fila de carga marcada como deducida, a partir de un artículo de IT之家 sobre el contenido de la caja."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "DJI Osmo Pocket 4",
@@ -550,6 +588,7 @@
    "tldr_en": "The Pocket 3 has an FCC grant, is sold by DJI in the US, uses the single global Mimo app and charges over USB-C. No first-hand report confirms a China unit activating in the US, and claims about a China-only Mimo come from guides that cite no source. Warranty is China-only unless you bought China DJI Care Refresh with it.",
    "newest_source": "2026-12-01",
    "aliases": [
+    "口袋",
     "口袋3",
     "pocket3",
     "口袋相机",
@@ -557,11 +596,18 @@
     "bolsillo",
     "op3",
     "osmo",
+    "灵眸",
     "大疆",
     "dji",
-    "mimo"
+    "mimo",
+    "随心换",
+    "care refresh"
    ],
    "near_aliases": [],
+   "brand_prefixes": [
+    "DJI",
+    "大疆"
+   ],
    "rows": [
     {
      "key": "account",
@@ -918,6 +964,36 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Warranty row changed from mixed reports to no: paid repair, unless Care Refresh was bought in China.",
+     "zh": "保修一项从说法不一改为不行：付费维修，除非在国内一起买了随心换。",
+     "fr": "Ligne garantie passée de avis partagés à non : réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Fila de garantía cambiada de opiniones divididas a no: reparación de pago, salvo Care Refresh comprado en China."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "FCC row marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
+     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Firmware row: added DJI's Chinese release notes for v01.06.10.04.",
+     "zh": "固件一项加了大疆 v01.06.10.04 的中文发布说明。",
+     "fr": "Ligne firmware : ajout des notes de version chinoises de DJI pour la v01.06.10.04.",
+     "es": "Fila de firmware: se añadieron las notas de versión en chino de DJI para la v01.06.10.04."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "DJI Osmo Pocket 3",
@@ -1010,12 +1086,19 @@
    "aliases": [
     "360",
     "osmo",
+    "灵眸",
     "全景",
     "大疆",
     "dji",
-    "mimo"
+    "mimo",
+    "随心换",
+    "care refresh"
    ],
    "near_aliases": [],
+   "brand_prefixes": [
+    "DJI",
+    "大疆"
+   ],
    "rows": [
     {
      "key": "account",
@@ -1348,6 +1431,36 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Warranty row changed from mixed reports to no: paid repair, unless Care Refresh was bought in China.",
+     "zh": "保修一项从说法不一改为不行：付费维修，除非在国内一起买了随心换。",
+     "fr": "Ligne garantie passée de avis partagés à non : réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Fila de garantía cambiada de opiniones divididas a no: reparación de pago, salvo Care Refresh comprado en China."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "FCC row marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
+     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Firmware row: added DJI's Chinese and English release notes dated February 24, 2026.",
+     "zh": "固件一项加了大疆 2026-02-24 的中英文发布说明。",
+     "fr": "Ligne firmware : ajout des notes de version de DJI en chinois et en anglais du 24 février 2026.",
+     "es": "Fila de firmware: se añadieron las notas de versión de DJI en chino e inglés del 24 de febrero de 2026."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "DJI Osmo 360",
@@ -1441,16 +1554,23 @@
     "action6",
     "运动相机",
     "osmo",
+    "灵眸",
     "大疆",
     "dji",
     "mimo",
     "deportiva",
     "embarquée",
-    "sport"
+    "sport",
+    "随心换",
+    "care refresh"
    ],
    "near_aliases": [
     "gopro",
     "hero"
+   ],
+   "brand_prefixes": [
+    "DJI",
+    "大疆"
    ],
    "rows": [
     {
@@ -1808,6 +1928,36 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Warranty row changed from mixed reports to no: paid repair, unless Care Refresh was bought in China.",
+     "zh": "保修一项从说法不一改为不行：付费维修，除非在国内一起买了随心换。",
+     "fr": "Ligne garantie passée de avis partagés à non : réparation payante, sauf Care Refresh acheté en Chine.",
+     "es": "Fila de garantía cambiada de opiniones divididas a no: reparación de pago, salvo Care Refresh comprado en China."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "FCC row marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
+     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Firmware row: added DJI's Chinese and English release notes dated November 24, 2026.",
+     "zh": "固件一项加了大疆 2026-11-24 的中英文发布说明。",
+     "fr": "Ligne firmware : ajout des notes de version de DJI en chinois et en anglais du 24 novembre 2026.",
+     "es": "Fila de firmware: se añadieron las notas de versión de DJI en chino e inglés del 24 de noviembre de 2026."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "DJI Osmo Action 6",
@@ -1899,10 +2049,17 @@
     "printer",
     "imprimante",
     "impresora",
-    "handy"
+    "handy",
+    "局域网",
+    "lan",
+    "mqtt"
    ],
    "near_aliases": [
     "a1mini"
+   ],
+   "brand_prefixes": [
+    "Bambu Lab",
+    "拓竹"
    ],
    "rows": [
     {
@@ -2284,6 +2441,29 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "FCC row marked inferred, from the FCC grant for the global model.",
+     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international.",
+     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "App row: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
+     "zh": "App 一项加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
+     "fr": "Ligne appli : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
+     "es": "Fila de app: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Bambu Lab A1",
@@ -2373,10 +2553,17 @@
     "printer",
     "imprimante",
     "impresora",
-    "handy"
+    "handy",
+    "局域网",
+    "lan",
+    "mqtt"
    ],
    "near_aliases": [
     "p1p"
+   ],
+   "brand_prefixes": [
+    "Bambu Lab",
+    "拓竹"
    ],
    "rows": [
     {
@@ -2746,6 +2933,29 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Power row marked inferred from the global spec sheet, and FCC row from the FCC grant for the global model.",
+     "zh": "电压一项标为推断，依据是国际版规格表；FCC 一项也标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Ligne tension marquée comme déduite de la fiche technique internationale, et ligne FCC de l'autorisation FCC du modèle international.",
+     "es": "Fila de voltaje marcada como deducida de la ficha técnica global, y fila FCC de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Firmware row: added an October 12, 2025 forum post on updating over LAN MQTT.",
+     "zh": "固件一项加了 2025-10-12 一篇论坛帖，讲用局域网 MQTT 升级。",
+     "fr": "Ligne firmware : ajout d'un message de forum du 12 octobre 2025 sur la mise à jour par MQTT en réseau local.",
+     "es": "Fila de firmware: se añadió una publicación del foro del 12 de octubre de 2025 sobre la actualización por MQTT en red local."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Bambu Lab P1S",
@@ -2841,9 +3051,16 @@
     "printer",
     "imprimante",
     "impresora",
-    "handy"
+    "handy",
+    "局域网",
+    "lan",
+    "mqtt"
    ],
    "near_aliases": [],
+   "brand_prefixes": [
+    "Bambu Lab",
+    "拓竹"
+   ],
    "rows": [
     {
      "key": "account",
@@ -2935,7 +3152,7 @@
        "date": "2026-04-19",
        "accessed": null,
        "fetched": true,
-       "quote": "Enable **LAN Only Mode** (Note the IP address and Access Code)."
+       "quote": "Enable LAN Only Mode (Note the IP address and Access Code)."
       },
       {
        "url": "https://apps.apple.com/cn/app/bambu-handy/id1625038842",
@@ -3164,6 +3381,29 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Power row marked inferred from official specs, and FCC row from the FCC grant for the global model.",
+     "zh": "电压一项标为推断，依据是官方规格；FCC 一项也标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Ligne tension marquée comme déduite des fiches officielles, et ligne FCC de l'autorisation FCC du modèle international.",
+     "es": "Fila de voltaje marcada como deducida de las especificaciones oficiales, y fila FCC de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "App row: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
+     "zh": "App 一项加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
+     "fr": "Ligne appli : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
+     "es": "Fila de app: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Bambu Lab P2S",
@@ -3259,10 +3499,17 @@
     "printer",
     "imprimante",
     "impresora",
-    "handy"
+    "handy",
+    "局域网",
+    "lan",
+    "mqtt"
    ],
    "near_aliases": [
     "h2s"
+   ],
+   "brand_prefixes": [
+    "Bambu Lab",
+    "拓竹"
    ],
    "rows": [
     {
@@ -3680,6 +3927,36 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Firmware row reworded: no offline update in May 2025, USB offline updates from late June 2025.",
+     "zh": "固件一项改写：2025 年 5 月还没有离线升级，6 月底起可以用 U 盘离线升级。",
+     "fr": "Ligne firmware reformulée : pas de mise à jour hors ligne en mai 2025, mises à jour par USB depuis fin juin 2025.",
+     "es": "Fila de firmware reformulada: sin actualización sin conexión en mayo de 2025, actualizaciones por USB desde finales de junio de 2025."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Power row marked inferred from official specs, and FCC row from the FCC grant for the global model.",
+     "zh": "电压一项标为推断，依据是官方规格；FCC 一项也标为推断，依据是国际版的 FCC 授权。",
+     "fr": "Ligne tension marquée comme déduite des fiches officielles, et ligne FCC de l'autorisation FCC du modèle international.",
+     "es": "Fila de voltaje marcada como deducida de las especificaciones oficiales, y fila FCC de la autorización de la FCC del modelo global."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "App row: added the China App Store listing, the bambulab.cn sign-up page and Bambu's warranty page.",
+     "zh": "App 一项加了中国区 App Store 页面、bambulab.cn 注册页和拓竹保修页。",
+     "fr": "Ligne appli : ajout de la fiche App Store Chine, de la page d'inscription bambulab.cn et de la page garantie de Bambu.",
+     "es": "Fila de app: se añadieron la ficha de la App Store de China, la página de registro de bambulab.cn y la página de garantía de Bambu."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Bambu Lab H2D",
@@ -3775,6 +4052,10 @@
    "near_aliases": [
     "x4",
     "x3"
+   ],
+   "brand_prefixes": [
+    "Insta360",
+    "影石"
    ],
    "rows": [
     {
@@ -3967,8 +4248,8 @@
      },
      "last_date": "2026-02-27",
      "checked": "2026-12-08",
-     "inferred": false,
-     "inferred_basis": null,
+     "inferred": true,
+     "inferred_basis": "global_unit",
      "summary_zh": "型号 CINSAAHA 的 X5 有 FCC ID 2AWWH-CINSAAHA，2025-04-22 获批，同日在美国官网和亚马逊开卖。2026 年 ITC 裁决只涉及部分旧款 Ace，不影响现售产品。FCC Covered List 上没有 Insta360。国行机是否同一型号没有核实，海外要把相机国家码改成美国。",
      "summary_en": "The X5 model CINSAAHA holds FCC ID 2AWWH-CINSAAHA, granted 2025-04-22, and went on US sale the same day. The 2026 ITC order covers only some legacy Ace models, and Insta360 is not on the FCC Covered List. Whether a China unit carries the same model code was not verified, and its country code should be set to the US.",
      "steps_zh": "在 App 里把相机所在区域设为美国并重启相机。",
@@ -4084,6 +4365,29 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "FCC row marked inferred, from the FCC grant for the global model, like the other radio rows.",
+     "zh": "FCC 一项标为推断，依据是国际版的 FCC 授权，和其他几个 FCC 项一样。",
+     "fr": "Ligne FCC marquée comme déduite, d'après l'autorisation FCC du modèle international, comme les autres lignes radio.",
+     "es": "Fila FCC marcada como deducida, a partir de la autorización de la FCC del modelo global, como las demás filas de radio."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Account, app and firmware rows marked inferred, from official manuals.",
+     "zh": "账号、App 和固件三项标为推断，依据是官方手册。",
+     "fr": "Lignes compte, appli et firmware marquées comme déduites, d'après les manuels officiels.",
+     "es": "Filas de cuenta, app y firmware marcadas como deducidas, a partir de los manuales oficiales."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Insta360 X5",
@@ -4180,9 +4484,19 @@
     "purificateur",
     "purificador",
     "air",
-    "aire"
+    "aire",
+    "服务器",
+    "大陆",
+    "server",
+    "serveur",
+    "servidor",
+    "mainland",
+    "smart",
+    "intelligent",
+    "inteligente"
    ],
    "near_aliases": [],
+   "brand_prefixes": [],
    "rows": [
     {
      "key": "account",
@@ -4514,6 +4828,29 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "Searched again for an official or first-hand source on firmware updates and on Wi-Fi of China units in the US. None found, so both rows stay at no data.",
+     "zh": "又找了一遍固件升级和国行设备在美国用 Wi-Fi 的官方或一手来源，没找到，两项仍是没查到。",
+     "fr": "Nouvelle recherche d'une source officielle ou de première main sur les mises à jour et le Wi-Fi des appareils chinois aux États-Unis. Rien trouvé, les deux lignes restent sans données.",
+     "es": "Se buscó de nuevo una fuente oficial o de primera mano sobre actualizaciones y Wi-Fi de equipos chinos en EE. UU. No se encontró ninguna, así que las dos filas siguen sin datos."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Power row changed from mixed reports to depends on the device.",
+     "zh": "电压一项从说法不一改为看设备。",
+     "fr": "Ligne tension passée de avis partagés à variable selon l'appareil.",
+     "es": "Fila de voltaje cambiada de opiniones divididas a depende del equipo."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Xiaomi Home / écosystème Mijia, appareils version chinoise",
@@ -4612,6 +4949,7 @@
     "smartphone"
    ],
    "near_aliases": [],
+   "brand_prefixes": [],
    "rows": [
     {
      "key": "bands",
@@ -5244,6 +5582,29 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "OnePlus lock row: added two 2026 XDA reports, from April and May.",
+     "zh": "一加锁区一项加了 XDA 上 2026 年 4 月和 5 月的两篇报告。",
+     "fr": "Ligne verrouillage OnePlus : ajout de deux témoignages XDA de 2026, d'avril et de mai.",
+     "es": "Fila de bloqueo de OnePlus: se añadieron dos reportes de XDA de 2026, de abril y mayo."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "VoLTE, Google services and OnePlus lock rows: added newer forum reports. Account row: added an IT之家 report from July 2026 on real-name bootloader unlock.",
+     "zh": "VoLTE、谷歌服务和一加锁区三项加了更新的论坛报告；账号一项加了 IT之家 2026 年 7 月关于实名解锁 Bootloader 的报道。",
+     "fr": "Lignes VoLTE, services Google et verrouillage OnePlus : ajout de témoignages de forum plus récents. Ligne compte : ajout d'un article d'IT之家 de juillet 2026 sur le déverrouillage du bootloader avec identité réelle.",
+     "es": "Filas de VoLTE, servicios de Google y bloqueo de OnePlus: se añadieron reportes de foro más recientes. Fila de cuenta: se añadió un artículo de IT之家 de julio de 2026 sobre el desbloqueo del bootloader con nombre real."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Smartphone version chinoise utilisé aux États-Unis",
@@ -5351,9 +5712,41 @@
     "avión",
     "externa",
     "externe",
-    "mah"
+    "mah",
+    "认证",
+    "查询",
+    "召回",
+    "航班",
+    "国际航班",
+    "国内航班",
+    "标志",
+    "标识",
+    "cnca",
+    "cqc",
+    "certificate",
+    "certificat",
+    "certificado",
+    "lookup",
+    "recall",
+    "rappel",
+    "retirada",
+    "mark",
+    "marque",
+    "marca",
+    "fly",
+    "flying",
+    "voler",
+    "volar",
+    "domestic",
+    "rule",
+    "rules",
+    "règle",
+    "regla",
+    "intérieur",
+    "nacional"
    ],
    "near_aliases": [],
+   "brand_prefixes": [],
    "rows": [
     {
      "key": "domestic_rule",
@@ -5693,8 +6086,8 @@
      "inferred_basis": null,
      "summary_zh": "可在认监委全国认证认可信息公共服务平台 cx.cnca.cn 输入证书编号查询，也可在中国质量认证中心 CQC 信息查询平台的 CCC 证书查询页按证书编号、生产厂或产品名称查，看状态是有效、暂停还是撤销。2026 年 3 月 1 日起新获证充电宝要在 3C 标志右侧加追溯二维码，扫码可看证书编号和状态。cx.cnca.cn 从美国访问返回错误未能打开，CQC 手机 App 未核实。",
      "summary_en": "Look up the certificate number on the CNCA platform cx.cnca.cn, or on the CQC CCC certificate query page by number, factory or product name, and check whether the status is valid, suspended or revoked. From 2026-03-01 newly certified power banks carry a traceability QR code next to the CCC mark that shows certificate number and status. cx.cnca.cn returned an error from a US connection, and the CQC mobile app was not verified.",
-     "steps_zh": "1. 从机身或包装找 3C 证书编号；2. 打开 http://cx.cnca.cn/CertECloud/index/index/page 或 https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do 输入编号；3. 核对型号、生产厂和状态是否有效；4. 新款有二维码的直接扫码。",
-     "steps_en": "1. Find the certificate number on the casing or box. 2. Open http://cx.cnca.cn/CertECloud/index/index/page or https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do and enter it. 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
+     "steps_zh": "1. 从机身或包装找 3C 证书编号；2. 打开 https://cx.cnca.cn/CertECloud/index/index/page 或 https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do 输入编号；3. 核对型号、生产厂和状态是否有效；4. 新款有二维码的直接扫码。",
+     "steps_en": "1. Find the certificate number on the casing or box. 2. Open https://cx.cnca.cn/CertECloud/index/index/page or https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do and enter it. 3. Confirm model, factory and a valid status. 4. Newer units with a QR code can be scanned directly.",
      "sources": [
       {
        "url": "https://ics-resources.xiaomi.com/ics-resources/articles/685e58f6e4d3337d23177d19.html",
@@ -5818,6 +6211,36 @@
      ]
     }
    ],
+   "changes": [
+    {
+     "date": "2026-12-08",
+     "en": "CNCA lookup link moved to the address the CNCA home page now links, which still returns an error from the US.",
+     "zh": "认监委查询链接改成认监委官网现在给的地址，从美国打开仍然报错。",
+     "fr": "Lien de recherche CNCA remplacé par l'adresse indiquée sur le site du CNCA, qui renvoie toujours une erreur depuis les États-Unis.",
+     "es": "El enlace de consulta del CNCA pasa a la dirección que enlaza la web del CNCA, que sigue dando error desde EE. UU."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "International flights row: added China Eastern's notice.",
+     "zh": "国际航班一项加了东航的公告。",
+     "fr": "Ligne vols internationaux : ajout de l'avis de China Eastern.",
+     "es": "Fila de vuelos internacionales: se añadió el aviso de China Eastern."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Domestic rule, recall and US-bought rows got their own verdict wording.",
+     "zh": "国内规定、召回和美国买的三项改用各自的结论措辞。",
+     "fr": "Les lignes règle intérieure, rappels et achat aux États-Unis ont reçu leur propre formulation.",
+     "es": "Las filas de norma nacional, retiradas y compra en EE. UU. tienen ahora su propia redacción."
+    },
+    {
+     "date": "2026-12-08",
+     "en": "Page published with 6 rows.",
+     "zh": "页面上线，共 6 项。",
+     "fr": "Page publiée avec 6 lignes.",
+     "es": "Página publicada con 6 filas."
+    }
+   ],
    "i18n": {
     "fr": {
      "name": "Batteries externes en vol vers ou en Chine, règle 3C",
@@ -5847,7 +6270,7 @@
       },
       "cnca_lookup": {
        "summary": "Recherchez le numéro de certificat sur la plateforme CNCA cx.cnca.cn, ou sur la page de recherche de certificats CCC de la CQC par numéro, usine ou nom de produit, et vérifiez si le statut est valide, suspendu ou révoqué. Depuis le 2026-03-01, les batteries externes nouvellement certifiées portent à côté du marquage CCC un QR code de traçabilité qui affiche le numéro et le statut du certificat. cx.cnca.cn a renvoyé une erreur depuis une connexion américaine, et l'application mobile de la CQC n'a pas été vérifiée.",
-       "steps": "1. Trouvez le numéro de certificat sur le boîtier ou l'emballage. 2. Ouvrez http://cx.cnca.cn/CertECloud/index/index/page ou https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do et saisissez-le. 3. Vérifiez le modèle, l'usine et la validité du statut. 4. Les appareils récents dotés d'un QR code peuvent être scannés directement.",
+       "steps": "1. Trouvez le numéro de certificat sur le boîtier ou l'emballage. 2. Ouvrez https://cx.cnca.cn/CertECloud/index/index/page ou https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do et saisissez-le. 3. Vérifiez le modèle, l'usine et la validité du statut. 4. Les appareils récents dotés d'un QR code peuvent être scannés directement.",
        "label": "Comment vérifier un certificat 3C"
       },
       "us_bought": {
@@ -5886,7 +6309,7 @@
       },
       "cnca_lookup": {
        "summary": "Busca el número de certificado en la plataforma de la CNCA cx.cnca.cn, o en la página de consulta de certificados CCC de la CQC por número, fábrica o nombre del producto, y revisa si el estado es válido, suspendido o revocado. Desde el 2026-03-01, las baterías portátiles recién certificadas llevan junto a la marca CCC un código QR de trazabilidad que muestra el número y el estado del certificado. cx.cnca.cn devolvió un error desde una conexión en EE. UU., y la app móvil de la CQC no se verificó.",
-       "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre http://cx.cnca.cn/CertECloud/index/index/page o https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do e ingrésalo. 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas con código QR se pueden escanear directamente.",
+       "steps": "1. Encuentra el número de certificado en la carcasa o en la caja. 2. Abre https://cx.cnca.cn/CertECloud/index/index/page o https://webdata.cqccms.com.cn/webdata/query/CCCCerti.do e ingrésalo. 3. Confirma el modelo, la fábrica y que el estado sea válido. 4. Las unidades más nuevas con código QR se pueden escanear directamente.",
        "label": "Cómo verificar un certificado 3C"
       },
       "us_bought": {

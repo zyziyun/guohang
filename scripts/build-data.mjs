@@ -113,6 +113,8 @@ export function build() {
     const f = join(rdir, 'i18n', `${l}.json`);
     try { tr[l] = JSON.parse(readFileSync(f, 'utf8')); } catch { errors.push(`missing translation file research/i18n/${l}.json`); tr[l] = {}; }
   }
+  // What changed on each page, newest first. Every product needs at least one dated entry in all 4 locales.
+  const changelog = JSON.parse(readFileSync(join(rdir, 'history', 'changelog.json'), 'utf8'));
   const products = PRODUCT_ORDER.map(([slug, group]) => {
     const m = metas.find((x) => x.slug === slug);
     if (!m) { errors.push(`${slug}: no meta`); return null; }
@@ -155,6 +157,16 @@ export function build() {
       }
       i18n[l] = { name: t.name || m.name_en, tldr: t.tldr, rows: t.rows };
     }
+    const changes = changelog[slug] ?? [];
+    if (!changes.length) errors.push(`${slug}: no change log entry`);
+    for (const c of changes) {
+      if (!DATE.test(c.date || '')) errors.push(`${slug}: change log entry with bad date ${c.date}`);
+      for (const l of ['zh', 'en', 'fr', 'es']) {
+        if (!c[l]) errors.push(`${slug}: change log entry ${c.date} has no ${l} text`);
+        else if (/—/.test(c[l])) errors.push(`${slug}: em-dash in change log ${l}`);
+      }
+    }
+    if (changes.some((c, i) => i && c.date > changes[i - 1].date)) errors.push(`${slug}: change log is not newest first`);
     const dates = rows.flatMap((r) => counted(r).map((s) => s.date)).filter(Boolean).sort();
     return {
       slug, group, brand: m.brand, name_zh: m.name_zh, name_en: m.name_en,
@@ -164,7 +176,10 @@ export function build() {
       newest_source: dates.at(-1) ?? null,
       // Extra search words, and other models the page is close to but does not cover.
       aliases: m.aliases ?? [], near_aliases: m.near_aliases ?? [],
+      // Brand words a compact chip drops from the front of the name: "DJI Osmo Pocket 4" shows as "Osmo Pocket 4".
+      brand_prefixes: m.brand_prefixes ?? [],
       rows,
+      changes,
       i18n,
     };
   }).filter(Boolean);
