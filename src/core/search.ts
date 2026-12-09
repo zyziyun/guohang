@@ -63,13 +63,63 @@ export const isTopicOnly = (query: string) => { const s = split(query); return s
  * A Chinese word such as "米家扫地机器人" also matches when it contains one of the product's keywords of 2+ characters.
  */
 export function matches(haystack: string, query: string): boolean {
+  return matchWords(haystack, tokens(query));
+}
+
+/** True when every one of these query words matches the haystack, with the rules of matches(). */
+function matchWords(haystack: string, ts: string[]): boolean {
   const lower = haystack.toLowerCase();
   const hay = lower.replace(/\s+/g, '');
   const words = lower.split(/\s+/).filter((w) => w.length >= 2 && CJK.test(w));
-  return tokens(query).every((t) => {
+  // A Latin word must start where a card word starts, or be a number after letters, as 360 in insta360. It may run on
+  // into the next word except from a digit into a letter: "pocket4" finds "pocket 4", but "4p" never spans "pocket 4"
+  // and "pocket", and "rs" never hits "cameras".
+  const starts = new Set<number>();
+  const walls: number[] = [];
+  let n = 0;
+  for (const w of lower.split(/\s+/).filter(Boolean)) {
+    if (n && /\d$/.test(hay.slice(0, n)) && /^\p{L}/u.test(w)) walls.push(n);
+    starts.add(n);
+    n += w.length;
+  }
+  const latin = (t: string) => {
+    for (let i = hay.indexOf(t); i >= 0; i = hay.indexOf(t, i + 1)) {
+      const edge = starts.has(i) || (/^\d/.test(t) && /\p{L}/u.test(hay[i - 1] ?? ''));
+      if (edge && !walls.some((b) => b > i && b < i + t.length)) return true;
+    }
+    return false;
+  };
+  return ts.every((t) => {
     const tt = t.replace(/\s+/g, '');
-    return hay.includes(tt) || (CJK.test(tt) && words.some((w) => tt.includes(w)));
+    if (!CJK.test(tt)) return latin(tt);
+    return hay.includes(tt) || words.some((w) => tt.includes(w));
   });
+}
+
+/** Generic phone words, without a brand or model. */
+const GENERIC_PHONE = new RegExp(W.genericPhone, 'giu');
+/** Brands that sell many kinds of device, so the brand alone never decides the page once a device is named. */
+const DEVICE_BRANDS = new Set(W.deviceBrands);
+/** Words between two products the reader compares. */
+const COMPARE = new RegExp(W.compare, 'iu');
+
+/** Words that turn one model into another, so "pocket 4 pro" is never read as the Pocket 4. */
+const MODEL_SUFFIX = new Set(W.modelSuffixes);
+
+/**
+ * A query that names one product plus words no card knows, such as "pocket 4 china import", is a full match on that
+ * product. Unknown words with a digit, model suffixes and device words stay, so "insta360 x4" or "pocket 4 pro" are not.
+ * The words left must still carry a model number, so "dji mic" never becomes a full match on one DJI camera.
+ */
+function namedProduct(ts: string[], cards: SearchCard[], ok: (i: number) => boolean): number {
+  // A word that only a near alias knows, such as x4, counts as known, so it keeps the query a near match.
+  const known = ts.filter((t) => cards.some((c, i) => ok(i) && matchWords(`${c.search} ${c.near ?? ''}`, [t])));
+  const unknown = ts.filter((t) => !known.includes(t));
+  if (!unknown.length || !known.length) return -1;
+  if (unknown.some((t) => /\d/.test(t) || MODEL_SUFFIX.has(t) || (!CJK.test(t) && t.length < 3) || isOtherDevice(t))) return -1;
+  if (!known.some((t) => /\d/.test(t.replace(/insta360/g, '')))) return -1;
+  const hit = cards.map((c, i) => (ok(i) && c.search && matchWords(c.search, known) ? i : -1)).filter((i) => i >= 0);
+  return hit.length === 1 ? hit[0] : -1;
 }
 
 /** How many characters of the Chinese query words a card's Chinese keywords cover. Overlapping keywords count once. */
@@ -158,10 +208,12 @@ export function searchOutcome(query: string, cards: SearchCard[], phoneIndex = -
   // A row topic alone, such as 保修 or "firmware", applies to every product, so every card stays and nothing is requested.
   if (isTopicOnly(v)) return { show: cards.map((_, i) => i), ...none };
   const volt = isVoltageQuery(v);
-  const mq = volt ? stripVoltage(v) : v;
+  let mq = volt ? stripVoltage(v) : v;
   // Only filler, such as 国行 or "china version", narrows nothing, so every card stays and nothing is requested.
   if (!volt && !tokens(v).length) return { show: cards.map((_, i) => i), ...none };
-  const phone = isPhoneQuery(v);
+  let phone = isPhoneQuery(v);
+  // "手机充电器" or "phone charger" asks about the charger, so the voltage page answers it, not the phone page.
+  if (volt && phone && !tokens(mq.replace(GENERIC_PHONE, ' ')).length) { phone = false; mq = ''; }
   // A Xiaomi or Huawei device that is not a phone, such as "小米空气净化器" or "华为手表", never lands on the China-phone page.
   const other = isOtherDevice(v);
   const keep = (i: number) => i !== phoneIndex || !other;
@@ -179,6 +231,23 @@ export function searchOutcome(query: string, cards: SearchCard[], phoneIndex = -
   // A phone question that the phone page answers lands there alone: "小米手机" also contains 小米, which is not the Xiaomi Home page.
   if (phone && show.includes(phoneIndex)) show = [phoneIndex];
   if (!show.length && phone && phoneIndex >= 0) show = [phoneIndex];
+  // A device a card names, sold under a brand the card does not list: "小米充电宝 3c" or "xiaomi power bank flight"
+  // is a power bank question. The brand narrows nothing once the device is named.
+  if (!show.length && devices.length && mq) {
+    const rest = tokens(mq).filter((t) => !DEVICE_BRANDS.has(t));
+    const names = (c: SearchCard) => devices.every((w) => c.search.toLowerCase().replace(/\s+/g, '').includes(w));
+    if (rest.length) show = cards.map((c, i) => (names(c) && matchWords(c.search, rest) && keep(i) ? i : -1)).filter((i) => i >= 0);
+  }
+  // "pocket 4 vs pocket 3" or "osmo 360 对比 x5" names two products: each side that matches in full adds its cards.
+  if (!show.length && mq) {
+    const sides = mq.split(COMPARE).filter((x) => tokens(x).length);
+    const hits = sides.map((x) => cards.map((c, i) => (matches(c.search, x) && keep(i) ? i : -1)).filter((i) => i >= 0));
+    if (sides.length > 1 && hits.every((h) => h.length)) show = [...new Set(hits.flat())].sort((a, b) => a - b);
+  }
+  if (!show.length && !phone && mq) {
+    const one = namedProduct(tokens(mq), cards, keep);
+    if (one >= 0) show = [one];
+  }
   let near = false;
   if (!show.length && mq && tokens(mq).length) {
     const wide = cards.map((c) => `${c.search} ${c.near ?? ''}`);

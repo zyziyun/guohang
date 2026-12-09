@@ -358,7 +358,55 @@
   "国内",
   "从国内带回来的",
   "国内带回来的",
-  "从国内带回来"
+  "从国内带回来",
+  "import",
+  "imports",
+  "importing",
+  "importer",
+  "importation",
+  "importar",
+  "importación",
+  "进口",
+  "release",
+  "released",
+  "releases",
+  "sortie",
+  "lanzamiento",
+  "上市",
+  "发售",
+  "availability",
+  "available",
+  "disponibilité",
+  "disponible",
+  "disponibles",
+  "disponibilidad",
+  "有货",
+  "fix",
+  "fixed",
+  "fixing",
+  "solve",
+  "arreglar",
+  "solucionar",
+  "resolver",
+  "怎么办",
+  "怎么解决",
+  "解决",
+  "不了",
+  "用不了",
+  "不行",
+  "中国",
+  "中国的",
+  "appareil",
+  "appareils",
+  "aparato",
+  "aparatos",
+  "切换成",
+  "切换到",
+  "切换",
+  "清单",
+  "名单",
+  "internationale",
+  "internationales"
  ],
  "particles": [
   "吗",
@@ -448,10 +496,25 @@
   "carga",
   "cargar",
   "recarga",
-  "recargar"
+  "recargar",
+  "legal",
+  "illegal",
+  "allowed",
+  "ban",
+  "banned",
+  "légal",
+  "interdit",
+  "interdite",
+  "prohibido",
+  "prohibida",
+  "legales",
+  "禁令",
+  "禁售",
+  "被禁",
+  "禁止"
  ],
- "phone": "iphone|苹果|三星(?!\\s*电视)|samsung(?!\\s*(?:tv|television|monitor|fridge|frigo|washer))|galaxy|pixel|手机|频段|\\bphones?\\b|\\blte\\b|\\bbands\\b|frequenc|fr[ée]quences?|bandes? cellulaires?|bandas? (?:de )?(?:frecuencia|celular)|smartphone|t[ée]l[ée]phone|tel[ée]fono|m[óo]vil|celular",
- "cnPhone": "小米\\s*\\d|xiaomi\\s*\\d|redmi|红米|华为|huawei|mate\\s*\\d|荣耀|honor|vivo|oppo|一加|oneplus|realme|iqoo|魅族|meizu|nubia|努比亚",
+ "phone": "iphone|苹果|三星(?!\\s*电视)|samsung(?!\\s*(?:tv|television|monitor|fridge|frigo|washer))|galaxy|pixel|手机|频段|\\bphones?\\b|\\blte\\b|\\bbands\\b|frequenc|fr[ée]quences?|bandes? cellulaires?|bandas? (?:de )?(?:frecuencia|celular)|smartphone|t[ée]l[ée]phone|tel[ée]fono|m[óo]vil|celular|\\brom\\b|谷歌服务|google (?:play )?services|\\bgms\\b",
+ "cnPhone": "小米\\s*\\d|xiaomi\\s*\\d|redmi|红米|华为|huawei|mate\\s*\\d|荣耀|honor|(?<!en )vivo|oppo|一加|oneplus|realme|iqoo|魅族|meizu|nubia|努比亚",
  "otherDeviceZh": [
   "手环",
   "手表",
@@ -476,7 +539,13 @@
   "电水壶",
   "热水壶",
   "水壶",
-  "电饭锅"
+  "电饭锅",
+  "牙刷",
+  "卷发棒",
+  "直板夹",
+  "电热水壶",
+  "滑板车",
+  "卷发器"
  ],
  "otherDevice": [
   "band",
@@ -540,7 +609,15 @@
   "l[aá]mparas?",
   "air conditioners?",
   "climatiseurs?",
-  "aires? acondicionados?"
+  "aires? acondicionados?",
+  "toothbrush(?:es)?",
+  "brosses? à dents",
+  "cepillos? (?:de dientes|dental)",
+  "airpods",
+  "earphones",
+  "headphones",
+  "écouteurs",
+  "auriculares"
  ],
  "drone": "无人机|航拍|drone|dron|mavic|avata|\\bair\\s*3|\\bmini\\s*[345]\\b|\\bneo\\b|\\bflip\\b|穿越机|fpv",
  "voltage": [
@@ -585,8 +662,8 @@
   "transformador",
   "enchufes?",
   "chargers?",
-  "chargeurs?",
-  "cargador(?:es)?",
+  "chargeurs?(?! portable)",
+  "cargador(?:es)?(?! port[aá]til)",
   "充电器",
   "充电头",
   "usb[- ]?c",
@@ -615,7 +692,17 @@
   "power suppl(?:y|ies)",
   "power adapters?",
   "alimentation",
-  "fuentes? de alimentación"
+  "fuentes? de alimentación",
+  "outlets?",
+  "sockets?",
+  "牙刷",
+  "toothbrush(?:es)?",
+  "brosses? à dents",
+  "cepillos? (?:de dientes|dental)",
+  "卷发棒",
+  "直板夹",
+  "电热水壶",
+  "卷发器"
  ],
  "zhFillerChars": [
   "能",
@@ -650,7 +737,8 @@
   "着",
   "过",
   "改",
-  "绑"
+  "绑",
+  "切"
  ],
  "synonyms": [
   [
@@ -680,6 +768,79 @@
   [
    "power banks?",
    "powerbank"
+  ],
+  [
+   "(?:can (?:it|you|i) )?(?:switch|change|set)(?:ing)? (?:it |the language |the menu |language )?(?:to|into) english",
+   " "
+  ],
+  [
+   "change (?:the )?language",
+   " "
+  ],
+  [
+   "(?:passer|mettre|changer)(?: la langue)? en anglais",
+   " "
+  ],
+  [
+   "(?:cambiar(?:lo)?|poner(?:lo)?)(?: el idioma)? (?:a|en) ingl[eé]s",
+   " "
+  ],
+  [
+   "chargeurs? portables?",
+   "powerbank"
+  ],
+  [
+   "cargador(?:es)? port[aá]til(?:es)?",
+   "powerbank"
+  ],
+  [
+   "en (?:vivo|directo)",
+   " "
+  ],
+  [
+   "en direct",
+   " "
   ]
+ ],
+ "modelSuffixes": [
+  "pro",
+  "max",
+  "ultra",
+  "mini",
+  "plus",
+  "lite",
+  "air",
+  "nano",
+  "neo",
+  "flip",
+  "go",
+  "se",
+  "standard",
+  "4p",
+  "3p",
+  "ace"
+ ],
+ "genericPhone": "手机|smartphones?|(?<![\\p{L}])phones?(?![\\p{L}])|t[ée]l[ée]phones?|tel[ée]fonos?|m[óo]vil(?:es)?|celular(?:es)?",
+ "compare": "\\s+(?:vs\\.?|versus|contre|frente a)\\s+|对比|还是|和|跟",
+ "deviceBrands": [
+  "小米",
+  "米家",
+  "xiaomi",
+  "mi",
+  "华为",
+  "huawei",
+  "荣耀",
+  "honor",
+  "罗马仕",
+  "romoss",
+  "倍思",
+  "baseus",
+  "绿联",
+  "ugreen",
+  "品胜",
+  "酷态科",
+  "cuktech",
+  "belkin",
+  "mophie"
  ]
 }
