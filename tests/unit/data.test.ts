@@ -212,17 +212,12 @@ describe('structured data and report links', () => {
 describe('i18n core', () => {
   it('sentence cutting keeps EE. UU. whole and never ends mid-sentence', () => {
     expect(sentences('Funciona en EE. UU. con 120 V. Hay garantía.')).toHaveLength(2);
-    expect(fitSentences('Funciona en EE. UU. con 120 V. Hay garantía.', 'es', 35)).toMatch(/120 V\.$/);
     expect(fitSentences('一句话。第二句话。', 'zh', 6)).toBe('一句话。');
     expect(clip('A'.repeat(80) + '. ' + 'B'.repeat(120) + '.', 155)).toBe('A'.repeat(80) + '.');
   });
 
   const keys = (o: any, pre = ''): string[] => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? keys(v, pre + k + '.') : [pre + k]));
   it('no-break rules tie the pieces that must not split', () => {
-    expect(nb('Funciona en EE. UU. con 220 V', 'es')).toBe('Funciona en EE.\u00a0UU. con 220\u00a0V');
-    expect(nb('aux États-Unis ?', 'fr')).toBe('aux États\u2011Unis\u202f?');
-    expect(nb('le 26 août 2025 à 50/60 Hz', 'fr')).toBe('le 26\u00a0août\u00a02025 à 50/60\u00a0Hz');
-    expect(nb('el 24 de noviembre de 2026', 'es')).toBe('el 24\u00a0de\u00a0noviembre\u00a0de\u00a02026');
     expect(nb('since February 2023, 1320 W', 'en')).toBe('since February\u00a02023, 1320\u00a0W');
     expect(nb('100-240V', 'en')).toBe('100\u2011240V');
     expect(nb('2026 年 2 月和 3月27日', 'zh')).toBe('2026\u00a0年\u00a02\u00a0月和 3\u2060月\u206027\u2060日');
@@ -232,8 +227,6 @@ describe('i18n core', () => {
     expect(prose(nb('FCC 在 2025 年 12 月 22 日发布', 'zh'), 'zh').replace(/\u2060/g, '')).toBe('FCC 在 2025-12-22\u00a0发布');
     expect(nb('来源页面未标日期，{d} 查看', 'zh')).toBe('来源页面未标日期，{d}\u00a0查看');
     expect(nb('最近一次 {d}', 'zh')).toBe('最近一次\u00a0{d}');
-    expect(nb("Le 3C s'applique-t-il aux vols ?", 'fr')).toBe("Le 3C s'applique\u2011t\u2011il aux vols\u202f?");
-    expect(nb('Les vols vérifient-ils le 3C ?', 'fr')).toContain('vérifient\u2011ils');
   });
   it('ranges, quoted voltages, 美元 and model names never split', () => {
     expect(nb('100-240V~ 50/60Hz 或 220-240V~', 'zh')).toBe('100\u2011240V~ 50/60Hz 或 220\u2011240V~');
@@ -241,7 +234,6 @@ describe('i18n core', () => {
     expect(nb('100-120 VAC / 200-240 VAC', 'zh')).toBe('100\u2011120\u00a0VAC\u00a0/ 200\u2011240\u00a0VAC');
     expect(nb('标准套装 590 美元', 'zh')).toBe('标准套装 590\u00a0美\u2060元');
     expect(nb('supports Osmo Pocket 4. DJI', 'en')).toBe('supports Osmo Pocket\u00a04. DJI');
-    expect(nb('una Action 4, y', 'es')).toBe('una Action\u00a04, y');
     expect(nb('不卖 Pocket 4，比如 Osmo 360 和 Action 6', 'zh')).toBe('不卖 Pocket\u00a04，比如 Osmo\u00a0360 和 Action\u00a06');
     expect(nb('Version 1.2 and DA 25-1086', 'en')).toBe('Version 1.2 and DA\u00a025\u20111086');
     expect(nb('Google Play services', 'en')).toBe('Google\u00a0Play services');
@@ -262,14 +254,12 @@ describe('i18n core', () => {
     expect(nb('小米17 Pro Max 和 17 Ultra，A1 mini', 'zh')).toBe('小米17\u00a0Pro\u00a0Max 和 17\u00a0Ultra，A1\u00a0mini');
     expect(nb('PD 3.0, USD 549.99, FCC ID 2A6J8-PF003D, 2AWWH-CINSAAHA, T-Mobile', 'en')).toBe('PD\u00a03.0, USD\u00a0549.99, FCC\u00a0ID 2A6J8\u2011PF003D, 2AWWH\u2011CINSAAHA, T\u2011Mobile');
     // A number is never tied to an ordinary word, so a date or a version never pulls the next word along.
-    expect(nb('24 de noviembre de 2026 indican el mismo firmware', 'es')).toBe('24\u00a0de\u00a0noviembre\u00a0de\u00a02026 indican el mismo firmware');
-    expect(nb('September 2026 warranty, 11.6.602.4004 warns, Osmo 360 utilise', 'fr')).toBe('September\u00a02026 warranty, 11.6.602.4004 warns, Osmo\u00a0360 utilise');
     expect(nb('In 12 days the 12 products', 'en')).toBe('In 12\u00a0days the 12\u00a0products');
     // ISO dates keep their plain hyphens, so the date component can still find them.
     expect(nb('2026-12-01 and 2025-12-22', 'en')).toBe('2026-12-01 and 2025-12-22');
     // No tied run in any message is long enough to force a word apart at 320px.
     const flat = (o: any): string[] => Object.values(o).flatMap((v: any) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : flat(v)));
-    for (const l of ['en', 'fr', 'es'] as const) for (const v of flat(m(l))) for (const run of v.split(/[ \n]/)) expect(run.replace(/\u2060/g, '').length <= 24 || !/[\u00a0\u2011]/.test(run), `${l}: ${run}`).toBe(true);
+    for (const l of ['en'] as const) for (const v of flat(m(l))) for (const run of v.split(/[ \n]/)) expect(run.replace(/\u2060/g, '').length <= 24 || !/[\u00a0\u2011]/.test(run), `${l}: ${run}`).toBe(true);
   });
   it('heading orphan ties stay short, and Chinese headings break only between words', () => {
     expect(noOrphan('Does 3C apply to international flights')).toBe('Does 3C apply to international flights');
@@ -281,7 +271,6 @@ describe('i18n core', () => {
     const h = zhWords('国行设备带回美国，哪几项真能用', 'zh');
     expect(h.split('\u200b')).toContain('美国，哪几项');
     expect(h).not.toMatch(/美\u200b国|\u200b[，。？]/);
-    expect(zhWords('Bandes cellulaires', 'fr')).toBe('Bandes cellulaires');
     expect(plain(zhWords('召回型号与证书失效', 'zh'))).toBe('召回型号与证书失效');
   });
   it('meta and JSON-LD text carries no no-break characters', () => {
@@ -294,18 +283,9 @@ describe('i18n core', () => {
   it('no message is left untranslated or has an em-dash', () => {
     const flat = (o: any): string[] => Object.values(o).flatMap((v: any) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : flat(v)));
     for (const l of LOCALES) for (const v of flat(m(l))) expect(v, l).not.toContain('—');
-    for (const l of ['fr', 'es'] as const) {
-      const same = keys(m(l)).filter((k) => { const g = (o: any) => k.split('.').reduce((a, b) => a?.[b], o); return typeof g(m(l)) === 'string' && g(m(l)) === g(m('en')) && g(m('en')).length > 25; });
-      expect(same, l).toEqual([]);
-    }
-  });
-  it('every product row has fr and es text', () => {
-    for (const p of products) for (const l of ['fr', 'es'] as const) for (const r of p.rows) expect(p.i18n[l]?.rows[r.key]?.summary, `${l} ${p.slug}/${r.key}`).toBeTruthy();
   });
   it('picks a locale from Accept-Language with en fallback', () => {
     expect(pickLocale('zh-CN,zh;q=0.9,en;q=0.8')).toBe('zh');
-    expect(pickLocale('fr-CA,fr;q=0.9')).toBe('fr');
-    expect(pickLocale('es-MX')).toBe('es');
     expect(pickLocale('de-DE,ja;q=0.8')).toBe('en');
     expect(pickLocale('de-DE,zh;q=0.8')).toBe('zh');
     expect(pickLocale('')).toBe('en');
@@ -314,7 +294,6 @@ describe('i18n core', () => {
     const g = { x_one: 'one', x_other: 'other' };
     expect(plural(g, 'x', 1, 'en')).toBe('one');
     expect(plural(g, 'x', 2, 'en')).toBe('other');
-    expect(plural(g, 'x', 1, 'fr')).toBe('one');
   });
   it('core stays platform-free: no DOM, Astro or framework imports', () => {
     const dir = new URL('../../src/core/', import.meta.url);
@@ -505,17 +484,6 @@ describe('search outcome', () => {
     }
     expect(slugsOf('xiaomi band 9')).not.toContain('cn-phone-us');
   });
-  it('fr "appareil photo" reaches the cameras, es "batería externa" is the power bank page', () => {
-    for (const q of ['appareil photo', 'appareils photo', 'cámara de fotos']) {
-      const s = slugsOf(q);
-      for (const slug of ['dji-pocket-4', 'dji-pocket-3', 'dji-osmo-360', 'dji-osmo-action', 'insta360-x5']) expect(s, q).toContain(slug);
-      expect(run(q).near, q).toBe(false);
-    }
-    for (const q of ['batería externa', '¿puedo llevar una batería externa sin 3c en el avión?', 'can i bring a power bank without 3c on a plane', 'batterie externe sans 3c en avion']) {
-      expect(slugsOf(q), q).toEqual(['power-bank-3c']);
-      expect(run(q).near, q).toBe(false);
-    }
-  });
   it('Spanish ¿ and ¡ split words like ? and !', () => {
     expect(tokens('¿funciona el pocket 4 chino?')).toEqual(['pocket', '4']);
     for (const [q, slug] of [['¿funciona el pocket 4 chino?', 'dji-pocket-4'], ['¿funciona mi p1s chino en estados unidos?', 'bambu-p1s'],
@@ -623,19 +591,11 @@ import { fmtDate, localizeDates, fmtMoney, localToday } from '../../src/core/i18
 describe('locale formatting', () => {
   it('writes dates and prices the way each reader does', () => {
     expect(fmtDate('2025-12-22', 'zh')).toBe('2025-12-22');
-    expect(fmtDate('2023-07', 'fr')).toBe('juillet\u00a02023');
     expect(fmtDate('2023-07', 'en')).toBe('July\u00a02023');
     expect(fmtDate('2025-12-22', 'en')).toBe('Dec\u00a022,\u00a02025');
-    expect(fmtDate('2025-12-22', 'fr')).toMatch(/^22\u00a0déc\.?\u00a02025$/);
-    expect(localizeDates('Le 2025-12-22, la FCC', 'fr')).not.toContain('2025-12-22');
     expect(localizeDates('2025-12-22 起', 'zh')).toBe('2025-12-22 起');
-    expect(fmtMoney(2999, 'CNY', 'fr')).toMatch(/2\s?999/);
     expect(fmtMoney(2999, 'USD', 'en')).toBe('$2,999');
-    expect(fmtDate('2026-12-01', 'fr')).toBe('1er\u00a0déc.\u00a02026');
-    expect(fmtDate('2026-12-11', 'fr')).toBe('11\u00a0déc.\u00a02026');
     // Translated notes write "689 USD"; the page shows money the way the facts box does.
-    expect(localizeDates('à 689 USD le', 'fr')).toBe(`à ${fmtMoney(689, 'USD', 'fr')} le`);
-    expect(localizeDates('a 590\u00a0USD el', 'es')).toBe(`a ${fmtMoney(590, 'USD', 'es')} el`);
     expect(localToday(new Date(2026, 11, 8, 23, 30))).toBe('2026-12-08');
   });
 });
@@ -657,7 +617,6 @@ describe('paths with no language prefix', () => {
   it('follow the cookie, then Accept-Language, then English', () => {
     expect(localizedPath('/p/dji-pocket-4/', 'en-US,en;q=0.9')).toBe('/en/p/dji-pocket-4/');
     expect(localizedPath('/p/dji-pocket-4', 'zh-CN')).toBe('/zh/p/dji-pocket-4/');
-    expect(localizedPath('/voltage', 'fr-FR')).toBe('/fr/voltage/');
     expect(localizedPath('/voltage/', null)).toBe('/en/voltage/');
     expect(localizedPath('/about', 'es-MX', 'lang=zh')).toBe('/zh/about/');
     expect(localizedPath('/privacy/', 'de-DE')).toBe('/en/privacy/');
@@ -665,9 +624,9 @@ describe('paths with no language prefix', () => {
     expect(localizedPath('/zh/voltage/', 'en')).toBeNull();
   });
   it('redirect with 307, keep the query and vary by cookie and language', () => {
-    const r = localeRedirect(new Request('https://x.dev/p/bambu-p1s?q=1', { headers: { 'accept-language': 'es-ES' } }))!;
+    const r = localeRedirect(new Request('https://x.dev/p/bambu-p1s?q=1', { headers: { 'accept-language': 'zh-CN' } }))!;
     expect(r.status).toBe(307);
-    expect(r.headers.get('location')).toBe('/es/p/bambu-p1s/?q=1');
+    expect(r.headers.get('location')).toBe('/zh/p/bambu-p1s/?q=1');
     expect(r.headers.get('vary')).toBe('Cookie, Accept-Language');
     expect(localeRedirect(new Request('https://x.dev/p/a/b'))).toBeNull();
   });
@@ -675,10 +634,12 @@ describe('paths with no language prefix', () => {
 describe('Cloudflare root redirect', () => {
   const go = (h: Record<string, string>) => onRequest({ request: new Request('https://x.dev/?q=p1s', { headers: h }) }).headers.get('location');
   it('uses the cookie, then Accept-Language by q, then English, and keeps the query', () => {
-    expect(go({ cookie: 'lang=fr', 'accept-language': 'zh-CN' })).toBe('/fr/?q=p1s');
+    expect(go({ cookie: 'lang=en', 'accept-language': 'zh-CN' })).toBe('/en/?q=p1s');
+    expect(go({ cookie: 'lang=fr', 'accept-language': 'zh-CN' })).toBe('/zh/?q=p1s');
     expect(go({ 'accept-language': 'zh-CN,zh;q=0.9' })).toBe('/zh/?q=p1s');
     expect(go({ 'accept-language': 'de-DE,zh;q=0.8' })).toBe('/zh/?q=p1s');
-    expect(go({ 'accept-language': 'en;q=0.5,es;q=0.9' })).toBe('/es/?q=p1s');
+    expect(go({ 'accept-language': 'en;q=0.5,zh;q=0.9' })).toBe('/zh/?q=p1s');
+    expect(go({ 'accept-language': 'es-ES' })).toBe('/en/?q=p1s');
     expect(go({ 'accept-language': 'de-DE', cookie: 'lang=xx' })).toBe('/en/?q=p1s');
   });
 });
@@ -704,10 +665,7 @@ describe('inferred rows', () => {
 import { noOrphan as tie, nb as nbx } from '../../src/core/i18n';
 describe('short labels', () => {
   it('group labels keep the brand and the last two words together', () => {
-    expect(m('fr').groups.bambu).toContain('Bambu Lab');
-    expect(tie(m('fr').groups.powerbank)).toBe('Batteries externes en Chine');
     expect(tie(nbx('Power banks on flights in or into China, 3C rule', 'en'))).toMatch(/3C rule$/);
-    expect(tie(nbx('Smartphones de versión china', 'es'))).toMatch(/versión china$/);
   });
   it('a tie never makes an unbreakable run longer than its limit, counting words nb already tied', () => {
     expect(tie(nbx('Google Play services', 'en'), 14)).toBe(nbx('Google Play services', 'en'));
@@ -730,7 +688,7 @@ describe('short labels', () => {
 });
 
 import QUERIES from './queries.json';
-describe('natural queries in 4 languages', () => {
+describe('natural queries in zh and en', () => {
   const cards = products.map((p) => ({ search: searchKeywords(p), near: p.near_aliases.join(' ') }));
   const phone = products.findIndex((p) => p.slug === 'cn-phone-us');
   const shown = (q: string) => {
@@ -782,12 +740,6 @@ describe('natural queries in 4 languages', () => {
     expect(shown('充电宝')).toEqual(['power-bank-3c', '']);
     expect(shown('pocket 4 充电器')).toEqual(['dji-pocket-4', 'volt']);
   });
-  it('cámara de acción ranks the action cameras, and banco de energía and banque d\'énergie are power banks', () => {
-    expect(shown('cámara de acción')).toEqual(['dji-osmo-action', '']);
-    expect(shown('cámara de acción dji china')).toEqual(['dji-osmo-action', '']);
-    for (const q of ['banco de energía', 'banco de energía chino en avión', "banque d'énergie", "banque d'énergie chinoise en avion", 'power bank'])
-      expect(shown(q), q).toEqual(['power-bank-3c', '']);
-  });
   it('a model with fcc or a charging word is a full match in every locale', () => {
     for (const q of ['pocket 4 fcc', 'pocket 4 fcc id', 'pocket 4 charging', 'pocket 4 charge', 'pocket 4 充电', 'pocket 4 recharge', 'pocket 4 recharger', 'pocket 4 carga', 'pocket 4 cargar']) {
       // "recharger" also holds the voltage word "charger", so it may add the voltage hint, but the Pocket 4 stays a full match.
@@ -803,19 +755,14 @@ import { tieEnd, zhTail } from '../../src/core/i18n';
 describe('line-break rules from the v14 review', () => {
   it('ties a number to a currency code and to a duration in every Latin locale', () => {
     expect(nbx('priced at 189 CNY for 1 year or 299 CNY for 2 years', 'en')).toBe('priced at 189 CNY for 1 year or 299 CNY for 2 years');
-    expect(nbx('189 CNY pour 1 an ou 2 ans', 'fr')).toBe('189 CNY pour 1 an ou 2 ans');
-    expect(nbx('189 CNY por 1 año o 2 años', 'es')).toBe('189 CNY por 1 año o 2 años');
   });
   it('keeps a separator at the end of a line in every locale', () => {
-    expect(nbx('Xiaomi Home / écosystème Mijia', 'fr')).toBe('Xiaomi Home / écosystème Mijia');
     expect(nbx('官方页面 3 个 · 其他来源 1 个', 'zh')).toContain('个 · 其他');
-    expect(evidenceLine({ status: 'works', evidence: { owner: 0, official: 3, media: 1 } }, 'es', '2026-12-08')).toContain(' · ');
+    expect(evidenceLine({ status: 'works', evidence: { owner: 0, official: 3, media: 1 } }, 'en', '2026-12-08')).toContain(' · ');
     // The short code after the dash stays on the line with the dash and the code before it.
     expect(nbx('FCC ID 2A6J8-PF002A - A1', 'en')).toContain('2A6J8\u2011PF002A\u00a0\u2011\u00a0A1');
   });
   it('short prefixes and section numbers keep their hyphen or space', () => {
-    expect(nbx('par e-mail depuis mi-2025, section 1709', 'fr')).toBe('par e‑mail depuis mi‑2025, section 1709');
-    expect(nbx('gardez-le compressé', 'fr')).toBe('gardez‑le compressé');
     expect(nbx('zh-CN', 'en')).toBe('zh-CN');
   });
   it('the end of a paragraph, a step or a quote moves down as one unit', () => {
@@ -837,7 +784,6 @@ describe('line-break rules from the v15 review', () => {
   });
   it('an ellipsis stays with the word before it', () => {
     expect(nbx('the README says … and more', 'en')).toContain('says\u00a0…');
-    expect(nbx('le texte dit [...] ensuite', 'fr')).not.toMatch(/^ \[/);
   });
   it('short compounds keep a no-break hyphen, a language tag does not', () => {
     expect(nbx('a push-button here', 'en')).toContain('push\u2011button');
@@ -847,10 +793,6 @@ describe('line-break rules from the v15 review', () => {
   it('zh brand and topic words are glued, and a slash between Han characters breaks only after it', () => {
     expect(zhGlue('大疆充电宝保修')).toBe('大\u2060疆充\u2060电\u2060宝保\u2060修');
     expect(nbx('国行/美版', 'zh')).toBe('国行/\u2060美版');
-  });
-  it('a number before "de" stays with it in es and fr', () => {
-    expect(nbx('el 14 de marzo', 'es')).toContain('14\u00a0de');
-    expect(nbx('plus de 3 de ces', 'fr')).toContain('3\u00a0de');
   });
   it('a tied ending is never longer than TIE_MAX', () => {
     expect(TIE_MAX).toBe(14);
@@ -961,15 +903,11 @@ describe('fixes from the v16 review', () => {
     expect(r.sources.some((s) => /ithome\.com/.test(s.url) && /189/.test(s.quote ?? ''))).toBe(true);
   });
 
-  it('writes a space before V and A in Xiaomi Home voltages in every Latin locale', () => {
-    const page = readFileSync('dist/en/p/xiaomi-home/index.html', 'utf8') + readFileSync('dist/fr/p/xiaomi-home/index.html', 'utf8') + readFileSync('dist/es/p/xiaomi-home/index.html', 'utf8');
+  it('writes a space before V and A in Xiaomi Home voltages in English', () => {
+    const page = readFileSync('dist/en/p/xiaomi-home/index.html', 'utf8');
     // Quotes stay verbatim, so only the site's own text is checked.
     const text = page.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<q\b[\s\S]*?<\/q>/g, '').replace(/<[^>]*>/g, ' ');
     expect(text).not.toMatch(/\d(?:V|A)\b(?!~)/);
-  });
-
-  it('puts narrow no-break spaces inside French guillemets', () => {
-    expect(nb('\u00ab Mi Home \u00bb', 'fr')).toMatch(/^\u00ab\u202fMi[\u00a0 ]Home\u202f\u00bb$/);
   });
 
   it('swaps zero-width characters for markup that lays out the same', () => {

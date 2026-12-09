@@ -53,7 +53,7 @@ export function findSplits({ months, lang, units, zhUnits }: { months: string[];
     /\b[Ss]ecci[oó]n\s\d+|\b[Ss]ection\s\d+/g,
     // A Latin word or number never breaks inside, unless it is longer than the line.
     /[A-Za-zÀ-ÖØ-öø-ÿ0-9]{2,}/g,
-    ...(lang === 'fr' ? [/[\p{L}\d»)]\s[?!:;]/gu] : []),
+
   ];
   const bad: string[] = [];
   const r = document.createRange();

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { findSplits, MONTHS, UNITS, ZH_UNITS } from './breaks';
 const data = JSON.parse(readFileSync(new URL('../../src/core/products.json', import.meta.url), 'utf8'));
 const slugs: string[] = data.products.map((p: any) => p.slug);
-const LOCALES = ['zh', 'en', 'fr', 'es'];
+const LOCALES = ['zh', 'en'];
 const WIDTHS = [375, 768, 1280, 1440];
 
 async function minBodyFont(page: Page) {
@@ -20,17 +20,17 @@ async function smallTargets(page: Page) {
 }
 
 for (const l of LOCALES) {
-  test(`home ${l}: 12 products, lang attr, switcher with 4 languages`, async ({ page }) => {
+  test(`home ${l}: 12 products, lang attr, switcher with 2 languages`, async ({ page }) => {
     await page.goto(`/${l}/`);
     await expect(page.locator('#grid .pcard')).toHaveCount(12);
     expect(await page.locator('html').getAttribute('lang')).toBe(l === 'zh' ? 'zh-CN' : l);
-    await expect(page.locator('.langs li a')).toHaveCount(4);
-    await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(5);
+    await expect(page.locator('.langs li a')).toHaveCount(2);
+    await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(3);
   });
 }
 
 test('root page picks a language from the browser and falls back to en', async ({ browser }) => {
-  for (const [loc, want] of [['zh-CN', 'zh'], ['fr-FR', 'fr'], ['es-MX', 'es'], ['de-DE', 'en']]) {
+  for (const [loc, want] of [['zh-CN', 'zh'], ['fr-FR', 'en'], ['de-DE', 'en']]) {
     const ctx = await browser.newContext({ locale: loc });
     const page = await ctx.newPage();
     await page.goto('/');
@@ -42,7 +42,7 @@ test('root page picks a language from the browser and falls back to en', async (
 test('paths with no language prefix follow the browser language, then the cookie', async ({ browser }) => {
   // Cloudflare functions do the redirect, so this runs against the live site only.
   test.skip(!process.env.BASE_URL, 'needs the Cloudflare functions');
-  for (const [loc, path, want] of [['en-US', '/p/dji-pocket-4/', '/en/p/dji-pocket-4/'], ['fr-FR', '/voltage', '/fr/voltage/'], ['zh-CN', '/about/', '/zh/about/'], ['de-DE', '/privacy', '/en/privacy/']]) {
+  for (const [loc, path, want] of [['en-US', '/p/dji-pocket-4/', '/en/p/dji-pocket-4/'], ['fr-FR', '/voltage', '/en/voltage/'], ['zh-CN', '/about/', '/zh/about/'], ['de-DE', '/privacy', '/en/privacy/']]) {
     const ctx = await browser.newContext({ locale: loc });
     const page = await ctx.newPage();
     await page.goto(path);
@@ -50,29 +50,22 @@ test('paths with no language prefix follow the browser language, then the cookie
     await ctx.close();
   }
   const ctx = await browser.newContext({ locale: 'en-US' });
-  await ctx.addCookies([{ name: 'lang', value: 'es', url: process.env.BASE_URL! }]);
+  await ctx.addCookies([{ name: 'lang', value: 'zh', url: process.env.BASE_URL! }]);
   const page = await ctx.newPage();
   await page.goto('/p/bambu-p1s');
-  await expect(page).toHaveURL(/\/es\/p\/bambu-p1s\/$/);
+  await expect(page).toHaveURL(/\/zh\/p\/bambu-p1s\/$/);
   await ctx.close();
 });
 
-test('fr and es searches: appliances get the voltage link, phones get the band hint', async ({ page }) => {
-  await page.goto('/fr/');
-  await page.fill('#q', 'cuiseur à riz 220 V');
-  await expect(page.locator('#nohit a[href$="/fr/voltage/"]')).toBeVisible();
+test('searches: appliances get the voltage link, phones get the band hint', async ({ page }) => {
+  await page.goto('/zh/');
+  await page.fill('#q', '电饭煲 220V');
+  await expect(page.locator('#nohit a[href$="/zh/voltage/"]')).toBeVisible();
   await expect(page.locator('#nohit a.req')).toBeHidden();
-  await page.fill('#q', 'pocket 4 aux états-unis');
-  await expect(page.locator('#grid .pcard:visible')).toHaveCount(1);
-  await expect(page.locator('#near')).toBeHidden();
-  await page.goto('/es/');
-  await page.fill('#q', 'olla arrocera 220 V');
-  await expect(page.locator('#nohit a[href$="/es/voltage/"]')).toBeVisible();
-  await expect(page.locator('#nohit a.req')).toBeHidden();
-  await page.fill('#q', 'móvil chino');
+  await page.goto('/en/');
+  await page.fill('#q', 'chinese phone');
   await expect(page.locator('#grid .pcard:visible')).toHaveAttribute('href', /cn-phone-us/);
   await expect(page.locator('#nohit a[href*="kimovil"]')).toBeVisible();
-  await page.goto('/en/');
   await page.fill('#q', 'h2d voltage');
   await expect(page.locator('#grid .pcard:visible[href*="bambu-h2d"]')).toHaveCount(1);
   await expect(page.locator('#near')).toBeHidden();
@@ -90,12 +83,12 @@ test('lead card keeps the inferred mark and shows a date on every row', async ({
 test('language choice persists through the cookie', async ({ page }) => {
   await page.goto('/en/');
   await page.locator('.langs summary').click();
-  await page.locator('.langs a[data-setlang=es]').click();
-  await expect(page).toHaveURL(/\/es\/$/);
+  await page.locator('.langs a[data-setlang=zh]').click();
+  await expect(page).toHaveURL(/\/zh\/$/);
   const cookies = await page.context().cookies();
-  expect(cookies.find((c) => c.name === 'lang')?.value).toBe('es');
+  expect(cookies.find((c) => c.name === 'lang')?.value).toBe('zh');
   await page.goto('/');
-  await expect(page).toHaveURL(/\/es\/$/);
+  await expect(page).toHaveURL(/\/zh\/$/);
 });
 
 test('lead card is the Pocket 4 and links to it', async ({ page }) => {
@@ -162,7 +155,7 @@ test('search filters, finds aliases, shows count and an empty state with a reque
 });
 
 for (const slug of slugs) {
-  test(`product ${slug}: 6 rows, FAQ JSON-LD, 5 hreflang, own OG image, in 4 languages`, async ({ page }) => {
+  test(`product ${slug}: 6 rows, FAQ JSON-LD, 3 hreflang, own OG image, in zh and en`, async ({ page }) => {
     for (const l of LOCALES) {
       await page.goto(`/${l}/p/${slug}/`);
       await expect(page.locator('.rowcard')).toHaveCount(6);
@@ -170,7 +163,7 @@ for (const slug of slugs) {
       const faq = ld.find((x) => x['@type'] === 'FAQPage');
       expect(faq.mainEntity).toHaveLength(6);
       for (const q of faq.mainEntity) expect(q.acceptedAnswer.text.length).toBeGreaterThan(20);
-      await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(5);
+      await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(3);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/${l}/p/${slug}/$`));
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new RegExp(`/og/${l}/${slug}.png$`));
       const desc = await page.locator('meta[name=description]').getAttribute('content');
@@ -216,8 +209,8 @@ test('form requires date and notes', async ({ page }) => {
 test('switcher keeps the same page across languages', async ({ page }) => {
   await page.goto('/zh/p/insta360-x5/');
   await page.locator('.langs summary').click();
-  await page.locator('.langs a[data-setlang=fr]').click();
-  await expect(page).toHaveURL(/\/fr\/p\/insta360-x5\/$/);
+  await page.locator('.langs a[data-setlang=en]').click();
+  await expect(page).toHaveURL(/\/en\/p\/insta360-x5\/$/);
 });
 
 test('voltage page lists every product power row', async ({ page }) => {
@@ -230,7 +223,7 @@ test('voltage page lists every product power row', async ({ page }) => {
 for (const w of WIDTHS) {
   test(`readability at ${w}px: body font, tap targets, no horizontal scroll`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: 900 });
-    for (const path of ['/zh/', '/zh/p/dji-pocket-4/', '/en/p/bambu-h2d/', '/fr/', '/es/p/power-bank-3c/', '/zh/about/', '/en/voltage/']) {
+    for (const path of ['/zh/', '/zh/p/dji-pocket-4/', '/en/p/bambu-h2d/', '/en/', '/en/p/power-bank-3c/', '/zh/about/', '/en/voltage/']) {
       await page.goto(path);
       expect(await minBodyFont(page), path).toBeGreaterThanOrEqual(w < 768 ? 17 : 18);
       expect(await smallTargets(page), path).toEqual([]);
@@ -249,27 +242,27 @@ test('desktop uses the width at 1440', async ({ page }) => {
 test('sitemap, robots, icons', async ({ request }) => {
   const body = await (await request.get('/sitemap-0.xml')).text();
   for (const s of slugs) for (const l of LOCALES) expect(body).toContain(`/${l}/p/${s}/`);
-  expect(body).toContain('hreflang="fr"');
-  for (const f of ['/robots.txt', '/og.png', '/favicon.ico', '/apple-touch-icon.png', '/og/fr/dji-pocket-4.png', '/og/es.png']) expect((await request.get(f)).ok(), f).toBe(true);
+  expect(body).toContain('hreflang="zh-CN"');
+  expect(body).not.toContain('hreflang="fr"');
+  for (const f of ['/robots.txt', '/og.png', '/favicon.ico', '/apple-touch-icon.png', '/og/en/dji-pocket-4.png', '/og/zh.png']) expect((await request.get(f)).ok(), f).toBe(true);
 });
 
 test('404 hands off to the page language and links to real pages', async ({ page }) => {
   // The local static server has its own 404 page, so serve the built one the way Cloudflare Pages does.
-  if (!process.env.BASE_URL) await page.route('**/fr/p/nope/', (r) => r.fulfill({ status: 404, contentType: 'text/html', path: 'dist/404.html' }));
-  await page.goto('/fr/p/nope/');
-  await page.waitForURL(/\/fr\/404\/$/);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page.locator('h1')).toHaveText('Page introuvable');
+  if (!process.env.BASE_URL) await page.route('**/en/p/nope/', (r) => r.fulfill({ status: 404, contentType: 'text/html', path: 'dist/404.html' }));
+  await page.goto('/en/p/nope/');
+  await page.waitForURL(/\/en\/404\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   for (const href of await page.locator('.langs a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href'))))
-    expect(href).toMatch(/^\/(zh|en|fr|es)\/$/);
+    expect(href).toMatch(/^\/(zh|en)\/$/);
 });
 
 test('form date max is today in the reader time zone, even late in the evening in California', async ({ browser }) => {
   const ctx = await browser.newContext({ timezoneId: 'America/Los_Angeles' });
   const page = await ctx.newPage();
   await page.clock.setFixedTime(new Date('2026-12-08T20:30:00-08:00'));
-  await page.goto('/fr/p/dji-pocket-4/');
+  await page.goto('/en/p/dji-pocket-4/');
   await expect(page.locator('#dp input[name=date]')).toHaveAttribute('max', '2026-12-08');
   await ctx.close();
 });
@@ -284,7 +277,7 @@ test('dark mode swaps to the Radix dark tokens', async ({ browser }) => {
 });
 
 test('meta descriptions are whole sentences that fit a search snippet', async ({ page }) => {
-  for (const path of ['/es/p/bambu-h2d/', '/es/p/dji-pocket-3/', '/fr/about/', '/fr/voltage/', '/en/', '/zh/p/dji-pocket-4/']) {
+  for (const path of ['/en/p/bambu-h2d/', '/en/p/dji-pocket-3/', '/en/about/', '/en/voltage/', '/en/', '/zh/p/dji-pocket-4/']) {
     await page.goto(path);
     const d = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
     expect(d.length, path).toBeLessThanOrEqual(155);
