@@ -434,6 +434,75 @@ describe('search outcome', () => {
       expect(list.length, k).toBe(new Set(list).size);
     }
   });
+  it('modal and question words such as 能, 能不能, 可以 and a leftover 用 are filler', () => {
+    for (const [q, slug] of [['国行pocket4在美国能激活吗', 'dji-pocket-4'], ['拓竹p1s能不能在美国用', 'bambu-p1s'], ['p1s在美国用啊', 'bambu-p1s'],
+      ['pocket 4 国行在美国可以用吗', 'dji-pocket-4'], ['大疆pocket3在美国能保修吗', 'dji-pocket-3'], ['osmo action 6国行在美国可以激活吗', 'dji-osmo-action'],
+      ['拓竹a1国行能用国际版app吗', 'bambu-a1'], ['大疆pocket4美版和国行区别', 'dji-pocket-4'], ['大疆pocket4在美国怎么激活', 'dji-pocket-4'],
+      ['拓竹p2s国行和国际版有什么区别', 'bambu-p2s'], ['insta360 x5国行能不能保修', 'insta360-x5'], ['国行pocket4能用mimo吗', 'dji-pocket-4'],
+      ['p1s 国行 能连 bambu handy 吗', 'bambu-p1s'], ['没有3c的充电宝能带吗', 'power-bank-3c'], ['没有3c标志的充电宝可以带上飞机吗', 'power-bank-3c'], ['20000毫安充电宝', 'power-bank-3c']]) {
+      expect(slugsOf(q), q).toEqual([slug]);
+      expect(run(q).near, q).toBe(false);
+    }
+  });
+  it('"国行 pocket 3 带去美国" shows the Pocket 3 alone, and a bare model number ranks the closest page', () => {
+    expect(slugsOf('国行 pocket 3 带去美国')).toEqual(['dji-pocket-3']);
+    expect(run('国行 pocket 3 带去美国').near).toBe(false);
+    expect(slugsOf('pocket 3 zzz')).toEqual(['dji-pocket-3']);
+  });
+  it('a phone question never lists Xiaomi Home: "小米手机在美国" is the phone page alone', () => {
+    for (const q of ['小米手机在美国', '国行小米手机在美国有信号吗', 'chinese xiaomi phone in the us', 'teléfono xiaomi chino en estados unidos']) {
+      expect(slugsOf(q), q).toEqual(['cn-phone-us']);
+      expect(run(q).phone, q).toBe(true);
+    }
+  });
+  it('"bands" is a phone word, a single "band" is still a fitness band', () => {
+    for (const q of ['oppo find x9 bands', 'china phone lte bands usa']) {
+      expect(slugsOf(q), q).toEqual(['cn-phone-us']);
+      expect(run(q).request, q).toBe(false);
+    }
+    expect(slugsOf('xiaomi band 9')).not.toContain('cn-phone-us');
+  });
+  it('fr "appareil photo" reaches the cameras, es "batería externa" is the power bank page', () => {
+    for (const q of ['appareil photo', 'appareils photo', 'cámara de fotos']) {
+      const s = slugsOf(q);
+      for (const slug of ['dji-pocket-4', 'dji-pocket-3', 'dji-osmo-360', 'dji-osmo-action', 'insta360-x5']) expect(s, q).toContain(slug);
+      expect(run(q).near, q).toBe(false);
+    }
+    for (const q of ['batería externa', '¿puedo llevar una batería externa sin 3c en el avión?', 'can i bring a power bank without 3c on a plane', 'batterie externe sans 3c en avion']) {
+      expect(slugsOf(q), q).toEqual(['power-bank-3c']);
+      expect(run(q).near, q).toBe(false);
+    }
+  });
+  it('Spanish ¿ and ¡ split words like ? and !', () => {
+    expect(tokens('¿funciona el pocket 4 chino?')).toEqual(['pocket', '4']);
+    for (const [q, slug] of [['¿funciona el pocket 4 chino?', 'dji-pocket-4'], ['¿funciona mi p1s chino en estados unidos?', 'bambu-p1s'],
+      ['¿el pocket 3 chino tiene garantía en estados unidos?', 'dji-pocket-3'], ['¿puedo activar un pocket 4 chino en ee. uu.?', 'dji-pocket-4'],
+      ['¡mi osmo action 6 chino no activa!', 'dji-osmo-action'], ['¿la bambu a1 china funciona con bambu handy?', 'bambu-a1'], ['¿puedo actualizar el firmware de una p1s china?', 'bambu-p1s']]) {
+      expect(slugsOf(q), q).toEqual([slug]);
+      expect(run(q).near, q).toBe(false);
+    }
+  });
+  it('chargers and USB-C go to the voltage page, never to a product request', () => {
+    for (const q of ['chargeur', 'cargador', 'charger', '充电器']) {
+      const o = run(q);
+      expect(o.volt && !o.request && !o.notCovered, q).toBe(true);
+    }
+    for (const q of ['chinese pocket 4 charger', 'chargeur usb-c pocket 4', 'cargador usb-c pocket 4']) {
+      expect(slugsOf(q), q).toEqual(['dji-pocket-4']);
+      expect(run(q).volt, q).toBe(true);
+    }
+    expect(slugsOf('h2d voltaje 120')).toEqual(['bambu-h2d']);
+    expect(run('h2d voltaje 120').near).toBe(false);
+  });
+  it('natural questions in en, fr and es land on one page', () => {
+    for (const [q, slug] of [['is the china version pocket 3 covered by warranty in the us', 'dji-pocket-3'], ['does the chinese bambu a1 work with bambu handy', 'bambu-a1'],
+      ['will a chinese h2d run on 110v', 'bambu-h2d'], ['bambu p2s china region', 'bambu-p2s'], ['xiaomi air purifier 220v', 'xiaomi-home'], ['can i use mi home app in the us with a chinese device', 'xiaomi-home'],
+      ['puis-je mettre à jour une a1 chinoise', 'bambu-a1'], ['la h2d chinoise marche-t-elle en 110 v ?', 'bambu-h2d'], ['puis-je activer un pocket 4 chinois ?', 'dji-pocket-4'],
+      ["xiaomi purificateur d'air 220 v", 'xiaomi-home'], ['¿la h2d china funciona con 110 v?', 'bambu-h2d'], ['¿puedo usar la app mi home en ee. uu.?', 'xiaomi-home']]) {
+      expect(slugsOf(q), q).toEqual([slug]);
+      expect(run(q).near, q).toBe(false);
+    }
+  });
   it('a robot vacuum in fr or es finds the Xiaomi page alone', () => {
     expect(slugsOf('aspiradora xiaomi')).toEqual(['xiaomi-home']);
     expect(slugsOf('aspirateur xiaomi')).toEqual(['xiaomi-home']);

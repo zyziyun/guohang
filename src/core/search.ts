@@ -6,28 +6,50 @@ import W from './search-words.json';
 /** Filler: question words, country words and "China version" in every language, so "will my china pocket 4 work in america" lands on the Pocket 4 alone. */
 const STOP = new Set(W.stop);
 const CJK = /[一-鿿]/;
+/** Characters that end a word in every language, Spanish ¿ and ¡ included, so "¿funciona" is the filler word "funciona". */
+const SEP = '\\s,，、/?？!！¿¡;；:：。';
+const SEP_RE = new RegExp(`[${SEP}]+`);
+/** Single Chinese characters such as 能, 用 or 带 that are left over once filler is removed. They narrow nothing. */
+const ZH_FILLER = new Set(W.zhFillerChars);
+/** Phrases another language writes in two words, such as "appareil photo", rewritten to the word the cards carry. */
+const SYNONYMS = W.synonyms.map(([from, to]) => [new RegExp(`(?<![\\p{L}])${from}(?![\\p{L}])`, 'giu'), to] as const);
 const CJK_STOP = W.stop.filter((w) => CJK.test(w)).sort((a, b) => b.length - a.length);
 /** Chinese question particles such as 吗 and 呢 at the end of a phrase are filler too: "h2d 能用 110v 吗". */
-const PARTICLE_RE = new RegExp(`[${W.particles.join('')}](?=$|[\\s,，、/?？!！。])`, 'g');
+const PARTICLE_RE = new RegExp(`[${W.particles.join('')}](?=$|[${SEP}])`, 'g');
 
 /**
  * Row topics such as firmware, warranty or 保修. Every product has these rows, so they narrow nothing: "osmo 360 firmware"
  * is a request for the Osmo 360 page. Longer phrases first, so "mise à jour" goes as a whole.
  */
 const TOPICS = W.topics;
-const TOPIC_RE = new RegExp(`(?:^|(?<=[\\s,，、/?？!！]))(?:${[...TOPICS].sort((a, b) => b.length - a.length).join('|')})(?=$|[\\s,，、/?？!！])`, 'g');
+const TOPIC_RE = new RegExp(`(?:^|(?<=[${SEP}]))(?:${[...TOPICS].sort((a, b) => b.length - a.length).join('|')})(?=$|[${SEP}])`, 'g');
 const CJK_TOPICS = TOPICS.filter((w) => CJK.test(w));
 
 function split(query: string): { words: string[]; topic: boolean } {
   // "拓竹p1s" is two words: split where Chinese meets Latin letters or digits.
   let q = query.toLowerCase().replace(/([一-鿿])([a-z0-9])/g, '$1 $2').replace(/([a-z0-9])([一-鿿])/g, '$1 $2');
+  for (const [re, to] of SYNONYMS) q = q.replace(re, to);
+  // A capacity such as "20000毫安" or "10000 mAh" is a power bank word, not a model number.
+  q = q.replace(/\d+\s*(?:毫安时|毫安|mah)/g, ' mah ');
+  // French elision and inversion: "d'air" is "air", "puis-je" is "puis", "marche-t-elle" is "marche".
+  q = q.replace(/(?<![\p{L}])(?:[ldjmnst]|qu)['’](?=\p{L})/gu, ' ').replace(/-(?:t-)?(?:je|il|elle|on|ils|elles|vous|nous)(?![\p{L}])/gu, ' ');
   // Remove Chinese filler that is usually typed without spaces, longest first.
   for (const w of CJK_STOP) q = q.split(w).join(' ');
   q = q.replace(PARTICLE_RE, ' ');
   let topic = false;
   for (const w of CJK_TOPICS) if (q.includes(w)) { topic = true; q = q.split(w).join(' '); }
   q = q.replace(TOPIC_RE, () => { topic = true; return ' '; });
-  return { words: q.split(/[\s,，、/?？!！]+/).map((t) => t.trim()).filter((t) => t && !STOP.has(t) && !W.particles.includes(t)), topic };
+  const words = q.split(SEP_RE).map((t) => zhTrim(t.trim())).filter((t) => t && !STOP.has(t) && !W.particles.includes(t));
+  return { words, topic };
+}
+
+/** "能连" or "要" left after filler is removed: single filler characters at either end of a Chinese word are dropped. */
+function zhTrim(t: string): string {
+  if (!/^[一-鿿]+$/.test(t)) return t;
+  const c = [...t];
+  while (c.length && ZH_FILLER.has(c[0])) c.shift();
+  while (c.length && ZH_FILLER.has(c[c.length - 1])) c.pop();
+  return c.join('');
 }
 
 /** The words a search matches on: filler and row topics removed. */
@@ -71,7 +93,9 @@ const VOLTAGE_SRC = W.voltage.join('|');
 /** Voltage, plug and appliance words. These go to the voltage page. */
 export const isVoltageQuery = (q: string) => new RegExp(VOLTAGE_SRC, 'i').test(q);
 /** The query without its voltage words, so "H2D 电压" matches the H2D page in full. */
-export const stripVoltage = (q: string) => q.replace(new RegExp(VOLTAGE_SRC, 'gi'), ' ').replace(/\s+/g, ' ').trim();
+export const stripVoltage = (q: string) => q.replace(new RegExp(VOLTAGE_SRC, 'gi'), ' ')
+  // A bare mains voltage left behind, as in "h2d voltaje 120", is part of the voltage question too.
+  .replace(/(?<!\d)(?:100|110|120|127|220|230|240)(?!\d)/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** One query word on one card, loosely: a Latin word must start a word of the card, so "mobile" never matches "t-mobile". */
 function nearHit(haystack: string, t: string): boolean {
@@ -88,7 +112,10 @@ function nearHit(haystack: string, t: string): boolean {
  * "osmo action 5" ranks the Action 6 above the other Osmo cameras. Empty haystacks never match.
  */
 export function nearest(haystacks: string[], query: string): number[] {
-  const ts = tokens(query).filter((t) => !/^\d+$/.test(t) && t.length >= 2);
+  const all = tokens(query);
+  // A bare model number counts when it follows a line word, so "pocket 3" ranks the Pocket 3 above the Pocket 4.
+  const models = all.flatMap((t, i) => (/^\d+$/.test(t) && i > 0 && /^[a-z]+$/.test(all[i - 1]) ? [all[i - 1] + t] : []));
+  const ts = [...all.filter((t) => !/^\d+$/.test(t) && t.length >= 2), ...models];
   if (!ts.length) return [];
   const score = haystacks.map((h) => (h ? ts.filter((t) => nearHit(h, t)).length : 0));
   const best = Math.max(0, ...score);
@@ -129,6 +156,8 @@ export function searchOutcome(query: string, cards: SearchCard[], phoneIndex = -
   const devices = (v.toLowerCase().match(OTHER_DEVICE) ?? []).map((w) => w.replace(/\s+/g, ''));
   const full = (c: SearchCard) => matches(c.search, mq) && devices.every((w) => c.search.toLowerCase().replace(/\s+/g, '').includes(w));
   let show = mq && tokens(mq).length ? cards.map((c, i) => (full(c) && keep(i) ? i : -1)).filter((i) => i >= 0) : [];
+  // A phone question that the phone page answers lands there alone: "小米手机" also contains 小米, which is not the Xiaomi Home page.
+  if (phone && show.includes(phoneIndex)) show = [phoneIndex];
   if (!show.length && phone && phoneIndex >= 0) show = [phoneIndex];
   let near = false;
   if (!show.length && mq && tokens(mq).length) {

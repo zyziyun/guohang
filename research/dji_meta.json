@@ -23,7 +23,8 @@
       "op4",
       "osmo",
       "大疆",
-      "dji"
+      "dji",
+      "mimo"
     ]
   },
   {
@@ -55,7 +56,8 @@
       "op3",
       "osmo",
       "大疆",
-      "dji"
+      "dji",
+      "mimo"
     ]
   },
   {
@@ -83,7 +85,8 @@
       "osmo",
       "全景",
       "大疆",
-      "dji"
+      "dji",
+      "mimo"
     ]
   },
   {
@@ -111,7 +114,11 @@
       "运动相机",
       "osmo",
       "大疆",
-      "dji"
+      "dji",
+      "mimo",
+      "deportiva",
+      "embarquée",
+      "sport"
     ],
     "near_aliases": [
       "gopro",
