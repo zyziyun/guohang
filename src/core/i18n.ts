@@ -44,7 +44,7 @@ const RE_DAY_MONTH = new RegExp(`(?<![\\p{L}\\d])\\d{1,2}(?:er)?${S}+(?:de${S}+)
 const RE_MONTH_YEAR = new RegExp(`(?<![\\p{L}])${MON}${S}+(?:\\d{1,2},?${S}+)?(?:de${S}+)?\\d{4}(?!\\d)`, 'gu');
 // Longer units first, so 美元, 毫安时 and 赫兹 are tied as a whole.
 const ZH_UNIT = '毫安时|赫兹|美元|小时|分钟|余张|年|月|日|号|个|份|条|项|款|天|周|伏|瓦|元|次|位|万|亿|张|块|台';
-const UNIT = '(?:VAC|VDC|V~?|kHz|MHz|GHz|Hz|Wh|kW|W|mAh|mm|GB|TB|USD|EUR|CNY|RMB|HKD)';
+const UNIT = '(?:VAC|VDC|V~?|kHz|MHz|GHz|Hz|Wh|kW|W|mAh|mm|GB|TB|USD|EUR|CNY|RMB|HKD|A)';
 const NUM = '\\d+(?:[.,]\\d+)*';
 /** Time words a written range keeps: "10 to 20 minutes". */
 const TIME = 'minutes?|hours?|days?|minutos|horas|días|heures|jours';
@@ -53,7 +53,7 @@ const DURATION = 'years?|months?|weeks?|days?|hours?|minutes?|ans?|années?|mois
 /** Words a count stays with, so "12 products" or "{n} sources" never split. Ordinary words after a number are left free. */
 const COUNT = 'sources?|pages?|rows|products|cited|owner|official|other|shown|reports?|fuentes?|puntos|productos|reportes?|páginas?|otras?|points|produits|témoignages?|autres?';
 /** Short names that read wrong when split. Each one is under 14 characters, so a tie never forces a word apart. */
-const PHRASES = ['FCC ID', 'DJI Mimo', 'Xiaomi Home', 'Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA', 'Bambu Lab', 'Section 1709', 'section 1709', 'sección 1709'];
+const PHRASES = ['FCC ID', 'DJI Mimo', 'Xiaomi Home', 'Google Play', 'T-Mobile', 'Wi-Fi', 'USB-C', 'FY2025 NDAA', 'Bambu Lab', 'Section 1709', 'section 1709', 'sección 1709', 'Sección 1709', 'Mises à jour', 'mises à jour', 'Mise à jour', 'mise à jour', 'Care Refresh'];
 /** Capitalized words that start a sentence or a clause, not a model line, so "In 12 days" stays free. */
 const NOT_MODEL = new Set(['ID', 'VAC', 'VDC', 'V', 'W', 'Wh', 'Hz', 'GHz', 'MHz', 'kHz', 'The', 'Does', 'Do', 'Is', 'Can', 'Will', 'Est', 'Es', 'In', 'On', 'At', 'By', 'For', 'From', 'Since', 'Until', 'After', 'Before', 'And', 'Or', 'Of', 'To', 'Up', 'Only', 'About', 'Over', 'With',
   'Le', 'La', 'Les', 'Un', 'Une', 'De', 'Du', 'Des', 'En', 'Et', 'Sur', 'Dans', 'Avec', 'Depuis', 'Il', 'El', 'Los', 'Las', 'Una', 'Del', 'Con', 'Por', 'Para', 'Desde', 'Hasta', 'Y']);
@@ -75,9 +75,13 @@ export function nb(text: string, l: Locale): string {
   if (!text) return text;
   let t = text;
   for (const ph of PHRASES) t = t.split(ph).join(ph.replace(/ /g, '\u00a0').replace(/-/g, '\u2011'));
+  // The IT之家 brand never breaks inside, in any language.
+  t = t.replace(/IT之家/g, 'IT\u2060之\u2060家');
   // A separator never starts a line: "Xiaomi Home / écosystème Mijia" and "page · checked" keep it at the end of the line.
   t = t.replace(/ ([/·])(?= )/g, '\u00a0$1');
   // A spaced dash or bar stays with the word before it and lets no break in after it: "PF002A - A1", "v1.14.21 | 2026-11-12".
+  // A short last part after the dash moves with it too, so "2A6J8-PF002A - A1" never leaves "A1" alone on a line.
+  t = t.replace(/ - (?=[^\s]{1,8}$)/, '\u00a0\u2011\u00a0');
   t = t.replace(/ - /g, '\u00a0\u2011 ').replace(/ \| /g, '\u00a0|\u2060 ');
   // A short prefix or a word before a number keeps its hyphen: "e-mail" and "mi-2025" never break after the hyphen.
   t = t.replace(/(?<![\p{L}\d-])(\p{Ll}{1,2})-(?=\p{Ll}{2})/gu, '$1\u2011').replace(/(?<![\p{L}\d-])(\p{Ll}{1,4})-(?=\d)/gu, '$1\u2011');
@@ -96,10 +100,15 @@ export function nb(text: string, l: Locale): string {
   t = t.replace(/(\b[A-Z]{2,4}\u00a0\d+)-(?=\d)/g, '$1\u2011');
   // FCC IDs such as 2A6J8-PF003D: the grantee code and the product code stay together.
   t = t.replace(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)([A-Z0-9]{3,6})-(?=[A-Z0-9]{2,}\b)/g, '$1\u2011');
+  // A short model code right after an FCC ID stays with it: "2A6J8-PF003D H2D" never leaves "H2D" alone.
+  t = t.replace(/(\b[A-Z0-9]{3,6}\u2011[A-Z0-9]{2,}) (?=[A-Z0-9][A-Za-z0-9,]{0,7}$)/g, '$1\u00a0');
   // An ellipsis that marks cut text stays with the word before it, so no line starts with "…".
   t = t.replace(/ (…|\[…\])(?= )/g, '\u00a0$1');
   // A short two-part compound keeps its hyphen: "first-party", "China-market", "après-vente", "lui-même".
-  t = t.replace(/(?<![\p{L}\p{N}_.\/\u2011-])(\p{L}{2,8})-(\p{Ll}{3,8})(?![\p{L}\p{N}_.\/\u2011-])/gu, (all, a, b) => (a.length + b.length < 14 ? `${a}\u2011${b}` : all));
+  // "step-up", "FCC-authorized" and "Royaume-Uni" too: the part after the hyphen may be short or capitalized.
+  t = t.replace(/(?<![\p{L}\p{N}_.\/\u2011-])(\p{L}{2,8})-(\p{L}\p{Ll}{1,9})(?![\p{L}\p{N}_.\/\u2011-])/gu, (all, a, b) => (a.length + b.length < 14 ? `${a}\u2011${b}` : all));
+  // "c'est-à-dire" never breaks at its hyphens.
+  t = t.replace(/(\p{L})-à-(\p{L})/gu, '$1\u2011à\u2011$2');
   if (l === 'zh') {
     // "手机号/邮箱" never breaks after the slash.
     t = t.replace(/(?<=[一-鿿])\/(?=[一-鿿])/g, '/\u2060');
@@ -126,7 +135,8 @@ export function nb(text: string, l: Locale): string {
   t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${DURATION})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
   // A count, or a count placeholder such as {n}, stays with its noun.
   t = t.replace(new RegExp(`(\\d|\\{[a-z]\\}) (?=(?:${COUNT})(?![\\p{L}]))`, 'gu'), '$1\u00a0');
-  if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f')
+  // French guillemets take a narrow no-break space inside, whether the text had a space there or not.
+  if (l === 'fr') t = t.replace(/ ([?!:;»])/g, '\u202f$1').replace(/«[ \u00a0]?/g, '«\u202f').replace(/(?<![\s\u202f])»/g, '\u202f»')
     // An inverted verb keeps its pronoun: "s'applique-t-il" and "vérifient-ils" never break at a hyphen.
     .replace(/(\p{L})-(?:t-)?(?=(?:il|elle|on|ils|elles|je|tu|nous|vous|le|la|les|lui|leur|moi|toi|en|y)(?![\p{L}]))/gu, (all) => all.replace(/-/g, '\u2011'));
   return t;

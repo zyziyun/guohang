@@ -69,16 +69,39 @@ function lone(el: Element, toks: Tok[]): number[] {
   }
   if (lines.length < 2) return [];
   const bad: number[] = [];
+  const span = (l: Tok[]) => l.at(-1)!.right - l[0].left;
+  const gap = parseFloat(st.fontSize) * 0.3;
   lines.forEach((l, k) => {
     if (l.length !== 1) return;
     const t = l[0];
     if (!WORD.test(t.text) || VALUE.test(t.text) || /[\u00a0\u202f]/.test(t.text) || Math.abs(t.top - t.endTop) > 4) return;
+    // A word cut at its own hyphen continues on the next line, so it is part of a long token, not alone.
+    // A host part such as "onlinemanual.insta360." ends on a dot too, but a sentence end such as "automatically." is a word.
+    if (/[-\u2011_/]$/.test(t.text) || /\..*\.$/.test(t.text)) return;
     const last = k === lines.length - 1;
-    // An interior line is lone when its one word is short next to the box; the last line always is.
-    if (!last && t.right - t.left > width * 0.5) return;
+    // An interior line is lone when its word could have shared a line: the next word fits after it, or it fits after
+    // the line before. The last line always is. A long word that cannot share its line is fine.
+    const next = lines[k + 1]?.[0];
+    const fitsNext = !last && next && span([t]) + gap + (next.right - next.left) <= width - 1;
+    const fitsPrev = k > 0 && span(lines[k - 1]) + gap + span([t]) <= width - 1;
+    // A short word alone between two lines more than twice as wide reads as a gap even when it could not move.
+    const narrow = !last && t.text.length <= 14 && span([t]) < 0.5 * Math.max(k > 0 ? span(lines[k - 1]) : 0, span(lines[k + 1]));
+    if (!last && !fitsNext && !fitsPrev && !narrow) return;
     bad.push(toks.indexOf(t));
   });
   return bad;
+}
+
+/** True when the first line of a wrapped block is under half as wide as the second, which reads as a weak break. */
+function weak(toks: Tok[]): boolean {
+  const lines: Tok[][] = [];
+  for (const t of toks) {
+    const l = lines.at(-1);
+    if (l && Math.abs(l.at(-1)!.endTop - t.top) < 4) l.push(t); else lines.push([t]);
+  }
+  if (lines.length < 2) return false;
+  const span = (l: Tok[]) => l.at(-1)!.right - l[0].left;
+  return span(lines[0]) < 0.5 * span(lines[1]);
 }
 
 /** The widths of a box and the boxes around it up to main. A flex or grid item grows with its text instead of wrapping it. */
@@ -113,14 +136,14 @@ function fix(el: Element) {
     // Join the lone word to the word before it. If that leaves the word before alone one line up, also join that word
     // to the one before it, or join three words. A lone first word joins the word after it.
     const sp = (j: number) => (j > 0 && toks[j] ? toks[j].start - 1 : -1);
-    const tries = k > 0 ? [[sp(k)], [sp(k), sp(k - 2)], [sp(k), sp(k - 2), sp(k - 4)], [sp(k), sp(k - 1)]] : [[toks[0].end]];
+    const tries = k > 0 ? [[sp(k)], [toks[k].end], [sp(k), sp(k - 2)], [sp(k), sp(k - 2), sp(k - 4)], [sp(k), sp(k - 1)]] : [[toks[0].end]];
     for (const at of tries) {
       if (at.some((x) => x < 0 || !cs[x])) continue;
       at.forEach((x) => setChar(cs[x], NBSP));
       const nt = tokens(cs), nb = lone(el, nt);
       // Keep the change only when it leaves fewer lone lines, splits no word that was whole and runs past no edge.
       const split = nt.some((t) => Math.abs(t.top - t.endTop) >= 4 && !toks.some((o) => o.start <= t.start && o.end >= t.end && Math.abs(o.top - o.endTop) >= 4));
-      if (nb.length < bad.length && !split && !overflows(el, widths)) { toks = nt; bad = nb; tried.clear(); break; }
+      if (nb.length < bad.length && !split && (!weak(nt) || weak(toks)) && !overflows(el, widths)) { toks = nt; bad = nb; tried.clear(); break; }
       at.forEach((x) => setChar(cs[x], ' '));
     }
   }

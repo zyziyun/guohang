@@ -137,6 +137,8 @@ details.src[open] summary::before{content:"－"}
 .srclist .m{color:var(--mute);display:flex;flex-wrap:wrap;column-gap:.35em}
 .srclist .m>span:not(:last-child)::after{content:"\00a0·"}
 .srclist q{display:block;color:var(--ink);font-style:normal;margin-top:4px}
+/* French pages quote with guillemets and a narrow no-break space inside, whatever the language of the quote. */
+html[lang=fr] q{quotes:"\00AB\202F" "\202F\00BB" "\201C" "\201D"}
 .rowreport{display:inline-flex;min-height:48px;align-items:center;font-size:calc(var(--fs) - 1px);font-weight:700;color:var(--mute)}
 
 /* report form */
@@ -256,7 +258,7 @@ p,li,.sub,.steps,q{text-wrap:pretty}
 /* The hero subtitle is two or three lines: even lines, so no middle line sits half empty. */
 .hero .sub{text-wrap:balance}
 .steps-ol{margin:0;padding-left:1.25em}
-@media(max-width:400px){.steps{padding:12px}}.steps-ol li+li{margin-top:6px}
+@media(max-width:400px){.steps{padding:12px}.srclist li{padding:12px 10px}.srclist a{font-size:16px}}.steps-ol li+li{margin-top:6px}
 .steps .lks{display:flex;flex-wrap:wrap;gap:0 20px}
 .steps .lks a{display:inline-flex;align-items:center;min-height:48px;color:var(--acc-strong);font-weight:700}
 /* Hero title phrases wrap as units, so 美国 or a clause never splits across lines. */
@@ -276,7 +278,7 @@ p,li,.sub,.steps,q{text-wrap:pretty}
 :lang(zh) :is(.hero .sub, .legend, .evs, .srclist .m, .srclist a, .prose li a, .verdict, .vmeta, .grp, .pcard b, .counts, .pcard .date, .tabs, .quick, .stats, .tag-inf, .facts, .crumb, .why, .eyebrow, .near-note, .jump, summary, .rowreport, .lbl, .site-footer h2, .report label, .vlist b){word-break:keep-all}
 /* Labels wrap in even lines, and never leave one word alone where a tie could not. */
 :is(.legend > span, .verdict .short, .rowcard h3 .lbl, .rowlist .name, .pcard .grp, .pcard b, .tabs a, .vlist b){text-wrap:balance}
-@media(max-width:400px){.rowcard h3{font-size:20px}}
+@media(max-width:400px){.rowcard h3{font-size:20px}.rowcard{padding:20px 16px}.verdict .short{font-size:18px}}
 /* On the narrowest phones the nested hero, lead card and row paddings give the row labels room for two words. */
 @media(max-width:400px){.hero{padding:16px}.lead-card{padding:12px}.rowlist li{padding:10px}}
 .srclist a:lang(zh){word-break:keep-all}

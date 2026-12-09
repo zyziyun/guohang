@@ -1,4 +1,5 @@
 ---
+import { hostParts } from '../core/evidence';
 import Base from '../layouts/Base.astro';
 import Nw from '../components/Nw.astro';
 import Steps from '../components/Steps.astro';
@@ -42,7 +43,8 @@ const tieQuote = (q: string, l: Locale) => zhGlue(tieEnd(q, l));
 const DOT = '\u00a0· ';
 // A source meta line is a row of fields: publisher, date, and notes. Each field wraps as a whole, and the dot after a
 // field ends its line, so a narrow phone shows the date on the next line instead of splitting a domain at its dots.
-const pub = (x: (typeof p.rows)[number]['sources'][number]) => nb(x.publisher, lang).split(/(?<=\.)(?=[a-z])/i);
+// A long host breaks only before its registrable domain, so "onlinemanual.insta360.com" reads "onlinemanual." then "insta360.com".
+const pub = (x: (typeof p.rows)[number]['sources'][number]) => hostParts(nb(x.publisher, lang));
 // The list label counts cited sources and background links apart, the same way the evidence line and the site counts do.
 const srcSummary = (r: (typeof p.rows)[number]) => {
   const own = counted(r).length, bg = r.sources.length - own;

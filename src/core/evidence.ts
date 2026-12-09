@@ -216,3 +216,21 @@ export function reportUrl(base: string, p: Product, l: Locale, rowKey?: string) 
   const labels = Object.fromEntries(Object.entries(m(l).report.issue).map(([k, v]) => [k, plain(v)]));
   return issueUrl(base, reportText(p, pName(p, l), labels, { row: rowKey, rowLabel: r && plain(rowLabel(p, r, l)) }));
 }
+
+/** Second-level suffixes that belong to the registrable domain, as in airchina.com.cn. */
+const SUFFIX2 = /\.(?:com|gov|org|net|edu|co)\.(?:cn|tw|hk|uk|jp|au)$/;
+/**
+ * A publisher split where a line may break: only before the registrable domain of a long host, so the domain itself
+ * is never cut. "onlinemanual.insta360.com" gives ["onlinemanual.", "insta360.com"], "ithome.com" stays whole.
+ */
+export function hostParts(publisher: string): string[] {
+  const m = publisher.match(/^(?:[a-z0-9\u2011-]+\.)+[a-z]{2,}/i);
+  if (!m) return [publisher];
+  const host = m[0], rest = publisher.slice(host.length);
+  const labels = host.split('.');
+  const keep = SUFFIX2.test(host) ? 3 : 2;
+  if (labels.length <= keep) return [publisher];
+  const head = labels.slice(0, -keep).join('.') + '.';
+  return [head, labels.slice(-keep).join('.') + rest];
+}
+

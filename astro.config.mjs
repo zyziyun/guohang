@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import zeroWidth from './scripts/zw.mjs';
 import { SITE } from './src/config/site.ts';
 import { readFileSync } from 'node:fs';
 
@@ -14,6 +15,8 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
+    // Swaps the zero-width break marks for <wbr> and no-wrap spans, so copied text is clean.
+    zeroWidth(),
     sitemap({
       filter: (page) => !page.includes('/404') && new URL(page).pathname !== '/',
       // The integration emits the 4 locale alternates; add x-default pointing at the English page.
