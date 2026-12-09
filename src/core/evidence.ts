@@ -47,16 +47,19 @@ export function rowText(p: Product, r: Row, l: Locale) {
 
 export function rowLabel(p: Product, r: Row, l: Locale): string {
   const custom = l === 'zh' ? r.label_zh : l === 'en' ? r.label_en : tr(p, l)?.rows[r.key]?.label;
-  return zhWords(noOrphan(custom ? nb(custom, l) : (m(l).rows as Record<string, string>)[r.key] ?? r.key), l);
+  return zhWords(noOrphan(custom ? nb(custom, l) : (m(l).rows as Record<string, string>)[r.key] ?? r.key, 14), l);
 }
 
 type LabelRow = Pick<Row, 'status' | 'last_date' | 'checked'> & Partial<Pick<Row, 'key' | 'evidence' | 'inferred' | 'status_label_zh' | 'status_label_en'>>;
 
 /** The long verdict alone. A row can carry its own wording where the generic one would misread it. */
+/** The verdict as a row heading shows it, its last two words tied so one word never sits alone. */
+export const verdictShown = (r: LabelRow, l: Locale, p?: Product) => noOrphan(verdictLabel(r, l, p), 19);
+
 export function verdictLabel(r: LabelRow, l: Locale, p?: Product): string {
   const S = m(l).status;
   const own = l === 'zh' ? r.status_label_zh : l === 'en' ? r.status_label_en : p && r.key ? tr(p, l)?.rows[r.key]?.status_label : undefined;
-  if (own) return nb(own, l);
+  if (own) return zhWords(nb(own, l), l);
   const e = r.evidence;
   // An inferred verdict says so instead of leaning on pages about a different unit.
   if (r.inferred && r.status === 'works') return S.long.works_inferred;
@@ -75,6 +78,15 @@ export function dateNote(r: Pick<Row, 'last_date' | 'checked'>, l: Locale): stri
   if (r.checked) return fmt(S.undated, { d: fmtDate(r.checked, l) });
   return '';
 }
+
+/** How recent the newest dated source is, as shown under the verdict. Undated official pages say so. */
+export function dateLine(r: Pick<Row, 'last_date' | 'checked'>, l: Locale): string {
+  const d = dateNote(r, l) || fmt(m(l).status.undated, { d: fmtDate(r.checked, l) });
+  return l === 'zh' ? d : d[0].toUpperCase() + d.slice(1);
+}
+
+/** True when a verdict already says it is inferred, so the separate Inferred tag would repeat it. */
+export const saysInferred = (verdict: string, _l?: Locale) => /inferred|推断|dédu|deduc/i.test(plain(verdict));
 
 /** Verdict plus how recent the newest dated source is. Undated official pages say so. */
 export function statusLabel(r: LabelRow, l: Locale, p?: Product): string {
@@ -131,8 +143,8 @@ export function productTitle(p: Product, l: Locale) {
  * "Bambu Lab P1S" stay whole, and a longer name such as "DJI Osmo Pocket 4" can still wrap before "Osmo" on a phone.
  */
 export function nbName(p: Product, l: Locale) {
-  const n = nb(pName(p, l), l);
-  if (isTopic(p)) return n;
+  const n = zhWords(nb(pName(p, l), l), l);
+  if (isTopic(p)) return noOrphan(n);
   return n.replace(/[A-Za-z0-9][A-Za-z0-9 \u00a0]*[A-Za-z0-9]/g, (run) => {
     const words = run.split(/[ \u00a0]/);
     let tail = words.pop()!;

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Nw from '../components/Nw.astro';
 import StatusIcon from '../components/StatusIcon.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getProduct, products, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
+import { getProduct, products, verdictLabel, verdictShown, dateLine, saysInferred, statusLabel, evidenceLine, needsRecheck, rowLabel, rowText, shortLabel, faqJsonLd, reportUrl, tally, isTopic, productPath, pName, pTldr, productTitle, productH1 } from '../core/evidence';
 import { m, fmt, plural, localePath, fmtDate, fmtMoney, prose, nb, plain, fitSentences, zhWords, type Locale } from '../core/i18n';
 import { NOTES } from '../core/notes';
 import { SITE, REPORT, ADS, AFFILIATE, isPlaceholder } from '../config/site';
@@ -66,10 +66,11 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
       <section class="rowcard" id={r.key}>
         <h3><StatusIcon status={r.status} /><span class="lbl">{rowLabel(p, r, lang)}</span></h3>
         <div class={`verdict t-${r.status}`}>
-          <span class="short">{shortLabel(r.status, lang)}</span>
-          {r.status !== 'unknown' && <span class="long"><Nw text={statusLabel(r, lang, p)} /></span>}
+          {/* The status shows once: the full verdict, or the short label when there is no verdict yet. */}
+          <span class="short">{r.status === 'unknown' ? shortLabel(r.status, lang) : verdictShown(r, lang, p)}</span>
+          {r.status !== 'unknown' && <span class="long"><Nw text={dateLine(r, lang)} /></span>}
           <span class="ev"><Nw text={evidenceLine(r, lang, SITE.lastReviewed)} /></span>
-          {r.inferred && <span class="tag-inf">{P.inferred}</span>}
+          {r.inferred && !saysInferred(verdictLabel(r, lang, p), lang) && <span class="tag-inf">{P.inferred}</span>}
           {needsRecheck(r, SITE.lastReviewed) && <span class="tag-inf tag-re">{P.recheck}</span>}
         </div>
         <div class="evidence">
@@ -80,7 +81,7 @@ const srcLang = (t: string): Locale => (/[一-鿿]/.test(t) ? 'zh' : 'en');
           {r.sources.length > 0 && (
             <details class="src"><summary>{fmt(plural(P as Record<string, string>, 'sources', r.sources.length, lang), { n: r.sources.length })}</summary>
               <ol class="srclist">{r.sources.map((x) => (
-                <li><a href={x.url} rel="nofollow noopener"><Nw text={nb(x.title, srcLang(x.title))} /></a>
+                <li><a href={x.url} rel="nofollow noopener" lang={srcLang(x.title) === 'zh' && lang !== 'zh' ? 'zh-CN' : undefined}><Nw text={zhWords(nb(x.title, srcLang(x.title)), srcLang(x.title))} /></a>
                   <span class="m">{nb(x.publisher, lang)} · <Nw text={x.date ? fmtDate(x.date, lang) : fmt(P.undatedSrc, { d: fmtDate(x.accessed, lang) })} />{!x.fetched && ` · ${P.notFetched}`}{x.context && ` · ${P.contextSrc}`}</span>
                   {x.quote && <q lang={srcLang(x.quote) === 'zh' ? 'zh-CN' : 'en'}><Nw text={nb(x.quote, srcLang(x.quote))} /></q>}</li>
               ))}</ol>
