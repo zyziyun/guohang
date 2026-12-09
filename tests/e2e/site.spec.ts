@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { findSplits, MONTHS, UNITS, ZH_UNITS } from './breaks';
 const data = JSON.parse(readFileSync(new URL('../../src/core/products.json', import.meta.url), 'utf8'));
 const slugs: string[] = data.products.map((p: any) => p.slug);
 const LOCALES = ['zh', 'en', 'fr', 'es'];
@@ -310,138 +311,13 @@ test('the language menu closes on an outside click', async ({ page }) => {
 });
 
 const PAGES = ['/', '/about/', '/voltage/', ...slugs.map((x) => `/p/${x}/`)];
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December',
-  'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sept', 'Sep', 'Oct', 'Nov', 'Dec',
-  'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre', 'janv', 'févr', 'avr', 'juil', 'déc',
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre', 'ene', 'abr', 'ago', 'dic'];
-
-/** Every unit the no-break rules tie to a number. The e2e check fails when a number and one of these split. */
-const UNITS = ['VAC', 'VDC', 'V', 'kHz', 'MHz', 'GHz', 'Hz', 'Wh', 'W', 'mAh', 'USD'];
-const ZH_UNITS = ['伏', '瓦', '赫兹', '毫安时', '美元'];
-
-/**
- * Everything that must stay on one line and does not, read the way a reader sees the text. Runs in the page.
- * It fails on a break inside a Latin word or number, a split protected token, a Chinese heading broken inside a word,
- * a heading that ends on one short word, and text that runs past its own box.
- */
-function findSplits({ months, lang, units, zhUnits }: { months: string[]; lang: string; units: string[]; zhUnits: string[] }) {
-  const mon = `(?:${months.sort((a, b) => b.length - a.length).join('|')})\\.?`;
-  const sp = '[\\s\\u2060]';
-  const wj = (u: string) => [...u].join('\\u2060?');
-  const U = `(?:${units.join('|')})`;
-  const ZU = `(?:${zhUnits.map(wj).join('|')})`;
-  const NUM = '\\d+(?:[.,]\\d+)*';
-  const pats = [
-    /EE\.\sUU\./g,
-    /États[-‑]Unis/g,
-    // A number and its unit, decimals included: "220 V", "5.1 GHz", "549.99 USD", "50 赫兹", "590 美元".
-    new RegExp(`${NUM}(?:/\\d+)?\\s?${U}(?![\\p{L}])`, 'gu'),
-    new RegExp(`${NUM}[\\s\\u2060]*${ZU}`, 'g'),
-    // Ranges with a hyphen, a no-break hyphen or an en dash, decimals too, and written ranges such as "100 到 240 伏".
-    new RegExp(`${NUM}\\u2060?[-‑–]\\u2060?${NUM}\\s?${U}(?![A-Za-z])`, 'g'),
-    new RegExp(`${NUM}\\s(?:to|à|a)\\s${NUM}\\s${U}(?![A-Za-z])`, 'g'),
-    new RegExp(`${NUM}[\\s\\u2060]*到[\\s\\u2060]*${NUM}[\\s\\u2060]*(?:${ZU}|${U}|分\\u2060?钟|小\\u2060?时)`, 'g'),
-    // Model names with their number and suffix: "Pocket 4", "小米17 Pro Max", "17 Ultra", "A1 mini".
-    /\b(?:Pocket|Action|Osmo|Mate|Galaxy|iPhone|Pixel|Xiaomi|X)\s\d{1,3}(?!\d)/g,
-    /(?<=小|一|华)(?:米|加|为)\s?\d{1,3}(?!\d)/g,
-    /\d[A-Za-z]*\s(?:Pro|Max|Ultra|mini|Plus)(?:\s(?:Max|Plus))?\b/g,
-    // Standards, document numbers, amounts and IDs: "PD 3.0", "DA 25-1086", "USD 549.99", "2A6J8-PF003D", "T-Mobile".
-    /\bPD\s\d(?:\.\d)?/g, /\bDA\s\d+[-‑]\d+/g, /\bUSD\s\d+(?:\.\d+)?/g, /\bT[-‑]Mobile\b/g, /\bWi[-‑]Fi\b/g,
-    /\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{3,6}[-‑][A-Z0-9]{2,}\b/g,
-    // Dates, written out or ISO, in every language.
-    new RegExp(`(?<![\\p{L}\\d])\\d{1,2}\\s(?:de\\s)?${mon}(?:\\s(?:de\\s)?\\d{4})?(?![\\p{L}])`, 'gu'),
-    new RegExp(`(?<![\\p{L}])${mon}\\s(?:\\d{1,2},?\\s)?(?:de\\s)?\\d{4}`, 'gu'),
-    /\d{4}-\d{2}(?:-\d{2})?/g,
-    new RegExp(`\\d{4}${sp}*年(?:${sp}*\\d{1,2}${sp}*月(?:${sp}*\\d{1,2}${sp}*日)?)?`, 'g'),
-    new RegExp(`\\d{1,2}${sp}*月${sp}*\\d{1,2}${sp}*日`, 'g'),
-    /\d+\s(?:sources?|pages?|reports?|fuentes?|páginas?|relatos?|retours?|produits|productos|products|points|puntos|rows)\b/gi,
-    // A Latin word or number never breaks inside, unless it is longer than the line.
-    /[A-Za-zÀ-ÖØ-öø-ÿ0-9]{2,}/g,
-    ...(lang === 'fr' ? [/[\p{L}\d»)]\s[?!:;]/gu] : []),
-  ];
-  const bad: string[] = [];
-  const r = document.createRange();
-  const lines = (n: Text, a: number, b: number) => {
-    r.setStart(n, a); r.setEnd(n, b);
-    return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top + x.height / 2)));
-  };
-  const check = (n: Text, re: RegExp) => {
-    for (const mt of n.data.matchAll(re)) {
-      if (lines(n, mt.index!, mt.index! + mt[0].length).size <= 1) continue;
-      // A single word wider than its line may wrap; that is the only allowed break inside a word.
-      r.setStart(n, mt.index!); r.setEnd(n, mt.index! + mt[0].length);
-      const box = n.parentElement!.closest('p, li, h1, h2, h3, dd, dt, div, q, label')!.getBoundingClientRect();
-      if (!/\s/.test(mt[0]) && r.getBoundingClientRect().width > box.width) continue;
-      bad.push(`split "${mt[0]}"`);
-    }
-  };
-  // Headings plus every short label: group labels, card titles, legend items, tabs, verdicts and row names.
-  const heads = [...document.querySelectorAll('main h1, main h2, main h3, main .rowlist .name, main .pcard .grp, main .pcard b, main .legend > span, main .tabs a, main .verdict .short, main .vlist b')];
-  for (const h of heads) {
-    if (!(h as HTMLElement).offsetParent || h.closest('.visually-hidden')) continue;
-    const chars: { c: string; top: number | null }[] = [];
-    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-    while (tw.nextNode()) {
-      const n = tw.currentNode as Text;
-      if (n.parentElement?.closest('.ic')) continue;
-      // A Chinese heading breaks only between words: no break inside a run with no zero-width space.
-      if (lang === 'zh') for (const mt of n.data.matchAll(/[一-鿿]{2,}/g)) if (lines(n, mt.index!, mt.index! + mt[0].length).size > 1) bad.push(`zh word split "${mt[0]}" in: ${h.textContent}`);
-      for (let i = 0; i < n.data.length; i++) {
-        if (n.data[i] === '\u2060' || n.data[i] === '\u200b') continue;
-        r.setStart(n, i); r.setEnd(n, i + 1);
-        const box = [...r.getClientRects()].find((x) => x.width > 0);
-        chars.push({ c: n.data[i], top: box && n.data[i].trim() ? Math.round(box.top + box.height / 2) : null });
-      }
-    }
-    // A space belongs to the line of the next letter.
-    for (let i = chars.length - 2; i >= 0; i--) if (chars[i].top === null) chars[i].top = chars[i + 1].top;
-    const tops = [...new Set(chars.map((x) => x.top).filter((t) => t !== null))].sort((a, b) => a! - b!);
-    if (tops.length < 2) continue;
-    const lineText = (t: number) => chars.filter((x) => x.top !== null && Math.abs(x.top - t) <= 4).map((x) => x.c).join('').trim();
-    const last = lineText(tops.at(-1)!), prev = lineText(tops.at(-2)!);
-    // A heading or label never ends on one word alone that is short or under 60% of the line above it,
-    // nor on a lone Chinese character or punctuation mark. Row names in the lead card only get the Chinese check.
-    const orphan = /[一-鿿]/.test(last) ? last.replace(/[。，？?！!\s]/g, '').length <= 1
-      : !h.matches('.name') && !/[\s\u00a0]/.test(last) && (last.replace(/[?!.:;,]/g, '').length <= 6 || last.length < 0.6 * prev.length);
-    if (orphan || /^[，。？！、；：）]/.test(last)) bad.push(`orphan "${last}" in: ${h.textContent}`);
-  }
-  // No text runs past its own box, such as a long heading past the card edge.
-  // The category tabs wrap: the row is never wider than its box and no tab is cut off at either edge.
-  for (const t of document.querySelectorAll<HTMLElement>('main .tabs')) {
-    if (t.scrollWidth > t.clientWidth + 1) bad.push(`tabs row ${t.scrollWidth}px in a ${t.clientWidth}px box`);
-    const tb = t.getBoundingClientRect();
-    for (const a of t.querySelectorAll('a')) { const ab = a.getBoundingClientRect(); if (ab.right > tb.right + 1 || ab.left < tb.left - 1) bad.push(`tab cut off: ${a.textContent}`); }
-  }
-  for (const el of document.querySelectorAll('main :is(h1, h2, h3, p, li, dd, dt, q, b, .name, .v, .evs, label, summary, .tabs a, .grp, .legend > span)')) {
-    const e = el as HTMLElement;
-    if (!e.offsetParent || e.closest('.visually-hidden')) continue;
-    const cs = getComputedStyle(e);
-    if (cs.display.startsWith('inline') && !cs.display.includes('block') && !cs.display.includes('flex')) continue;
-    const box = e.getBoundingClientRect();
-    const right = box.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
-    const left = box.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
-    r.selectNodeContents(e);
-    for (const x of r.getClientRects()) if (x.width > 0 && (x.right > right + 1.5 || x.left < left - 1.5)) { bad.push(`overflow ${Math.round(x.right - right)}px in ${e.tagName.toLowerCase()}: ${e.textContent!.trim().slice(0, 40)}`); break; }
-  }
-  const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) {
-    const n = walk.currentNode as Text;
-    if (!n.parentElement?.offsetParent || n.parentElement.closest('.visually-hidden')) continue;
-    for (const re of pats) check(n, re);
-    // Chinese words in the lead card rows never break in the middle, such as 手机号 or 其他来源.
-    // Short Chinese UI text set to keep-all, such as the legend, evidence lines, card labels and tabs, never breaks inside a word.
-    // zhWords puts a zero-width space between words, so each run of Han characters without one is a word.
-    if (lang === 'zh' && n.parentElement?.closest('.rowlist, .legend, .evs, .verdict, .vmeta, .grp, .pcard b, .counts, .tabs, .quick, .stats, .facts, .crumb, .srclist .m')) check(n, /[一-鿿]+/g);
-  }
-  return [...new Set(bad)];
-}
 
 // Each page loads once and is checked at every width; the pages are split in parts so workers share them.
 const BREAK_WIDTHS = [320, 360, 375, 768, 1280, 1440];
-const ALL_PAGES = [...PAGES, '/privacy/'];
+const ALL_PAGES = [...PAGES, '/privacy/', '/404/'];
 for (const l of LOCALES) for (const part of [0, 1, 2, 3]) {
   const pages = ALL_PAGES.filter((_, i) => i % 4 === part);
-  test(`no sideways scroll, overflow, mid-word breaks or split units, ranges, models, IDs, dates or heading orphans in ${l}, pages ${part + 1} of 4, at ${BREAK_WIDTHS.join(', ')}px`, async ({ page }) => {
+  test(`no sideways scroll, overflow, mid-word breaks, split units, ranges, models, IDs or dates, or one word alone on the last line of a heading, label, badge or button in ${l}, pages ${part + 1} of 4, at ${BREAK_WIDTHS.join(', ')}px`, async ({ page }) => {
     test.setTimeout(300_000);
     for (const path of pages) {
       await page.setViewportSize({ width: 375, height: 900 });
