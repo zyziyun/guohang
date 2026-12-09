@@ -43,6 +43,7 @@
     "works": "Funciona: con número de fuentes y fecha más reciente",
     "works_with_steps": "Con pasos: funciona si sigues las instrucciones",
     "mixed": "Opiniones divididas: hay reportes en ambos sentidos",
+    "depends": "Depende: la respuesta cambia según el equipo o el modelo",
     "no": "No: la evidencia indica que no funciona",
     "unknown": "Sin datos: no hay nada confiable y no adivinamos"
   },
@@ -51,6 +52,7 @@
       "works": "Funciona",
       "works_with_steps": "Con pasos",
       "mixed": "Opiniones divididas",
+      "depends": "Depende",
       "no": "No",
       "unknown": "Sin datos"
     },
@@ -58,6 +60,7 @@
       "works": "Funciona",
       "works_with_steps": "Funciona siguiendo unos pasos",
       "mixed": "Opiniones divididas",
+      "depends": "Depende del equipo",
       "no": "Confirmado que no funciona",
       "unknown": "Todavía sin datos confiables",
       "works_official": "Funciona según fuentes oficiales",
@@ -92,7 +95,8 @@
     "unknown": "sin datos",
     "newest": "Fuente más reciente",
     "notSoldUs": "Sin venta oficial en EE. UU.",
-    "mixed": "opiniones divididas"
+    "mixed": "opiniones divididas",
+    "depends": "depende"
   },
   "product": {
     "title": "{name} versión china en EE. UU.: ¿funciona?",
@@ -109,6 +113,8 @@
     "steps": "Qué hacer",
     "sources_one": "{n} fuente",
     "sources_other": "{n} fuentes",
+    "background_one": "{n} enlace de contexto",
+    "background_other": "{n} enlaces de contexto",
     "notFetched": "Visto solo en un fragmento de búsqueda",
     "reportRow": "Aportar a este punto",
     "related": "Relacionados",
@@ -184,8 +190,8 @@
     "allReports": "Todos los reportes de lectores",
     "dataCode": "Datos y código",
     "h5": "Aviso legal",
-    "none_one": "{u} puntos están marcados sin datos por falta de una fuente confiable, y {none} de ellos no tiene ninguna fuente.",
-    "none_other": "{u} puntos están marcados sin datos por falta de una fuente confiable, y {none} de ellos no tienen ninguna fuente."
+    "none_one": "{u} puntos están marcados sin datos por falta de una fuente confiable, y {none} de ellos no tiene ninguna fuente que cuente.",
+    "none_other": "{u} puntos están marcados sin datos por falta de una fuente confiable, y {none} de ellos no tienen ninguna fuente que cuente."
   },
   "privacy": {
     "title": "Privacidad",

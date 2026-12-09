@@ -345,7 +345,7 @@
   {
     "product": "xiaomi-home",
     "row": "power",
-    "status": "mixed",
+    "status": "depends",
     "confirm_count": 4,
     "last_date": "2026-12-08",
     "summary_zh": "要看具体设备。米家空气净化器 MAX 和电磁炉在官网标 220V，电磁炉写明禁止用 220V 以外电源。扫地机器人充电座标 100 到 240V，摄像机是 5V 1A 供电。",

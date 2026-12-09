@@ -43,6 +43,7 @@
     "works": "Fonctionne : avec le nombre de sources et la date la plus récente",
     "works_with_steps": "Contournement : fonctionne en suivant des étapes",
     "mixed": "Avis partagés : les retours se contredisent",
+    "depends": "Variable : la réponse change selon l'appareil ou le modèle",
     "no": "Non : les preuves indiquent que ça ne marche pas",
     "unknown": "Pas de données : rien de fiable, nous ne devinons pas"
   },
@@ -51,6 +52,7 @@
       "works": "Fonctionne",
       "works_with_steps": "Contournement",
       "mixed": "Avis partagés",
+      "depends": "Variable",
       "no": "Non",
       "unknown": "Pas de données"
     },
@@ -58,6 +60,7 @@
       "works": "Fonctionne",
       "works_with_steps": "Fonctionne avec un contournement",
       "mixed": "Avis partagés",
+      "depends": "Dépend de l'appareil",
       "no": "Confirmé : ne fonctionne pas",
       "unknown": "Pas encore de données fiables",
       "works_official": "Fonctionne selon les sources officielles",
@@ -92,7 +95,8 @@
     "unknown": "pas de données",
     "newest": "Source la plus récente",
     "notSoldUs": "Pas de vente officielle aux États-Unis",
-    "mixed": "avis partagés"
+    "mixed": "avis partagés",
+    "depends": "variable"
   },
   "product": {
     "title": "{name} version chinoise aux États-Unis : ça marche ?",
@@ -109,6 +113,8 @@
     "steps": "Marche à suivre",
     "sources_one": "{n} source",
     "sources_other": "{n} sources",
+    "background_one": "{n} lien de contexte",
+    "background_other": "{n} liens de contexte",
     "notFetched": "Vu uniquement dans un extrait de recherche",
     "reportRow": "Compléter ce point",
     "related": "À voir aussi",
@@ -184,8 +190,8 @@
     "allReports": "Tous les retours de lecteurs",
     "dataCode": "Données et code",
     "h5": "Avertissement",
-    "none_one": "{u} points sont marqués sans données faute de source fiable, et {none} d'entre eux n'a aucune source.",
-    "none_other": "{u} points sont marqués sans données faute de source fiable, et {none} d'entre eux n'ont aucune source."
+    "none_one": "{u} points sont marqués sans données faute de source fiable, et {none} d'entre eux n'a aucune source comptée.",
+    "none_other": "{u} points sont marqués sans données faute de source fiable, et {none} d'entre eux n'ont aucune source comptée."
   },
   "privacy": {
     "title": "Confidentialité",

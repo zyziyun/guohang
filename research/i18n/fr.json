@@ -56,7 +56,8 @@
       },
       "warranty": {
         "summary": "DJI n'assure la garantie que dans la région d'achat. Un centre de service américain ne réparera donc pas gratuitement un exemplaire chinois, et une réparation hors région est payante. L'exception est le service de garantie internationale DJI Care Refresh, qui inclut le Pocket 3 et exige que le plan et le produit soient achetés dans la même région. Il faut donc acheter le plan chinois en même temps que l'exemplaire chinois.",
-        "steps": "Achetez la formule DJI Care Refresh chinoise en même temps que l'appareil, puis contactez le support DJI pour confirmer l'éligibilité au service international avant de l'envoyer."
+        "steps": "Achetez la formule DJI Care Refresh chinoise en même temps que l'appareil, puis contactez le support DJI pour confirmer l'éligibilité au service international avant de l'envoyer.",
+        "status_label": "Réparation payante, sauf avec Care Refresh acheté en Chine"
       }
     }
   },
@@ -86,7 +87,8 @@
       },
       "warranty": {
         "summary": "La garantie standard ne s'applique que dans la région d'achat. Un exemplaire chinois n'a donc droit qu'à une réparation payante dans les centres américains. L'Osmo 360 figure sur la liste internationale DJI Care Refresh : un exemplaire chinois accompagné d'un plan Care Refresh chinois acheté en même temps peut être pris en charge dans les centres DJI du monde entier, une fois l'éligibilité confirmée par le support DJI.",
-        "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil et contactez d'abord le support DJI pour confirmer le service international."
+        "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil et contactez d'abord le support DJI pour confirmer le service international.",
+        "status_label": "Réparation payante, sauf avec Care Refresh acheté en Chine"
       }
     }
   },
@@ -116,7 +118,8 @@
       },
       "warranty": {
         "summary": "La garantie standard ne s'applique que dans la région d'achat. Un exemplaire chinois n'a donc droit qu'à une réparation payante aux États-Unis. L'Action 6 figure sur la liste internationale DJI Care Refresh : un exemplaire chinois accompagné d'un plan chinois acheté en même temps peut être pris en charge dans les centres DJI du monde entier, une fois l'éligibilité confirmée par le support DJI.",
-        "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil, au prix de lancement de 189 CNY pour 1 an ou 299 CNY pour 2 ans, et contactez d'abord le support DJI."
+        "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil, au prix de lancement de 189 CNY pour 1 an ou 299 CNY pour 2 ans, et contactez d'abord le support DJI.",
+        "status_label": "Réparation payante, sauf avec Care Refresh acheté en Chine"
       }
     }
   },

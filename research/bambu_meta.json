@@ -45,7 +45,7 @@
    "note": "Typical Price $579, sale $509 on 2026-12-08"
   },
   "launch_date": "2023-07",
-  "tldr_zh": "国行 P1S 在美国能用局域网模式打印，规格书写的是 100 到 240 伏通用电源。2024 年起加了 IP 检查，中国手机号也很难绑账号。固件方面，车主实测打印机上有不登录的离线升级入口，2024 年也有人用局域网方式升级成功。美国不保修。",
+  "tldr_zh": "国行 P1S 在美国能用局域网模式打印，规格书写的是 100 到 240 伏通用电源。2024 年起加了 IP 检查，中国手机号也很难绑账号。固件方面，用户实测打印机上有不登录的离线升级入口，2024 年也有人用局域网方式升级成功。美国不保修。",
   "tldr_en": "A China P1S works in the US in LAN mode, and the spec sheet lists a 100 to 240 V supply. Since 2024 an IP check makes binding hard even with a Chinese number. For firmware, an owner found an offline update option that needs no login, and another owner updated over LAN in 2024. No US warranty.",
   "aliases": [
    "拓竹",
@@ -112,7 +112,7 @@
    "note": "Typical Price $1,749, sale $1,649 on 2026-12-08"
   },
   "launch_date": "2025-03-25",
-  "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外车主局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
+  "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外用户局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
   "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
   "aliases": [
    "拓竹",

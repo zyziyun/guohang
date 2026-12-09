@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { build, validateCell } from '../../scripts/build-data.mjs';
 import { gate, isAnswered, isSourced } from '../../scripts/gate.mjs';
-import { products, statusLabel, verdictLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle, pTldr, searchKeywords } from '../../src/core/evidence';
+import { products, SITE_COUNTS, counted, statusLabel, verdictLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle, pTldr, searchKeywords } from '../../src/core/evidence';
 import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip, nb, plain, prose, noOrphan, zhWords } from '../../src/core/i18n';
 import { searchOutcome, stripVoltage } from '../../src/core/search';
 import W from '../../src/core/search-words.json';
@@ -43,11 +43,45 @@ describe('research data', () => {
   it('strips research notes from source titles', () => {
     for (const p of built) for (const r of p.rows) for (const s of r.sources) expect(s.title).not.toMatch(/accessed|undated|updateTime/i);
   });
-  it('row recency comes from dated sources only', () => {
+  it('row recency comes from dated counted sources only, never from a background link', () => {
     for (const p of built) for (const r of p.rows) {
-      const max = r.sources.map((s) => s.date).filter(Boolean).sort().at(-1) ?? null;
+      const max = r.sources.filter((s) => !s.context).map((s) => s.date).filter(Boolean).sort().at(-1) ?? null;
       expect(r.last_date).toBe(max);
     }
+  });
+  it('one count definition: a background link adds nothing to the source, dated or undated tallies', () => {
+    const rows = products.flatMap((p) => p.rows);
+    const own = (r: (typeof rows)[number]) => r.sources.filter((s) => !s.context);
+    expect(SITE_COUNTS.rows).toBe(rows.length);
+    expect(SITE_COUNTS.sources).toBe(new Set(rows.flatMap((r) => own(r).map((s) => s.url))).size);
+    expect(SITE_COUNTS.dated + SITE_COUNTS.undated + SITE_COUNTS.none).toBe(rows.length);
+    expect(SITE_COUNTS.sourced).toBe(rows.filter((r) => own(r).length > 0).length);
+    // The Xiaomi Home FCC row shows only the Covered List as background, so it has no counted source and no date.
+    const radio = products.find((p) => p.slug === 'xiaomi-home')!.rows.find((r) => r.key === 'radio')!;
+    expect(counted(radio)).toEqual([]);
+    expect(radio.last_date).toBeNull();
+    expect(radio.checked).toBeNull();
+    expect(evidenceLine(radio, 'en', '2026-12-08')).toMatch(/No reliable source found/);
+    expect(SITE_COUNTS.none).toBe(rows.filter((r) => own(r).length === 0).length);
+  });
+  it('verdict types match their sources: Xiaomi Home power depends, the DJI warranty rows are paid repair with one exception', () => {
+    const row = (slug: string, key: string) => products.find((p) => p.slug === slug)!.rows.find((r) => r.key === key)!;
+    expect(row('xiaomi-home', 'power').status).toBe('depends');
+    for (const slug of ['dji-pocket-3', 'dji-osmo-360', 'dji-osmo-action']) {
+      const r = row(slug, 'warranty');
+      expect(r.status, slug).toBe('no');
+      expect(r.status_label_en, slug).toMatch(/Care Refresh/);
+    }
+    // Mixed is kept for rows where reports go both ways, so every mixed row cites at least two non-official sources.
+    for (const p of products) for (const r of p.rows) if (r.status === 'mixed') expect(r.evidence.owner + r.evidence.media, `${p.slug}/${r.key}`).toBeGreaterThanOrEqual(2);
+  });
+  it('the depends status has a short label, a long label, a legend line and a card word in every locale', () => {
+    for (const l of LOCALES) {
+      const s = m(l);
+      for (const v of [s.status.short.depends, s.status.long.depends, s.legend.depends, s.card.depends]) expect(v, l).toBeTruthy();
+      expect(statusLabel(row('xiaomi-home', 'power'), l, products.find((p) => p.slug === 'xiaomi-home'))).toContain(s.status.long.depends);
+    }
+    function row(slug: string, key: string) { return products.find((p) => p.slug === slug)!.rows.find((r) => r.key === key)!; }
   });
   it('src/core/products.json is in sync with research/', () => {
     expect(products.map((p) => p.rows.map((r) => r.status + r.summary_en))).toEqual(built.map((p) => p.rows.map((r) => r.status + r.summary_en)));
@@ -129,7 +163,7 @@ describe('labels', () => {
     expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2\u00a0owner reports · 1\u00a0official page');
     // Chinese UI text carries a word break between 官方 and 页面, so keep-all never splits a word.
     expect(evidenceLine(r, 'zh', '2026-12-08')).toContain('官方\u200b页面');
-    expect(evidenceLine(r, 'zh', '2026-12-08').replace(/\u200b/g, '')).toBe('车主实测\u00a02\u00a0份 · 官方页面\u00a01\u00a0个');
+    expect(evidenceLine(r, 'zh', '2026-12-08').replace(/\u200b/g, '')).toBe('用户实测\u00a02\u00a0份 · 官方页面\u00a01\u00a0个');
     expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched Dec\u00a08,\u00a02026');
   });
   it('every row shows a date, no-data rows too, so the method copy holds', () => {

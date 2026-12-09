@@ -130,7 +130,7 @@
     "status": "works",
     "confirm_count": 1,
     "last_date": "2026-04-16",
-    "summary_zh": "Pocket 4 靠 USB-C 充电。IT之家报道的国行标准套装清单里有一根 USB-C 到 USB-C PD 快充线，没有提到插墙的充电头，所以我们推断用美国本地的 USB-C PD 充电器就行，不需要变压器，但还没有车主实测。",
+    "summary_zh": "Pocket 4 靠 USB-C 充电。IT之家报道的国行标准套装清单里有一根 USB-C 到 USB-C PD 快充线，没有提到插墙的充电头，所以我们推断用美国本地的 USB-C PD 充电器就行，不需要变压器，但还没有用户实测。",
     "summary_en": "The Pocket 4 charges over USB-C. An IT之家 report lists a USB-C to USB-C PD cable in the China Standard Combo and names no wall adapter, so we infer that a US USB-C PD charger works and no voltage converter is needed. No owner has confirmed this yet.",
     "sources": [
       {
@@ -244,7 +244,7 @@
       },
       {
         "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "title": "DJIUSA After Sales Service Policies, Part II General Terms (undated, accessed 2026-12-08)",
         "publisher": "djiusa.com, authorized reseller",
         "type": "third_party",
         "date": "2026-12-08",
@@ -478,7 +478,7 @@
   {
     "product": "dji-pocket-3",
     "row": "warranty",
-    "status": "mixed",
+    "status": "no",
     "confirm_count": 4,
     "last_date": "2026-12-08",
     "summary_zh": "大疆只在购买地区保修，美国维修中心不给国行机免费保修，跨区只能付费维修。例外是 DJI Care 随心换的国际保修：Pocket 3 在名单里，条件是随心换和机器在同一地区购买，也就是在国内一起买随心换。",
@@ -506,7 +506,7 @@
       },
       {
         "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "title": "DJIUSA After Sales Service Policies, Part II General Terms (undated, accessed 2026-12-08)",
         "publisher": "djiusa.com, authorized reseller",
         "type": "third_party",
         "date": "2026-12-08",
@@ -540,7 +540,9 @@
         "fetched": true,
         "quote": "因为一旦出现炸机或者故障，大疆美国将无法提供保修服务。"
       }
-    ]
+    ],
+    "status_label_en": "Paid repair, unless Care Refresh was bought in China",
+    "status_label_zh": "付费维修，国内一起买了随心换的除外"
   },
   {
     "product": "dji-osmo-360",
@@ -719,7 +721,7 @@
   {
     "product": "dji-osmo-360",
     "row": "warranty",
-    "status": "mixed",
+    "status": "no",
     "confirm_count": 3,
     "last_date": "2026-12-08",
     "summary_zh": "标准保修只在购买地区有效，国行机在美国维修中心只能付费修。Osmo 360 在 DJI Care 随心换国际保修名单里，如果在国内和机器一起买了随心换，经大疆客服确认后可以在全球提供随心换服务的官方维修中心送修。",
@@ -738,7 +740,7 @@
       },
       {
         "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "title": "DJIUSA After Sales Service Policies, Part II General Terms (undated, accessed 2026-12-08)",
         "publisher": "djiusa.com, authorized reseller",
         "type": "third_party",
         "date": "2026-12-08",
@@ -763,7 +765,9 @@
         "fetched": true,
         "quote": "must be purchased in the same country or region."
       }
-    ]
+    ],
+    "status_label_en": "Paid repair, unless Care Refresh was bought in China",
+    "status_label_zh": "付费维修，国内一起买了随心换的除外"
   },
   {
     "product": "dji-osmo-action",
@@ -963,7 +967,7 @@
   {
     "product": "dji-osmo-action",
     "row": "warranty",
-    "status": "mixed",
+    "status": "no",
     "confirm_count": 3,
     "last_date": "2026-12-08",
     "summary_zh": "标准保修只在购买地区有效，国行机在美国只能付费维修。Action 6 在 DJI Care 随心换国际保修名单里，在国内和机器一起买随心换，经客服确认后可以在全球官方维修中心送修。",
@@ -982,7 +986,7 @@
       },
       {
         "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-        "title": "DJIUSA After Sales Service Policies (undated, accessed 2026-12-08)",
+        "title": "DJIUSA After Sales Service Policies, Part II General Terms (undated, accessed 2026-12-08)",
         "publisher": "djiusa.com, authorized reseller",
         "type": "third_party",
         "date": "2026-12-08",
@@ -1007,6 +1011,8 @@
         "fetched": true,
         "quote": "must be purchased in the same country or region."
       }
-    ]
+    ],
+    "status_label_en": "Paid repair, unless Care Refresh was bought in China",
+    "status_label_zh": "付费维修，国内一起买了随心换的除外"
   }
 ]

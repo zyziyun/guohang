@@ -238,7 +238,7 @@
      "checked": null,
      "inferred": true,
      "inferred_basis": "media",
-     "summary_zh": "Pocket 4 靠 USB-C 充电。IT之家报道的国行标准套装清单里有一根 USB-C 到 USB-C PD 快充线，没有提到插墙的充电头，所以我们推断用美国本地的 USB-C PD 充电器就行，不需要变压器，但还没有车主实测。",
+     "summary_zh": "Pocket 4 靠 USB-C 充电。IT之家报道的国行标准套装清单里有一根 USB-C 到 USB-C PD 快充线，没有提到插墙的充电头，所以我们推断用美国本地的 USB-C PD 充电器就行，不需要变压器，但还没有用户实测。",
      "summary_en": "The Pocket 4 charges over USB-C. An IT之家 report lists a USB-C to USB-C PD cable in the China Standard Combo and names no wall adapter, so we infer that a US USB-C PD charger works and no voltage converter is needed. No owner has confirmed this yet.",
      "steps_zh": "",
      "steps_en": "",
@@ -399,7 +399,7 @@
       },
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-       "title": "DJIUSA After Sales Service Policies",
+       "title": "DJIUSA After Sales Service Policies, Part II General Terms",
        "publisher": "djiusa.com, authorized reseller",
        "type": "third_party",
        "owner_report": false,
@@ -787,7 +787,7 @@
       "official": 2,
       "media": 1
      },
-     "last_date": "2026-07-21",
+     "last_date": "2023-10-18",
      "checked": "2026-12-08",
      "inferred": true,
      "inferred_basis": "global_unit",
@@ -850,9 +850,9 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
-     "status_label_zh": null,
-     "status_label_en": null,
-     "status": "mixed",
+     "status_label_zh": "付费维修，国内一起买了随心换的除外",
+     "status_label_en": "Paid repair, unless Care Refresh was bought in China",
+     "status": "no",
      "evidence": {
       "owner": 0,
       "official": 2,
@@ -881,7 +881,7 @@
       },
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-       "title": "DJIUSA After Sales Service Policies",
+       "title": "DJIUSA After Sales Service Policies, Part II General Terms",
        "publisher": "djiusa.com, authorized reseller",
        "type": "third_party",
        "owner_report": false,
@@ -945,7 +945,8 @@
       },
       "warranty": {
        "summary": "DJI n'assure la garantie que dans la région d'achat. Un centre de service américain ne réparera donc pas gratuitement un exemplaire chinois, et une réparation hors région est payante. L'exception est le service de garantie internationale DJI Care Refresh, qui inclut le Pocket 3 et exige que le plan et le produit soient achetés dans la même région. Il faut donc acheter le plan chinois en même temps que l'exemplaire chinois.",
-       "steps": "Achetez la formule DJI Care Refresh chinoise en même temps que l'appareil, puis contactez le support DJI pour confirmer l'éligibilité au service international avant de l'envoyer."
+       "steps": "Achetez la formule DJI Care Refresh chinoise en même temps que l'appareil, puis contactez le support DJI pour confirmer l'éligibilité au service international avant de l'envoyer.",
+       "status_label": "Réparation payante, sauf avec Care Refresh acheté en Chine"
       }
      }
     },
@@ -975,7 +976,8 @@
       },
       "warranty": {
        "summary": "DJI solo da garantía en la región de compra, así que un centro de servicio en EE. UU. no reparará gratis una unidad de versión china y la reparación entre regiones tiene costo. La excepción es el Servicio de Garantía Internacional de DJI Care Refresh, que incluye la Pocket 3 y exige que el plan y el producto se compren en la misma región. Eso significa comprar el plan chino junto con la unidad china.",
-       "steps": "Compra DJI Care Refresh de China junto con la unidad. Luego contacta a DJI Support para confirmar que calificas para el servicio internacional antes de enviarla."
+       "steps": "Compra DJI Care Refresh de China junto con la unidad. Luego contacta a DJI Support para confirmar que calificas para el servicio internacional antes de enviarla.",
+       "status_label": "Reparación con costo, salvo con Care Refresh comprado en China"
       }
      }
     }
@@ -1290,9 +1292,9 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
-     "status_label_zh": null,
-     "status_label_en": null,
-     "status": "mixed",
+     "status_label_zh": "付费维修，国内一起买了随心换的除外",
+     "status_label_en": "Paid repair, unless Care Refresh was bought in China",
+     "status": "no",
      "evidence": {
       "owner": 0,
       "official": 2,
@@ -1321,7 +1323,7 @@
       },
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-       "title": "DJIUSA After Sales Service Policies",
+       "title": "DJIUSA After Sales Service Policies, Part II General Terms",
        "publisher": "djiusa.com, authorized reseller",
        "type": "third_party",
        "owner_report": false,
@@ -1373,7 +1375,8 @@
       },
       "warranty": {
        "summary": "La garantie standard ne s'applique que dans la région d'achat. Un exemplaire chinois n'a donc droit qu'à une réparation payante dans les centres américains. L'Osmo 360 figure sur la liste internationale DJI Care Refresh : un exemplaire chinois accompagné d'un plan Care Refresh chinois acheté en même temps peut être pris en charge dans les centres DJI du monde entier, une fois l'éligibilité confirmée par le support DJI.",
-       "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil et contactez d'abord le support DJI pour confirmer le service international."
+       "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil et contactez d'abord le support DJI pour confirmer le service international.",
+       "status_label": "Réparation payante, sauf avec Care Refresh acheté en Chine"
       }
      }
     },
@@ -1403,7 +1406,8 @@
       },
       "warranty": {
        "summary": "La garantía estándar solo aplica en la región de compra, así que una unidad de versión china recibe reparación con costo en los centros de EE. UU. La Osmo 360 está en la lista internacional de DJI Care Refresh. Por eso, una unidad de versión china con un plan Care Refresh de China comprado junto con ella puede recibir servicio en centros de DJI de todo el mundo, una vez que DJI Support confirme que califica.",
-       "steps": "Compra DJI Care Refresh de China junto con la unidad y contacta primero a DJI Support para confirmar el servicio internacional."
+       "steps": "Compra DJI Care Refresh de China junto con la unidad y contacta primero a DJI Support para confirmar el servicio internacional.",
+       "status_label": "Reparación con costo, salvo con Care Refresh comprado en China"
       }
      }
     }
@@ -1748,9 +1752,9 @@
      "key": "warranty",
      "label_zh": null,
      "label_en": null,
-     "status_label_zh": null,
-     "status_label_en": null,
-     "status": "mixed",
+     "status_label_zh": "付费维修，国内一起买了随心换的除外",
+     "status_label_en": "Paid repair, unless Care Refresh was bought in China",
+     "status": "no",
      "evidence": {
       "owner": 0,
       "official": 2,
@@ -1779,7 +1783,7 @@
       },
       {
        "url": "https://www.djiusa.com/pages/after-sales-service-policies",
-       "title": "DJIUSA After Sales Service Policies",
+       "title": "DJIUSA After Sales Service Policies, Part II General Terms",
        "publisher": "djiusa.com, authorized reseller",
        "type": "third_party",
        "owner_report": false,
@@ -1831,7 +1835,8 @@
       },
       "warranty": {
        "summary": "La garantie standard ne s'applique que dans la région d'achat. Un exemplaire chinois n'a donc droit qu'à une réparation payante aux États-Unis. L'Action 6 figure sur la liste internationale DJI Care Refresh : un exemplaire chinois accompagné d'un plan chinois acheté en même temps peut être pris en charge dans les centres DJI du monde entier, une fois l'éligibilité confirmée par le support DJI.",
-       "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil, au prix de lancement de 189 CNY pour 1 an ou 299 CNY pour 2 ans, et contactez d'abord le support DJI."
+       "steps": "Achetez la formule DJI Care Refresh chinoise avec l'appareil, au prix de lancement de 189 CNY pour 1 an ou 299 CNY pour 2 ans, et contactez d'abord le support DJI.",
+       "status_label": "Réparation payante, sauf avec Care Refresh acheté en Chine"
       }
      }
     },
@@ -1861,7 +1866,8 @@
       },
       "warranty": {
        "summary": "La garantía estándar solo aplica en la región de compra, así que una unidad de versión china recibe reparación con costo en EE. UU. La Action 6 está en la lista internacional de DJI Care Refresh. Por eso, una unidad de versión china con un plan de China comprado junto con ella puede recibir servicio en centros de DJI de todo el mundo, una vez que DJI Support confirme que califica.",
-       "steps": "Compra DJI Care Refresh de China junto con la unidad, que en el lanzamiento costaba 189 CNY por 1 año o 299 CNY por 2 años, y contacta primero a DJI Support."
+       "steps": "Compra DJI Care Refresh de China junto con la unidad, que en el lanzamiento costaba 189 CNY por 1 año o 299 CNY por 2 años, y contacta primero a DJI Support.",
+       "status_label": "Reparación con costo, salvo con Care Refresh comprado en China"
       }
      }
     }
@@ -1915,7 +1921,7 @@
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "国行 A1 无法绑定国际版 Bambu 账号，官方保修政策也写明跨区机器可能无法绑定账号和用云服务。有车主靠中国手机卡和中国网络绑定了国内账号，但之后又断开，只剩局域网可用。",
+     "summary_zh": "国行 A1 无法绑定国际版 Bambu 账号，官方保修政策也写明跨区机器可能无法绑定账号和用云服务。有用户靠中国手机卡和中国网络绑定了国内账号，但之后又断开，只剩局域网可用。",
      "summary_en": "A China-region A1 cannot be bound to a global Bambu account, and Bambu's warranty page says cross-region units may be unable to bind an account. One owner bound it to a China account using a Chinese SIM and Chinese mobile data, later lost that link, and kept using LAN mode.",
      "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
      "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
@@ -1988,7 +1994,7 @@
      "inferred_basis": null,
      "summary_zh": "国行机只能绑定中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区 App Store 搜不到；bambulab.cn 注册页只要手机号和短信验证码，国际版 App 用邮箱账号，两者不互通。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和远程控制。电脑端 Bambu Studio 局域网模式不需要账号，界面有英文。",
      "summary_en": "A China-region unit only binds to the China version of Bambu Handy. That app is a separate China App Store listing that is not on the US App Store, and the bambulab.cn sign-up page asks only for a phone number and SMS code, while the global app uses email accounts. Bambu's warranty page, updated September 2026, says cross-region units may lose cloud printing and remote control. Bambu Studio in LAN mode needs no account and runs in English.",
-     "steps_zh": "日常用 Bambu Studio 局域网模式。确实要用手机 App 的话，需要能收短信的中国手机号、中国区 Apple ID 下载中国版 Bambu Handy，并且绑定时用中国手机流量给打印机开热点；一位车主这样做成功过，但之后又断开。",
+     "steps_zh": "日常用 Bambu Studio 局域网模式。确实要用手机 App 的话，需要能收短信的中国手机号、中国区 Apple ID 下载中国版 Bambu Handy，并且绑定时用中国手机流量给打印机开热点；一位用户这样做成功过，但之后又断开。",
      "steps_en": "Use Bambu Studio in LAN mode day to day. If you need the phone app, one owner made it work with a Chinese SIM that receives SMS, a China Apple ID to get the China Handy app, and a hotspot on Chinese mobile data while binding; the link later dropped.",
      "sources": [
       {
@@ -2081,7 +2087,7 @@
      "checked": "2026-12-08",
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "拓竹中国官网公开提供 A1 离线固件包，美国网络可以直接下载，最新是 01.09.00.00。车主报告过用中国账号或局域网 MQTT 方式给国行 A1 升级成功；离线 SD 卡升级在国行 A1 上的一手报告没找到。",
+     "summary_zh": "拓竹中国官网公开提供 A1 离线固件包，美国网络可以直接下载，最新是 01.09.00.00。用户报告过用中国账号或局域网 MQTT 方式给国行 A1 升级成功；离线 SD 卡升级在国行 A1 上的一手报告没找到。",
      "summary_en": "Bambu's China site publishes A1 offline firmware packages, and the download link answered a request from the US on 2026-12-08; the newest is 01.09.00.00. Owners report updating China A1 units through a China account or via LAN MQTT; no first-hand report of an SD card update on a China A1 was found.",
      "steps_zh": "从 bambulab.cn 固件下载页下载 A1 离线包，不解压不改名，放到 microSD 卡根目录，在打印机屏幕选择离线升级，等 10 到 20 分钟不要断电。屏幕上没有离线升级选项的老固件，需要先用中国账号联网升级一次。",
      "steps_en": "Download the A1 offline package from bambulab.cn, keep it zipped and unrenamed, copy it to the microSD card root, and choose the offline update on the printer screen; wait 10 to 20 minutes without cutting power. Very old firmware without the offline option first needs one online update.",
@@ -2196,7 +2202,7 @@
       "media": 1
      },
      "last_date": "2026-02-17",
-     "checked": "2026-12-08",
+     "checked": null,
      "inferred": true,
      "inferred_basis": "global_unit",
      "summary_zh": "A1 在 FCC 有认证，FCC ID 2A6J8-PF002A，美国官网有售。国行 A1 在海外能连家里 Wi-Fi 用局域网模式；国行单台机身是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
@@ -2356,7 +2362,7 @@
     "url": "https://us.store.bambulab.com/products/p1s",
     "date": "2026-12-08"
    },
-   "tldr_zh": "国行 P1S 在美国能用局域网模式打印，规格书写的是 100 到 240 伏通用电源。2024 年起加了 IP 检查，中国手机号也很难绑账号。固件方面，车主实测打印机上有不登录的离线升级入口，2024 年也有人用局域网方式升级成功。美国不保修。",
+   "tldr_zh": "国行 P1S 在美国能用局域网模式打印，规格书写的是 100 到 240 伏通用电源。2024 年起加了 IP 检查，中国手机号也很难绑账号。固件方面，用户实测打印机上有不登录的离线升级入口，2024 年也有人用局域网方式升级成功。美国不保修。",
    "tldr_en": "A China P1S works in the US in LAN mode, and the spec sheet lists a 100 to 240 V supply. Since 2024 an IP check makes binding hard even with a Chinese number. For firmware, an owner found an offline update option that needs no login, and another owner updated over LAN in 2024. No US warranty.",
    "newest_source": "2026-09-22",
    "aliases": [
@@ -2389,7 +2395,7 @@
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "国行 P1S 绑定国际账号会报 IOT Error Region Limited。2024 年起还加了 IP 检查，有车主用中国手机号和中国版 App 也绑不上。有车主联系拓竹中国客服，得到的答复是用 VPN 也绑不上。",
+     "summary_zh": "国行 P1S 绑定国际账号会报 IOT Error Region Limited。2024 年起还加了 IP 检查，有用户用中国手机号和中国版 App 也绑不上。有用户联系拓竹中国客服，得到的答复是用 VPN 也绑不上。",
      "summary_en": "A China P1S shows IOT Error Region Limited when bound to a global account. Since early 2024 an IP check was added, and an owner with a Chinese number and the China app still could not bind. An owner who contacted Bambu China support was told even a VPN would not allow binding.",
      "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
      "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
@@ -2531,7 +2537,7 @@
      "checked": "2026-12-08",
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "台湾一位车主在一台国行 P1S 上实测，不登录任何账号，打印机屏幕上就有离线升级选项，中国站离线包在境外也能直接下载，中国站和全球站 P1 固件是同一份构建；他的文档没有写出完整刷完离线包的结果。2024 年另有车主用局域网 MQTT 方式给国行 P1S 升级成功，2025 年 10 月论坛又有人贴出同样的 MQTT 方法，先升到 01.07.00.00 再用 SD 卡升新版。",
+     "summary_zh": "台湾一位用户在一台国行 P1S 上实测，不登录任何账号，打印机屏幕上就有离线升级选项，中国站离线包在境外也能直接下载，中国站和全球站 P1 固件是同一份构建；他的文档没有写出完整刷完离线包的结果。2024 年另有用户用局域网 MQTT 方式给国行 P1S 升级成功，2025 年 10 月论坛又有人贴出同样的 MQTT 方法，先升到 01.07.00.00 再用 SD 卡升新版。",
      "summary_en": "A Taiwan owner tested a China-market P1S and found an offline update option on the screen without logging in, the China-site offline package downloads fine from abroad, and China and global P1 firmware are the same build; his write-up does not show a finished flash. In 2024 another owner updated a China P1S through LAN MQTT, and an October 2025 forum post gives the same MQTT method to reach 01.07.00.00, then SD card for newer versions.",
      "steps_zh": "先看打印机屏幕 设置 固件 里有没有离线升级。有的话，从 bambulab.cn 下载 P1 离线包，不解压不改名，放进 FAT32 的 microSD 卡根目录。低于 01.09.01.00 要先升到跳板版本 01.09.01.00 再升最新版。没有离线选项的老固件，社区做法是用局域网 MQTT 触发一次官方升级。",
      "steps_en": "Check Settings, Firmware on the printer for Update Offline. If present, download the P1 offline package from bambulab.cn, keep it zipped and unrenamed, put it on a FAT32 microSD root. Below 01.09.01.00, update to the bridge build 01.09.01.00 first. Older firmware without the option has a community MQTT route to trigger one official update.",
@@ -2646,7 +2652,7 @@
       "media": 1
      },
      "last_date": "2026-09-02",
-     "checked": "2026-12-08",
+     "checked": null,
      "inferred": true,
      "inferred_basis": "global_unit",
      "summary_zh": "P1P 和 P1S 共用 FCC ID 2A6J8-PF001S，美国官网在售。国行 P1S 在海外可以连 Wi-Fi 用局域网模式；国行单台是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
@@ -2902,7 +2908,7 @@
      "checked": "2026-12-08",
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 车主的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。",
+     "summary_zh": "按拓竹的双 App 体系，国行机只能用中国版 Bambu Handy。中国版是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码。拓竹 2026 年 9 月更新的保修政策写明跨区机器可能用不了云打印和局域网外的远程控制。没有找到国行 P2S 用户的一手记录，只有一个 GitHub 工具用仅局域网模式加开发者模式控制锁区 P2S。",
      "summary_en": "Under Bambu's two-app setup, a China unit only works with the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code. Bambu's September 2026 warranty page says cross-region units may lose cloud printing and remote control outside the local network. No first-hand report from a China P2S owner was found; one GitHub tool for region-locked P2S units runs over LAN Only mode with Developer Mode.",
      "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
      "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
@@ -3076,7 +3082,7 @@
       "media": 2
      },
      "last_date": "2026-04-19",
-     "checked": "2026-12-08",
+     "checked": null,
      "inferred": true,
      "inferred_basis": "global_unit",
      "summary_zh": "FCC ID 2A6J8-PF004U 在 2025 年 11 月获批，第三方资料把它对应为 P2S，但 FCC 页面本身没写 P2S 名字。P2S 在美国官网有售。国行 P2S 能在海外连 Wi-Fi 用局域网模式，只有一个 GitHub 项目可以佐证，属于推断。FCC Covered List 没有列出拓竹。",
@@ -3242,7 +3248,7 @@
     "url": "https://us.store.bambulab.com/products/h2d",
     "date": "2026-12-08"
    },
-   "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外车主局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
+   "tldr_zh": "H2D 分高低电压版本，国行机应是 220 伏版，美国普通插座不能用，先看铭牌再买。锁区和其他型号一样，海外用户局域网模式用得不错；2025 年中以后可以 U 盘离线升级固件。美国不保修。",
    "tldr_en": "The H2D comes in low and high voltage versions, and a China unit should be the 220 V one, which will not run on a normal US outlet. Check the label before buying. It is region locked like the others, though owners abroad report LAN mode works well, and USB offline firmware updates work since mid 2025. No US warranty.",
    "newest_source": "2026-12-02",
    "aliases": [
@@ -3275,7 +3281,7 @@
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "国行 H2D 无法绑定国际账号。有车主花钱买了中国大陆 VPN 设备，又借了卖家的中国手机号，才绑到中国区账号；普通 VPN 大多只有香港节点不行。",
+     "summary_zh": "国行 H2D 无法绑定国际账号。有用户花钱买了中国大陆 VPN 设备，又借了卖家的中国手机号，才绑到中国区账号；普通 VPN 大多只有香港节点不行。",
      "summary_en": "A China H2D cannot bind to a global account. One owner only got a China account bound by buying a mainland China VPN device and borrowing a seller's Chinese phone number; most VPNs only offer Hong Kong exits, which did not work.",
      "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
      "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
@@ -3346,7 +3352,7 @@
      "checked": "2026-12-08",
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。车主用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到 2026 年的 H2D 一手记录。",
+     "summary_zh": "手机 App 要用中国版 Bambu Handy，它是中国区 App Store 单独上架的 App，美区搜不到，bambulab.cn 注册页只要手机号和短信验证码，海外基本用不了。用户用 Bambu Studio 局域网模式可以正常打印和激光雕刻。一位用锁区 A1 mini 的中国用户说多台电脑切换时局域网连接不稳定。没有找到 2026 年的 H2D 一手记录。",
      "summary_en": "The phone app needs the China Bambu Handy, a separate China App Store listing that is not on the US store, and bambulab.cn sign-up asks only for a phone number and SMS code, so it is impractical abroad. Owners print and laser engrave fine with Bambu Studio in LAN mode. A Chinese user with a region-locked A1 mini says LAN mode can be flaky across several computers. No 2026 first-hand H2D report was found.",
      "steps_zh": "在打印机屏幕打开仅局域网模式，用 Bambu Studio 不登录账号、输入序列号和访问码直连打印；云端、远程监控和手机 App 用不了。",
      "steps_en": "Turn on LAN Only mode on the printer and connect from Bambu Studio with the access code, without logging in. Cloud printing, remote monitoring and the phone app will not work.",
@@ -3441,7 +3447,7 @@
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "截至 2025 年 5 月，H2D 还不支持离线升级，国行机卡在出厂固件。2025 年 6 月底起可以用 U 盘离线升级，国行车主确认能升了。拓竹中国官网现在提供 H2D 离线包，最新 01.04.20.00，美国网络可以下载。",
+     "summary_zh": "截至 2025 年 5 月，H2D 还不支持离线升级，国行机卡在出厂固件。2025 年 6 月底起可以用 U 盘离线升级，国行用户确认能升了。拓竹中国官网现在提供 H2D 离线包，最新 01.04.20.00，美国网络可以下载。",
      "summary_en": "As of May 2025 the H2D had no offline update, so China units were stuck on factory firmware. From late June 2025 USB offline updates worked and China-unit owners confirmed updating. Bambu's China site now lists H2D offline packages, newest 01.04.20.00, reachable from the US.",
      "steps_zh": "从 bambulab.cn 的 H2D 固件页下载离线包，按官方 H2 系列离线升级指南拷到 U 盘升级，不解压不改名，升级时不要断电。",
      "steps_en": "Download the H2D offline package from bambulab.cn and follow Bambu's H2 Series offline update guide with a USB drive; keep the file zipped and unrenamed and do not cut power.",
@@ -3568,7 +3574,7 @@
       "media": 1
      },
      "last_date": "2025-08-26",
-     "checked": "2026-12-08",
+     "checked": null,
      "inferred": true,
      "inferred_basis": "global_unit",
      "summary_zh": "H2D 的 FCC ID 是 2A6J8-PF003D，2025 年 3 月获批，美国官网在售。国行 H2D 在海外能连 Wi-Fi 用局域网模式；国行单台是否带 FCC 标签没有核实。FCC Covered List 没有列出拓竹。",
@@ -4372,7 +4378,7 @@
      "label_en": null,
      "status_label_zh": null,
      "status_label_en": null,
-     "status": "mixed",
+     "status": "depends",
      "evidence": {
       "owner": 0,
       "official": 4,
@@ -4450,7 +4456,7 @@
       "media": 0
      },
      "last_date": null,
-     "checked": "2026-12-08",
+     "checked": null,
      "inferred": false,
      "inferred_basis": null,
      "summary_zh": "FCC 情况要按具体型号查，没有一个适用于整个米家生态的答案。2026-12-08 查看 FCC Covered List 时没有小米。没有找到国行米家设备 Wi-Fi 在美国的一手资料。",
@@ -4837,7 +4843,7 @@
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "坛友 2025 到 2026 年的报告都说除华为外，国行小米、一加、vivo、OPPO 都能用谷歌套件不用刷机。2026 年有国行小米 17 Ultra 车主在用谷歌服务，只是系统设置里找不到 Google 入口。2026 年仍有报告说国行小米用不了 Android Auto，也有帖子说国行一加用不了，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。",
+     "summary_zh": "坛友 2025 到 2026 年的报告都说除华为外，国行小米、一加、vivo、OPPO 都能用谷歌套件不用刷机。2026 年有国行小米 17 Ultra 用户在用谷歌服务，只是系统设置里找不到 Google 入口。2026 年仍有报告说国行小米用不了 Android Auto，也有帖子说国行一加用不了，vivo 国行可以。华为新机跑 HarmonyOS NEXT，不含安卓代码也不跑安卓 App，没有谷歌服务。",
      "summary_en": "Forum reports from 2025 and 2026 say China-market Xiaomi, OnePlus, vivo and OPPO can run Google services without flashing, except Huawei. A 2026 owner of a China Xiaomi 17 Ultra uses Google services, though the Google entry is missing from Settings. Android Auto still does not work on China Xiaomi in a 2026 report, a 2026 post says the same for China OnePlus, and it does work on China vivo. New Huawei phones run HarmonyOS NEXT, which has no Android code, runs no Android apps and has no Google services.",
      "steps_zh": "小米在设置里搜索 谷歌基础服务 并打开，再从应用商店装 Google Play；首次激活谷歌服务要能访问 Google 的网络，在美国直接可以。",
      "steps_en": "On Xiaomi, search Settings for 谷歌基础服务, which means Google basic services, turn it on, then install Google Play; first activation needs a connection that reaches Google, which works directly in the US.",
@@ -4956,7 +4962,7 @@
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2026 年 4 月卡塔尔也有车主报告通话被锁，5 月英国一位一加 15 车主说用官方售后的方法解了锁。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。",
+     "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 用户在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2026 年 4 月卡塔尔也有用户报告通话被锁，5 月英国一位一加 15 用户说用官方售后的方法解了锁。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。",
      "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. In April 2026 an owner in Qatar reported the same call lock, and in May 2026 an owner in the UK said he unlocked his OnePlus 15 through OnePlus support. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
      "steps_zh": "出国前在国内插国内卡开机激活；拨号盘输入 *#*#3932433284#*#* 看状态，1 为已锁、2 为已解锁；被锁后带发票找官方售后申请解锁。",
      "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",

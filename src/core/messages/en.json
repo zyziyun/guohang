@@ -43,6 +43,7 @@
     "works": "Works: with source count and latest date",
     "works_with_steps": "Workaround: works if you follow steps",
     "mixed": "Mixed: reports go both ways",
+    "depends": "Depends: the answer differs by device or model",
     "no": "No: evidence says it does not work",
     "unknown": "No data: nothing reliable, we do not guess"
   },
@@ -51,6 +52,7 @@
       "works": "Works",
       "works_with_steps": "Workaround",
       "mixed": "Mixed",
+      "depends": "Depends",
       "no": "No",
       "unknown": "No data"
     },
@@ -58,6 +60,7 @@
       "works": "Works",
       "works_with_steps": "Works with a workaround",
       "mixed": "Mixed reports",
+      "depends": "Depends on the device",
       "no": "Confirmed not working",
       "unknown": "No reliable data yet",
       "works_official": "Works per official info",
@@ -92,7 +95,8 @@
     "unknown": "no data",
     "newest": "Newest source",
     "notSoldUs": "No official US sale",
-    "mixed": "mixed"
+    "mixed": "mixed",
+    "depends": "depends"
   },
   "product": {
     "title": "{name} China version in the US: does it work?",
@@ -109,6 +113,8 @@
     "steps": "What to do",
     "sources_one": "{n} source",
     "sources_other": "{n} sources",
+    "background_one": "{n} background link",
+    "background_other": "{n} background links",
     "notFetched": "Seen in a search snippet only",
     "reportRow": "Add to this row",
     "related": "Related",
@@ -184,8 +190,8 @@
     "allReports": "All reader reports",
     "dataCode": "Data and code",
     "h5": "Disclaimer",
-    "none_one": "{u} rows are marked no data because nothing reliable confirms them, and {none} of those has no source at all.",
-    "none_other": "{u} rows are marked no data because nothing reliable confirms them, and {none} of those have no source at all."
+    "none_one": "{u} rows are marked no data because nothing reliable confirms them, and {none} of those has no counted source.",
+    "none_other": "{u} rows are marked no data because nothing reliable confirms them, and {none} of those have no counted source."
   },
   "privacy": {
     "title": "Privacy",
