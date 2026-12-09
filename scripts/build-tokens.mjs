@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SCALES = ['slate', 'teal', 'green', 'amber', 'red'];
+const SCALES = ['slate', 'teal', 'green', 'amber', 'red', 'blue'];
 const load = (suffix) => {
   const out = {};
   for (const s of SCALES) {
@@ -23,6 +23,8 @@ const ROLES = {
   acc: 'teal-11', 'acc-ink': 'white', 'acc-soft': 'teal-3', 'acc-strong': 'teal-12',
   ok: 'green-11', 'ok-bg': 'green-3', warn: 'amber-11', 'warn-bg': 'amber-3', 'warn-strong': 'amber-12',
   no: 'red-11', 'no-bg': 'red-3', unk: 'slate-11', 'unk-bg': 'slate-3',
+  // "Depends on the device" is neither a workaround nor a conflict, so it gets its own hue.
+  dep: 'blue-11',
 };
 // Dark mode uses the same roles on Radix dark steps. Text on solid fills turns dark because the dark steps are light.
 const DARK = { ...ROLES, card: 'slate-2', bg: 'slate-1', 'acc-ink': 'slate-1' };

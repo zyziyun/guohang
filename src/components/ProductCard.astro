@@ -17,6 +17,7 @@ const keywords = searchKeywords(p);
     {c.works > 0 && <span><i class="dot b-works"></i>{s.card.works} {c.works}</span>}
     {c.works_with_steps > 0 && <span><i class="dot b-works_with_steps"></i>{s.card.steps} {c.works_with_steps}</span>}
     {c.mixed > 0 && <span><i class="dot b-mixed"></i>{s.card.mixed} {c.mixed}</span>}
+    {c.depends > 0 && <span><i class="dot b-depends"></i>{s.card.depends} {c.depends}</span>}
     {c.no > 0 && <span><i class="dot b-no"></i>{s.card.no} {c.no}</span>}
     {c.unknown > 0 && <span><i class="dot b-unknown"></i>{s.card.unknown} {c.unknown}</span>}
   </div>

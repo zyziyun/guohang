@@ -67,6 +67,8 @@ h1{font-size:48px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
 .b-works{background:var(--ok)}.b-works_with_steps{background:var(--warn)}
 /* Mixed means reports both ways, so it is drawn half amber, half red rather than sharing the workaround color. */
 .b-mixed{background:linear-gradient(135deg,var(--warn) 50%,var(--no) 50%)}.b-no{background:var(--no)}.b-unknown{background:var(--unk)}
+/* Depends means the answer differs by device, not that reports conflict, so it has its own blue. */
+.b-depends{background:var(--dep)}.t-depends{color:var(--dep)}
 .t-works{color:var(--ok)}.t-works_with_steps{color:var(--warn)}.t-mixed{color:var(--warn-strong)}.t-no{color:var(--no)}.t-unknown{color:var(--unk)}
 
 /* legend */

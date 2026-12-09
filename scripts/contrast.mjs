@@ -8,7 +8,7 @@ export const PAIRS = [
   ['no', 'no-bg', 4.5], ['warn-strong', 'card', 4.5], ['warn-strong', 'warn-bg', 4.5], ['ink', 'soft', 3],
   // Source links sit on the grey list items, so they use teal-12; teal-11 there is 4.01:1.
   ['acc-strong', 'bg', 4.5, 'source links in .srclist'],
-  ['acc-ink', 'ok', 3], ['acc-ink', 'warn', 3], ['acc-ink', 'no', 3], ['acc-ink', 'unk', 3],
+  ['acc-ink', 'ok', 3], ['acc-ink', 'warn', 3], ['acc-ink', 'no', 3], ['acc-ink', 'unk', 3], ['dep', 'card', 4.5, 'depends verdict text'], ['acc-ink', 'dep', 3, 'depends icon'],
   // Colors the browser would pick on its own, each replaced by a token and checked here.
   ['mute', 'bg', 4.5, 'search placeholder on the idle field, ::placeholder'],
   ['mute', 'card', 4.5, 'search placeholder on the focused field and report form placeholders'],

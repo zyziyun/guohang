@@ -19,6 +19,7 @@
   --no-bg:#feebec; /* red-3 */
   --unk:#60646c; /* slate-11 */
   --unk-bg:#f0f0f3; /* slate-3 */
+  --dep:#0d74ce; /* blue-11 */
   --r:22px;--fs:18px;
 }
 @media(min-width:768px){:root{--fs:19px}}
@@ -42,4 +43,5 @@
   --no-bg:#3b1219; /* red-3 dark */
   --unk:#b0b4ba; /* slate-11 dark */
   --unk-bg:#212225; /* slate-3 dark */
+  --dep:#70b8ff; /* blue-11 dark */
 }}
