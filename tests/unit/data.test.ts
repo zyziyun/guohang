@@ -4,6 +4,7 @@ import { gate, isAnswered, isSourced } from '../../scripts/gate.mjs';
 import { products, statusLabel, verdictLabel, evidenceLine, faqJsonLd, reportUrl, tally, rowLabel, productTitle, pTldr, searchKeywords } from '../../src/core/evidence';
 import { LOCALES, m, pickLocale, plural, sentences, fitSentences, clip, nb, plain, prose, noOrphan, zhWords } from '../../src/core/i18n';
 import { searchOutcome, stripVoltage } from '../../src/core/search';
+import W from '../../src/core/search-words.json';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const { products: built, errors } = build();
@@ -126,7 +127,9 @@ describe('labels', () => {
   it('separates owner reports from official pages', () => {
     const r = { status: 'works' as const, evidence: { owner: 2, official: 1, media: 0 } };
     expect(evidenceLine(r, 'en', '2026-12-08')).toBe('2\u00a0owner reports · 1\u00a0official page');
-    expect(evidenceLine(r, 'zh', '2026-12-08')).toBe('车主实测\u00a02\u00a0份 · 官方页面\u00a01\u00a0个');
+    // Chinese UI text carries a word break between 官方 and 页面, so keep-all never splits a word.
+    expect(evidenceLine(r, 'zh', '2026-12-08')).toContain('官方\u200b页面');
+    expect(evidenceLine(r, 'zh', '2026-12-08').replace(/\u200b/g, '')).toBe('车主实测\u00a02\u00a0份 · 官方页面\u00a01\u00a0个');
     expect(evidenceLine({ status: 'unknown', evidence: { owner: 0, official: 0, media: 0 } }, 'en', '2026-12-08')).toContain('searched Dec\u00a08,\u00a02026');
   });
   it('every row shows a date, no-data rows too, so the method copy holds', () => {
@@ -388,6 +391,49 @@ describe('search outcome', () => {
       expect(o.request || o.notCovered, q).toBe(false);
     }
   });
+  it('口袋相机 and "cámara de bolsillo" are the Pocket line', () => {
+    expect(slugsOf('口袋相机4')).toEqual(['dji-pocket-4']);
+    expect(run('口袋相机4').near).toBe(false);
+    expect(slugsOf('cámara de bolsillo dji')).toEqual(['dji-pocket-4', 'dji-pocket-3']);
+    expect(slugsOf('cámara de bolsillo dji')).not.toContain('xiaomi-home');
+  });
+  it('a plain "phone" question lands on the China-phone page', () => {
+    for (const q of ['google play on chinese phone', 'chinese phone', 'phone']) {
+      expect(slugsOf(q), q).toEqual(['cn-phone-us']);
+      expect(run(q).phone, q).toBe(true);
+    }
+  });
+  it('Chinese question particles such as 吗 and 呢 are filler', () => {
+    for (const q of ['h2d 能用 110v 吗', 'h2d 110v 吗', 'h2d 呢']) {
+      expect(slugsOf(q), q).toEqual(['bambu-h2d']);
+      expect(run(q).near, q).toBe(false);
+    }
+    expect(run('h2d 能用 110v 吗').volt).toBe(true);
+  });
+  it('filler alone, such as 国行, keeps every card and asks for nothing', () => {
+    for (const q of ['国行', '国行版', 'china version', '吗']) {
+      const o = run(q);
+      expect(o.show, q).toHaveLength(12);
+      expect(o.request || o.notCovered || o.near, q).toBe(false);
+    }
+  });
+  it('a DJI gimbal never lists the phone page, "mobile" is not "T-Mobile"', () => {
+    for (const q of ['osmo mobile 7', 'dji osmo mobile 7', '大疆 osmo mobile 7']) {
+      expect(slugsOf(q), q).not.toContain('cn-phone-us');
+      expect(run(q).phone, q).toBe(false);
+    }
+  });
+  it('the closest page keeps the product line: "osmo action 5" shows the Action 6 alone', () => {
+    expect(slugsOf('osmo action 5')).toEqual(['dji-osmo-action']);
+    expect(run('osmo action 5').near).toBe(true);
+    expect(slugsOf('osmo pocket4p')).toEqual(['dji-pocket-4']);
+  });
+  it('the search word lists have no duplicates', () => {
+    for (const k of ['stop', 'topics', 'particles', 'otherDevice', 'otherDeviceZh', 'voltage'] as const) {
+      const list = (W as Record<string, string[]>)[k];
+      expect(list.length, k).toBe(new Set(list).size);
+    }
+  });
   it('a robot vacuum in fr or es finds the Xiaomi page alone', () => {
     expect(slugsOf('aspiradora xiaomi')).toEqual(['xiaomi-home']);
     expect(slugsOf('aspirateur xiaomi')).toEqual(['xiaomi-home']);
@@ -540,5 +586,33 @@ describe('inferred rows', () => {
       const counted = r.sources.filter((x: any) => !x.context).length;
       expect(r.evidence.owner + r.evidence.official + r.evidence.media, `${p.slug}/${r.key}`).toBe(counted);
     }
+  });
+});
+
+import { noOrphan as tie, nb as nbx } from '../../src/core/i18n';
+describe('short labels', () => {
+  it('group labels keep the brand and the last two words together', () => {
+    expect(m('fr').groups.bambu).toContain('Bambu Lab');
+    expect(tie(m('fr').groups.powerbank)).toBe('Batteries externes en Chine');
+    expect(tie(nbx('Power banks on flights in or into China, 3C rule', 'en'))).toMatch(/3C rule$/);
+    expect(tie(nbx('Smartphones de versión china', 'es'))).toMatch(/versión china$/);
+  });
+  it('a tie never makes an unbreakable run longer than its limit, counting words nb already tied', () => {
+    expect(tie(nbx('Google Play services', 'en'), 14)).toBe(nbx('Google Play services', 'en'));
+    expect(tie('Does 3C apply to international flights')).toBe('Does 3C apply to international flights');
+  });
+  it('Chinese UI text gets word breaks, so 日期, 失败 and 不猜 never split', () => {
+    const L = m('zh').legend;
+    expect(L.works).toMatch(/日期$/);
+    expect(L.works).toContain('​');
+    expect(L.mixed).not.toMatch(/失​败/);
+    expect(L.unknown).toMatch(/不猜$/);
+    expect(L.unknown).not.toMatch(/不​猜/);
+  });
+  it('About counts inferred verdicts by their basis from the data', () => {
+    const inf = products.flatMap((p) => p.rows).filter((r) => r.inferred);
+    const by = (b: string) => inf.filter((r) => r.inferred_basis === b).length;
+    expect(by('spec') + by('global_unit') + by('media')).toBe(inf.length);
+    expect(by('spec')).toBeLessThan(inf.length);
   });
 });

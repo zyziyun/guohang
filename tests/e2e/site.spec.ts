@@ -375,7 +375,8 @@ function findSplits({ months, lang, units, zhUnits }: { months: string[]; lang: 
       bad.push(`split "${mt[0]}"`);
     }
   };
-  const heads = [...document.querySelectorAll('main h1, main h2, main h3, main .rowlist .name')];
+  // Headings plus every short label: group labels, card titles, legend items, tabs, verdicts and row names.
+  const heads = [...document.querySelectorAll('main h1, main h2, main h3, main .rowlist .name, main .pcard .grp, main .pcard b, main .legend > span, main .tabs a, main .verdict .short, main .vlist b')];
   for (const h of heads) {
     if (!(h as HTMLElement).offsetParent || h.closest('.visually-hidden')) continue;
     const chars: { c: string; top: number | null }[] = [];
@@ -395,16 +396,25 @@ function findSplits({ months, lang, units, zhUnits }: { months: string[]; lang: 
     // A space belongs to the line of the next letter.
     for (let i = chars.length - 2; i >= 0; i--) if (chars[i].top === null) chars[i].top = chars[i + 1].top;
     const tops = [...new Set(chars.map((x) => x.top).filter((t) => t !== null))].sort((a, b) => a! - b!);
-    if (tops.length < 2 || h.matches('.name')) continue;
-    const last = chars.filter((x) => x.top !== null && Math.abs(x.top - tops.at(-1)!) <= 4).map((x) => x.c).join('').trim();
-    // A heading never ends on one short word alone, nor on a lone Chinese character or punctuation mark.
-    const orphan = /[一-鿿]/.test(last) ? last.replace(/[。，？?！!\s]/g, '').length <= 1 : !/[\s\u00a0]/.test(last) && last.length <= 6;
+    if (tops.length < 2) continue;
+    const lineText = (t: number) => chars.filter((x) => x.top !== null && Math.abs(x.top - t) <= 4).map((x) => x.c).join('').trim();
+    const last = lineText(tops.at(-1)!), prev = lineText(tops.at(-2)!);
+    // A heading or label never ends on one word alone that is short or under 60% of the line above it,
+    // nor on a lone Chinese character or punctuation mark. Row names in the lead card only get the Chinese check.
+    const orphan = /[一-鿿]/.test(last) ? last.replace(/[。，？?！!\s]/g, '').length <= 1
+      : !h.matches('.name') && !/[\s\u00a0]/.test(last) && (last.replace(/[?!.:;,]/g, '').length <= 6 || last.length < 0.6 * prev.length);
     if (orphan || /^[，。？！、；：）]/.test(last)) bad.push(`orphan "${last}" in: ${h.textContent}`);
   }
   // No text runs past its own box, such as a long heading past the card edge.
-  for (const el of document.querySelectorAll('main :is(h1, h2, h3, p, li, dd, dt, q, b, .name, .v, .evs, label, summary)')) {
+  // The category tabs wrap: the row is never wider than its box and no tab is cut off at either edge.
+  for (const t of document.querySelectorAll<HTMLElement>('main .tabs')) {
+    if (t.scrollWidth > t.clientWidth + 1) bad.push(`tabs row ${t.scrollWidth}px in a ${t.clientWidth}px box`);
+    const tb = t.getBoundingClientRect();
+    for (const a of t.querySelectorAll('a')) { const ab = a.getBoundingClientRect(); if (ab.right > tb.right + 1 || ab.left < tb.left - 1) bad.push(`tab cut off: ${a.textContent}`); }
+  }
+  for (const el of document.querySelectorAll('main :is(h1, h2, h3, p, li, dd, dt, q, b, .name, .v, .evs, label, summary, .tabs a, .grp, .legend > span)')) {
     const e = el as HTMLElement;
-    if (!e.offsetParent || e.closest('.tabs, .visually-hidden')) continue;
+    if (!e.offsetParent || e.closest('.visually-hidden')) continue;
     const cs = getComputedStyle(e);
     if (cs.display.startsWith('inline') && !cs.display.includes('block') && !cs.display.includes('flex')) continue;
     const box = e.getBoundingClientRect();
@@ -419,7 +429,9 @@ function findSplits({ months, lang, units, zhUnits }: { months: string[]; lang: 
     if (!n.parentElement?.offsetParent || n.parentElement.closest('.visually-hidden')) continue;
     for (const re of pats) check(n, re);
     // Chinese words in the lead card rows never break in the middle, such as 手机号 or 其他来源.
-    if (lang === 'zh' && n.parentElement?.closest('.rowlist')) check(n, /[一-鿿]+/g);
+    // Short Chinese UI text set to keep-all, such as the legend, evidence lines, card labels and tabs, never breaks inside a word.
+    // zhWords puts a zero-width space between words, so each run of Han characters without one is a word.
+    if (lang === 'zh' && n.parentElement?.closest('.rowlist, .legend, .evs, .verdict, .vmeta, .grp, .pcard b, .counts, .tabs, .quick, .stats, .facts, .crumb, .srclist .m')) check(n, /[一-鿿]+/g);
   }
   return [...new Set(bad)];
 }
