@@ -598,7 +598,7 @@
 [
 "zh",
 "大疆手持云台",
-"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action",
+"dji-pocket-4,dji-pocket-3",
 ""
 ],
 [
@@ -2170,6 +2170,1992 @@
 [
 "es",
 "iphone chino",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"国内买的大疆pocket3在美国能用吗",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"淘宝买的拓竹p1s",
+"bambu-p1s",
+""
+],
+[
+"zh",
+"闲鱼买的pocket 4 美国能激活吗",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"天猫买的影石x5",
+"insta360-x5",
+""
+],
+[
+"zh",
+"拼多多买的充电宝能上飞机吗",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"国内带过来的a1打印机",
+"bambu-a1",
+""
+],
+[
+"zh",
+"从国内带回来的h2d",
+"bambu-h2d",
+""
+],
+[
+"zh",
+"在国内买的osmo 360",
+"dji-osmo-360",
+""
+],
+[
+"zh",
+"国内买的action 6能用mimo吗",
+"dji-osmo-action",
+""
+],
+[
+"zh",
+"国内买的小米扫地机器人",
+"xiaomi-home",
+""
+],
+[
+"zh",
+"国内买的小米手机在美国能用吗",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"国内买的一加手机",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"pocket 3 国行和国际版一样吗",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"p1s 国行和国际版有什么不一样",
+"bambu-p1s",
+""
+],
+[
+"zh",
+"a1国行和海外版一样吗",
+"bambu-a1",
+""
+],
+[
+"zh",
+"x5国行国际版一样吗",
+"insta360-x5",
+""
+],
+[
+"zh",
+"action 6 国行美版一样吗",
+"dji-osmo-action",
+""
+],
+[
+"zh",
+"osmo 360 国行和美版有区别吗",
+"dji-osmo-360",
+""
+],
+[
+"zh",
+"h2d 国行和国际版一样吗",
+"bambu-h2d",
+""
+],
+[
+"zh",
+"大疆口袋3和海外版一样吗",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"小米台灯 110v",
+"xiaomi-home",
+"NEAR,volt"
+],
+[
+"zh",
+"米家台灯美国能用吗",
+"xiaomi-home",
+"NEAR,volt"
+],
+[
+"zh",
+"小米空调",
+"xiaomi-home",
+"NEAR,volt"
+],
+[
+"zh",
+"格力空调美国",
+"",
+"volt"
+],
+[
+"zh",
+"吹风机",
+"",
+"volt"
+],
+[
+"zh",
+"戴森吹风机国行",
+"",
+"volt"
+],
+[
+"zh",
+"电水壶 110v",
+"",
+"volt"
+],
+[
+"zh",
+"小米电水壶美国能用吗",
+"xiaomi-home",
+"NEAR,volt"
+],
+[
+"zh",
+"美的电饭煲",
+"",
+"volt"
+],
+[
+"zh",
+"电饭锅",
+"",
+"volt"
+],
+[
+"zh",
+"小米净化器",
+"xiaomi-home",
+""
+],
+[
+"zh",
+"小米电视美国",
+"xiaomi-home",
+"NEAR"
+],
+[
+"zh",
+"华为手表国行",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"大疆 pocket 4 fcc",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"pocket4 fcc认证",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"p1s fcc",
+"bambu-p1s",
+""
+],
+[
+"zh",
+"pocket 4 充电器",
+"dji-pocket-4",
+"volt"
+],
+[
+"zh",
+"pocket 4 怎么充电",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"x5 充电头",
+"insta360-x5",
+"volt"
+],
+[
+"zh",
+"a1 电源",
+"bambu-a1",
+"volt"
+],
+[
+"zh",
+"拓竹a1 电压",
+"bambu-a1",
+"volt"
+],
+[
+"zh",
+"p2s 110v",
+"bambu-p2s",
+"volt"
+],
+[
+"zh",
+"h2d 220v",
+"bambu-h2d",
+"volt"
+],
+[
+"zh",
+"充电宝 3c",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"充电宝上飞机",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"美国买的充电宝回国",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"安克充电宝国内航班",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"充电宝召回",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"充电宝 国际航班",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"pocket 4 保修",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"pocket4 激活",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"pocket 4 固件升级",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"pocket 4 app",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"pocket 4 直播",
+"dji-pocket-4",
+"NEAR"
+],
+[
+"zh",
+"大疆随心换",
+"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action",
+""
+],
+[
+"zh",
+"pocket 3 随心换 美国",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"拓竹 离线升级",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"zh",
+"p1s 局域网模式",
+"bambu-p1s",
+""
+],
+[
+"zh",
+"拓竹 账号 绑定",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"zh",
+"影石 x5 激活",
+"insta360-x5",
+""
+],
+[
+"zh",
+"米家 地区 中国大陆",
+"xiaomi-home",
+""
+],
+[
+"zh",
+"米家 账号",
+"xiaomi-home",
+""
+],
+[
+"zh",
+"国行手机 volte",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"国行手机 谷歌",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"大疆无人机",
+"",
+"drone,notCovered"
+],
+[
+"zh",
+"gopro 13",
+"dji-osmo-action",
+"NEAR"
+],
+[
+"zh",
+"索尼相机",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"ipad 国行",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"switch 国行",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"airpods 国行",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"影石",
+"insta360-x5",
+""
+],
+[
+"zh",
+"一加",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"华为",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"3d打印机",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"zh",
+"打印机",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"zh",
+"相机",
+"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action,insta360-x5",
+""
+],
+[
+"zh",
+"运动相机",
+"dji-osmo-action",
+""
+],
+[
+"zh",
+"全景相机",
+"insta360-x5",
+""
+],
+[
+"zh",
+"手持云台",
+"dji-pocket-4,dji-pocket-3",
+""
+],
+[
+"zh",
+"云台相机",
+"dji-pocket-4,dji-pocket-3",
+""
+],
+[
+"en",
+"pocket 4 fcc id",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"is the pocket 4 fcc approved",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 fcc covered list",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"p1s fcc id",
+"bambu-p1s",
+""
+],
+[
+"en",
+"x5 fcc",
+"insta360-x5",
+""
+],
+[
+"en",
+"a1 fcc",
+"bambu-a1",
+""
+],
+[
+"en",
+"osmo 360 fcc",
+"dji-osmo-360",
+""
+],
+[
+"en",
+"pocket 4 charging",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"how to charge pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 charger us",
+"dji-pocket-4",
+"volt"
+],
+[
+"en",
+"x5 charger",
+"insta360-x5",
+"volt"
+],
+[
+"en",
+"a1 power supply",
+"bambu-a1",
+"volt"
+],
+[
+"en",
+"p1s voltage",
+"bambu-p1s",
+"volt"
+],
+[
+"en",
+"h2d 220v",
+"bambu-h2d",
+"volt"
+],
+[
+"en",
+"p2s 110v us",
+"bambu-p2s",
+"volt"
+],
+[
+"en",
+"xiaomi lamp 110v",
+"xiaomi-home",
+"NEAR,volt"
+],
+[
+"en",
+"desk lamp from china",
+"",
+"volt"
+],
+[
+"en",
+"air conditioner from china",
+"",
+"volt"
+],
+[
+"en",
+"chinese hair dryer in us",
+"",
+"volt"
+],
+[
+"en",
+"chinese kettle",
+"",
+"volt"
+],
+[
+"en",
+"rice cooker from china",
+"",
+"volt"
+],
+[
+"en",
+"xiaomi tv usa",
+"xiaomi-home",
+"NEAR"
+],
+[
+"en",
+"xiaomi watch us",
+"xiaomi-home",
+"NEAR"
+],
+[
+"en",
+"xiaomi band",
+"xiaomi-home",
+"NEAR"
+],
+[
+"en",
+"xiaomi purifier",
+"xiaomi-home",
+""
+],
+[
+"en",
+"xiaomi vacuum china version",
+"xiaomi-home",
+""
+],
+[
+"en",
+"mi home app region",
+"xiaomi-home",
+""
+],
+[
+"en",
+"xiaomi home account mainland china",
+"xiaomi-home",
+""
+],
+[
+"en",
+"chinese phone verizon",
+"cn-phone-us",
+"phone"
+],
+[
+"en",
+"china phone t-mobile volte",
+"cn-phone-us",
+"phone"
+],
+[
+"en",
+"oneplus china region lock",
+"cn-phone-us",
+"phone"
+],
+[
+"en",
+"xiaomi 17 pro china",
+"cn-phone-us",
+"phone"
+],
+[
+"en",
+"huawei mate 70 usa",
+"cn-phone-us",
+"phone"
+],
+[
+"en",
+"china power bank flight",
+"power-bank-3c",
+""
+],
+[
+"en",
+"power bank 3c",
+"power-bank-3c",
+""
+],
+[
+"en",
+"power bank bought in us china flight",
+"power-bank-3c",
+""
+],
+[
+"en",
+"anker power bank china domestic flight",
+"power-bank-3c",
+""
+],
+[
+"en",
+"powerbank",
+"power-bank-3c",
+""
+],
+[
+"en",
+"power bank",
+"power-bank-3c",
+""
+],
+[
+"en",
+"chinese gopro",
+"dji-osmo-action",
+"NEAR"
+],
+[
+"en",
+"insta360 x4",
+"insta360-x5",
+"NEAR"
+],
+[
+"en",
+"dji osmo pocket 3 creator combo china",
+"dji-pocket-3",
+""
+],
+[
+"en",
+"dji pocket 4 bought on taobao",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"dji pocket 4 from jd",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"dji pocket 4 from amazon",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 warranty in us",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 activation",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 firmware update",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 mimo app",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 livestream",
+"dji-pocket-4",
+"NEAR"
+],
+[
+"en",
+"dji care refresh china",
+"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action",
+""
+],
+[
+"en",
+"bambu lan mode",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"en",
+"bambu offline firmware",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"en",
+"bambu china account",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"en",
+"insta360 x5 activation us",
+"insta360-x5",
+""
+],
+[
+"en",
+"osmo action 6 warranty",
+"dji-osmo-action",
+""
+],
+[
+"en",
+"osmo 360 china firmware",
+"dji-osmo-360",
+""
+],
+[
+"en",
+"dji mini 5",
+"",
+"drone,notCovered"
+],
+[
+"en",
+"3d printer",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"en",
+"camera",
+"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action,insta360-x5,xiaomi-home",
+""
+],
+[
+"en",
+"action camera china",
+"dji-osmo-action",
+""
+],
+[
+"en",
+"360 camera",
+"dji-osmo-360,insta360-x5",
+""
+],
+[
+"en",
+"gimbal",
+"dji-pocket-4,dji-pocket-3",
+""
+],
+[
+"en",
+"vlog camera",
+"dji-pocket-4,dji-pocket-3",
+""
+],
+[
+"en",
+"ipad",
+"",
+"notCovered,REQ"
+],
+[
+"en",
+"sony",
+"",
+"notCovered,REQ"
+],
+[
+"en",
+"help",
+"ALL",
+""
+],
+[
+"fr",
+"pocket 4 fcc",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"certification fcc pocket 3",
+"dji-pocket-3",
+""
+],
+[
+"fr",
+"recharge pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"chargeur pocket 4",
+"dji-pocket-4",
+"volt"
+],
+[
+"fr",
+"x5 chargeur",
+"insta360-x5",
+"volt"
+],
+[
+"fr",
+"tension a1",
+"bambu-a1",
+"volt"
+],
+[
+"fr",
+"p1s 110 v",
+"bambu-p1s",
+"volt"
+],
+[
+"fr",
+"lampe chinoise",
+"",
+"volt"
+],
+[
+"fr",
+"climatiseur chinois",
+"",
+"volt"
+],
+[
+"fr",
+"bouilloire chinoise",
+"",
+"volt"
+],
+[
+"fr",
+"sèche-cheveux chinois 220 v",
+"",
+"volt"
+],
+[
+"fr",
+"aspirateur robot xiaomi chinois",
+"xiaomi-home",
+""
+],
+[
+"fr",
+"montre huawei chinoise",
+"",
+"notCovered,REQ"
+],
+[
+"fr",
+"téléphone chinois verizon",
+"cn-phone-us",
+"phone"
+],
+[
+"fr",
+"oneplus verrouillage région",
+"cn-phone-us",
+"phone"
+],
+[
+"fr",
+"batterie externe vol intérieur chine",
+"power-bank-3c",
+""
+],
+[
+"fr",
+"banque d'énergie 3c",
+"power-bank-3c",
+""
+],
+[
+"fr",
+"batterie externe achetée aux états-unis",
+"power-bank-3c",
+""
+],
+[
+"fr",
+"pocket 4 achetée sur taobao",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"pocket 4 importée de chine",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"garantie pocket 4 aux états-unis",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"activation pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"mise à jour pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"appli mimo pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"imprimante 3d",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"fr",
+"caméra 360",
+"dji-osmo-360,insta360-x5",
+""
+],
+[
+"fr",
+"caméra d'action",
+"dji-osmo-action",
+""
+],
+[
+"fr",
+"gopro chinoise",
+"dji-osmo-action",
+"NEAR"
+],
+[
+"fr",
+"aide",
+"ALL",
+""
+],
+[
+"es",
+"pocket 4 fcc",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"certificación fcc pocket 3",
+"dji-pocket-3",
+""
+],
+[
+"es",
+"carga pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"cargador pocket 4",
+"dji-pocket-4",
+"volt"
+],
+[
+"es",
+"x5 cargador",
+"insta360-x5",
+"volt"
+],
+[
+"es",
+"voltaje a1",
+"bambu-a1",
+"volt"
+],
+[
+"es",
+"p1s 110 v",
+"bambu-p1s",
+"volt"
+],
+[
+"es",
+"lámpara china",
+"",
+"volt"
+],
+[
+"es",
+"aire acondicionado chino",
+"",
+"volt"
+],
+[
+"es",
+"hervidor chino",
+"",
+"volt"
+],
+[
+"es",
+"secador de pelo chino 220 v",
+"",
+"volt"
+],
+[
+"es",
+"aspiradora robot xiaomi china",
+"xiaomi-home",
+""
+],
+[
+"es",
+"reloj huawei chino",
+"",
+"notCovered,REQ"
+],
+[
+"es",
+"teléfono chino verizon",
+"cn-phone-us",
+"phone"
+],
+[
+"es",
+"oneplus bloqueo de región",
+"cn-phone-us",
+"phone"
+],
+[
+"es",
+"batería externa vuelo doméstico china",
+"power-bank-3c",
+""
+],
+[
+"es",
+"banco de energía 3c",
+"power-bank-3c",
+""
+],
+[
+"es",
+"batería portátil comprada en estados unidos",
+"power-bank-3c",
+""
+],
+[
+"es",
+"pocket 4 comprada en taobao",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"pocket 4 comprado en china",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"insta360 x5 comprada en aliexpress",
+"insta360-x5",
+""
+],
+[
+"es",
+"garantía pocket 4 en estados unidos",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"activación pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"actualización pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"app mimo pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"impresora 3d",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+""
+],
+[
+"es",
+"cámara 360",
+"dji-osmo-360,insta360-x5",
+""
+],
+[
+"es",
+"cámara de acción insta360",
+"dji-osmo-action,insta360-x5",
+"NEAR"
+],
+[
+"es",
+"cámaras de acción",
+"dji-osmo-action",
+""
+],
+[
+"es",
+"gopro china",
+"dji-osmo-action",
+"NEAR"
+],
+[
+"es",
+"ayuda",
+"ALL",
+""
+],
+[
+"zh",
+"国行pocket4在美国能激活吗",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"大疆pocket4美版和国行区别",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"拓竹a1国行能用国际版app吗",
+"bambu-a1",
+""
+],
+[
+"zh",
+"没有3c的充电宝能带吗",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"国行 pocket 3 带去美国",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"pocket4 国行版 美国 保修吗",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"灵眸口袋3 美国 激活",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"pocket 3 国行 英文",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"action6 国行 能连mimo吗",
+"dji-osmo-action",
+""
+],
+[
+"zh",
+"insta360 x5 国行 固件 升级",
+"insta360-x5",
+""
+],
+[
+"zh",
+"拓竹p1s 国行 绑定 美国账号",
+"bambu-p1s",
+""
+],
+[
+"zh",
+"p2s国行和国际版",
+"bambu-p2s",
+""
+],
+[
+"zh",
+"米家 扫地机 美国 能连吗",
+"xiaomi-home",
+""
+],
+[
+"zh",
+"pocket4带回美国",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"国行pocket4 有没有区别",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"随心换 pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"zh",
+"拓竹h2d 国行 220v 美国",
+"bambu-h2d",
+"volt"
+],
+[
+"zh",
+"米家空气净化器 110v",
+"xiaomi-home",
+"volt"
+],
+[
+"zh",
+"拓竹 国行 电压",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+"volt"
+],
+[
+"zh",
+"3d 打印机 美国 电压",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+"volt"
+],
+[
+"zh",
+"小米手机在美国",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"oppo find x9 美国信号",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"一加15 国行 美国",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"小米 17 pro 美国 频段",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"华为 p70 美国",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"国行 三星 美国",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"荣耀 magic 7",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"苹果 国行 美国 保修",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"手机",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"充电宝 回国 飞机 3c",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"安克充电宝 3c",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"20000mah 充电宝能上飞机吗",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"国际航班 充电宝",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"充电宝",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"戴森 吹风机 美国",
+"",
+"volt"
+],
+[
+"zh",
+"电饭煲 110v",
+"",
+"volt"
+],
+[
+"zh",
+"美国电压多少",
+"",
+"volt"
+],
+[
+"zh",
+"转换插头",
+"",
+"volt"
+],
+[
+"zh",
+"大疆 mini 4 pro 国行 美国",
+"",
+"drone,notCovered"
+],
+[
+"zh",
+"大疆 neo",
+"",
+"drone,notCovered"
+],
+[
+"zh",
+"国行 ipad 美国",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"索尼 zv-e10",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"任天堂 switch",
+"",
+"notCovered,REQ"
+],
+[
+"zh",
+"pocket",
+"dji-pocket-4,dji-pocket-3",
+""
+],
+[
+"zh",
+"口袋",
+"dji-pocket-4,dji-pocket-3",
+""
+],
+[
+"zh",
+"国行相机",
+"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action,insta360-x5",
+""
+],
+[
+"zh",
+"国行p2s在美国能用吗",
+"bambu-p2s",
+""
+],
+[
+"zh",
+"大疆action6保修",
+"dji-osmo-action",
+""
+],
+[
+"zh",
+"充电宝能不能带上国内航班",
+"power-bank-3c",
+""
+],
+[
+"zh",
+"大疆pocket3国行美国保修吗",
+"dji-pocket-3",
+""
+],
+[
+"zh",
+"小米手机在美国能用吗",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"华为手机谷歌",
+"cn-phone-us",
+"phone"
+],
+[
+"zh",
+"switch2",
+"",
+"notCovered,REQ"
+],
+[
+"en",
+"can i take a chinese power bank on a flight",
+"power-bank-3c",
+""
+],
+[
+"en",
+"is the chinese insta360 x5 covered in the us",
+"insta360-x5",
+""
+],
+[
+"en",
+"dji pocket 3 china version account",
+"dji-pocket-3",
+""
+],
+[
+"en",
+"xiaomi robot vacuum us",
+"xiaomi-home",
+""
+],
+[
+"en",
+"h2d firmware offline",
+"bambu-h2d",
+""
+],
+[
+"en",
+"does dji action 6 china work",
+"dji-osmo-action",
+""
+],
+[
+"en",
+"bambu p2s 110v",
+"bambu-p2s",
+"volt"
+],
+[
+"en",
+"rice cooker",
+"",
+"volt"
+],
+[
+"en",
+"hair dryer",
+"",
+"volt"
+],
+[
+"en",
+"will my oneplus 13 work on verizon",
+"cn-phone-us",
+"phone"
+],
+[
+"en",
+"nintendo switch 2",
+"",
+"notCovered,REQ"
+],
+[
+"en",
+"can i use a china pocket 4 in the us",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"is the chinese osmo pocket 4 region locked",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 bought in china warranty",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 from aliexpress usa",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 bought on taobao",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"does a china osmo 360 activate in the us",
+"dji-osmo-360",
+""
+],
+[
+"en",
+"china power bank on us flight",
+"power-bank-3c",
+""
+],
+[
+"en",
+"anker power bank 3c",
+"power-bank-3c",
+""
+],
+[
+"en",
+"chinese pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"pocket 4 china vs global",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"care refresh pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"en",
+"bambu a1 china version 110v",
+"bambu-a1",
+"volt"
+],
+[
+"en",
+"xiaomi purifier 110v",
+"xiaomi-home",
+"volt"
+],
+[
+"en",
+"pocket 4 charger",
+"dji-pocket-4",
+"volt"
+],
+[
+"en",
+"3d printer voltage",
+"bambu-a1,bambu-p1s,bambu-p2s,bambu-h2d",
+"volt"
+],
+[
+"en",
+"us voltage",
+"",
+"volt"
+],
+[
+"en",
+"plug adapter",
+"",
+"volt"
+],
+[
+"en",
+"220v device in us",
+"",
+"volt"
+],
+[
+"en",
+"dji pocket 4 china import",
+"dji-pocket-4",
+"NEAR"
+],
+[
+"en",
+"is pocket 4 sold in the us",
+"dji-pocket-4",
+"NEAR"
+],
+[
+"en",
+"pocket 4 grey market",
+"dji-pocket-4",
+"NEAR"
+],
+[
+"en",
+"is the china pocket 4 the same as the us one",
+"dji-pocket-4",
+"NEAR"
+],
+[
+"en",
+"fcc dji ban pocket 4",
+"dji-pocket-4",
+"NEAR"
+],
+[
+"en",
+"covered list dji",
+"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action",
+""
+],
+[
+"fr",
+"puis-je utiliser une pocket 4 chinoise aux états-unis",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"pocket 4 achetée en chine garantie",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"pocket 4 achetée sur aliexpress",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"osmo 360 chinoise activation",
+"dji-osmo-360",
+""
+],
+[
+"fr",
+"p1s région chine",
+"bambu-p1s",
+""
+],
+[
+"fr",
+"batterie chinoise en avion",
+"power-bank-3c",
+""
+],
+[
+"fr",
+"caméra d'action dji chinoise",
+"dji-osmo-action",
+""
+],
+[
+"fr",
+"powerbank",
+"power-bank-3c",
+""
+],
+[
+"fr",
+"oneplus 15 chinois",
+"cn-phone-us",
+"phone"
+],
+[
+"fr",
+"sèche-cheveux dyson",
+"",
+"volt"
+],
+[
+"fr",
+"cuiseur à riz 110 v",
+"",
+"volt"
+],
+[
+"fr",
+"adaptateur",
+"",
+"volt"
+],
+[
+"fr",
+"appareil photo",
+"dji-pocket-4,dji-pocket-3,dji-osmo-360,dji-osmo-action,insta360-x5,xiaomi-home",
+""
+],
+[
+"fr",
+"mon pocket 3 chinois fonctionne-t-il aux états-unis ?",
+"dji-pocket-3",
+""
+],
+[
+"fr",
+"garantie dji pocket 4",
+"dji-pocket-4",
+""
+],
+[
+"fr",
+"sèche-cheveux 220 V",
+"",
+"volt"
+],
+[
+"fr",
+"bouilloire",
+"",
+"volt"
+],
+[
+"es",
+"¿puedo usar una pocket 4 china en estados unidos?",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"dji pocket 3 china inglés",
+"dji-pocket-3",
+""
+],
+[
+"es",
+"p1s región china",
+"bambu-p1s",
+""
+],
+[
+"es",
+"batería externa",
+"power-bank-3c",
+""
+],
+[
+"es",
+"batería portátil",
+"power-bank-3c",
+""
+],
+[
+"es",
+"celular",
+"cn-phone-us",
+"phone"
+],
+[
+"es",
+"cámara deportiva",
+"dji-osmo-action",
+""
+],
+[
+"es",
+"¿funciona la pocket 4 china?",
+"dji-pocket-4",
+""
+],
+[
+"es",
+"secador dyson",
+"",
+"volt"
+],
+[
+"es",
+"arrocera 110 v",
+"",
+"volt"
+],
+[
+"es",
+"voltaje en estados unidos",
+"",
+"volt"
+],
+[
+"es",
+"adaptador",
+"",
+"volt"
+],
+[
+"es",
+"aparato 220 v en estados unidos",
+"",
+"volt"
+],
+[
+"es",
+"¿funciona mi x5 chino en EE. UU.?",
+"insta360-x5",
+""
+],
+[
+"es",
+"garantía p1s",
+"bambu-p1s",
+""
+],
+[
+"es",
+"¿la a1 china funciona con 110 v?",
+"bambu-a1",
+"volt"
+],
+[
+"es",
+"olla arrocera",
+"",
+"volt"
+],
+[
+"es",
+"hervidor",
+"",
+"volt"
+],
+[
+"es",
+"teléfono xiaomi chino",
 "cn-phone-us",
 "phone"
 ]

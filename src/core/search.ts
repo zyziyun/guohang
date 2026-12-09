@@ -23,7 +23,8 @@ const PARTICLE_RE = new RegExp(`[${W.particles.join('')}](?=$|[${SEP}])`, 'g');
  */
 const TOPICS = W.topics;
 const TOPIC_RE = new RegExp(`(?:^|(?<=[${SEP}]))(?:${[...TOPICS].sort((a, b) => b.length - a.length).join('|')})(?=$|[${SEP}])`, 'g');
-const CJK_TOPICS = TOPICS.filter((w) => CJK.test(w));
+/** Chinese topics typed without spaces. 充电 is a topic, but not inside 充电宝, 充电器 or 充电头, which name a device. */
+const CJK_TOPIC_RE = new RegExp(`(?:${TOPICS.filter((w) => CJK.test(w)).sort((a, b) => b.length - a.length).join('|')})(?![宝器头])`, 'g');
 
 function split(query: string): { words: string[]; topic: boolean } {
   // "拓竹p1s" is two words: split where Chinese meets Latin letters or digits.
@@ -37,7 +38,7 @@ function split(query: string): { words: string[]; topic: boolean } {
   for (const w of CJK_STOP) q = q.split(w).join(' ');
   q = q.replace(PARTICLE_RE, ' ');
   let topic = false;
-  for (const w of CJK_TOPICS) if (q.includes(w)) { topic = true; q = q.split(w).join(' '); }
+  q = q.replace(CJK_TOPIC_RE, () => { topic = true; return ' '; });
   q = q.replace(TOPIC_RE, () => { topic = true; return ' '; });
   const words = q.split(SEP_RE).map((t) => zhTrim(t.trim())).filter((t) => t && !STOP.has(t) && !W.particles.includes(t));
   return { words, topic };
@@ -101,7 +102,7 @@ const DRONE_RE = new RegExp(W.drone, 'i');
 export const isDroneQuery = (q: string) => DRONE_RE.test(q);
 
 // Longer words first, so "voltage" is removed whole and never leaves "age" behind.
-const VOLTAGE_SRC = W.voltage.join('|');
+const VOLTAGE_SRC = [...W.voltage].sort((a, b) => b.length - a.length).join('|');
 /** Voltage, plug and appliance words. These go to the voltage page. */
 export const isVoltageQuery = (q: string) => new RegExp(VOLTAGE_SRC, 'i').test(q);
 /** The query without its voltage words, so "H2D 电压" matches the H2D page in full. */
