@@ -855,3 +855,75 @@ describe('line-break rules from the v15 review', () => {
     expect(noOrphan('one two three four five six seven', 40)).not.toMatch(/\u00a0\S{15,}$/);
   });
 });
+
+describe('search cases from the v16 review', () => {
+  const cards = products.map((p) => ({ search: searchKeywords(p), near: p.near_aliases.join(' ') }));
+  const phone = products.findIndex((p) => p.slug === 'cn-phone-us');
+  const out = (q: string) => searchOutcome(q, cards, phone);
+  const slugs = (q: string) => out(q).show.map((i) => products[i].slug);
+  it('import, release, availability, how to fix and switching to English are filler in 4 languages', () => {
+    for (const [q, s] of [['pocket 4 china import', 'dji-pocket-4'], ['dji pocket 4 us release', 'dji-pocket-4'], ['osmo 360 us availability', 'dji-osmo-360'],
+      ['osmo action 6 china import', 'dji-osmo-action'], ['pocket4 国行 激活不了怎么办', 'dji-pocket-4'], ['pocket 4 国行版 能切英文吗', 'dji-pocket-4'],
+      ['pocket 4 how to fix activation', 'dji-pocket-4'], ['can pocket 4 switch to english', 'dji-pocket-4'], ['pocket 4 importée de chine', 'dji-pocket-4'],
+      ['pocket 4 disponible aux états-unis', 'dji-pocket-4'], ['pocket 4 passer en anglais', 'dji-pocket-4'], ['pocket 4 importada', 'dji-pocket-4'],
+      ['lanzamiento pocket 4 eeuu', 'dji-pocket-4'], ['pocket 4 cambiar a inglés', 'dji-pocket-4'], ['pocket4 进口', 'dji-pocket-4'], ['pocket4 美国有货吗', 'dji-pocket-4']]) {
+      expect(slugs(q), q).toEqual([s]);
+      expect(out(q).near, q).toBe(false);
+    }
+  });
+  it('one named product plus words no card knows is a full match, but another model never is', () => {
+    expect(slugs('pocket 4 grey market')).toEqual(['dji-pocket-4']);
+    expect(out('pocket 4 grey market').near).toBe(false);
+    for (const q of ['pocket 4 pro', 'pocket 4p china version', 'insta360 x4 china version', 'insta360 flow china version', 'dji mic 2', 'dji rs 4 china version', 'bambu a1 mini china version'])
+      expect(out(q).near, q).toBe(true);
+  });
+  it('smart home, toothbrush and maison connectée never land on the phone page', () => {
+    expect(slugs('小米智能家居 美国')).toEqual(['xiaomi-home']);
+    expect(slugs('maison connectée xiaomi états-unis')).toEqual(['xiaomi-home']);
+    expect(out('maison connectée xiaomi états-unis').near).toBe(false);
+    for (const q of ['小米 电动牙刷 美国 能用吗', 'brosse à dents xiaomi', 'cepillo de dientes xiaomi', 'xiaomi electric toothbrush china']) {
+      expect(slugs(q), q).toEqual(['xiaomi-home']);
+      expect(out(q).volt, q).toBe(true);
+      expect(out(q).phone, q).toBe(false);
+    }
+  });
+  it('china rom with google play goes to the phone page, AirPods never do', () => {
+    expect(slugs('china rom google play')).toEqual(['cn-phone-us']);
+    expect(out('china rom google play').phone).toBe(true);
+    for (const q of ['苹果 airpods 国行', 'airpods china version', 'airpods version chinoise']) {
+      expect(slugs(q), q).toEqual([]);
+      expect(out(q).phone, q).toBe(false);
+      expect(out(q).request, q).toBe(true);
+    }
+  });
+  it('appareil and aparato alone pick no product', () => {
+    expect(out('appareil chinois aux usa').show).toHaveLength(products.length);
+    expect(out('aparato chino en usa').show).toHaveLength(products.length);
+    expect(slugs('tension 110 v appareil chinois')).toEqual([]);
+    expect(out('tension 110 v appareil chinois').volt).toBe(true);
+  });
+  it('outlet and appliance questions go to the voltage link alone', () => {
+    for (const q of ['美国 插座 中国 电器', '手机充电器 美国', 'outlet', '电热水壶 美国', '卷发棒 美国']) {
+      expect(slugs(q), q).toEqual([]);
+      expect(out(q).volt, q).toBe(true);
+      expect(out(q).request, q).toBe(false);
+    }
+  });
+  it('a comparison shows both products as full matches', () => {
+    expect(slugs('pocket 4 vs pocket 3')).toEqual(['dji-pocket-4', 'dji-pocket-3']);
+    expect(slugs('osmo 360 vs x5')).toEqual(['dji-osmo-360', 'insta360-x5']);
+    expect(out('osmo 360 vs x5').near).toBe(false);
+  });
+  it('a portable charger is a power bank, and a brand never blocks it', () => {
+    for (const q of ['cargador portátil vuelo china', 'chargeur portable avion chine', 'xiaomi power bank flight', '小米 充电宝 3c', '充电宝 托运']) {
+      expect(slugs(q), q).toEqual(['power-bank-3c']);
+      expect(out(q).near, q).toBe(false);
+      expect(out(q).volt, q).toBe(false);
+    }
+  });
+  it('en vivo is not the Vivo brand, and ban words are row topics', () => {
+    expect(out('pocket 4 transmisión en vivo').phone).toBe(false);
+    expect(slugs('dji ban')).toEqual(['dji-pocket-4', 'dji-pocket-3', 'dji-osmo-360', 'dji-osmo-action']);
+    expect(out('is it legal to use').show).toHaveLength(products.length);
+  });
+});
