@@ -265,5 +265,12 @@
     "sub": "China-market unit in the US",
     "chip": "{n} rows, each with a date",
     "sources": "each row sourced or marked no data"
+  },
+  "xcard": {
+    "headline": "You found this one by searching. The next one won't come looking for you.",
+    "body": "I build small free tools like this one. Follow along to catch the next.",
+    "follow": "Follow @Wendy_YunZi",
+    "close": "Close the follow card",
+    "label": "Follow the maker on X"
   }
 }
