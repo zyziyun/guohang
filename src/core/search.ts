@@ -71,6 +71,18 @@ export function matches(haystack: string, query: string): boolean {
   });
 }
 
+/** How many characters of the Chinese query words a card's Chinese keywords cover. Overlapping keywords count once. */
+export function cjkCover(haystack: string, query: string): number {
+  const words = haystack.toLowerCase().split(/\s+/).filter((w) => w.length >= 2 && CJK.test(w));
+  let n = 0;
+  for (const t of tokens(query).filter((x) => CJK.test(x))) {
+    const hit = new Array(t.length).fill(false);
+    for (const w of words) for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + 1)) hit.fill(true, i, i + w.length);
+    n += hit.filter(Boolean).length;
+  }
+  return n;
+}
+
 const PHONE_RE = new RegExp(W.phone, 'i');
 const CN_PHONE_RE = new RegExp(W.cnPhone, 'i');
 /** Words that mean the reader is after phone bands, which this site leaves to Kimovil. */
@@ -156,6 +168,13 @@ export function searchOutcome(query: string, cards: SearchCard[], phoneIndex = -
   const devices = (v.toLowerCase().match(OTHER_DEVICE) ?? []).map((w) => w.replace(/\s+/g, ''));
   const full = (c: SearchCard) => matches(c.search, mq) && devices.every((w) => c.search.toLowerCase().replace(/\s+/g, '').includes(w));
   let show = mq && tokens(mq).length ? cards.map((c, i) => (full(c) && keep(i) ? i : -1)).filter((i) => i >= 0) : [];
+  // A Chinese word typed without spaces, such as 大疆运动相机, can contain the keywords of several cards. The cards
+  // whose keywords cover more of it win, so 运动相机 picks the Action over the other DJI cameras that only match 大疆.
+  if (show.length > 1) {
+    const cover = show.map((i) => cjkCover(cards[i].search, mq));
+    const best = Math.max(...cover);
+    if (best > Math.min(...cover)) show = show.filter((_, k) => cover[k] === best);
+  }
   // A phone question that the phone page answers lands there alone: "小米手机" also contains 小米, which is not the Xiaomi Home page.
   if (phone && show.includes(phoneIndex)) show = [phoneIndex];
   if (!show.length && phone && phoneIndex >= 0) show = [phoneIndex];

@@ -27,6 +27,10 @@
   "near_aliases": [
    "x4",
    "x3"
+  ],
+  "brand_prefixes": [
+   "Insta360",
+   "影石"
   ]
  },
  {
@@ -60,7 +64,16 @@
    "purificateur",
    "purificador",
    "air",
-   "aire"
+   "aire",
+   "服务器",
+   "大陆",
+   "server",
+   "serveur",
+   "servidor",
+   "mainland",
+   "smart",
+   "intelligent",
+   "inteligente"
   ]
  }
 ]

@@ -24,10 +24,17 @@
    "printer",
    "imprimante",
    "impresora",
-   "handy"
+   "handy",
+   "局域网",
+   "lan",
+   "mqtt"
   ],
   "near_aliases": [
    "a1mini"
+  ],
+  "brand_prefixes": [
+   "Bambu Lab",
+   "拓竹"
   ]
  },
  {
@@ -55,10 +62,17 @@
    "printer",
    "imprimante",
    "impresora",
-   "handy"
+   "handy",
+   "局域网",
+   "lan",
+   "mqtt"
   ],
   "near_aliases": [
    "p1p"
+  ],
+  "brand_prefixes": [
+   "Bambu Lab",
+   "拓竹"
   ]
  },
  {
@@ -90,7 +104,14 @@
    "printer",
    "imprimante",
    "impresora",
-   "handy"
+   "handy",
+   "局域网",
+   "lan",
+   "mqtt"
+  ],
+  "brand_prefixes": [
+   "Bambu Lab",
+   "拓竹"
   ]
  },
  {
@@ -122,10 +143,17 @@
    "printer",
    "imprimante",
    "impresora",
-   "handy"
+   "handy",
+   "局域网",
+   "lan",
+   "mqtt"
   ],
   "near_aliases": [
    "h2s"
+  ],
+  "brand_prefixes": [
+   "Bambu Lab",
+   "拓竹"
   ]
  }
 ]
