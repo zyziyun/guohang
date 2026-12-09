@@ -130,8 +130,8 @@
     "status": "works",
     "confirm_count": 1,
     "last_date": "2026-04-16",
-    "summary_zh": "Pocket 4 靠 USB-C 充电，国行标准套装只带一根 USB-C 到 USB-C PD 快充线，没有附带插墙的充电头，用美国本地的 USB-C PD 充电器即可，不需要变压器。",
-    "summary_en": "The Pocket 4 charges over USB-C and the China Standard Combo ships with a USB-C to USB-C PD cable and no wall adapter, so any US USB-C PD charger works and no voltage converter is needed.",
+    "summary_zh": "Pocket 4 靠 USB-C 充电。IT之家报道的国行标准套装清单里有一根 USB-C 到 USB-C PD 快充线，没有提到插墙的充电头，所以我们推断用美国本地的 USB-C PD 充电器就行，不需要变压器，但还没有车主实测。",
+    "summary_en": "The Pocket 4 charges over USB-C. An IT之家 report lists a USB-C to USB-C PD cable in the China Standard Combo and names no wall adapter, so we infer that a US USB-C PD charger works and no voltage converter is needed. No owner has confirmed this yet.",
     "sources": [
       {
         "url": "https://www.ithome.com/0/940/047.htm",

@@ -171,7 +171,7 @@
     "product": "power-bank-3c",
     "row": "intl_flights",
     "row_label_zh": "国际航班是否查 3C",
-    "row_label_en": "Does 3C apply to international flights",
+    "row_label_en": "Do international flights check 3C?",
     "status": "works_with_steps",
     "confirm_count": 5,
     "last_date": "2026-08-04",
@@ -612,10 +612,10 @@
     "row_label_zh": "一加国行区域锁",
     "row_label_en": "OnePlus China ROM region call lock",
     "status": "mixed",
-    "confirm_count": 4,
-    "last_date": "2026-04-24",
-    "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。",
-    "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
+    "confirm_count": 6,
+    "last_date": "2026-05-09",
+    "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2026 年 4 月卡塔尔也有车主报告通话被锁，5 月英国一位一加 15 车主说用官方售后的方法解了锁。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。",
+    "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. In April 2026 an owner in Qatar reported the same call lock, and in May 2026 an owner in the UK said he unlocked his OnePlus 15 through OnePlus support. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
     "steps_zh": "出国前在国内插国内卡开机激活；拨号盘输入 *#*#3932433284#*#* 看状态，1 为已锁、2 为已解锁；被锁后带发票找官方售后申请解锁。",
     "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",
     "sources": [
@@ -695,6 +695,26 @@
         "date": "2026-04-24",
         "fetched": true,
         "quote": "it suddenly triggered a region lock recently. Which disabled my call-functionality"
+      },
+      {
+        "url": "https://xdaforums.com/t/closed-one-plus-15-help-and-unlocking-questions.4786840/",
+        "title": "One Plus 15 help and unlocking questions (post 1, owner in Qatar)",
+        "publisher": "xdaforums.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-04-26",
+        "fetched": true,
+        "quote": "mobile data works perfectly fine, but I’m unable to make or receive calls."
+      },
+      {
+        "url": "https://xdaforums.com/t/oneplus-15-china-region-lock-calls-not-working.4775030/page-2",
+        "title": "OnePlus 15 (China) region lock, calls not working (post 21, owner in the UK)",
+        "publisher": "xdaforums.com",
+        "type": "forum_dp",
+        "owner_report": true,
+        "date": "2026-05-09",
+        "fetched": true,
+        "quote": "was able to unlock the phone via the provided method, State: 2"
       },
       {
         "url": "https://www.uscardforum.com/t/topic/386789/30",

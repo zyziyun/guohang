@@ -16,7 +16,7 @@
         "steps": ""
       },
       "power": {
-        "summary": "Le Pocket 4 se recharge en USB-C. Le China Standard Combo est livré avec un câble USB-C vers USB-C PD, sans adaptateur secteur. N'importe quel chargeur USB-C PD américain fait donc l'affaire, sans convertisseur de tension.",
+        "summary": "Le Pocket 4 se recharge en USB-C. Selon IT之家, le China Standard Combo contient un câble USB-C vers USB-C PD et la liste ne mentionne aucun adaptateur secteur. Nous en déduisons qu'un chargeur USB-C PD américain suffit, sans convertisseur de tension, mais aucun propriétaire ne l'a encore confirmé.",
         "steps": ""
       },
       "radio": {
@@ -320,7 +320,7 @@
         "label": "Services Google Play"
       },
       "oneplus_lock": {
-        "summary": "Le verrouillage existe bien et se déclenche encore en 2026. Il a été signalé pour la première fois sur un OnePlus 11 chinois en février 2023, et en 2026 des propriétaires de OnePlus 15 chinois au Népal et au Bangladesh ont indiqué que les appels se sont bloqués au bout de quelques jours, alors que les données et les SMS fonctionnaient toujours. Un blog de 2024 place les États-Unis parmi les régions déclencheuses et indique que le service après-vente peut déverrouiller sur présentation de la facture. Aucun témoignage de 2026 aux États-Unis n'a été trouvé. En mai 2025, un utilisateur américain disait que son OnePlus 13 chinois n'avait posé aucun problème jusque-là.",
+        "summary": "Le verrouillage existe bien et se déclenche encore en 2026. Il a été signalé pour la première fois sur un OnePlus 11 chinois en février 2023, et en 2026 des propriétaires de OnePlus 15 chinois au Népal et au Bangladesh ont indiqué que les appels se sont bloqués au bout de quelques jours, alors que les données et les SMS fonctionnaient toujours. En avril 2026, un propriétaire au Qatar a signalé le même blocage des appels, et en mai 2026 un propriétaire au Royaume-Uni a dit avoir déverrouillé son OnePlus 15 via le service officiel OnePlus. Un blog de 2024 place les États-Unis parmi les régions déclencheuses et indique que le service après-vente peut déverrouiller sur présentation de la facture. Aucun témoignage de 2026 aux États-Unis n'a été trouvé. En mai 2025, un utilisateur américain disait que son OnePlus 13 chinois n'avait posé aucun problème jusque-là.",
         "steps": "Activez le téléphone en Chine avec une SIM chinoise avant de partir. Composez *#*#3932433284#*#* pour vérifier l'état : 1 signifie verrouillé, 2 déverrouillé. S'il est verrouillé, contactez le service officiel avec la facture.",
         "label": "Verrouillage régional des appels sur la ROM chinoise OnePlus"
       },

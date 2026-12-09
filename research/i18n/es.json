@@ -16,7 +16,7 @@
         "steps": ""
       },
       "power": {
-        "summary": "La Pocket 4 se carga por USB-C, y el Standard Combo de la versión china trae un cable USB-C a USB-C PD sin cargador de pared. Cualquier cargador USB-C PD de EE. UU. sirve y no hace falta convertidor de voltaje.",
+        "summary": "La Pocket 4 se carga por USB-C. Según IT之家, el Standard Combo de la versión china trae un cable USB-C a USB-C PD y la lista no menciona ningún cargador de pared. Deducimos que basta con un cargador USB-C PD de EE. UU., sin convertidor de voltaje, pero ningún dueño lo ha confirmado todavía.",
         "steps": ""
       },
       "radio": {
@@ -320,7 +320,7 @@
         "label": "Servicios de Google Play"
       },
       "oneplus_lock": {
-        "summary": "El bloqueo existe y sigue activándose en 2026. Se reportó por primera vez en un OnePlus 11 chino en febrero de 2023, y en 2026 dueños de OnePlus 15 chinos en Nepal y Bangladés dijeron que las llamadas se bloquearon a los pocos días, mientras los datos y los SMS seguían funcionando. Un blog de 2024 incluye a EE. UU. entre las regiones que lo activan y dice que el servicio técnico puede desbloquearlo con la factura. No se encontró ningún reporte de 2026 desde EE. UU. En mayo de 2025, un usuario en EE. UU. dijo que su OnePlus 13 chino no le había dado problemas hasta entonces.",
+        "summary": "El bloqueo existe y sigue activándose en 2026. Se reportó por primera vez en un OnePlus 11 chino en febrero de 2023, y en 2026 dueños de OnePlus 15 chinos en Nepal y Bangladés dijeron que las llamadas se bloquearon a los pocos días, mientras los datos y los SMS seguían funcionando. En abril de 2026 un dueño en Catar reportó el mismo bloqueo de llamadas, y en mayo de 2026 un dueño en el Reino Unido dijo que desbloqueó su OnePlus 15 con el método del servicio oficial de OnePlus. Un blog de 2024 incluye a EE. UU. entre las regiones que lo activan y dice que el servicio técnico puede desbloquearlo con la factura. No se encontró ningún reporte de 2026 desde EE. UU. En mayo de 2025, un usuario en EE. UU. dijo que su OnePlus 13 chino no le había dado problemas hasta entonces.",
         "steps": "Activa el teléfono en China con una SIM china antes de salir del país. Marca *#*#3932433284#*#* para ver el estado: 1 significa bloqueado y 2 desbloqueado. Si está bloqueado, contacta al servicio oficial con la factura.",
         "label": "Bloqueo de llamadas por región en la ROM china de OnePlus"
       },

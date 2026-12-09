@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "products": [
   {
    "slug": "dji-pocket-4",
@@ -22,6 +22,9 @@
    "aliases": [
     "口袋4",
     "pocket4",
+    "口袋相机",
+    "pocket camera",
+    "bolsillo",
     "op4",
     "osmo",
     "大疆",
@@ -234,8 +237,8 @@
      "checked": null,
      "inferred": true,
      "inferred_basis": "media",
-     "summary_zh": "Pocket 4 靠 USB-C 充电，国行标准套装只带一根 USB-C 到 USB-C PD 快充线，没有附带插墙的充电头，用美国本地的 USB-C PD 充电器即可，不需要变压器。",
-     "summary_en": "The Pocket 4 charges over USB-C and the China Standard Combo ships with a USB-C to USB-C PD cable and no wall adapter, so any US USB-C PD charger works and no voltage converter is needed.",
+     "summary_zh": "Pocket 4 靠 USB-C 充电。IT之家报道的国行标准套装清单里有一根 USB-C 到 USB-C PD 快充线，没有提到插墙的充电头，所以我们推断用美国本地的 USB-C PD 充电器就行，不需要变压器，但还没有车主实测。",
+     "summary_en": "The Pocket 4 charges over USB-C. An IT之家 report lists a USB-C to USB-C PD cable in the China Standard Combo and names no wall adapter, so we infer that a US USB-C PD charger works and no voltage converter is needed. No owner has confirmed this yet.",
      "steps_zh": "",
      "steps_en": "",
      "sources": [
@@ -474,7 +477,7 @@
        "steps": ""
       },
       "power": {
-       "summary": "Le Pocket 4 se recharge en USB-C. Le China Standard Combo est livré avec un câble USB-C vers USB-C PD, sans adaptateur secteur. N'importe quel chargeur USB-C PD américain fait donc l'affaire, sans convertisseur de tension.",
+       "summary": "Le Pocket 4 se recharge en USB-C. Selon IT之家, le China Standard Combo contient un câble USB-C vers USB-C PD et la liste ne mentionne aucun adaptateur secteur. Nous en déduisons qu'un chargeur USB-C PD américain suffit, sans convertisseur de tension, mais aucun propriétaire ne l'a encore confirmé.",
        "steps": ""
       },
       "radio": {
@@ -505,7 +508,7 @@
        "steps": ""
       },
       "power": {
-       "summary": "La Pocket 4 se carga por USB-C, y el Standard Combo de la versión china trae un cable USB-C a USB-C PD sin cargador de pared. Cualquier cargador USB-C PD de EE. UU. sirve y no hace falta convertidor de voltaje.",
+       "summary": "La Pocket 4 se carga por USB-C. Según IT之家, el Standard Combo de la versión china trae un cable USB-C a USB-C PD y la lista no menciona ningún cargador de pared. Deducimos que basta con un cargador USB-C PD de EE. UU., sin convertidor de voltaje, pero ningún dueño lo ha confirmado todavía.",
        "steps": ""
       },
       "radio": {
@@ -548,6 +551,9 @@
    "aliases": [
     "口袋3",
     "pocket3",
+    "口袋相机",
+    "pocket camera",
+    "bolsillo",
     "op3",
     "osmo",
     "大疆",
@@ -4929,16 +4935,16 @@
      "status_label_en": null,
      "status": "mixed",
      "evidence": {
-      "owner": 4,
+      "owner": 6,
       "official": 0,
       "media": 5
      },
-     "last_date": "2026-04-24",
+     "last_date": "2026-05-09",
      "checked": null,
      "inferred": false,
      "inferred_basis": null,
-     "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。",
-     "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
+     "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2026 年 4 月卡塔尔也有车主报告通话被锁，5 月英国一位一加 15 车主说用官方售后的方法解了锁。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。",
+     "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. In April 2026 an owner in Qatar reported the same call lock, and in May 2026 an owner in the UK said he unlocked his OnePlus 15 through OnePlus support. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
      "steps_zh": "出国前在国内插国内卡开机激活；拨号盘输入 *#*#3932433284#*#* 看状态，1 为已锁、2 为已解锁；被锁后带发票找官方售后申请解锁。",
      "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",
      "sources": [
@@ -5037,6 +5043,30 @@
        "accessed": null,
        "fetched": true,
        "quote": "it suddenly triggered a region lock recently. Which disabled my call-functionality"
+      },
+      {
+       "url": "https://xdaforums.com/t/closed-one-plus-15-help-and-unlocking-questions.4786840/",
+       "title": "One Plus 15 help and unlocking questions",
+       "publisher": "xdaforums.com",
+       "type": "forum_dp",
+       "owner_report": true,
+       "context": false,
+       "date": "2026-04-26",
+       "accessed": null,
+       "fetched": true,
+       "quote": "mobile data works perfectly fine, but I’m unable to make or receive calls."
+      },
+      {
+       "url": "https://xdaforums.com/t/oneplus-15-china-region-lock-calls-not-working.4775030/page-2",
+       "title": "OnePlus 15 (China) region lock, calls not working",
+       "publisher": "xdaforums.com",
+       "type": "forum_dp",
+       "owner_report": true,
+       "context": false,
+       "date": "2026-05-09",
+       "accessed": null,
+       "fetched": true,
+       "quote": "was able to unlock the phone via the provided method, State: 2"
       },
       {
        "url": "https://www.uscardforum.com/t/topic/386789/30",
@@ -5216,7 +5246,7 @@
        "label": "Services Google Play"
       },
       "oneplus_lock": {
-       "summary": "Le verrouillage existe bien et se déclenche encore en 2026. Il a été signalé pour la première fois sur un OnePlus 11 chinois en février 2023, et en 2026 des propriétaires de OnePlus 15 chinois au Népal et au Bangladesh ont indiqué que les appels se sont bloqués au bout de quelques jours, alors que les données et les SMS fonctionnaient toujours. Un blog de 2024 place les États-Unis parmi les régions déclencheuses et indique que le service après-vente peut déverrouiller sur présentation de la facture. Aucun témoignage de 2026 aux États-Unis n'a été trouvé. En mai 2025, un utilisateur américain disait que son OnePlus 13 chinois n'avait posé aucun problème jusque-là.",
+       "summary": "Le verrouillage existe bien et se déclenche encore en 2026. Il a été signalé pour la première fois sur un OnePlus 11 chinois en février 2023, et en 2026 des propriétaires de OnePlus 15 chinois au Népal et au Bangladesh ont indiqué que les appels se sont bloqués au bout de quelques jours, alors que les données et les SMS fonctionnaient toujours. En avril 2026, un propriétaire au Qatar a signalé le même blocage des appels, et en mai 2026 un propriétaire au Royaume-Uni a dit avoir déverrouillé son OnePlus 15 via le service officiel OnePlus. Un blog de 2024 place les États-Unis parmi les régions déclencheuses et indique que le service après-vente peut déverrouiller sur présentation de la facture. Aucun témoignage de 2026 aux États-Unis n'a été trouvé. En mai 2025, un utilisateur américain disait que son OnePlus 13 chinois n'avait posé aucun problème jusque-là.",
        "steps": "Activez le téléphone en Chine avec une SIM chinoise avant de partir. Composez *#*#3932433284#*#* pour vérifier l'état : 1 signifie verrouillé, 2 déverrouillé. S'il est verrouillé, contactez le service officiel avec la facture.",
        "label": "Verrouillage régional des appels sur la ROM chinoise OnePlus"
       },
@@ -5252,7 +5282,7 @@
        "label": "Servicios de Google Play"
       },
       "oneplus_lock": {
-       "summary": "El bloqueo existe y sigue activándose en 2026. Se reportó por primera vez en un OnePlus 11 chino en febrero de 2023, y en 2026 dueños de OnePlus 15 chinos en Nepal y Bangladés dijeron que las llamadas se bloquearon a los pocos días, mientras los datos y los SMS seguían funcionando. Un blog de 2024 incluye a EE. UU. entre las regiones que lo activan y dice que el servicio técnico puede desbloquearlo con la factura. No se encontró ningún reporte de 2026 desde EE. UU. En mayo de 2025, un usuario en EE. UU. dijo que su OnePlus 13 chino no le había dado problemas hasta entonces.",
+       "summary": "El bloqueo existe y sigue activándose en 2026. Se reportó por primera vez en un OnePlus 11 chino en febrero de 2023, y en 2026 dueños de OnePlus 15 chinos en Nepal y Bangladés dijeron que las llamadas se bloquearon a los pocos días, mientras los datos y los SMS seguían funcionando. En abril de 2026 un dueño en Catar reportó el mismo bloqueo de llamadas, y en mayo de 2026 un dueño en el Reino Unido dijo que desbloqueó su OnePlus 15 con el método del servicio oficial de OnePlus. Un blog de 2024 incluye a EE. UU. entre las regiones que lo activan y dice que el servicio técnico puede desbloquearlo con la factura. No se encontró ningún reporte de 2026 desde EE. UU. En mayo de 2025, un usuario en EE. UU. dijo que su OnePlus 13 chino no le había dado problemas hasta entonces.",
        "steps": "Activa el teléfono en China con una SIM china antes de salir del país. Marca *#*#3932433284#*#* para ver el estado: 1 significa bloqueado y 2 desbloqueado. Si está bloqueado, contacta al servicio oficial con la factura.",
        "label": "Bloqueo de llamadas por región en la ROM china de OnePlus"
       },
@@ -5528,7 +5558,7 @@
     {
      "key": "intl_flights",
      "label_zh": "国际航班是否查 3C",
-     "label_en": "Does 3C apply to international flights",
+     "label_en": "Do international flights check 3C?",
      "status_label_zh": null,
      "status_label_en": null,
      "status": "works_with_steps",

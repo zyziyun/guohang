@@ -17,8 +17,8 @@
     "summary_zh": "大疆中英文发布记录给出同一个固件版本和同一天的日期，说明没有单独的国行固件编号，但没有找到国行机在美国通过 Mimo 升级成功或失败的一手记录。固件只通过 Mimo 推送升级。"
    },
    "power": {
-    "summary_en": "The Pocket 4 charges over USB-C and the China Standard Combo ships with a USB-C to USB-C PD cable and no wall adapter, so any US USB-C PD charger works and no voltage converter is needed.",
-    "summary_zh": "Pocket 4 靠 USB-C 充电，国行标准套装只带一根 USB-C 到 USB-C PD 快充线，没有附带插墙的充电头，用美国本地的 USB-C PD 充电器即可，不需要变压器。"
+    "summary_en": "The Pocket 4 charges over USB-C. An IT之家 report lists a USB-C to USB-C PD cable in the China Standard Combo and names no wall adapter, so we infer that a US USB-C PD charger works and no voltage converter is needed. No owner has confirmed this yet.",
+    "summary_zh": "Pocket 4 靠 USB-C 充电。IT之家报道的国行标准套装清单里有一根 USB-C 到 USB-C PD 快充线，没有提到插墙的充电头，所以我们推断用美国本地的 USB-C PD 充电器就行，不需要变压器，但还没有车主实测。"
    },
    "radio": {
     "summary_en": "The \"no\" here is about FCC authorization and US retail, not whether the Wi-Fi physically works in the US. On 2025-12-22 the FCC added the DJI communications and video equipment named in FY2025 NDAA Section 1709 to the Covered List, which blocks new FCC authorizations. No grant was found for the standard Pocket 4 and DJI says its application is still pending and it is not sold through US channels; the Pocket 4P shows a grant dated 2025-12-22 on fccid.io, yet DJI did not release it in the US either.",
@@ -362,9 +362,9 @@
    },
    "oneplus_lock": {
     "label_en": "OnePlus China ROM region call lock",
-    "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
+    "summary_en": "The lock is real and still active in 2026. It was first reported on a China OnePlus 11 in Feb 2023, and in 2026 China OnePlus 15 owners in Nepal and Bangladesh said calls stopped after a few days while data and SMS kept working. In April 2026 an owner in Qatar reported the same call lock, and in May 2026 an owner in the UK said he unlocked his OnePlus 15 through OnePlus support. A 2024 blog lists the US as a trigger region and says service can unlock with an invoice. No 2026 report from the US was found; one US user said in May 2025 that his China OnePlus 13 had no problems so far.",
     "steps_en": "Activate the phone in China with a Chinese SIM before leaving. Dial *#*#3932433284#*#* to check status, where 1 means locked and 2 means unlocked; if locked, contact official service with the invoice.",
-    "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。"
+    "summary_zh": "区域锁确实存在，2026 年仍在触发。最早是 2023 年 2 月国行一加 11 的报告；2026 年有国行一加 15 车主在尼泊尔和孟加拉国反映，用了几天后通话被锁，流量和短信正常。2026 年 4 月卡塔尔也有车主报告通话被锁，5 月英国一位一加 15 车主说用官方售后的方法解了锁。2024 年的一篇博客称美国在触发名单里，可凭发票找售后解锁。没有找到 2026 年在美国的报告；2025 年 5 月有美国坛友说国行一加 13 暂时没遇到问题。"
    },
    "account": {
     "label_en": "+86 number and Chinese accounts",
@@ -404,7 +404,7 @@
     "summary_zh": "100Wh 及以下无需航司批准，100 到 160Wh 需航司批准，超过 160Wh 禁止携带；国航 2026 年 8 月公告和东航页面规定每人最多 2 块。国际民航组织 2026 年 3 月 27 日起限每人最多两个充电宝并禁止机上为充电宝充电，国航和东航也禁止机上用充电宝给设备供电、禁止放行李架。"
    },
    "intl_flights": {
-    "label_en": "Does 3C apply to international flights",
+    "label_en": "Do international flights check 3C?",
     "summary_en": "The CAAC notice and the Air China and China Eastern notices limit the 3C rule to domestic flights, and no official page extends it to international flights. A July 2026 CCTV report says power banks bought abroad that meet the Wh limits pass on international flights, but any domestic leg or domestic connection gets the strict 3C check.",
     "steps_en": "On a direct international flight a non-3C power bank within the Wh and count limits is accepted; if the trip has any domestic leg, carry a 3C unit.",
     "summary_zh": "民航局通知和国航、东航公告的 3C 要求只写境内航班，没有官方页面把它扩展到国际航班；2026 年 7 月央视报道称国际或地区航班上境外正规渠道购买、符合能量要求的充电宝可正常通行。但只要行程含国内航段或国内转机，国内安检会严格查 3C。"
